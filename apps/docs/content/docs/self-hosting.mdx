@@ -126,7 +126,7 @@ Expected responses:
 
 ### Download or build the binary
 
-Release tarballs are published at [`github.com/hanzoai/engine/releases`](https://github.com/hanzoai/engine/releases) for Linux (`amd64` / `arm64` CPU) and, when the release workflow's macOS runner was online, macOS (`arm64` / `amd64` with Metal). Linux tarballs carry cosign `.sig` and `.pem` files only when signing succeeded; the workflow ships a file unsigned otherwise:
+Release tarballs are published at [`github.com/hanzoai/engine/releases`](https://github.com/hanzoai/engine/releases) for Linux (`amd64` / `arm64` CPU) and, when the release workflow's macOS runner was online, macOS (`arm64` / `amd64` with Metal). Each tarball carries cosign `.sig` and `.pem` files only when signing succeeded; the workflow ships a file unsigned otherwise:
 
 <Tabs items={['macOS (Apple Silicon)', 'Linux (x86_64)', 'Build from source (CUDA / Metal / CPU)']}>
 <Tab value="macOS (Apple Silicon)">
