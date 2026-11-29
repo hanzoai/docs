@@ -159,19 +159,19 @@ curl -N -X POST https://api.hanzo.ai/v1/chat/completions \
 
 ## 3. Offline & Air-Gapped Local Inference (`hanzo engine`)
 
-Pull ternary `zen6-flash` weights once and serve the exact same `/v1/chat/completions` contract locally on Metal, CUDA, or CPU with zero external network egress:
+Pull ternary `zen6-flash` weights once and serve the exact same `/v1/chat/completions` contract locally on Metal, CUDA, or CPU. With `HANZO_TELEMETRY=0` and `HF_HUB_OFFLINE=1` set, serving makes no outbound connection ([Run it offline](/docs/guides/private-ai/offline) shows how to check):
 
 ```bash
 # Download open-weight Zen 6 Flash locally
 hanzo pull zenlm/zen6-flash
 
-# Start Hanzo Engine (`hanzoai/engine`) on 127.0.0.1:8080
-hanzo engine serve zenlm/zen6-flash -- --serve-ip 127.0.0.1 -p 8080
+# Start Hanzo Engine (`hanzoai/engine`) on 127.0.0.1:8080, cache only, no CLI usage events
+HANZO_TELEMETRY=0 HF_HUB_OFFLINE=1 hanzo engine serve zenlm/zen6-flash -- --serve-ip 127.0.0.1 -p 8080
 
 # Point your existing SDK or CLI at localhost — zero code changes
 HANZO_BASE_URL=http://localhost:8080 curl -X POST http://localhost:8080/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"zen6-flash","messages":[{"role":"user","content":"Write a lock-free ring buffer in Rust."}]}'
+  -d '{"model":"zenlm/zen6-flash","messages":[{"role":"user","content":"Write a lock-free ring buffer in Rust."}]}'
 ```
 
 ## Next Steps

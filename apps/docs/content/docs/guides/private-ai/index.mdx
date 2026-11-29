@@ -24,7 +24,7 @@ the end of this page, in [What was checked](#what-was-checked).
 | Disk | 6.13 GiB for `zen-nano`. `hanzo pull` downloads every file in the model repository: the safetensors weights plus all its GGUF and MLX copies. |
 | Memory | About 4 GiB at peak, measured on a 4-core CPU-only Linux machine with 16 GB RAM. |
 | GPU | Not needed. The run below was CPU only. |
-| Network | Only for the install and the model download. |
+| Network | Only for the install, the model download, and the engine download on the first `hanzo engine serve`. |
 
 ## 1. Install the CLI
 
@@ -142,7 +142,7 @@ opens a firewall port, so these three steps undo it.
 
 ## Limits
 
-These are not part of this guide, because the code for them has not shipped:
+These are not part of this guide, either because the code has not shipped or because this guide was not written from its source:
 
 - **Hanzo Desktop.** Its installers are published on the
   [`hanzoai/desktop` releases](https://github.com/hanzoai/desktop/releases), but
