@@ -31,11 +31,13 @@ A model is one folder in the Hugging Face cache. Copying that folder is the whol
 tar -C ~/.cache/huggingface/hub -czf zen-nano-bundle.tar.gz models--zenlm--zen-nano-0.6b
 ```
 
-The archive for `zen-nano` is about 5.3 GB.
+The archive for `zen-nano` is about 5.3 GiB. If you set `HF_HUB_CACHE` or
+`HF_HOME`, use that folder in place of `~/.cache/huggingface/hub`, here and below.
 
-**On the offline machine**, which needs the CLI and engine already installed
-(`npm i -g hanzo`, then one `hanzo engine serve` while still online, so the
-engine binary is downloaded):
+**On the offline machine**, the CLI and engine must already be installed. While
+it is still online, run `npm i -g hanzo`, restore the bundle as below, and start
+`hanzo engine serve zen-nano -- --serve-ip 127.0.0.1` once, so the engine binary
+is downloaded. Then take it offline.
 
 ```bash
 mkdir -p ~/.cache/huggingface/hub
@@ -54,8 +56,10 @@ to disk in our test, so there is nothing else to back up.
 ## Update a model
 
 Connect, then run `hanzo pull zen-nano` again. It looks up the model's current
-revision, downloads it into a new folder next to the old one, and points the
-cache at it. Make a new bundle afterwards if you move models by archive.
+revision and, if that revision is new, downloads the whole model again (about
+6 GiB for `zen-nano`) into a new folder next to the old one, then points the cache
+at it. The old folder stays until you delete it. Make a new bundle afterwards if
+you move models by archive.
 
 ## Prove it works with no network
 
@@ -88,11 +92,13 @@ pkill -f 'hanzoai --port'
 The Python block brings loopback up, so the script needs no extra tools. Run it:
 
 ```bash
-sudo unshare -n sh offline-check.sh
+sudo env "HOME=$HOME" "PATH=$PATH" unshare -n sh offline-check.sh
 ```
 
-You should see `interfaces: ['lo']`, a chat reply, and `network: none`. If
-`sudo` resets your `PATH` and `hanzo` is not found, run `sudo env "PATH=$PATH" unshare -n sh offline-check.sh`.
+`sudo` normally resets `HOME` and `PATH`. Passing yours keeps the engine on
+your model cache and `hanzo` on the path.
+
+You should see `interfaces: ['lo']`, a chat reply, and `network: none`.
 
 macOS has no `unshare`. There, turn off Wi-Fi and unplug Ethernet, then run the
 `curl` commands from the quickstart.
@@ -119,4 +125,5 @@ builds as the [quickstart's checks](/docs/guides/private-ai#what-was-checked):
 | With the rule, no outbound connection | A logging proxy recorded none while serving; the default command recorded `CONNECT api.hanzo.ai:443` |
 | Error messages above | Copied from real runs: an empty cache with `HF_HUB_OFFLINE=1`, and `hanzo` with no engine on `PATH` |
 | `hanzo pull` downloads the current revision into a new snapshot folder | Read: `cli: src/commands/engine.rs` `pull_native_hf` writes `snapshots/<sha>` and `refs/main`. Not re-run against a newer revision |
+| `sudo env "HOME=$HOME" "PATH=$PATH" unshare -n` keeps the cache | Ran `sudo env "HOME=$HOME" "PATH=$PATH" unshare -n sh offline-check.sh` as root: chat reply, `network: none`. Not run as a non-root user |
 | macOS steps | Not run. The macOS engine targets are read from `cli: npm/install.js` |

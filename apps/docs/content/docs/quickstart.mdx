@@ -24,7 +24,7 @@ reachable.
 npm i -g hanzo
 ```
 
-Any OS, Windows included. This installs the `hanzo` launcher only; each native binary is downloaded and SHA-256 verified the first time you use it: `hanzo dev` (the coding agent), `hanzo mcp` (the MCP server over stdio), `hanzo engine serve <model>` (local inference).
+Any OS, Windows included. This installs the `hanzo` launcher only; each native binary is downloaded the first time you use it, and checked against a SHA-256 when its release publishes one: `hanzo dev` (the coding agent), `hanzo mcp` (the MCP server over stdio), `hanzo engine serve <model>` (local inference, macOS and Linux only; engine releases publish no SHA-256, so it is not checked).
 </Tab>
 <Tab value="Script">
 ```bash

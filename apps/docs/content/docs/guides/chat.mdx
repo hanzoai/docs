@@ -165,8 +165,8 @@ Pull ternary `zen6-flash` weights once and serve the exact same `/v1/chat/comple
 # Download open-weight Zen 6 Flash locally
 hanzo pull zenlm/zen6-flash
 
-# Start Hanzo Engine (`hanzoai/engine`) on localhost:8080
-hanzo engine serve --model zenlm/zen6-flash --port 8080
+# Start Hanzo Engine (`hanzoai/engine`) on 127.0.0.1:8080
+hanzo engine serve zenlm/zen6-flash -- --serve-ip 127.0.0.1 -p 8080
 
 # Point your existing SDK or CLI at localhost — zero code changes
 HANZO_BASE_URL=http://localhost:8080 curl -X POST http://localhost:8080/v1/chat/completions \
