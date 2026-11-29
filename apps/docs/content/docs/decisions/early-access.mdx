@@ -39,11 +39,6 @@ Instead of fixed compute per decision, Kai-1.7 accepts a `reasoning` parameter t
 | `"auto"` (default) | 1–2 (Selective re-mask) | $\le 1.25\times$ | ~28 ms p50 | General decision intelligence, automated triage, defect inspection |
 | `"deep"` | 2–4 (Iterative refinement) | $\le 2.0\times$ | ~65 ms p50 | Bounded ethical dilemmas, complex DAGs, multi-party policy approvals |
 
-### 3. Zoo Lifeguard Consequence Awareness
-Kai-1.7 is aligned under the **Zoo Lifeguard** framework ([`zooai/lifeguard`](https://github.com/zooai/lifeguard)) to ensure ethical consistency and consequence awareness in autonomous systems. Even under adversarial switch framing or severe trolley-style trade-offs, decisions enforce human protection floors and join deterministically with policy on `allow < ask < deny`.
-
----
-
 ## API Reference
 
 Kai-1.7 maintains the same wire contract at `POST /v1/decisions` with optional multimodal state items and the `reasoning` parameter.

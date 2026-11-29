@@ -14,12 +14,12 @@ Each proprietary creative model pairs directly with an open foundation checkpoin
 
 | Modality | Open Foundation (`Zen`) | License & Upstream Base | Hanzo Proprietary Checkpoint | Research Preview Route | Status |
 |---|---|---|---|---|---|
-| **Video** | [`zenlm/zen-director`](https://huggingface.co/zenlm/zen-director) | Apache 2.0 · Wan2.2 5B | **Koma** | [`hanzo.ai/koma`](https://hanzo.ai/koma) | Research Preview |
-| **Image** | [`zenlm/zen3-image`](https://huggingface.co/zenlm/zen3-image) | Apache 2.0 · Qwen-Image / 2512 | **Iro** | [`hanzo.ai/iro`](https://hanzo.ai/iro) | Research Preview |
+| **Video** | [`zenlm/zen-director`](https://huggingface.co/zenlm/zen-director) | Apache 2.0 | **Koma** | [`hanzo.ai/koma`](https://hanzo.ai/koma) | Research Preview |
+| **Image** | [`zenlm/zen3-image`](https://huggingface.co/zenlm/zen3-image) | Apache 2.0 | **Iro** | [`hanzo.ai/iro`](https://hanzo.ai/iro) | Research Preview |
 | **3D** | [`zenlm/zen-3d`](https://huggingface.co/zenlm/zen-3d) | MIT · TRELLIS | **Mori** | [`hanzo.ai/mori`](https://hanzo.ai/mori) | Research Preview |
-| **Foley** | [`zenlm/zen-foley`](https://huggingface.co/zenlm/zen-foley) | Apache 2.0 · MOSS-SoundEffect v2 | **Oto** | [`hanzo.ai/oto`](https://hanzo.ai/oto) | Research Preview |
-| **Voice** | [`zenlm/zen3-tts`](https://huggingface.co/zenlm/zen3-tts) | Apache 2.0 · Qwen3-TTS | **Koe** | [`hanzo.ai/koe`](https://hanzo.ai/koe) | Research Preview |
-| **Music** | [`zenlm/zen-musician`](https://huggingface.co/zenlm/zen-musician) | Apache 2.0 / MIT · YuE / ACE-Step 1.5 | **Uta** | [`hanzo.ai/uta`](https://hanzo.ai/uta) | Research Preview |
+| **Foley** | [`zenlm/zen-foley`](https://huggingface.co/zenlm/zen-foley) | Apache 2.0 | **Oto** | [`hanzo.ai/oto`](https://hanzo.ai/oto) | Research Preview |
+| **Voice** | [`zenlm/zen3-tts`](https://huggingface.co/zenlm/zen3-tts) | Apache 2.0 | **Koe** | [`hanzo.ai/koe`](https://hanzo.ai/koe) | Research Preview |
+| **Music** | [`zenlm/zen-musician`](https://huggingface.co/zenlm/zen-musician) | Apache 2.0 / MIT | **Uta** | [`hanzo.ai/uta`](https://hanzo.ai/uta) | Research Preview |
 
 ---
 
@@ -35,7 +35,7 @@ The distinction between open foundation checkpoints and Hanzo proprietary models
 | **Distribution** | [Hugging Face (`zenlm`)](https://huggingface.co/zenlm) | Private API gateway & Hanzo Studio node graph |
 | **Access Gate** | Open download without approval | Granular per-model research approval |
 | **Fine-Tuning** | Unrestricted open fine-tuning | Custom enterprise adaptation via private agreement |
-| **Safety Oversight** | Upstream safety filters | Dual evaluation: [ZooAI Lifeguard](https://github.com/zooai/lifeguard) + Policy DAGs |
+| **Safety Oversight** | Upstream safety filters | Policy DAGs |
 
 ---
 
@@ -43,7 +43,7 @@ The distinction between open foundation checkpoints and Hanzo proprietary models
 
 ### Koma — Cinematic Video Generation
 - **Role**: High-fidelity video generation with shot-level creative direction and character continuity across camera cuts.
-- **Foundation**: `zen-director` (Wan2.2 5B base, Apache 2.0).
+- **Foundation**: `zen-director` (Apache 2.0).
 - **Core Architecture**: Spatial-temporal diffusion transformer with dual trajectory motion control and depth-guided camera trajectories.
 - **Native Context**: Up to 120-frame temporal coherence at 24/60 fps with 1080p native generation and 4K latent upscaling.
 - **Key Use Cases**: Pre-visualization, commercial spot generation, dynamic episodic storytelling, virtual production plates.
@@ -51,7 +51,7 @@ The distinction between open foundation checkpoints and Hanzo proprietary models
 
 ### Iro — Creative Image Synthesis
 - **Role**: Creative art direction, brand asset design, prompt adherence, and photorealistic asset generation.
-- **Foundation**: `zen3-image` (Qwen-Image / Qwen-Image-2512 base, Apache 2.0).
+- **Foundation**: `zen3-image` (Apache 2.0).
 - **Core Architecture**: Multimodal cross-attention flow-matching transformer with precise typography and layout rendering.
 - **Key Use Cases**: Brand design systems, production concept art, typography-accurate editorial posters, game assets.
 - **Access Route**: [hanzo.ai/iro](https://hanzo.ai/iro) · [Apply for Research Access](https://hanzo.ai/research-access?model=iro)
@@ -102,7 +102,7 @@ curl -fsSL https://api.hanzo.ai/v1/frame/edits \
 
 ### Oto — Foley & Environmental Audio
 - **Role**: Synchronized foley sound effects, ambient soundscapes, acoustic reverberation modeling, and video-to-audio matching.
-- **Foundation**: `zen-foley` (MOSS-SoundEffect v2 base, Apache 2.0).
+- **Foundation**: `zen-foley` (Apache 2.0).
 - **Core Architecture**: Latent audio diffusion with multi-band mel spectrogram reconstruction and frame-accurate hit-point temporal synchronization.
 - **Output Spec**: 48 kHz / 24-bit uncompressed audio (WAV, FLAC) with spatial binaural rendering options.
 - **Key Use Cases**: Automated game sound design, video post-production foley replacement, interactive media acoustics.
@@ -110,7 +110,7 @@ curl -fsSL https://api.hanzo.ai/v1/frame/edits \
 
 ### Koe — Expressive Speech & Voice Performance
 - **Role**: Emotionally nuanced voice performance, character acting, multilingual accent synthesis, and vocal style transfer.
-- **Foundation**: `zen3-tts` (Qwen3-TTS base, Apache 2.0).
+- **Foundation**: `zen3-tts` (Apache 2.0).
 - **Core Architecture**: Flow-matching autoregressive acoustic model with zero-shot reference voice cloning and prosody descriptor conditioning.
 - **Capabilities**: Sub-second voice replication from 3-second reference audio; multi-lingual dialogue with natural pacing and phoneme control.
 - **Key Use Cases**: Game NPC dialogue trees, cinematic voiceovers, localization, audiobook narration.
@@ -118,7 +118,7 @@ curl -fsSL https://api.hanzo.ai/v1/frame/edits \
 
 ### Uta — Multi-Track Music Composition
 - **Role**: Structural music composition, stem generation, full-length musical arrangement, and vocal lyric synthesis.
-- **Foundation**: `zen-musician` (YuE stage 1 / ACE-Step 1.5 base, Apache 2.0 / MIT).
+- **Foundation**: `zen-musician` (Apache 2.0 / MIT).
 - **Core Architecture**: Hierarchical acoustic codebook transformer with separate stem conditioning (drums, bass, harmonic accompaniment, vocal lead).
 - **Capabilities**: Up to 4-minute continuous composition with structured verse-chorus progression and BPM-locked time signatures.
 - **Key Use Cases**: Adaptive game soundtracks, advertising scoring, commercial audio production.
@@ -179,8 +179,6 @@ shot = wf.add(Node.creative("koma", image=keyframe.image, duration_frames=72))
 voice = wf.add(Node.creative("koe", script=concept.out["dialogue_1"], voice_ref="narrator_v2"))
 foley = wf.add(Node.creative("oto", video_track=shot.video, mood="tension"))
 
-# 6. Safety evaluation node checks content boundaries
-guard = wf.add(Node.guard("zooai/lifeguard", video=shot.video, audio=voice.audio))
 ```
 
 ---
@@ -188,6 +186,5 @@ guard = wf.add(Node.guard("zooai/lifeguard", video=shot.video, audio=voice.audio
 ## Safety & Content Standards
 
 All Hanzo Creative model runs are evaluated against consequence-grounded safety standards:
-- **ZooAI Lifeguard (`zooai/lifeguard`)**: Multi-modal guardrail evaluating generated media for physical safety, non-consensual imagery, and policy boundaries.
 - **Provenance & Watermarking**: Cryptographic provenance metadata (C2PA standard) is embedded into all generated video, audio, and images to ensure verifiable attribution.
 - **Deterministic Override**: If a safety node issues a `deny` verdict, the media pipeline halts instantly and resources are quarantined.
