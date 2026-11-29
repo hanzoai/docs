@@ -1,7 +1,10 @@
-# Cloudflare Pages redirects — the single source of truth for docs.hanzo.ai
-# HTTP redirects. This site deploys as a static export (`out/`), which ignores
-# next.config `redirects()`, so this file is what runs in production — exactly
-# like the sibling public/_headers.
+# Redirects for docs.hanzo.ai, in Cloudflare Pages format. This site deploys
+# as a static export (`out/`), which ignores next.config `redirects()`. The
+# production edge (hanzoai/static) does not read this file; scripts/emit-redirects.ts
+# turns each exact rule into a 200 HTML "Moved" stub in the export. A real HTTP
+# 301 is a Traefik redirectRegex in hanzoai/universe infra/sites/docs-hanzo-ai.yaml
+# (IngressRoute docs-hanzo-ai-aliases). Write every redirect here first so the
+# stub exists as a fallback; add a universe alias when the path must return 301.
 
 # API reference: the canonical page is the single-page OpenAPI reference at
 # /docs/openapi. Send every intuitive/guessed alias there so it always resolves.
@@ -27,8 +30,16 @@
 /tutorials         /docs/guides           301
 
 # Sign-in is hanzo.ai's page; this site no longer runs its own sign-in, whose
-# authorize step sent the reader to hanzo.id.
+# authorize step sent the reader to hanzo.id. Guessed aliases and trailing
+# slashes are included so emit-redirects writes a stub for each. The HTTP 301
+# for these paths is middleware docs-redirect-login in hanzoai/universe
+# infra/sites/docs-hanzo-ai.yaml — this file alone cannot set a status.
 /login             https://hanzo.ai/login 301
+/login/            https://hanzo.ai/login 301
+/sign-in           https://hanzo.ai/login 301
+/sign-in/          https://hanzo.ai/login 301
+/signin            https://hanzo.ai/login 301
+/signin/           https://hanzo.ai/login 301
 
 # Top-level convenience aliases. docs.hanzo.ai is already the docs subdomain, so
 # bare product paths resolve to their canonical page under /docs. Explicit list
