@@ -47,9 +47,9 @@ To run the single static Cloud binary ([`hanzoai/cloud`](https://github.com/hanz
 git clone https://github.com/hanzoai/cloud.git && cd cloud
 make boot
 
-# Terminal 2 — Local open-weight LLM & embeddings on :1234 (includes built-in /ui chat)
+# Terminal 2 — Local open-weight LLM on 127.0.0.1:1234 (engine fetched by `npm i -g hanzo`)
 hanzo pull zen-nano
-hanzo engine serve zen-nano -- --host 127.0.0.1 -p 1234 --no-advertise
+hanzo engine serve zen-nano -- --serve-ip 127.0.0.1
 
 # Terminal 3 — Verify both services answer cleanly
 curl -sS http://127.0.0.1:8080/healthz

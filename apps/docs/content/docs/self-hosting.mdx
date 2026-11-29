@@ -148,9 +148,9 @@ curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/hanzoai/e
 </Tab>
 </Tabs>
 
-### Pull and start a local model (`zen-nano`, ~1.2 GB RAM)
+### Pull and start a local model (`zen-nano`, about 6.2 GB disk and 4.1 GB RAM)
 
-With the `hanzo` CLI (`curl -fsSL https://hanzo.sh | sh`) and `hanzo-engine` installed, pull any open-weight model into `~/.cache/huggingface/hub` and serve it locally:
+Install the CLI with `npm i -g hanzo`: its first `hanzo engine serve` downloads the engine, which `hanzo.sh` does not install. Then pull any open-weight model into `~/.cache/huggingface/hub` and serve it locally. The step-by-step version, with checks, is [Private AI on your own machine](/docs/guides/private-ai):
 
 ```bash
 # 1. Pull model weights locally (resolves short aliases or any <org>/<model> ID)
@@ -159,8 +159,8 @@ hanzo pull zen-nano
 # 2. List locally cached models
 hanzo engine list
 
-# 3. Serve on http://127.0.0.1:1234/v1 (with built-in browser chat UI at /ui)
-hanzo engine serve zen-nano -- --host 127.0.0.1 -p 1234 --no-advertise
+# 3. Serve on http://127.0.0.1:1234/v1, loopback only
+HANZO_TELEMETRY=0 HF_HUB_OFFLINE=1 hanzo engine serve zen-nano -- --serve-ip 127.0.0.1
 ```
 
 *(If you extracted the standalone `./hanzoai` release binary without the `hanzo` CLI, run `./hanzoai --serve-ip 127.0.0.1 --port 1234 run -m zenlm/zen-nano-0.6b`.)*
@@ -239,7 +239,7 @@ BOT_STATE_DIR=~/.hanzo-local-bot BOT_CONFIG_PATH=~/.hanzo-local-bot/bot.json \
 
 ## 4. Running completely air-gapped (zero outbound network)
 
-Neither `cloud`, `engine`, nor `hanzo-bot` phones home, requires a license server, or makes background telemetry calls. Once model weights are cached via `hanzo pull` (or copied into a local directory), `hanzo-engine` resolves weights directly from disk with no special offline environment variables needed.
+The `hanzo` CLI sends a usage event to `api.hanzo.ai` after each command unless `HANZO_TELEMETRY=0` or `DO_NOT_TRACK=1` is set. Set `HF_HUB_OFFLINE=1` so the engine reads only the model cache. [Run it offline](/docs/guides/private-ai/offline) shows how to bundle a model and prove it serves with no network.
 
 To stage an installation onto an air-gapped network:
 

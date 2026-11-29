@@ -1,0 +1,6 @@
+{
+  "title": "Private AI",
+  "description": "Run an open model on your own machine, keep it on loopback, and prove nothing leaves.",
+  "icon": "Lock",
+  "pages": ["offline"]
+}

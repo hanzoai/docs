@@ -5,6 +5,7 @@
   "defaultOpen": true,
   "pages": [
     "local-cloud",
+    "private-ai",
     "hello",
     "chat",
     "agent",
