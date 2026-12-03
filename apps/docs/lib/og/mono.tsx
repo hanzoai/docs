@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import fs from 'node:fs/promises';
-import type { ImageResponseOptions } from 'next/server';
+export interface ImageResponseOptions { width?: number; height?: number; fonts?: Array<{ name: string; data: Buffer | ArrayBuffer; weight?: number; style?: string }>; }
 
 export interface GenerateProps {
   title: ReactNode;

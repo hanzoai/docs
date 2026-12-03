@@ -16,7 +16,6 @@ import { rehypeExample } from './lib/rehype-example';
 
 const isLint = process.env.LINT === '1';
 
-const isExport = process.env.NEXT_EXPORT === '1';
 
 // One unified build. The whole doc set — core pages, every service (incl. iam,
 // kms, platform) and every synced OSS project — is compiled in a single pass and
@@ -287,11 +286,43 @@ function remarkElementIds(): Transformer<Root, Root> {
   };
 }
 
+
+import { execFileSync } from 'node:child_process';
+import nodePath from 'node:path';
+
+let gitTimesCache: Map<string, Date> | null = null;
+function getGitTimestampBatch(filePath: string): Promise<Date | null> {
+  if (!gitTimesCache) {
+    gitTimesCache = new Map();
+    try {
+      const top = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+      const out = execFileSync(
+        'git',
+        ['log', '--format=COMMIT %aI', '--name-only', '--', 'apps/docs/content'],
+        { cwd: top, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      );
+      let current: Date | null = null;
+      for (const line of out.split('\n')) {
+        if (line.startsWith('COMMIT ')) {
+          const d = new Date(line.slice(7).trim());
+          current = isNaN(d.getTime()) ? null : d;
+        } else if (line && current) {
+          const abs = nodePath.resolve(top, line);
+          if (!gitTimesCache.has(abs)) gitTimesCache.set(abs, current);
+        }
+      }
+    } catch {
+      /* git unavailable */
+    }
+  }
+  return Promise.resolve(gitTimesCache.get(nodePath.resolve(filePath)) ?? null);
+}
+
 export default defineConfig({
   plugins: [
     jsonSchema({
       insert: true,
     }),
-    lastModified(),
+    lastModified({ versionControl: getGitTimestampBatch }),
   ],
 });

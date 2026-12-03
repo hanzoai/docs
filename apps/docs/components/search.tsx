@@ -1,6 +1,6 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import dynamic from '@/lib/dynamic';
 import { createContext, use, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 /**

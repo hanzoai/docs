@@ -34,7 +34,7 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 /** Pages served as HTML that are not documents: the 404, the sign-in callback. */
-const NOT_DOCUMENTS = new Set(['404.html', 'callback/index.html', '_not-found/index.html']);
+const NOT_DOCUMENTS = new Set(['404.html', '404/index.html', 'callback/index.html', '_not-found/index.html']);
 const STUB = '<meta name="generator" content="emit-redirects">';
 
 /** The twin file for a served path: `/docs/a/` and `/docs/a/index.html` -> `docs/a.md`. */
@@ -74,7 +74,7 @@ export function place(out = OUT): { copied: number; aliases: number; missing: st
   for (const file of walk(out)) {
     if (!file.endsWith('.html')) continue;
     const rel = path.relative(out, file).split(path.sep).join('/');
-    if (NOT_DOCUMENTS.has(rel) || rel.startsWith('llms.mdx/') || rel.startsWith('_next/')) continue;
+    if (NOT_DOCUMENTS.has(rel) || rel.startsWith('llms.mdx/') || rel.startsWith('_next/') || rel.startsWith('assets/')) continue;
     // An alias: its twin came from its target above, or it leaves the site.
     if (fs.readFileSync(file, 'utf8').includes(STUB)) continue;
     if (!fs.existsSync(path.join(out, twin(`/${rel}`)))) missing.push(`/${rel}`);

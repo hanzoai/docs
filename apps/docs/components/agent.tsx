@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/lib/router';
 import { useState } from 'react';
 import { Text } from '@hanzo/gui';
 import { Check, ChevronDown, Sparkle } from '@hanzogui/lucide-icons-2';

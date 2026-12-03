@@ -16,8 +16,7 @@ export async function fetchContributors(
     `${baseUrl}/repos/${repoOwner}/${repoName}/contributors?per_page=50`,
     {
       headers,
-      next: { revalidate: 1000 * 1000 },
-    },
+      },
   );
 
   if (!response.ok) {

@@ -1,7 +1,7 @@
 'use client';
 
 import { use, useEffect, useId, useState } from 'react';
-import { useThemeSetting } from '@hanzogui/next-theme';
+import { useThemeSetting } from '@/lib/theme';
 
 export function Mermaid({ chart }: { chart: string }) {
   const [mounted, setMounted] = useState(false);
@@ -10,7 +10,7 @@ export function Mermaid({ chart }: { chart: string }) {
     setMounted(true);
   }, []);
 
-  if (!mounted) return;
+  if (!mounted) return <div data-docs-island="mermaid" data-chart={chart} />;
   return <MermaidContent chart={chart} />;
 }
 

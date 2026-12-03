@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { Fragment, type ReactNode } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { AnchorProvider, type TOCItemType } from '@hanzo/docs-core/toc';

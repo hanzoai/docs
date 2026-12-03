@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata } from '@/lib/metadata';
 import { Shell } from '@/components/shell';
 import { Missing } from '@/components/missing';
 

@@ -130,7 +130,7 @@ export function DeployButtonGenerator() {
   };
 
   return (
-    <YStack
+    <YStack data-docs-island="DeployButtonGenerator"
       my={24}
       p={20}
       gap={16}

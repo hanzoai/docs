@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound } from '@/lib/router';
 import { PathUtils } from '@hanzo/docs/core/source';
 import { blog } from '@/lib/source';
 import { bodyOf } from '@/lib/get-llm-text';

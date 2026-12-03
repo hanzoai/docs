@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import type { Metadata } from '@/lib/metadata';
+import { notFound } from '@/lib/router';
 import type { TOCItemType } from '@hanzo/docs-core/toc';
 import path from 'node:path';
 import { blog } from '@/lib/source';

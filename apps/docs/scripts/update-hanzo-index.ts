@@ -8,7 +8,7 @@ export async function updateSearchIndexes(): Promise<void> {
     return;
   }
 
-  const content = await fs.readFile('.next/server/app/static.json.body');
+  const content = await fs.readFile('out/static.json');
   const records = JSON.parse(content.toString()) as HanzoDocument[];
 
   // Section builds append to the index; only the core/full build replaces it.

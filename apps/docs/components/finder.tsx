@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/lib/router';
 import { Fragment, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Input, Text, XStack, YStack } from '@hanzo/gui';
 import { ArrowRight, ChevronRight, Hash, Search as Glass, Sparkle } from '@hanzogui/lucide-icons-2';

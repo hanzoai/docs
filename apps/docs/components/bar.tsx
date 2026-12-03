@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/lib/router';
+import { usePathname } from '@/lib/router';
 import { Text, XStack } from '@hanzo/gui';
 import { Menu, PanelLeft } from '@hanzogui/lucide-icons-2';
 import { Org, Short } from '@/components/account';

@@ -1,11 +1,13 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import { createElement } from 'react';
 
-/**
- * The live catalogs — models, connectors, installs — as client islands. Each
- * fetches its data in the browser, so none holds up the page it sits in.
- */
-export const ModelsCatalog = dynamic(() => import('@/components/models-catalog').then((m) => m.ModelsCatalog));
-export const ConnectorsCatalog = dynamic(() => import('@/components/connectors-catalog').then((m) => m.ConnectorsCatalog));
-export const InstallCatalog = dynamic(() => import('@/components/install-catalog').then((m) => m.InstallCatalog));
+function makeIsland(name: string) {
+  return function CatalogIsland() {
+    return createElement('div', { 'data-docs-island': name });
+  };
+}
+
+export const ModelsCatalog = makeIsland('ModelsCatalog');
+export const ConnectorsCatalog = makeIsland('ConnectorsCatalog');
+export const InstallCatalog = makeIsland('InstallCatalog');

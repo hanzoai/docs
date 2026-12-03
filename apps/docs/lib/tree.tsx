@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, use, useMemo, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/lib/router';
 import type * as PageTree from '@hanzo/docs-core/page-tree';
 import { searchNearestPath, searchPath } from '@hanzo/docs-core/breadcrumb';
 

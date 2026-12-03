@@ -1,5 +1,30 @@
-import type { Metadata } from 'next/types';
 import { twinPath } from '@/lib/twin';
+
+export interface Metadata {
+  title?: string | { template?: string; default: string };
+  description?: string;
+  metadataBase?: URL;
+  robots?: { index?: boolean; follow?: boolean };
+  openGraph?: {
+    title?: string | { template?: string; default: string };
+    description?: string;
+    url?: string;
+    images?: string | string[];
+    siteName?: string;
+    type?: string;
+  };
+  twitter?: {
+    card?: string;
+    creator?: string;
+    title?: string | { template?: string; default: string };
+    description?: string;
+    images?: string | string[];
+  };
+  alternates?: {
+    canonical?: string;
+    types?: Record<string, string | Array<{ title?: string; url: string }>>;
+  };
+}
 
 const feed = {
   'application/rss+xml': [{ title: 'Hanzo Docs Blog', url: 'https://docs.hanzo.ai/blog/rss.xml' }],

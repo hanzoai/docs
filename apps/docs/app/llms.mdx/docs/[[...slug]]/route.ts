@@ -1,6 +1,6 @@
 import { getLLMText } from '@/lib/get-llm-text';
 import { getPageMarkdownUrl, source } from '@/lib/source';
-import { notFound } from 'next/navigation';
+import { notFound } from '@/lib/router';
 
 // The Markdown twin of every docs page (lib/markdown). It prerenders here, under
 // its own namespace, because the docs route cannot also answer `<page>.md`;

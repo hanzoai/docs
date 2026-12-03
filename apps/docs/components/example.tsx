@@ -1,15 +1,9 @@
-import { highlight } from '@hanzo/docs-core/highlight';
 import { Code } from '@/components/mdx/code';
-import { shikiConfig } from '@/lib/shiki';
+import { highlightSync } from '@/lib/highlight';
 
 /**
- * A generated code example, highlighted as its page renders.
- *
- * lib/rehype-example.ts turns the API reference's plain fenced blocks into this
- * element so the compile holds a string and not a tree of tokens. It renders
- * what rehype-code would have: the same code block, the same two themes, the
- * same AA colour replacements.
+ * A generated code example, highlighted synchronously as its page renders.
  */
-export async function Example({ lang, code }: { lang: string; code: string }) {
-  return highlight(code, { lang, ...shikiConfig, components: { pre: Code } });
+export function Example({ lang, code }: { lang: string; code: string }) {
+  return <>{highlightSync(code, lang, { pre: Code as never })}</>;
 }

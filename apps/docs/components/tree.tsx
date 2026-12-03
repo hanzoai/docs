@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/lib/router';
+import { usePathname } from '@/lib/router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { ArrowLeft, ChevronRight } from '@hanzogui/lucide-icons-2';

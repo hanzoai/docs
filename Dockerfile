@@ -31,14 +31,14 @@ FROM oven/bun:1-alpine AS bun
 # `turbo prune --docker` emits a workspace containing only ${APP} and its
 # transitive internal deps. It is the same source and the same lockfile, so the
 # image is unchanged; what changes is how much of the monorepo ever lands on disk.
-FROM public.ecr.aws/docker/library/node:22-alpine AS pruner
+FROM public.ecr.aws/docker/library/node:24-alpine AS pruner
 RUN corepack enable && corepack prepare pnpm@11.1.0 --activate
 WORKDIR /src
 COPY . .
 ARG APP=docs
 RUN pnpm dlx turbo@2.9.15 prune "${APP}" --docker
 
-FROM public.ecr.aws/docker/library/node:22-alpine AS build
+FROM public.ecr.aws/docker/library/node:24-alpine AS build
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 RUN apk add --no-cache git libstdc++ libgcc && corepack enable && corepack prepare pnpm@11.1.0 --activate
 WORKDIR /src
@@ -98,7 +98,7 @@ RUN case "$PUBLISHABLE_KEY" in \
 RUN pnpm install --frozen-lockfile \
  && pnpm build --filter="${APP}" \
  && rm -rf node_modules apps/*/node_modules packages/*/node_modules \
-           "apps/${APP}/.next" .turbo \
+           "apps/${APP}/.build-ssr" "apps/${APP}/.next" .turbo \
            /root/.cache /root/.local/share/pnpm /root/.npm
 
 # The export gate, INSIDE the recipe — so it is not a property of one builder.

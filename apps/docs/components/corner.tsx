@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from '@/lib/router';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import {
   BookOpen,
@@ -15,7 +15,7 @@ import {
   Sun,
   X,
 } from '@hanzogui/lucide-icons-2';
-import { useTheme } from '@hanzogui/next-theme';
+import { useTheme } from '@/lib/theme';
 import { HanzoMark } from '@hanzogui/shell';
 import { Tool } from '@/components/action';
 import { AgentBody } from '@/components/agent-panel';

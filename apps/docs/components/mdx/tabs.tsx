@@ -96,6 +96,9 @@ export function Tabs({
       <Gui
         value={value}
         onValueChange={choose}
+        data-docs-tabs=""
+        data-group-id={groupId}
+        data-persist={persist ? 'true' : undefined}
         orientation="horizontal"
         activationMode="automatic"
         flexDirection="column"
@@ -142,6 +145,8 @@ export function TabsTrigger({ value, children }: { value: string; children: Reac
     <Gui.Tab
       unstyled
       value={value}
+      data-docs-tab-trigger={value}
+      aria-selected={on}
       height={group.nested ? 30 : 38}
       px={0}
       bg="transparent"
@@ -171,6 +176,7 @@ export function TabsContent({ value, children }: { value: string; children: Reac
   return (
     <Gui.Content
       value={value}
+      data-docs-tab-panel={value}
       forceMount
       display={on ? 'flex' : 'none'}
       gap={14}

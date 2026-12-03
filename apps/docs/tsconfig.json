@@ -1,19 +1,27 @@
 {
-  "extends": "tsconfig/nextjs.json",
+  "extends": "tsconfig/base.json",
   "compilerOptions": {
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": true,
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "target": "ES2022",
     "paths": {
       "@/*": ["./*"],
+      "collections/*": ["./.docs/*"],
       "@hanzo/mdx:collections/*": ["./.docs/*"]
     },
     "allowImportingTsExtensions": true
   },
   "include": [
-    "next-env.d.ts",
     "**/*.ts",
     "**/*.mts",
     "content/**/*.mdx",
-    "**/*.tsx",
-    ".next/types/**/*.ts"
+    "**/*.tsx"
   ],
-  "exclude": ["node_modules", "eslint.config.mjs", "components/registry/build-graph.ts"]
+  "exclude": ["node_modules", "out", ".build-ssr", "eslint.config.mjs", "components/registry/build-graph.ts", "content/docs/projects"]
 }

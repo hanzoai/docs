@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { XStack } from '@hanzo/gui';
 import { HanzoWordmark } from '@hanzogui/shell';
 
