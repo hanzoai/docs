@@ -1,10 +1,6 @@
 import { Feed } from 'feed';
 import { blog } from '@/lib/source';
-import { NextResponse } from 'next/server';
 
-export const revalidate = false;
-
-// Blog frontmatter type (matches source.config.ts schema)
 interface BlogData {
   title: string;
   description?: string;
@@ -20,7 +16,6 @@ export function GET() {
     id: `${baseUrl}/blog`,
     link: `${baseUrl}/blog`,
     language: 'en',
-
     image: `${baseUrl}/banner.png`,
     favicon: `${baseUrl}/icon.png`,
     copyright: 'All rights reserved 2025, Hanzo AI',
@@ -38,14 +33,11 @@ export function GET() {
       description: data.description,
       link: `${baseUrl}${page.url}`,
       date: new Date(data.date),
-
-      author: [
-        {
-          name: data.author,
-        },
-      ],
+      author: [{ name: data.author }],
     });
   }
 
-  return new NextResponse(feed.rss2());
+  return new Response(feed.rss2(), {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
 }

@@ -1,7 +1,7 @@
 {
   "name": "@hanzo/docs-analytics",
   "version": "0.1.0",
-  "description": "The ONE telemetry drop-in for every Hanzo docs site \u2014 @hanzo/event to POST /v1/event.",
+  "description": "The ONE telemetry drop-in for every Hanzo docs site — @hanzo/event to POST /v1/event.",
   "private": true,
   "license": "MIT",
   "author": "Hanzo AI",
@@ -30,12 +30,10 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@types/react": "catalog:",
-    "next": "catalog:",
     "tsconfig": "workspace:*",
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "next": ">=16.3.3",
     "react": ">=19.2.8"
   }
 }

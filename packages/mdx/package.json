@@ -23,6 +23,7 @@
     "./bin": "./dist/bin.js",
     "./bun": "./dist/bun/index.js",
     "./config": "./dist/config/index.js",
+    "./esbuild": "./dist/esbuild/index.js",
     "./next": "./dist/next/index.js",
     "./node": "./dist/node/index.js",
     "./node/_loader": "./dist/node/_loader.js",

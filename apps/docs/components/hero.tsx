@@ -1,12 +1,7 @@
-import { highlight } from '@hanzo/docs-core/highlight';
 import { DocsHero, type Door } from '@/components/docs-hero';
 import { Listing } from '@/components/mdx/code';
-import { shikiConfig } from '@/lib/shiki';
+import { highlightSync } from '@/lib/highlight';
 
-/**
- * The three entry paths: Build with App, Build with CLI, Build with Platform.
- * Each carries its real first step — commands and requests that work out of the box.
- */
 const PATHS = [
   {
     id: 'app',
@@ -42,21 +37,14 @@ const PATHS = [
     cta: 'Explore the Platform',
     lang: 'Request',
     grammar: 'bash',
-    code: 'curl https://api.hanzo.ai/v1/chat/completions \\\n  -H "Authorization: Bearer $HANZO_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"model":"enso-auto","messages":[{"role":"user","content":"Design our /v1 architecture"}]}\'',
+    code: `curl https://api.hanzo.ai/v1/chat/completions \\\n  -H "Authorization: Bearer $HANZO_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"enso-auto","messages":[{"role":"user","content":"Design our /v1 architecture"}]}'`,
   },
 ] as const;
 
-/**
- * The docs masthead, with each door's first step highlighted as the page
- * renders: the same themes as every other block, and no highlighter in the
- * browser. The tabs that switch between them are DocsHero's.
- */
-export async function Hero() {
-  const doors: Door[] = await Promise.all(
-    PATHS.map(async ({ grammar, code, ...door }) => ({
-      ...door,
-      sample: await highlight(code, { lang: grammar, ...shikiConfig, components: { pre: Listing } }),
-    })),
-  );
+export function Hero() {
+  const doors: Door[] = PATHS.map(({ grammar, code, ...door }) => ({
+    ...door,
+    sample: highlightSync(code, grammar, { pre: Listing as never }),
+  }));
   return <DocsHero doors={doors} />;
 }

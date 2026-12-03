@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import type { Metadata } from '@/lib/metadata';
+import { notFound } from '@/lib/router';
 import type { ComponentProps } from 'react';
 import { alternates, createMetadata } from '@/lib/metadata';
 import { source } from '@/lib/source';
@@ -17,7 +17,7 @@ import { PathUtils } from '@hanzo/docs-core/source';
 
 export const revalidate = false;
 
-export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
+export default async function Page(props: { params: Promise<{ slug?: string[] }> }) {
   const params = await props.params;
   const page = source.getPage(params.slug);
 
@@ -90,7 +90,7 @@ function DocsCategory({ url }: { url: string }) {
   );
 }
 
-export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await props.params;
   const page = source.getPage(slug);
   if (!page)

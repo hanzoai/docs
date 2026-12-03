@@ -56,3 +56,4 @@ generated/
 # Generated CLI reference (one page per capability) — see scripts/gen-cli-pages.ts.
 # The command table it renders from IS tracked (openapi-specs/cli-commands.json).
 content/docs/cli/
+.build-ssr

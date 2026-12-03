@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { LayoutGrid, Server, Terminal } from '@hanzogui/lucide-icons-2';
 import { Action } from '@/components/action';
@@ -67,8 +67,10 @@ export function DocsHero({ doors }: { doors: Door[] }) {
               onHoverIn={() => setActive(d.id)}
               onFocus={() => setActive(d.id)}
               onPress={() => setActive(d.id)}
+              data-door-btn={d.id}
               aria-pressed={on}
               flex={1}
+              $max-sm={{ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', width: '100%' }}
               gap={8}
               p={18}
               rounded="$5"
@@ -108,23 +110,34 @@ export function DocsHero({ doors }: { doors: Door[] }) {
         })}
       </XStack>
 
-      {/* The selected path's real first step. */}
-      <YStack rounded="$5" borderWidth={1} borderColor="$borderColor" bg="$panel" overflow="hidden">
-        <XStack justify="space-between" items="center" gap={12} px={16} py={10} borderBottomWidth={1} borderColor="$borderColor">
-          <Text fontSize="$1" fontWeight="500" {...muted}>
-            {path.lang}
-          </Text>
-          <Text
-            render={path.external ? <a href={path.href} target="_blank" rel="noreferrer" /> : <Link href={path.href} prefetch={false} />}
-            fontSize="$1"
-            {...muted}
-            hoverStyle={{ color: '$color12' }}
-          >
-            {path.cta} →
-          </Text>
-        </XStack>
-        {path.sample}
-      </YStack>
+      {/* Each path's real first step; inactive panels hidden for zero-latency switching. */}
+      {doors.map((d) => (
+        <YStack
+          key={d.id}
+          data-door-panel={d.id}
+          display={d.id === active ? 'flex' : 'none'}
+          rounded="$5"
+          borderWidth={1}
+          borderColor="$borderColor"
+          bg="$panel"
+          overflow="hidden"
+        >
+          <XStack justify="space-between" items="center" gap={12} px={16} py={10} borderBottomWidth={1} borderColor="$borderColor">
+            <Text fontSize="$1" fontWeight="500" {...muted}>
+              {d.lang}
+            </Text>
+            <Text
+              render={d.external ? <a href={d.href} target="_blank" rel="noreferrer" /> : <Link href={d.href} prefetch={false} />}
+              fontSize="$1"
+              {...muted}
+              hoverStyle={{ color: '$color12' }}
+            >
+              {d.cta} →
+            </Text>
+          </XStack>
+          {d.sample}
+        </YStack>
+      ))}
 
       {/* The models, because they are the reason to choose the platform at all. */}
       <XStack

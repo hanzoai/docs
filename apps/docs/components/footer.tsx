@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { useState } from 'react';
 import { Input, Text, XStack, YStack } from '@hanzo/gui';
 import { ArrowUp } from '@hanzogui/lucide-icons-2';

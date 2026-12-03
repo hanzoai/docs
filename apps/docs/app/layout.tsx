@@ -1,15 +1,13 @@
 // Brand tokens (monochrome --hanzo-*, --font-size-*, --z-*) load first so the
-// Fumadocs theme + Tailwind layers in global.css can override where they meet.
+// theme + styles in global.css can override where they meet.
 import '@hanzo/brand/styles/variables.css';
 import './global.css';
-import type { Viewport } from 'next';
+import type { ReactNode } from 'react';
 import { baseUrl, createMetadata } from '@/lib/metadata';
 import { Provider } from './provider';
-import type { ReactNode } from 'react';
-import { Zen, ZenMono } from '@hanzo/font';
 import { TreeProvider } from '@/lib/tree';
 import { clientTree } from '@/lib/source';
-import { NextProvider } from '@hanzo/docs/core/framework/next';
+import { RouterProvider } from '@/lib/router';
 import { Analytics } from '@hanzo/docs-analytics';
 import { WebMCP } from '@/components/webmcp';
 
@@ -23,36 +21,23 @@ export const metadata = createMetadata({
   metadataBase: baseUrl,
 });
 
-export const viewport: Viewport = {
-  colorScheme: 'dark light',
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-  ],
-};
-
-// <html> ships `t_dark`, the default, so a page read before any script runs is
-// already themed. The theme script swaps it for the reader's stored choice
-// before the first paint, which is why the element does not warn about a class
-// it did not render with.
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  pathname,
+  children,
+}: {
+  pathname?: string;
+  children: ReactNode;
+}) {
   return (
-    <html lang="en" className={`${Zen.variable} ${ZenMono.variable} t_dark`} suppressHydrationWarning>
-      {/* Every page points an agent at the index and at the way in. */}
-      <head>
-        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
-        <link rel="help" href="/docs/agents" title="For agents: get an API key in one call" />
-      </head>
-      <body>
-        <WebMCP />
-        <Analytics product="docs">
-          <NextProvider>
-            <TreeProvider tree={clientTree()}>
-              <Provider>{children}</Provider>
-            </TreeProvider>
-          </NextProvider>
-        </Analytics>
-      </body>
-    </html>
+    <>
+      <WebMCP />
+      <Analytics product="docs" pathname={pathname}>
+        <RouterProvider pathname={pathname}>
+          <TreeProvider tree={clientTree()}>
+            <Provider>{children}</Provider>
+          </TreeProvider>
+        </RouterProvider>
+      </Analytics>
+    </>
   );
 }

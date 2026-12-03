@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { YStack } from '@hanzo/gui';
-import { useThemeSetting } from '@hanzogui/next-theme';
+import { useThemeSetting } from '@/lib/theme';
 import { Dots } from '@hanzo/ui/dots';
 
 /**
@@ -42,7 +42,7 @@ export function HeroField() {
   const { resolvedTheme } = useThemeSetting();
   const ink = resolvedTheme === 'light' ? 'rgb(0 0 0 / 0.14)' : 'rgb(255 255 255 / 0.18)';
   return (
-    <YStack aria-hidden pointerEvents="none" position="absolute" t={0} r={0} b={0} l={0} overflow="hidden">
+    <YStack data-docs-island="HeroField" aria-hidden pointerEvents="none" position="absolute" t={0} r={0} b={0} l={0} overflow="hidden">
       <Dots field={HERO} animate={!still} cell={7} color={ink} fade={{ top: 0.06, bottom: 0.45, left: 0.1, right: 0.1 }} />
     </YStack>
   );

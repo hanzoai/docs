@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/lib/router';
+import { usePathname } from '@/lib/router';
 import { useEffect, useRef, useState } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { Moon, PanelLeft, Search, Sun, X } from '@hanzogui/lucide-icons-2';
-import { useThemeSetting } from '@hanzogui/next-theme';
+import { useThemeSetting } from '@/lib/theme';
 import { Sheet, SheetContent, SheetTitle } from '@hanzo/ui';
 import { useSearch } from '@/components/search';
 import { Account } from '@/components/account';

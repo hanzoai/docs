@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/lib/router';
 import { XStack, YStack } from '@hanzo/gui';
 import { AgentPanel } from '@/components/agent-panel';
 import { Bar } from '@/components/bar';

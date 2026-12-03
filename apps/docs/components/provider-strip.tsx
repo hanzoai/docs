@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { Grid } from '@hanzo/ui/grid';
 import { BrandIcon } from '@/components/brand-icon';

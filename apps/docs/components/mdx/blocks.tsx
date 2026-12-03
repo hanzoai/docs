@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/lib/router';
 import { Children, useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import {
@@ -173,10 +173,11 @@ export function Accordions({ children }: { children: ReactNode }) {
 export function Accordion({ title, id, children }: { title: ReactNode; id?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <YStack id={id} borderBottomWidth={1} borderColor="$borderColor" style={{ scrollMarginTop: 112 }}>
+    <YStack id={id} data-docs-accordion="" borderBottomWidth={1} borderColor="$borderColor" style={{ scrollMarginTop: 112 }}>
       <XStack
         render="button"
         type="button"
+        data-docs-accordion-trigger=""
         aria-expanded={open}
         onPress={() => setOpen(!open)}
         gap={10}
@@ -188,7 +189,7 @@ export function Accordion({ title, id, children }: { title: ReactNode; id?: stri
         cursor="pointer"
         hoverStyle={{ bg: '$hover' }}
       >
-        <YStack rotate={open ? '90deg' : '0deg'}>
+        <YStack data-docs-accordion-chevron="" rotate={open ? '90deg' : '0deg'}>
           <ChevronRight size={14} color="$color10" />
         </YStack>
         <Text flex={1} fontSize={15} lineHeight={22} fontWeight="500" color="$color12" text="left">
@@ -196,7 +197,7 @@ export function Accordion({ title, id, children }: { title: ReactNode; id?: stri
         </Text>
       </XStack>
       {/* Hidden, not unmounted: the answer is in the export and in search. */}
-      <YStack display={open ? 'flex' : 'none'} gap={12} px={16} pb={14} pl={40}>
+      <YStack data-docs-accordion-body="" display={open ? 'flex' : 'none'} gap={12} px={16} pb={14} pl={40}>
         {flow(children, 'small')}
       </YStack>
     </YStack>
@@ -227,18 +228,16 @@ export function File({ name, icon }: { name: string; icon?: ReactNode }) {
 export function Folder({ name, defaultOpen = false, children }: { name: string; defaultOpen?: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <YStack>
-      <XStack render="button" type="button" aria-expanded={open} onPress={() => setOpen(!open)} {...ROW} bg="transparent" borderWidth={0} cursor="pointer">
+    <YStack data-docs-folder="">
+      <XStack render="button" type="button" data-docs-folder-trigger="" aria-expanded={open} onPress={() => setOpen(!open)} {...ROW} bg="transparent" borderWidth={0} cursor="pointer">
         {open ? <FolderOpen size={15} color="$color10" /> : <FolderGlyph size={15} color="$color10" />}
         <Text fontSize={14} color="$color12">
           {name}
         </Text>
       </XStack>
-      {open && (
-        <YStack ml={15} pl={8} borderLeftWidth={1} borderColor="$borderColor">
-          {children}
-        </YStack>
-      )}
+      <YStack data-docs-folder-body="" display={open ? 'flex' : 'none'} ml={15} pl={8} borderLeftWidth={1} borderColor="$borderColor">
+        {children}
+      </YStack>
     </YStack>
   );
 }

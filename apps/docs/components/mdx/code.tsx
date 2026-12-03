@@ -41,6 +41,7 @@ export function Figure({
   return (
     <YStack
       render="figure"
+      data-docs-code-block=""
       dir="ltr"
       position="relative"
       overflow="hidden"
@@ -105,6 +106,7 @@ function Copy({ area }: { area: React.RefObject<HTMLElement | null> }) {
   return (
     <Tool
       label={done ? 'Copied' : 'Copy code'}
+      data-docs-copy=""
       width={28}
       height={28}
       onPress={() => {
