@@ -136,6 +136,13 @@ const RELAYS = [
  */
 const STAGED = [
   '/v1/research/runs',
+  '/v1/research/evidence',
+  '/v1/research/experiments',
+  '/v1/research/experiments/versions',
+  '/v1/research/claims',
+  '/v1/research/claims/sha256',
+  '/v1/research/studies',
+  '/v1/research/totals',
   // /v1/channel moved to /v1/transport in cloud (HIP-0523); held here until
   // openapi-specs/.spec-lock advances past the rename.
   '/v1/transport/agent',

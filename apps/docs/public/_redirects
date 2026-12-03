@@ -411,3 +411,6 @@
 /reference/replaceuser-1                                       /docs/openapi/iam                               301
 /reference/retrievereferrer                                    /docs/openapi/referral                          301
 /reference/retrievestoreproduct-1                              /docs/openapi/commerce                          301
+/docs/concepts/proof-of-ai                                      /docs/proof-of-ai                               301
+/docs/guides/agents                                             /docs/guides/agent                              301
+/docs/bots                                                      /docs/openapi/bot                               301

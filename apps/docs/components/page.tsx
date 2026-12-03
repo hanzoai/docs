@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { AnchorProvider, type TOCItemType } from '@hanzo/docs-core/toc';
-import { Agent } from '@/components/agent';
 import { Fold, OUTLINE, Outline } from '@/components/toc';
 import { muted } from '@/lib/ink';
 
@@ -64,24 +63,17 @@ export function Page({
           >
             <YStack gap={10} pb={28} mb={32} borderBottomWidth={1} borderColor="$borderColor">
               {crumbs.length > 0 && <Crumbs crumbs={crumbs} />}
-              <XStack items="flex-start" gap={16}>
-                <Text
-                  render="h1"
-                  flex={1}
-                  minW={0}
-                  fontSize={32}
-                  lineHeight={40}
-                  fontWeight="600"
-                  letterSpacing={-0.6}
-                  color="$color12"
-                  $max-md={{ fontSize: 28, lineHeight: 34 }}
-                >
-                  {title}
-                </Text>
-                <XStack pt={4} shrink={0}>
-                  <Agent />
-                </XStack>
-              </XStack>
+              <Text
+                render="h1"
+                fontSize={32}
+                lineHeight={40}
+                fontWeight="600"
+                letterSpacing={-0.6}
+                color="$color12"
+                $max-md={{ fontSize: 28, lineHeight: 34 }}
+              >
+                {title}
+              </Text>
               {description ? (
                 <Text render="p" fontSize={17} lineHeight={27} {...muted}>
                   {description}

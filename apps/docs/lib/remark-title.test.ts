@@ -24,6 +24,10 @@ describe('remarkTitle', () => {
     expect(headings("import { Cards } from 'x'\n\n# Every capability\n\n## Domains\n")).toEqual(['2:Domains']);
   });
 
+  it('looks past MDX comments to find the opening', () => {
+    expect(headings('{/* generated */}\n\n# Proof of AI\n\n## Overview\n')).toEqual(['2:Overview']);
+  });
+
   it('keeps an h1 that does not open the body', () => {
     expect(headings('Intro.\n\n# Later\n')).toEqual(['1:Later']);
   });

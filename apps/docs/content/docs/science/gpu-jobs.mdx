@@ -70,7 +70,7 @@ Response:
 - `input.name`: Human-readable job name.
 - **Idempotent on `id`**: Re-submitting an existing job id returns that job without duplicating or resetting an active claim.
 
-## Poll status & fetch result (GET /v1/compute/fleet/jobs/{id})
+## Poll status & fetch result (`GET /v1/compute/fleet/jobs/{id}`)
 
 ```bash
 curl -s "https://api.hanzo.ai/v1/compute/fleet/jobs/job-1" \
@@ -138,7 +138,7 @@ Fields:
 - `result.stdout` / `result.stderr`: Captured output
 - `failureCause`: Normalized failure reason when `status == "failed"`
 
-## Cancel a job (POST /v1/compute/fleet/jobs/{id}/cancel)
+## Cancel a job (`POST /v1/compute/fleet/jobs/{id}/cancel`)
 
 ```bash
 curl -s -X POST "https://api.hanzo.ai/v1/compute/fleet/jobs/job-1/cancel" \

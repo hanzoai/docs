@@ -269,7 +269,7 @@ export function Landing({ install, use, catalogue }: { install: ReactNode; use: 
 
         {/* The other way in: hand it to an agent. */}
         <YStack position="relative" mt={24} gap={12} items="center" width="100%" maxW={896}>
-          <Agent />
+          <Agent placement="bottom" />
           <Text fontSize={12} text="center" whiteSpace="normal" {...muted}>
             {agentNote.before}{' '}
             <Text render="a" href={agentNote.skills.href} target="_blank" rel="noreferrer" color="$color12" textDecorationLine="underline">

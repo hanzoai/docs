@@ -169,7 +169,7 @@ curl -s "https://api.hanzo.ai/v1/research/claims?status=unreplicated" \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```
 
-### 5. Replicate a claim (POST /v1/research/claims/{id}/replicate)
+### 5. Replicate a claim (`POST /v1/research/claims/{id}/replicate`)
 
 ```bash
 curl -s -X POST "https://api.hanzo.ai/v1/research/claims/sha256:.../replicate" \

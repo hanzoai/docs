@@ -6,6 +6,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Text, XStack, YStack } from '@hanzo/gui';
 import { ArrowLeft, ChevronRight } from '@hanzogui/lucide-icons-2';
 import type * as PageTree from '@hanzo/docs-core/page-tree';
+import { nav } from '@/lib/nav';
 import { same, useTree } from '@/lib/tree';
 import { loud, muted } from '@/lib/ink';
 
@@ -40,19 +41,22 @@ export function Tree() {
 
   const { folder, home } = scope;
   const here = folder.index !== undefined && same(folder.index.url, pathname);
+  const topSection =
+    folder.index !== undefined &&
+    nav.some((item) => !item.exact && same(item.url, folder.index!.url));
 
   return (
     <YStack gap={2}>
-      {home && (
+      {home && !topSection && (
         <Row href={home.url} active={false}>
           <ArrowLeft size={14} color="$color10" />
           <Label active={false}>{tree.name}</Label>
         </Row>
       )}
       {folder.index ? (
-        <Row href={folder.index.url} active={here} mt={8}>
+        <Row href={folder.index.url} active={here} mt={topSection ? 0 : 8}>
           <Text flex={1} minW={0} fontSize="$3" lineHeight={20} fontWeight="600" color="$color12" text="left">
-            {folder.name}
+            {topSection ? 'Overview' : folder.name}
           </Text>
         </Row>
       ) : (
@@ -102,6 +106,10 @@ function Node({ node }: { node: PageTree.Item | PageTree.Folder }) {
 const OPEN_SECTIONS = new Set([
   'Getting Started',
   'Start',
+  'Core AI & Models',
+  'Agents & Tools',
+  'Data, Commerce & Production',
+  'Frameworks & Migration',
   'Build AI Apps',
   'Ship & Deploy',
   'Guides',

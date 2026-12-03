@@ -52,10 +52,10 @@ export function Account() {
   if (!user)
     return (
       <XStack gap={8}>
-        <Action tone="line" flex={1} render="a" href={LOGIN}>
+        <Action tone="line" flex={1} rounded={999} render="a" href={LOGIN}>
           Sign in
         </Action>
-        <Action tone="loud" flex={2} render="a" href={CONSOLE}>
+        <Action tone="loud" flex={2} rounded={999} render="a" href={CONSOLE}>
           Get an API key
         </Action>
       </XStack>
@@ -112,10 +112,10 @@ export function Short() {
 
   return (
     <XStack gap={8} items="center">
-      <Action tone="quiet" render="a" href={LOGIN} $max-sm={{ display: 'none' }}>
+      <Action tone="quiet" rounded={999} render="a" href={LOGIN} $max-sm={{ display: 'none' }}>
         Sign in
       </Action>
-      <Action tone="loud" render="a" href={CONSOLE}>
+      <Action tone="loud" rounded={999} render="a" href={CONSOLE}>
         API key
       </Action>
     </XStack>
