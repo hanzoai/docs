@@ -37,7 +37,7 @@ export function Tree() {
     return { folder, home };
   }, [tree, path]);
 
-  if (!scope) return <List nodes={tree.children} />;
+  if (!scope) return <List nodes={tree.children} scoped={false} />;
 
   const { folder, home } = scope;
   const here = folder.index !== undefined && same(folder.index.url, pathname);
@@ -64,13 +64,13 @@ export function Tree() {
           {folder.name}
         </Text>
       )}
-      <List nodes={folder.children} />
+      <List nodes={folder.children} scoped />
     </YStack>
   );
 }
 
 /** Nodes in order, with each separator folding the pages that follow it. */
-function List({ nodes }: { nodes: PageTree.Node[] }) {
+function List({ nodes, scoped = false }: { nodes: PageTree.Node[]; scoped?: boolean }) {
   const out: ReactNode[] = [];
   for (let i = 0; i < nodes.length; ) {
     const node = nodes[i];
@@ -84,7 +84,7 @@ function List({ nodes }: { nodes: PageTree.Node[] }) {
     const run = nodes.slice(i + 1, end);
     out.push(
       run.length > 0 ? (
-        <Section key={node.$id ?? i} name={node.name} nodes={run} />
+        <Section key={node.$id ?? i} name={node.name} nodes={run} scoped={scoped} />
       ) : null,
     );
     i = end;
@@ -103,26 +103,33 @@ function Node({ node }: { node: PageTree.Item | PageTree.Folder }) {
   return <Folder node={node} />;
 }
 
-const OPEN_SECTIONS = new Set([
-  'Getting Started',
+const ROOT_OPEN_SECTIONS = new Set(['Getting Started']);
+
+const SCOPED_OPEN_SECTIONS = new Set([
+  'Foundations',
   'Start',
   'Core AI & Models',
   'Agents & Tools',
   'Data, Commerce & Production',
   'Frameworks & Migration',
-  'Build AI Apps',
-  'Ship & Deploy',
-  'Guides',
-  'Guides & Tutorials',
   'Core Workflows',
   'Decision Model',
   'Recipes & Frameworks',
 ]);
 
-function Section({ name, nodes }: { name: ReactNode; nodes: PageTree.Node[] }) {
+function Section({
+  name,
+  nodes,
+  scoped = false,
+}: {
+  name: ReactNode;
+  nodes: PageTree.Node[];
+  scoped?: boolean;
+}) {
   const { path } = useTree();
   const label = typeof name === 'string' ? name : '';
-  const defaultOpen = OPEN_SECTIONS.has(label) || nodes.some((node) => path.includes(node));
+  const openSet = scoped ? SCOPED_OPEN_SECTIONS : ROOT_OPEN_SECTIONS;
+  const defaultOpen = openSet.has(label) || nodes.some((node) => path.includes(node));
   const [open, setOpen] = useFold(defaultOpen);
 
   return (
@@ -143,7 +150,7 @@ function Section({ name, nodes }: { name: ReactNode; nodes: PageTree.Node[] }) {
       </Toggle>
       {open && (
         <YStack gap={1} mt={2}>
-          <List nodes={nodes} />
+          <List nodes={nodes} scoped={scoped} />
         </YStack>
       )}
     </YStack>
@@ -155,7 +162,7 @@ function Folder({ node }: { node: PageTree.Folder }) {
   const { path } = useTree();
   const active = node.index !== undefined && same(node.index.url, pathname);
   const fixed = node.collapsible === false;
-  const [open, setOpen] = useFold(fixed || path.includes(node) || node.defaultOpen === true);
+  const [open, setOpen] = useFold(fixed || path.includes(node));
 
   const body = (
     <Indent>

@@ -2,9 +2,9 @@
   "title": "Guides",
   "description": "End-to-end OSS Cloud & Stack architectural guides across App, CLI, SDKs, /v1 HTTP, and HIP-0300 MCP.",
   "icon": "Rocket",
-  "defaultOpen": true,
+  "defaultOpen": false,
   "pages": [
-    "---Getting Started---",
+    "---Foundations---",
     "hello",
     "local-cloud",
     "private-ai",
