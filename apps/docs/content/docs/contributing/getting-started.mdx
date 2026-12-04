@@ -132,7 +132,6 @@ You can stand up every core system an average business needs to launch, develop 
 ### Make Money: Commerce, Subscriptions, Storefronts & Contracts
 - **Orders, subscriptions, invoices, metered usage & credit ledger:** [`hanzoai/commerce`](https://github.com/hanzoai/commerce) + [`hanzoai/billing`](https://github.com/hanzoai/billing)
 - **Connect existing e-commerce stores (catalog, inventory, promos, storefront pixels):** [`hanzoai/shopify`](https://github.com/hanzoai/shopify) · [`hanzoai/woocommerce`](https://github.com/hanzoai/woocommerce)
-- **Close customer agreements & manage equity:** [`hanzoai/esign`](https://github.com/hanzoai/esign) (self-hosted DocuSign alternative) · [`hanzoai/captable`](https://github.com/hanzoai/captable) (open-source cap table)
 
 ### Develop Your Brand & Creative Assets
 - **Visual AI node & creative studio (posters, product imagery, brand kits, slides):** [`hanzoai/studio`](https://github.com/hanzoai/studio)
@@ -308,11 +307,11 @@ done
 ```
 
 ### Track E — Business OS Apps, SDKs, Docs & Skills (12 Repos)
-`team` · `billing` · `cal` · `mail` · `post` · `esign` · `captable` · `o11y` · `python-sdk` · `js-sdk` · `docs` · `skills`
+`team` · `billing` · `cal` · `mail` · `post` · `o11y` · `python-sdk` · `js-sdk` · `docs` · `skills`
 
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
-for r in team billing cal mail post esign captable o11y python-sdk js-sdk docs skills; do
+for r in team billing cal mail post o11y python-sdk js-sdk docs skills; do
   git clone "https://github.com/hanzoai/$r.git"
 done
 ```
