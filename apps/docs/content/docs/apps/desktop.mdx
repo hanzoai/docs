@@ -62,11 +62,13 @@ To point Hanzo Desktop at a local Cloud stack (`hanzo up` or `make dev` in [`han
 1. Open **Settings → Environments & Machines → Cloud API Endpoint** (or **Settings → Advanced → Local services**).
 2. Select **`Local Cloud`** (`http://127.0.0.1:8080`), click **Test** to verify `/v1/health`, and click **Apply & Reload** (or launch from the terminal with `HANZO_CLOUD_API=http://127.0.0.1:8080 hanzo-desktop`).
 
-## Build from source (Open Source)
+## Build from source (Open Source Edition — Zen 7 Free for Life)
 
-Core desktop clients are open source under [`github.com/hanzoai`](https://github.com/hanzoai):
+Every client surface ships as a standalone open-source top-level framework and SDK under [`forge.hanzo.ai/hanzoai`](https://forge.hanzo.ai/hanzoai) — build your own **Open Source Edition** with local private **Zen 7** AI via `hanzod` (`curl -fsSL https://hanzo.sh | sh && hanzo start`), **free for life forever** with zero cloud account required:
 
-- **Hanzo Desktop** ([`hanzoai/desktop`](https://github.com/hanzoai/desktop)) — Chat, local inference, and workspace shell for macOS, Windows, and Linux.
+- **Hanzo Desktop** ([`hanzoai/desktop`](https://forge.hanzo.ai/hanzoai/desktop)) — Top-level Tauri v2 + React 19 + Rust desktop framework, `@hanzo/desktop-sdk`, and Open Source Edition (legacy `desktop-v1` is retired).
+- **Hanzo Web** ([`hanzoai/web`](https://forge.hanzo.ai/hanzoai/web)) — Top-level `@hanzo/web` framework, SDK, and zero-Next/zero-Vite standalone Open Source Edition.
+- **Hanzo Mobile** ([`hanzoai/mobile`](https://forge.hanzo.ai/hanzoai/mobile)) — Top-level Expo/React Native iOS & Android framework, SDK, and Open Source Edition targeting local `hanzod` + Zen 7.
 - **Hanzo Dev Desktop** ([`hanzoai/dev`](https://github.com/hanzoai/dev)) — Standalone open-source coding workspace and Tauri desktop app:
 
 ```bash
