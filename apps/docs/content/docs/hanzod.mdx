@@ -26,9 +26,35 @@ background and your machine automatically links to your Hanzo org:
   models, and `<network>.zt` overlay state in the standalone **Hanzo Node
   Console** window.
 
-## Install & Run in the Background
+## Standard Install (`curl -fsSL https://hanzo.sh | sh`)
 
-Pick whichever workflow fits your machine — all of them talk to the same
+One command installs the entire verified, checksummed native suite into
+`~/.local/bin` (`hanzo`, `hanzod`, `zt` / `hanzozt`, `hanzo-mcp`, `hanzo-cloud`,
+`hanzo-gen`) with zero package managers or runtimes required:
+
+```bash
+# macOS & Linux (installs hanzo, hanzod, zt, hanzo-mcp, hanzo-cloud)
+curl -fsSL https://hanzo.sh | sh
+
+# Or install a single binary
+curl -fsSL https://hanzo.sh/node | sh   # hanzod (Hanzo Node) only
+curl -fsSL https://hanzo.sh/zt | sh     # zt (Hanzo Zero Trust) only
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://hanzo.sh/install.ps1 | iex
+```
+
+Sign in once with Hanzo IAM:
+
+```bash
+hanzo auth login
+```
+
+## Run in the Background
+
+Pick whichever service manager fits your machine — all of them talk to the same
 per-machine `hanzod` daemon and the same Hanzo IAM identity.
 
 ### Option 1: Hanzo Desktop (easiest — macOS, Windows, Linux)
@@ -43,12 +69,7 @@ per-machine `hanzod` daemon and the same Hanzo IAM identity.
 
 ### Option 2: macOS (`launchd` — LaunchAgent at login or LaunchDaemon at boot)
 
-Install the CLI once:
-
-```bash
-curl -fsSL https://hanzo.sh | sh
-hanzo auth login
-```
+After `curl -fsSL https://hanzo.sh | sh && hanzo auth login`:
 
 **Automatic device link + LaunchAgent (runs at login, restarts automatically):**
 
@@ -105,12 +126,7 @@ launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.ai.hanzo.hanzod.pl
 
 ### Option 3: Linux (`systemd --user` with linger, or system unit)
 
-Install the CLI and sign in:
-
-```bash
-curl -fsSL https://hanzo.sh | sh
-hanzo auth login
-```
+After `curl -fsSL https://hanzo.sh | sh && hanzo auth login`:
 
 **User unit (recommended for workstations and GPU boxes like DGX / Strix Halo):**
 

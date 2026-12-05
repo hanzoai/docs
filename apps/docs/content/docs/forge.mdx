@@ -137,6 +137,12 @@ git clone git@ssh.hanzo.ai:<org>/<repo>.git
 
 ## Hanzo Zero Trust (`zt`) & local sharing (`hrok` / `hanzo share`)
 
+Install the standard Hanzo suite (`hanzo`, `hanzod`, `zt`) in one command:
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+```
+
 Hanzo's native Zero Trust overlay (**Hanzo ZT**, Go module `hanzo.ai/zt`,
 managed through [`/v1/network`](/docs/openapi/network)) carries dark,
 IAM-authenticated services between org devices and the cloud without opening
