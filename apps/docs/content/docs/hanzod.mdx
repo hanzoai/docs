@@ -1,0 +1,268 @@
+---
+icon: Cpu
+title: Hanzo Node (hanzod)
+description: Install and run hanzod in the background on macOS, Linux, and Windows — automatic device linking, zero-trust SSH over <network>.zt, and the standalone Hanzo Node Console.
+---
+
+import { Callout } from '@hanzo/docs-base-ui/components/callout'
+import { Cards, Card } from '@hanzo/docs-base-ui/components/card'
+import { Steps, Step } from '@hanzo/docs-base-ui/components/steps'
+
+# Hanzo Node (`hanzod`) & Device Linking
+
+**`hanzod`** is the per-machine Hanzo daemon (`127.0.0.1:3690` daemon API,
+`:9630` sovereign L1 RPC, `:9631` P2P). Leave `hanzod` running in the
+background and your machine automatically links to your Hanzo org:
+
+- **Automatic device linking** — registers your CPU, GPUs, and VRAM in your org
+  fleet using your [Hanzo IAM](/docs/quickstart) identity.
+- **Unique `<network>.zt` overlay** — joins your org's Zero Trust overlay on
+  the global Hanzo ZT fabric (`zt-api.hanzo.ai`) so services resolve as
+  `<service>.<org>.zt` with **zero open inbound firewall ports**.
+- **Zero-Trust SSH & Console shell** — SSH into any linked machine over Hanzo
+  ZT without exposing public TCP `:22`, or open a multiplexed `tmux` terminal
+  directly from [Console](/docs/console).
+- **Local AI cluster & blockchain node** — inspect chain height, peers, local
+  models, and `<network>.zt` overlay state in the standalone **Hanzo Node
+  Console** window.
+
+## Install & Run in the Background
+
+Pick whichever workflow fits your machine — all of them talk to the same
+per-machine `hanzod` daemon and the same Hanzo IAM identity.
+
+### Option 1: Hanzo Desktop (easiest — macOS, Windows, Linux)
+
+1. Install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
+   and sign in with Hanzo IAM.
+2. Open **Settings → Node** and click **Start Node** (and enable background
+   startup at login).
+3. Click **Open Node Console** (or use the system tray) to open the standalone
+   **Hanzo Node Console** window for blockchain RPC (`:9630`), local AI cluster
+   status, `<network>.zt` overlay identity, models, and live logs.
+
+### Option 2: macOS (`launchd` — LaunchAgent at login or LaunchDaemon at boot)
+
+Install the CLI once:
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+hanzo auth login
+```
+
+**Automatic device link + LaunchAgent (runs at login, restarts automatically):**
+
+```bash
+# Publish SSH on your org's Zero Trust overlay (<host>-ssh.<org>.zt) and install a LaunchAgent
+hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
+```
+
+`--install` writes and loads `~/Library/LaunchAgents/com.ai.hanzo.link.host.plist`
+with `RunAtLoad` and `KeepAlive` enabled.
+
+**Run at boot before any user logs in (LaunchDaemon — ideal for Mac mini / Mac Studio):**
+
+```bash
+sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
+```
+
+`--install --system` writes `/Library/LaunchDaemons/com.ai.hanzo.link.host.plist`.
+
+**Keep fleet presence alive in interactive shells or headless Macs:**
+
+```bash
+# Quiet shell hook + background fleet heartbeat (bash, zsh, or fish)
+hanzo shell install
+```
+
+Or install a dedicated `LaunchAgent` plist at
+`~/Library/LaunchAgents/com.ai.hanzo.hanzod.plist`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.ai.hanzo.hanzod</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOU/.local/bin/hanzo</string>
+    <string>start</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/tmp/com.ai.hanzo.hanzod.log</string>
+  <key>StandardErrorPath</key><string>/tmp/com.ai.hanzo.hanzod.log</string>
+</dict>
+</plist>
+```
+
+Load it immediately:
+
+```bash
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.ai.hanzo.hanzod.plist
+```
+
+### Option 3: Linux (`systemd --user` with linger, or system unit)
+
+Install the CLI and sign in:
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+hanzo auth login
+```
+
+**User unit (recommended for workstations and GPU boxes like DGX / Strix Halo):**
+
+```bash
+# Installs ~/.config/systemd/user/hanzo-link-host.service and starts it immediately
+hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
+
+# Keep user units running at boot even when nobody is logged in
+loginctl enable-linger "$USER"
+```
+
+**System unit (runs at boot as a system service under `/etc/systemd/system/`):**
+
+```bash
+sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
+```
+
+**Dedicated `systemd --user` unit for fleet heartbeat (`~/.config/systemd/user/hanzo-beat.service`):**
+
+```ini
+[Unit]
+Description=Hanzo fleet presence
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/hanzo beat
+Restart=always
+RestartSec=30
+Nice=19
+
+[Install]
+WantedBy=default.target
+```
+
+Enable it:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now hanzo-beat.service
+loginctl enable-linger "$USER"
+```
+
+### Option 4: Windows
+
+1. **Hanzo Desktop:** Install from [hanzo.ai/download](https://hanzo.ai/download),
+   enable **Start at login**, and turn on **Node** in **Settings → Node**.
+2. **CLI + Task Scheduler:** Install `hanzo`, sign in (`hanzo auth login`), and
+   create a Scheduled Task triggered **At log on** or **At startup** running:
+   ```powershell
+   hanzo link host "$env:COMPUTERNAME-ssh" 127.0.0.1:22
+   ```
+
+## Automatic Device Linking & Zero-Trust SSH (`<service>.<org>.zt`)
+
+When a machine runs `hanzo link` or `hanzo link host`, Hanzo Cloud automatically
+provisions a Zero Trust identity for your IAM subject via `/v1/network/identities`
+and publishes services under `<service>.<org>.zt` via `/v1/network/services`.
+The `hanzo` CLI automatically fetches and verifies the pinned `zt` tunneler
+binary — no manual enrollment or open router ports required.
+
+<Steps>
+
+<Step>
+
+### Host SSH on the target machine (zero public port 22)
+
+On the machine you want to reach (e.g., `dgx`, `evo`, or your Mac Studio):
+
+```bash
+hanzo link host dgx-ssh 127.0.0.1:22 --install
+```
+
+This publishes **`dgx-ssh.<org>.zt`** on your org's Zero Trust overlay and
+keeps the host tunnel running across reboots.
+
+</Step>
+
+<Step>
+
+### Dial & SSH from any authorized device in your org
+
+On your laptop:
+
+```bash
+# Forward dgx-ssh.<org>.zt to local port 2222 (add --install to keep it always-on)
+hanzo link dial dgx-ssh 2222
+
+# SSH directly over the encrypted Hanzo ZT overlay
+ssh -p 2222 <user>@127.0.0.1
+```
+
+<Callout type="info">
+**Hosting and dialing use distinct ZT identities.** `hanzo link dial` enforces
+dial-only mode so a laptop dialing into your cluster never accidentally becomes
+a second host for production services. On a machine that also hosts, pass
+`--token-command` with a dial-only identity.
+</Callout>
+
+</Step>
+
+<Step>
+
+### Or open a browser/Console terminal (`hanzo link`)
+
+Running bare `hanzo link` on any machine registers its CPU/GPUs with your fleet
+and publishes an IAM-gated multiplexed `tmux` shell over `hanzo share`, letting
+you attach from [Console](/docs/console) with zero SSH setup:
+
+```bash
+hanzo link
+```
+
+Check active links or remove a published service at any time:
+
+```bash
+hanzo link status
+hanzo link rm dgx-ssh
+```
+
+</Step>
+
+</Steps>
+
+## Standalone Hanzo Node Console & `<network>.zt` Blockchain Cluster
+
+Every Hanzo network is a sovereign L1 where `network_id == chain_id`, paired
+with a unique `<network>.zt` namespace on the global Hanzo Zero Trust overlay:
+
+| Network | Chain ID | ZT Overlay | Local RPC | Public RPC |
+|---|---|---|---|---|
+| **Hanzo Mainnet** | `36963` | `mainnet.zt` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | `https://rpc.hanzo.network` |
+| **Hanzo Testnet** | `36962` | `testnet.zt` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | `https://rpc.testnet.hanzo.network` |
+| **Hanzo Devnet** | `36964` | `devnet.zt` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | `https://rpc.devnet.hanzo.network` |
+| **Hanzo Local** | `1337` | `local.zt` | `http://127.0.0.1:9630/v1/chain/c/rpc` | — |
+
+Launch the standalone **Hanzo Node Console** window from **Hanzo Desktop →
+Settings → Node → Open Node Console** (or from the tray menu) to inspect:
+
+- **Chain & Consensus:** Active network profile, chain ID, live block height,
+  and peer count from `:9630` RPC.
+- **Local AI Cluster & `<network>.zt` Overlay:** Daemon API (`:3690`), local
+  engine (`:3690/v1/engine`), `<device>.<network>.zt` overlay address, and
+  copyable Zero-Trust SSH commands.
+- **Models, Tools, Options & Live Logs:** Manage local weights, daemon options,
+  and stream node logs without leaving the window.
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Forge" href="/docs/forge" description="Zero-trust Git-over-SSH (ssh.hanzo.ai) and zero-setup HTTPS Git." />
+  <Card title="Hanzo Desktop" href="/docs/apps/desktop" description="Install Hanzo Desktop, run hanzod in the background, and launch the Node Console." />
+  <Card title="The Network" href="/docs/network" description="One static cloud binary across your laptop, GPUs, and hanzod nodes." />
+  <Card title="Local Cloud (hanzo up)" href="/docs/guides/local-cloud" description="Boot warm k3s and the full OSS Cloud stack alongside hanzod." />
+</Cards>
