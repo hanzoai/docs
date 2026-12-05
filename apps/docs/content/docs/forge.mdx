@@ -135,17 +135,18 @@ git clone git@ssh.hanzo.ai:<org>/<repo>.git
 
 </Steps>
 
-## Hanzo Zero Trust (`zt`) & local sharing (`hanzo share`)
+## Hanzo Zero Trust (`zt`) & local sharing (`hrok` / `hanzo share`)
 
-Hanzo's native Zero Trust overlay (**Hanzo ZT**, backed by `hanzoai/zt` and
+Hanzo's native Zero Trust overlay (**Hanzo ZT**, Go module `hanzo.ai/zt`,
 managed through [`/v1/network`](/docs/openapi/network)) carries dark,
 IAM-authenticated services between org devices and the cloud without opening
 inbound firewall ports:
 
-- **Publish a local port over the overlay:** `hanzo share <port>` provisions a
-  per-org account automatically from your `hanzo auth login` identity and
-  publishes `https://<token>.share.hanzo.ai` (with optional IAM OAuth gating)
-  while keeping the service bound to `127.0.0.1`.
+- **Publish a local port over the overlay (`hrok`):** `hanzo share <port>`
+  provisions a per-org `hrok` account (`oci.hanzo.ai/hanzoai/hrok`)
+  automatically from your `hanzo auth login` identity and publishes
+  `https://<token>.share.hanzo.ai` (with optional IAM OAuth gating) while
+  keeping the service bound to `127.0.0.1`.
 - **Dial dark services with `zt`:** Authenticated org members dial internal
   services by name over the ZT fabric (`zt tunnel proxy <service>:<port>`) using
   their `hanzo.ai` IAM token.

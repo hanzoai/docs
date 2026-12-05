@@ -11,7 +11,7 @@ Every layer of the Hanzo AI Operating System is built in the open across **Go** 
 | Layer | Repository | Language | Role in the Stack |
 | --- | --- | --- | --- |
 | **Unified CLI & Daemon** | [`hanzoai/cli`](https://github.com/hanzoai/cli) | Rust | `hanzo` CLI + `hanzod` daemon (`hanzo start`, `hanzo up`, `hanzo deploy`, generated `/v1` verbs) |
-| **OSS Cloud Control Plane** | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | Go + TS | Single-binary `/v1` API gateway, AI router, console UI (`ghcr.io/hanzoai/cloud-oss:main`) |
+| **OSS Cloud Control Plane** | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | Go + TS | Single-binary `/v1` API gateway, AI router, console UI (`oci.hanzo.ai/hanzoai/cloud-oss:main`) |
 | **Inference & Enso Router** | [`hanzoai/engine`](https://github.com/hanzoai/engine) | Rust | High-throughput local/cluster LLM & embedding server + open Enso routing engine |
 | **Terminal Coding Agent** | [`hanzoai/dev-v1`](https://github.com/hanzoai/dev-v1) | Rust | `hanzo dev` autonomous coding agent with multi-agent mesh and native ACP/ZAP |
 | **Managed Agent Runtime** | [`hanzoai/gen`](https://github.com/hanzoai/gen) | Go + Rust | Stateful `/v1/agent` execution loops, durable runs, A2A handoffs, and tool dispatch |
@@ -40,7 +40,7 @@ make lint     # Static analysis, formatting, and OpenAPI / schema contract check
 # 1. Install the Hanzo CLI + Dev agent + MCP server
 curl -fsSL https://hanzo.sh | sh
 
-# 2. Boot warm k3s substrate + local OSS Cloud (`ghcr.io/hanzoai/cloud-oss:main`)
+# 2. Boot warm k3s substrate + local OSS Cloud (`oci.hanzo.ai/hanzoai/cloud-oss:main`)
 hanzo start
 hanzo up --cloud
 

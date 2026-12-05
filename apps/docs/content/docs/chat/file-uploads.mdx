@@ -34,7 +34,7 @@ RAG is included in the default Docker Compose setup. The `rag-api` service handl
 # compose.yml (included by default)
 services:
   rag:
-    image: ghcr.io/hanzoai/chat-rag-api:latest
+    image: oci.hanzo.ai/hanzoai/chat-rag-api:latest
     environment:
       - RAG_OPENAI_API_KEY=${RAG_OPENAI_API_KEY:-${OPENAI_API_KEY}}
       - EMBEDDINGS_PROVIDER=${EMBEDDINGS_PROVIDER:-openai}
