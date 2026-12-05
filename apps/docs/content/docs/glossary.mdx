@@ -88,8 +88,9 @@ The house vocabulary. None of these is guessable, so each gets a sentence.
 | **egress** | Outbound traffic. In billing it is the per-gigabyte charge; in architecture it is the one process permitted to make outbound calls holding a credential. |
 | **HIP** | Hanzo Improvement Proposal — a numbered design document. |
 | **Quasar** | The consensus engine, from Lux, with a post-quantum certificate profile. |
+| **Forge** | Hanzo's IAM-native Git hosting, package registry, and CI surface (`forge.hanzo.ai` / `git.hanzo.ai`). Git-over-SSH (`ssh.hanzo.ai`) is ringfenced behind Zero Trust with no public port 22. |
 | **zt** | Hanzo Zero Trust — the identity-addressed overlay network. Built on OpenZiti. |
-| **zrok** | The sharing layer over that overlay: one command publishes a local port. |
+| **zrok** | The sharing layer over that overlay powering `hanzo share` (`*.share.hanzo.ai`): one command publishes a local port. |
 
 ## Distribution and storage
 
