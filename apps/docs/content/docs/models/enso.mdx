@@ -5,21 +5,33 @@ icon: Route
 ---
 
 **After this page you know which Enso id to send for a job, what a call costs,
-which models answer it, and how `enso-auto` picks a tier for you.**
+and why `enso-auto` is the one to use.**
 
 Enso is Hanzo's own family on `api.hanzo.ai`: five models, and all five read
-images. `enso-auto` is the default for everyone, the Free plan included: it
-picks a tier per request and bills at the tier that answers. The four tiers,
-`enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`, each run under one id
-and one price. If the first Hanzo-served model is unavailable, the request
-falls back to other Hanzo-served models and the bill does not change. Enso is also the router
-behind [`model: "auto"`](#the-auto-router).
+images. For each request, Enso picks the right model from Hanzo and third-party
+models, based on current benchmarks and Hanzo's own testing and data. It does
+not publish which models.
+
+The best way to use Enso is `enso-auto`. It is the default for everyone, the
+Free plan included. It picks the reasoning effort and the model for you, and
+bills at the tier that answers.
+
+```bash
+curl https://api.hanzo.ai/v1/chat/completions \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "enso-auto", "messages": [{"role": "user", "content": "Summarize this changelog in one line."}]}'
+```
+
+The four named tiers, `enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`,
+each run under one id and one price when you want to choose the tier yourself.
+Enso is also the router behind [`model: "auto"`](#the-auto-router).
 
 ## Pick a tier
 
 | Send | For |
 |---|---|
-| `enso-auto` | any job, when you would rather not choose; the default. It [picks the tier](#reasoning-effort) |
+| `enso-auto` | the best way to use Enso: it picks the reasoning effort and the model. The default. |
 | `enso-flash` | volume: reads, searches, small edits, extraction, an agent's routine turns |
 | `enso-pro` | everyday coding and analysis |
 | `enso-max` | turns that need more than Pro, at less than Ultra's price |
@@ -27,8 +39,7 @@ behind [`model: "auto"`](#the-auto-router).
 
 ## Prices
 
-Per million tokens, in US dollars. A call bills its tier's price whichever
-Hanzo-served model answered it.
+Per million tokens, in US dollars. A call bills its tier's price.
 
 | Id | Input | Output | Cache read | Cache write |
 |---|---|---|---|---|
@@ -83,29 +94,25 @@ Where a request is served depends on who pays for it.
 What the NVIDIA lane serves counts against your plan's usage. What a paid
 provider serves is billed at list price from prepaid balance, on every plan.
 
-## What answers each tier
+## What answers a request
 
-Each tier falls back across Hanzo-served models. A later model is asked only when
-the one before it fails — an outage, a rate limit, a refusal — and never raced
-against another.
+Enso picks the right model for each request from Hanzo and third-party models,
+based on current benchmarks and Hanzo's own testing and data. It does not
+publish which models. Prefer `enso-auto`, which makes that choice and picks the
+reasoning effort for you.
 
-| Tier | Thinks | Window | Fallback |
-|---|---|---|---|
-| `enso-flash` | low | 900,000 | falls back to other Hanzo-served models |
-| `enso-pro` | medium | 1,000,000 | falls back to other Hanzo-served models |
-| `enso-max` | high | 1,000,000 | falls back to other Hanzo-served models |
-| `enso-ultra` | max | 1,000,000 | falls back to other Hanzo-served models |
+| Tier | Thinks | Window |
+|---|---|---|
+| `enso-flash` | low | 900,000 |
+| `enso-pro` | medium | 1,000,000 |
+| `enso-max` | high | 1,000,000 |
+| `enso-ultra` | max | 1,000,000 |
 
 **Thinks** is the reasoning depth a tier uses when the request names none; a
 request that names one is served at it, or at the nearest the model takes
 ([Reasoning effort](#reasoning-effort)). **Window** is the longest prompt the
-tier holds, in tokens.
-
-A prompt over 272,000 tokens on `enso-pro` is served by a Hanzo-served model
-that can hold that window. The
-`X-Hanzo-Served` response header names the Enso id that answered: the tier you
-sent, or the one `enso-auto` chose. If every Hanzo-served model in the
-fallback order is unavailable, the fallback pool answers.
+tier holds, in tokens. The `X-Hanzo-Served` response header names the Enso id
+that answered: the tier you sent, or the one `enso-auto` chose.
 
 Hanzo's own runs are published at
 [hanzo.ai/benchmarks](https://hanzo.ai/benchmarks).
