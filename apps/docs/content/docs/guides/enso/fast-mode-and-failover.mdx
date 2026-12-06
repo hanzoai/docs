@@ -1,6 +1,6 @@
 ---
 title: "Configure fast mode and zero-downtime tier failover"
-description: "Use Enso fast mode (fast: true / X-Fast: 1) for interactive latency SLAs while relying on ordered multi-vendor chain failover at one fixed tier price."
+description: "Use Enso fast mode (fast: true / X-Fast: 1) for interactive latency SLAs while relying on ordered failover across Hanzo-served models at one fixed tier price."
 product: enso
 level: practitioner
 duration: 15 min
@@ -21,7 +21,7 @@ related_courses:
 status: shipped
 ---
 
-**Vendor outages should never wake your on-call engineer.** Every Enso tier runs an ordered fallback chain under one model ID and one fixed price, while optional `fast: true` accelerates priority interactive turns.
+**An outage should never wake your on-call engineer.** Every Enso tier falls back to other Hanzo-served models under one model ID and one fixed price, while optional `fast: true` accelerates priority interactive turns.
 
 ## Architecture & contract
 

@@ -10,9 +10,9 @@ which models answer it, and how `enso-auto` picks a tier for you.**
 Enso is Hanzo's own family on `api.hanzo.ai`: five models, and all five read
 images. `enso-auto` is the default for everyone, the Free plan included: it
 picks a tier per request and bills at the tier that answers. The four tiers,
-`enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`, each run an ordered
-chain of frontier models under one id and one price, so when one vendor is down
-the next rung answers and the bill does not change. Enso is also the router
+`enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`, each run under one id
+and one price. If the first Hanzo-served model is unavailable, the request
+falls back to other Hanzo-served models and the bill does not change. Enso is also the router
 behind [`model: "auto"`](#the-auto-router).
 
 ## Pick a tier
@@ -28,7 +28,7 @@ behind [`model: "auto"`](#the-auto-router).
 ## Prices
 
 Per million tokens, in US dollars. A call bills its tier's price whichever
-model in the chain answered it.
+Hanzo-served model answered it.
 
 | Id | Input | Output | Cache read | Cache write |
 |---|---|---|---|---|
@@ -46,22 +46,6 @@ curl -s https://api.hanzo.ai/v1/models \
   | jq -r '.data[] | select(.id | test("^enso-")) | "\(.id)\t\(.pricing.input_per_million)\t\(.pricing.output_per_million)"'
 ```
 
-Against `api.hanzo.ai`'s own list for the models the tiers stand in for:
-
-| Model | Input | Output | Cache read | Cache write |
-|---|---|---|---|---|
-| Claude Sonnet 5.5 | 2.11 | 10.55 | 0.1055 | 2.6375 |
-| **`enso-pro`** | 3.30 | 16.50 | 0.165 | 4.125 |
-| Claude Opus 5.5 | 4.22 | 21.10 | 0.211 | 5.275 |
-| **`enso-max`** | 4.30 | 21.50 | 0.215 | 5.375 |
-| **`enso-ultra`** | 5.236 | 26.18 | 0.2618 | 6.545 |
-| Claude Fable 5.1 | 10.55 | 52.75 | 0.26375 | 13.1875 |
-| GPT-6 Astra | 10.55 | 52.75 | 1.055 | 13.1875 |
-
-`enso-pro` costs more than Sonnet 5.5 and less than Opus 5.5 in every class.
-`enso-max` costs a little more than Opus 5.5 and less than `enso-ultra` in
-every class. `enso-ultra` costs less than Fable 5.1 and GPT-6 Astra in every
-class.
 
 ## Fast mode
 
@@ -101,54 +85,29 @@ provider serves is billed at list price from prepaid balance, on every plan.
 
 ## What answers each tier
 
-On a paid provider, each tier is an ordered chain. A rung is asked only when
+Each tier falls back across Hanzo-served models. A later model is asked only when
 the one before it fails — an outage, a rate limit, a refusal — and never raced
 against another.
 
-| Tier | Thinks | Window | Chain, in order |
+| Tier | Thinks | Window | Fallback |
 |---|---|---|---|
-| `enso-flash` | low | 900,000 | GPT-6 Luna → Claude Haiku 5.5 → GPT-6 Luna Pro |
-| `enso-pro` | medium | 1,000,000 | GPT-6.1 Sol, for prompts up to 272,000 tokens → Claude Sonnet 5.5 → Gemini 4 Argon |
-| `enso-max` | high | 1,000,000 | Claude Opus 5.5 → Claude Sonnet 5.5 → Claude Sonnet 5 → Gemini 4 Argon |
-| `enso-ultra` | max | 1,000,000 | Claude Sonnet 5.5 → Claude Opus 5.5 → Claude Sonnet 5 → Gemini 4 Argon |
+| `enso-flash` | low | 900,000 | falls back to other Hanzo-served models |
+| `enso-pro` | medium | 1,000,000 | falls back to other Hanzo-served models |
+| `enso-max` | high | 1,000,000 | falls back to other Hanzo-served models |
+| `enso-ultra` | max | 1,000,000 | falls back to other Hanzo-served models |
 
 **Thinks** is the reasoning depth a tier uses when the request names none; a
 request that names one is served at it, or at the nearest the model takes
 ([Reasoning effort](#reasoning-effort)). **Window** is the longest prompt the
-tier's chain holds, in tokens.
+tier holds, in tokens.
 
-A prompt over 272,000 tokens on `enso-pro` starts at Claude Sonnet 5.5. The
+A prompt over 272,000 tokens on `enso-pro` is served by a Hanzo-served model
+that can hold that window. The
 `X-Hanzo-Served` response header names the Enso id that answered: the tier you
-sent, or the one `enso-auto` chose. If every rung fails, the fallback pool
-answers.
+sent, or the one `enso-auto` chose. If every Hanzo-served model in the
+fallback order is unavailable, the fallback pool answers.
 
-Gemini 4 Argon also answers under its own id, `google/gemini-4-argon`, at 2.11
-input, 10.55 output and 0.1055 cache read per million tokens.
-
-## Why these models
-
-The chains follow a third-party ranking: the
-[Artificial Analysis](https://artificialanalysis.ai) Coding Agent Index (v1.5),
-which runs each model in its own agent at the effort named. The scores were
-read from the
-[benchlm.ai capture of 2026-10-15](https://benchlm.ai/benchmarks/aacodingagents);
-Hanzo did not measure them.
-
-| Model | Effort | Index |
-|---|---|---|
-| Claude Sonnet 5.5 | max | 68.4 |
-| Claude Opus 5.5 | max | 66.0 |
-| Gemini 4 Argon | high | 63.8 |
-| GPT-6.1 Sol | xhigh | 62.9 |
-| GPT-6.1 Sol | medium | 61.4 |
-| GPT-6 Luna | max | 41.1 |
-
-`enso-ultra` leads with the top score and keeps the next two behind it.
-`enso-max` leads with Claude Opus 5.5, which sets its price. `enso-pro` leads
-with GPT-6.1 Sol at medium effort, 2.4 points under Gemini 4 Argon at the same
-price a token. `enso-flash` leads with GPT-6 Luna, for turns that do not need
-the frontier; Luna Pro stands last, because it billed 3.2 times the prompt
-tokens for the same request. Hanzo's own runs are published at
+Hanzo's own runs are published at
 [hanzo.ai/benchmarks](https://hanzo.ai/benchmarks).
 
 ## Reasoning effort
@@ -178,10 +137,6 @@ Caching works through every tier. Put the long, stable part of a prompt first
 and send it unchanged; from the second call on, the model behind the tier reads
 it from cache, and those tokens bill at the tier's cache-read rate.
 `usage.prompt_tokens_details.cached_tokens` counts them.
-
-Measured through `api.hanzo.ai` on 2026-10-15, with the prefix marked
-`cache_control`: a repeated prompt read 8,429 of 10,483 tokens from cache on
-Gemini 4 Argon, and 14,810 of 14,828 on Claude Sonnet 5.5.
 
 ## What a turn costs
 
