@@ -1,0 +1,13 @@
+{
+  "title": "Hanzo OS",
+  "description": "One intelligence-native OS across Ubuntu, DGX OS, Native NixOS, Arch, macOS/Windows Harness, and Cloud.",
+  "icon": "Monitor",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "install",
+    "desktop-and-themes",
+    "apps-store-and-licensing",
+    "hardware-and-recovery"
+  ]
+}
