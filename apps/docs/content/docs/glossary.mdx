@@ -87,7 +87,15 @@ The house vocabulary. None of these is guessable, so each gets a sentence.
 | **Pack** | The zero-configuration builder that turns a repository into a deployable image. |
 | **egress** | Outbound traffic. In billing it is the per-gigabyte charge; in architecture it is the one process permitted to make outbound calls holding a credential. |
 | **HIP** | Hanzo Improvement Proposal — a numbered design document. |
-| **Quasar** | The consensus engine, from Lux, with a post-quantum certificate profile. |
+| **Lux Consensus** | Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`) providing ordered finality with a post-quantum certificate profile. |
+| **Hanzo HA** | Infrastructure coordination framework (`hanzoai/ha` / embedded in `hanzod`): membership, topology, placement, writer leases, and monotonic fencing epochs backed by Lux Consensus. |
+| **Kine** | Kubernetes etcd-compatible adapter (`hanzoai/kine`) backed by Quasar+ZAP coordination. |
+| **Universe** | Desired state repository (`charts/app`, `inventory/services.yaml`, `releases/lockfile.yaml`, and composable `profiles/`). |
+| **Operator** | Workload lifecycle reconciliation, promotion, and repair (`hanzoai/operator` / Hanzo CD). |
+| **Ingress** | Unified L4/L7 edge and cluster networking plane (`hanzoai/ingress`, retiring and absorbing standalone `hanzo-ha-proxy`). |
+| **Gateway** | Stateless API trust boundary (`hanzoai/gateway`: credential verification, identity header minting, policy, rate limits). |
+| **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy plugins including IAM, KMS, Commerce, DNS, and Skills). |
+| **Quasar** | The Lux Consensus engine with a post-quantum certificate profile. |
 | **zt** | Hanzo Zero Trust — the identity-addressed overlay network. Built on OpenZiti. |
 | **zrok** | The sharing layer over that overlay: one command publishes a local port. |
 

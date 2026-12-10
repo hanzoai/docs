@@ -10,7 +10,22 @@ This section explains how Hanzo Cloud is put together — what runs today, and w
 
 ## Today
 
-Hanzo Cloud is **one Go binary**. A single API key at `api.hanzo.ai` reaches every capability — AI inference, identity, secrets, storage, commerce, and more — because those capabilities are **native subsystems compiled into that one binary** (`cloud`, `CGO_ENABLED=0`, static), each served under `/v1/<capability>` and described by the one document the binary emits, [hanzoai/cloud](https://github.com/hanzoai/cloud)'s `openapi.yaml`. Ingress and routing are native subsystems too, so the binary is its own entry point rather than sitting behind a separate gateway or ingress tier. This single-binary consolidation is the unified cloud binary (HIP-0106), already substantially shipped — and it is the same binary that powers [the network you can run yourself](/docs/network).
+Hanzo Cloud is **one Go binary** (`hanzoai/cloud`, `CGO_ENABLED=0`, static) serving as the **application runtime** behind the distinct **Ingress** (`hanzoai/ingress`, L4/L7 networking) and **Gateway** (`hanzoai/gateway`, stateless API trust boundary) tiers defined in [HIP-0520](https://hips.hanzo.ai/hip-0520-serving-topology). A single API key at `api.hanzo.ai` reaches every capability — AI inference, identity (IAM), secrets (KMS), storage, commerce (`/v1/commerce`, embedded in-process rather than as a standalone container), DNS, skills, and more — each served under `/v1/<capability>` and described by the one document the binary emits, [hanzoai/cloud](https://github.com/hanzoai/cloud)'s `openapi.yaml`. For local or single-host development, Cloud can also serve loopback directly; in production, Ingress and Gateway sit in front of Cloud as independently scalable tiers.
+
+### Canonical Architecture & Terminology
+
+Per [HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform) and [HIP-0520](https://hips.hanzo.ai/hip-0520-serving-topology), every infrastructure and serving layer has one canonical name and responsibility:
+
+| Canonical Term | Authoritative Role |
+|---|---|
+| **Lux Consensus** | Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`) |
+| **Hanzo HA** | Infrastructure coordination (`hanzoai/ha` / embedded in `hanzod`: membership, placement, writer leases, monotonic fencing epochs) |
+| **Kine** | Kubernetes etcd-compatible adapter (`hanzoai/kine`, Quasar+ZAP) |
+| **Universe** | Declarative desired state (`charts/app`, `inventory/services.yaml`, `releases/lockfile.yaml`, and composable `profiles/`: `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`) |
+| **Operator** | Workload lifecycle reconciliation, promotion, and repair (`hanzoai/operator` / Hanzo CD) |
+| **Ingress** | Unified L4/L7 networking plane (`hanzoai/ingress`, retiring and absorbing standalone `hanzo-ha-proxy`) |
+| **Gateway** | Stateless API trust boundary (`hanzoai/gateway`: identity verification, policy, rate limits) |
+| **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy capability plugins including IAM, KMS, Commerce, DNS, and Skills) |
 
 Every capability is grouped into exactly one of **nine domains**. [The reference](/docs/openapi) counts them and lists them all:
 

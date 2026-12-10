@@ -13,31 +13,28 @@ nine domains, mounted as subsystems, served behind one contract at
 `/v1/<capability>`. The same binary that answers `api.hanzo.ai` in production is
 the binary you run on your laptop with one command.
 
-`hanzo.network` is what happens when you point that binary at a chain instead of
-a single host. It is a network of **`hanzod` nodes** that spawn and power that
-same unified `cloud` binary. **The network is the cloud** — not a hosted service
-you rent, but a substrate anyone can join and run.
+`hanzo.network` is what happens when you point that binary at a coordinated cluster or chain instead of a single host. It is a network of **`hanzod` nodes** running **Lux Consensus** (Quasar algorithms) and **Hanzo HA** infrastructure coordination — paired with **Kine** (`hanzoai/kine`) for Kubernetes clusters, **Ingress** for L4/L7 networking, **Gateway** as the API trust boundary, **Universe** for desired state (via composable `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, and `reseller` profiles), and **Operator** for lifecycle reconciliation. **The network is the cloud** — not a hosted service you rent, but a substrate anyone can join and run.
 
 ```bash
 curl -fsSL https://hanzo.sh | sh
 ```
 
 <Callout type="info">
-This is the story specified in **[HIP-0127 — V8 · Open Edition](https://hips.hanzo.ai)**:
-one binary, one contract, a network that is the cloud. For step-by-step instructions to compile, boot, and smoke-test [`hanzoai/cloud`](https://github.com/hanzoai/cloud), [`hanzoai/engine`](https://github.com/hanzoai/engine), and [`hanzoai/iam`](https://github.com/hanzoai/iam) on your own machine or an air-gapped host, see **[Self-Hosting & Air-Gapped](/docs/self-hosting)**.
+This is the story specified in **[HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform)** and **[HIP-0127 — V8 · Open Edition](https://hips.hanzo.ai)**:
+one **Cloud** runtime, one contract, a network that is the cloud. For step-by-step instructions to compile, boot, and smoke-test [`hanzoai/cloud`](https://github.com/hanzoai/cloud), [`hanzoai/engine`](https://github.com/hanzoai/engine), and [`hanzoai/iam`](https://github.com/hanzoai/iam) on your own machine or an air-gapped host, see **[Self-Hosting & Air-Gapped](/docs/self-hosting)**.
 </Callout>
 
 ## One binary, everywhere
 
 The naive way to ship a cloud is dozens of services, each its own image, each its
-own deploy. Hanzo rejects that. The application cloud is **one static Go binary**
-with no cgo, no cross-toolchain build, no runtime dependencies — which is exactly
+own deploy. Hanzo rejects that. The application runtime (**Cloud**) is **one static Go binary**
+with no cgo, no cross-toolchain build, no runtime dependencies — embedding IAM, KMS, Commerce, DNS, and Skills in-process, which is exactly
 what makes *"`curl | sh`, run the whole cloud anywhere"* true.
 
 <Cards>
-  <Card title="On your machine" description="One binary, no dependencies. Runs the entire cloud locally for development or a single-tenant deployment." />
-  <Card title="On your GPU or K8s" description="Bring your own accelerator or cluster. The binary uses what you give it — no vendor hardware lock-in." />
-  <Card title="On the network" description="hanzod nodes spawn the same binary and coordinate over the chain. Join as a provider or a consumer." />
+  <Card title="On your machine" description="One binary, no dependencies. Runs the entire cloud locally (local profile) for development or a single-tenant deployment." />
+  <Card title="On your GPU or K8s" description="Bring your own accelerator or cluster (sovereign, ha, or distributed profiles). The binary uses what you give it — no vendor hardware lock-in." />
+  <Card title="On the network" description="hanzod nodes run Lux Consensus + Hanzo HA and spawn the same Cloud binary (mining, proving, and validator profiles). Join as a provider or a consumer." />
 </Cards>
 
 Because the surface is one uniform contract — `/v1/<capability>` over **HTTP +
