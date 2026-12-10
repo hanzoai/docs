@@ -1,0 +1,85 @@
+---
+title: Desktop, Hyprland, Quickshell & Themes
+description: Keyboard-first Wayland workflow with Hyprland, native Qt/QML Quickshell with zero Electron bloat, Obsidian/Vantablack/Light themes, and AI crash diagnosis.
+---
+
+# Desktop, Hyprland, Quickshell & Themes
+
+Hanzo OS is built for engineers, researchers, and builders who live on the keyboard. Rather than wrapping a desktop shell inside Chromium or running duplicate Node background daemons, Hanzo OS pairs **Hyprland** (Wayland tiling) with **Quickshell** (native Qt/QML) and a single Rust daemon (`hanzod`).
+
+## Zero-Bloat Desktop Architecture
+
+| Layer | Technology | Why It Matters |
+| :--- | :--- | :--- |
+| **Compositor** | **Hyprland** (Wayland) | GPU-accelerated dynamic tiling, per-monitor HiDPI scaling, direct DRM KMS scanout, zero X11 legacy. |
+| **Shell Chrome** | **Quickshell** (Qt / QML) | Native compiled top bar, launcher, OSD, notifications, and AI agent overlay — **zero Electron processes** and **zero duplicate Node daemon**. |
+| **System Daemon** | **`hanzod`** (Rust) | Single process serving local inference, `.zip` web apps, MCP/ZAP IPC, system telemetry to Quickshell, and signed entitlement checks. |
+| **Configuration** | **Nix + Home Manager** | Version-controlled themes, keymaps, terminal profiles, and shell layouts reproducible across every workstation. |
+
+## Keyboard-First Workflow & Canonical Shortcuts
+
+Hanzo OS keeps your hands on the home row. All window management, workspace switching, theme toggling, and AI agent commands use predictable `Super` (Meta / Command) chords:
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Super + Space` | Open Quickshell launcher & AI Agent Overlay |
+| `Super + Return` | Open GPU-accelerated terminal in active tile |
+| `Super + 1` … `Super + 9` | Switch instantly to workspaces `1`–`9` |
+| `Super + Shift + 1` … `9` | Move focused window to workspaces `1`–`9` |
+| `Super + H / J / K / L` | Move focus left, down, up, or right |
+| `Super + Shift + H / J / K / L` | Move or swap focused tile across the layout |
+| `Super + F` | Toggle fullscreen on focused window |
+| `Super + V` | Toggle floating mode on focused window |
+| `Super + Q` | Close focused window |
+| `Super + Shift + S` | Region screenshot to clipboard (Wayland native) |
+| `Super + Shift + T` | Cycle theme: **Obsidian** → **Vantablack** → **Light** |
+| `Super + Shift + D` | Open AI Crash & Systemd Diagnosis overlay |
+| `Super + Escape` | Lock session cleanly via native Wayland locker |
+
+> Workspaces default to a clean split layout (`1` Code/Terminal, `2` Browser/Apps, `3` Agents/Chat, `4` Monitoring/Logs), and can be customized declaratively in `home/home.nix`.
+
+## Monochrome Theme System (HIP-0504)
+
+Hanzo OS enforces a calm, distraction-free monochrome visual grammar across Hyprland window borders, Quickshell bar and launcher surfaces, terminal palettes, and first-party Hanzo apps. Three first-class themes ship out of the box:
+
+- **Obsidian** *(Default)* — Low-glare graphite dark surfaces with high-legibility foreground contrast designed for multi-hour engineering sessions.
+- **Vantablack** — True zero-luminance black (`#000000`) canvas for OLED displays with razor-sharp hairline dividers and zero ambient bloom.
+- **Light** — High-contrast daylight paper monochrome engineered for bright offices and outdoor work.
+
+Switch themes instantaneously with `Super + Shift + T` or from the terminal:
+
+```bash
+hanzo os theme set obsidian
+hanzo os theme set vantablack
+hanzo os theme set light
+```
+
+Theme switches update Quickshell, Hyprland borders, terminal profiles, and running Hanzo apps atomically with no session restart.
+
+## AI Agent Overlay & Crash Diagnosis
+
+The Quickshell AI overlay (`Super + Space` or `Super + Shift + D`) talks directly to your local `hanzod` runtime over a local Unix socket. It operates **100% locally by default** when a local model is configured, with optional Enso cloud burst routing when authorized.
+
+### System-Level Crash Diagnosis
+
+When a systemd unit, container, Wayland portal, or GPU job fails, Hanzo OS lets an agent inspect the evidence and propose an exact, auditable fix:
+
+```bash
+# Run interactive AI diagnosis from any terminal or TTY
+hanzod doctor --diagnose-last-crash
+```
+
+How crash diagnosis works safely:
+
+1. **Read-only evidence collection**: Reads recent `journalctl --user` / system error slices, Hyprland crash logs, and `nvidia-smi` / DRM status without mutating anything.
+2. **Root-cause synthesis**: Identifies misconfigured unit files, port collisions, stale lockfiles, or broken Home Manager symlinks.
+3. **Human-in-the-loop approval**: Displays the exact diff or rollback command (`rollback.sh` / `nixos-rebuild switch --rollback`) and waits for explicit confirmation before executing any privileged or state-changing step.
+
+## Zero Telemetry by Default
+
+Hanzo OS collects **zero background OS telemetry**, sends no crash dumps off your machine, and requires no online account to run the desktop, terminal, local models, or standard open-source Linux applications. Connected services (Hanzo IAM login, encrypted cloud drives, or hosted Enso models) activate strictly on explicit opt-in.
+
+## Next Steps
+
+- [99-App Store, Licensing & Entitlement Gating](/docs/os/apps-store-and-licensing)
+- [Hardware Support, GPU Preservation & Rollback](/docs/os/hardware-and-recovery)

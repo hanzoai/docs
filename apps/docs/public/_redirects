@@ -92,6 +92,11 @@
 /docs/contributing/oss-onboarding /docs/contributing/getting-started 301
 /oss-getting-started /docs/contributing/getting-started 301
 /self-hosting      /docs/self-hosting     301
+/os                /docs/os               301
+/os/install        /docs/os/install       301
+/os/desktop-and-themes /docs/os/desktop-and-themes 301
+/os/apps-store-and-licensing /docs/os/apps-store-and-licensing 301
+/os/hardware-and-recovery /docs/os/hardware-and-recovery 301
 /air-gapped        /docs/self-hosting     301
 /airgap            /docs/self-hosting     301
 /node              /docs/proof-of-ai/node-operator  301

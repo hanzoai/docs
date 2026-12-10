@@ -1,0 +1,60 @@
+---
+title: Welcome to Hanzo OS
+description: One intelligence-native operating system across Ubuntu/DGX OS, Native NixOS, Arch/Omarchy, macOS/Windows Harness, and Cloud Workspaces.
+---
+
+# Welcome to Hanzo OS
+
+**Hanzo OS** is an intelligence-native, keyboard-first operating environment built on a single portable architecture: **Hyprland + Quickshell + Nix + `hanzod`**.
+
+Instead of forcing you to wipe a working Linux machine or surrender vendor-validated GPU drivers, Hanzo OS follows a **One Hanzo OS, Multiple Foundations** model. You can layer Hanzo OS non-destructively onto an existing Ubuntu or NVIDIA DGX OS workstation alongside GNOME, boot a declarative Native NixOS ISO on bare metal or QEMU, migrate cleanly from Arch or Omarchy, pair Apple Silicon and Windows machines with the Desktop Harness, or launch instantly in the browser at [hanzo.app](https://hanzo.app).
+
+## One Hanzo OS, Multiple Foundations
+
+Every foundation shares the same declarative Home Manager configuration, monochrome HIP-0504 theme tokens, keyboard workflow, MCP/ZAP tooling, and Rust `hanzod` runtime:
+
+| Foundation | How It Installs | What Stays Untouched | Best For |
+| :--- | :--- | :--- | :--- |
+| **Ubuntu / NVIDIA DGX OS** *(Recommended)* | Non-destructive install alongside GNOME via `installers/ubuntu/install.sh` | GNOME session, APT packages, OEM utilities, NVIDIA drivers, `/usr/local/cuda` | Existing Ubuntu 24.04+ workstations, laptops, and NVIDIA DGX Spark / GB10 systems |
+| **Native NixOS** | Bootable `x86_64` / `aarch64` ISO or `nixos-rebuild switch --flake github:hanzoai/os` | Atomic boot generations + rootless Distrobox Ubuntu compatibility | Dedicated workstations, appliances, reproducible fleets, and QEMU-validated bare metal |
+| **Arch / Omarchy Migration** | Non-destructive Nix + Home Manager + `hanzod` overlay | Pacman, AUR packages, host kernel, DKMS modules | Power users transitioning from Arch or Omarchy who want Nix reproducibility and native agents |
+| **macOS & Windows Harness** | macOS Desktop Harness + `nix-darwin`; Windows MSIX Harness + WSL2 | Native Apple Metal / Windows GPU stack and host applications | Apple Silicon laptops and Windows developer rigs |
+| **Cloud Workspaces** | Zero-install browser session at [hanzo.app](https://hanzo.app) | Local disk untouched; unified Hanzo IAM sync | Instant sessions from any browser or thin client |
+
+## Three Operational Modes
+
+Hanzo OS adapts to how a machine is used without changing the underlying runtime:
+
+1. **Personal OS** — Single-user workstation mode combining local model execution (CUDA, Metal, ROCm, Vulkan), personal knowledge, notes, files, tasks, and autonomous agents under an isolated personal IAM boundary.
+2. **Business OS** — Organizational workspace mode connecting Hanzo IAM SSO/RBAC, Hanzo KMS secrets, shared Semantic Graph, team workflows, and commercial suites on the same `hanzod` runtime.
+3. **Headless Mode** — Zero-compositor server and cluster mode for SSH workstations, NVIDIA DGX nodes, CI runners, and self-hosted appliances. Runs `hanzod`, local inference, CLI, MCP, and ZAP RPC as systemd services without starting Wayland.
+
+## System Architecture
+
+Hanzo OS is structured into four clean, inspectable layers:
+
+1. **Wayland Compositor (`Hyprland`)** — Dynamic keyboard-first tiling, crisp multi-monitor DPI scaling, and zero X11 legacy overhead. On Ubuntu and DGX OS, Hanzo OS registers as an additional session in GDM3 or SDDM right next to GNOME.
+2. **Native Desktop Shell (`Quickshell` / Qt & QML)** — Top bar, launcher, notifications, control center, and AI agent overlay compiled natively in Qt/QML. There is **zero Electron wrapper** for system chrome and **zero duplicate Node background daemon**.
+3. **Declarative Package & Config Layer (`Nix` + `Home Manager`)** — Pinned toolchains (Rust, Go, Python, TypeScript, CUDA utilities), reproducible dotfiles, and atomic rollbacks. On Native NixOS, rootless Distrobox provides seamless compatibility for Ubuntu `.deb` and vendor binaries.
+4. **Single Rust Runtime (`hanzod`)** — One lightweight system or user daemon that coordinates local inference (`hanzo-engine`), the loopback `.zip` web app server, 19 canonical [MCP tools](/docs/mcp) and [ZAP RPC](/docs/zap), IAM identity, and signed entitlement verification.
+
+## Strict `MIT` / `Apache-2.0` Open-Source Firewall
+
+Hanzo OS maintains a strict architectural and licensing boundary:
+
+- **Free & Open-Source OS Core (`MIT` / `Apache-2.0`)**: The entire OS layer (`github.com/hanzoai/os`), Ubuntu/DGX non-destructive installers, NixOS flake and ISO builders, Hyprland + Quickshell desktop configuration, standard Linux/OSS applications, Hanzo Chat, AI Harness, [CLI](/docs/cli), and `hanzod` are clean-room engineered and published under permissive `MIT` / `Apache-2.0` licenses. Zero non-permissive or restrictive-license desktop code is copied into Hanzo OS.
+- **Commercial 99-App Suite & Managed Cloud**: The 99-App Suite (unlocked via the one-time $99 Founders Edition pass at [hanzo.ai/pay](https://hanzo.ai/pay)) and optional Monthly Cloud Plans (encrypted cloud storage, backups, cloud workspaces, and high-throughput cloud inference) are strictly gated through Hanzo IAM and the Entitlement Service.
+
+## Manual Chapters
+
+- [Installing Hanzo OS](/docs/os/install) — Step-by-step setup for Ubuntu/DGX OS alongside GNOME, Native NixOS ISO/flake, Distrobox, Arch/Omarchy, Windows WSL2, macOS Harness, and Cloud.
+- [Desktop, Hyprland, Quickshell & Themes](/docs/os/desktop-and-themes) — Keyboard shortcuts, workspace workflow, Obsidian/Vantablack/Light monochrome themes, AI agent overlay, and crash diagnosis.
+- [99-App Store, Licensing & Entitlement Gating](/docs/os/apps-store-and-licensing) — Free OSS Core vs $99 Founders Suite vs Monthly Cloud Plans, the 3-layer paywall architecture, local `.zip` webserver, and native MCP/ZAP control.
+- [Hardware Support, GPU Preservation & Rollback](/docs/os/hardware-and-recovery) — NVIDIA CUDA/GB10/DGX preservation guarantees, AMD/Intel/ARM64/Apple Silicon support, and verified rollback/uninstall procedures.
+
+## Key Links
+
+- Product overview: [hanzo.ai/os](https://hanzo.ai/os)
+- Open-source repository: [github.com/hanzoai/os](https://github.com/hanzoai/os)
+- Browser workspace: [hanzo.app](https://hanzo.app)
+- Desktop Harness downloads: [hanzo.ai/download](https://hanzo.ai/download) & [Desktop docs](/docs/apps/desktop)

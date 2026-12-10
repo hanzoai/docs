@@ -1,0 +1,100 @@
+---
+title: 99-App Store, Licensing & Entitlement Gating
+description: Clear separation between the free MIT/Apache-2.0 Hanzo OS core, the $99 Founders 99-App Suite, Monthly Cloud Plans, and the 3-layer IAM + Entitlement paywall.
+---
+
+# 99-App Store, Licensing & Entitlement Gating
+
+Hanzo OS makes a strict, transparent boundary between **reproducible open-source system delivery** and **commercial software licensing**:
+
+- **Nix owns reproducible package delivery** for open-source system layers, compilers, desktop tools, and developer environments.
+- **Hanzo IAM + the Entitlement Service + `hanzod` + Cloud Ingress own commercial paid access.** Paid applications are never gated merely by hiding a public Nix cache URL or relying on client-side honor systems.
+
+## Product & Licensing Tiers
+
+| Tier | Pricing | License / Terms | What Is Included |
+| :--- | :--- | :--- | :--- |
+| **Hanzo OS Core** | **Free** | Open Source (`MIT` / `Apache-2.0`) | OS layer (Ubuntu/DGX installer, Native NixOS ISO/flake, Arch migration), Hyprland + Quickshell desktop, standard Linux/OSS apps, Hanzo Chat, AI Harness, CLI, `hanzod`, local inference, and 19 canonical MCP tools. |
+| **Hanzo 99-App Suite** | **$99 one-time** *(Founders Edition)* | Commercial named-user lifetime license | Unlocks all 99 first-party Hanzo Apps across 11 suites as released — locally via `hanzod` and hosted at [hanzo.app](https://hanzo.app). Personal and commercial named-user rights. |
+| **Hanzo Cloud Plans** | **Monthly** | Managed cloud subscription | Encrypted cloud storage, automated workstation backups, hosted cloud workspaces, and high-throughput Enso & Zen cloud inference. See [Pricing](/docs/pricing). |
+| **Enterprise & Appliances** | **Custom / Annual** | Commercial SLA & fleet license | Air-gapped Nix mirrors, cryptographically signed updates, OEM hardware qualification, SSO/RBAC, and 24/7 engineering support. |
+
+> **Metered cloud resources are always billed separately from software licenses.** The one-time $99 Founders Edition unlocks first-party Hanzo application software as released (with $0 local inference cost on your own hardware); optional cloud storage, hosted compute, and metered cloud API inference use Hanzo Cloud Plans or pay-as-you-go credits.
+
+---
+
+## 3-Layer Paywall Enforcement Architecture
+
+Paid applications and commercial features are strictly enforced across **three independent layers** so that unlicensed accounts cannot download, fetch, or launch paid 99-App Suite software without purchasing:
+
+```text
+┌───────────────────────────────────────────────────────────────────────────┐
+│ Layer 1: Storefront & Commerce (hanzo.ai/os & hanzo.ai/pay)               │
+│  • Free OSS core links publicly to github.com/hanzoai/os                  │
+│  • Zero raw unauthenticated download links for commercial 99-App bundles  │
+│  • Checkout creates signed entitlement grant in Hanzo IAM / Commerce      │
+└───────────────────────────────────┬───────────────────────────────────────┘
+                                    │ Verified Entitlement Grant
+                 ┌──────────────────┴──────────────────┐
+                 ▼                                     ▼
+┌────────────────────────────────────┐  ┌───────────────────────────────────┐
+│ Layer 2: Cloud Ingress (hanzo.app) │  │ Layer 3: Local Daemon (hanzod)    │
+│  • Edge IAM middleware validates   │  │  • `hanzo auth login` fetches a   │
+│    signed JWT entitlement claims   │  │    short-lived signed lease       │
+│  • Unentitled requests to paid     │  │  • Authenticated bundle fetch     │
+│    apps receive HTTP 402 + upgrade │  │    from signed artifact endpoint  │
+│    route to hanzo.ai/pay           │  │  • Local .zip webserver enforces  │
+│                                    │  │    HTTP 402 gate on every route   │
+└────────────────────────────────────┘  └───────────────────────────────────┘
+```
+
+### Layer 1: Storefront & Checkout (`hanzo.ai/os` & `hanzo.ai/pay`)
+
+- Public pages at [hanzo.ai/os](https://hanzo.ai/os) and [github.com/hanzoai/os](https://github.com/hanzoai/os) distribute only the free open-source OS core.
+- Commercial purchases flow through [hanzo.ai/pay](https://hanzo.ai/pay), which writes an immutable entitlement grant linked to your Hanzo IAM principal.
+- Commercial `.zip` application bundles are stored in authenticated artifact storage behind IAM token exchange — never published as raw public URLs.
+
+### Layer 2: Cloud Ingress (`hanzo.app`)
+
+- Every request to a commercially licensed web application on `hanzo.app` passes through Hanzo IAM and the Entitlement Service at the ingress edge.
+- Active Founders Edition or qualified org entitlements serve the application bundle seamlessly.
+- Unauthenticated or unentitled sessions receive **`HTTP 402 Payment Required`** (or a redirect to checkout) and cannot fetch paid application chunks or commercial API routes.
+
+### Layer 3: Local Workstation Daemon (`hanzod` `402` Gate)
+
+- When you run `hanzo auth login`, `hanzod` exchanges your Hanzo IAM session for a **cryptographically signed, short-lived entitlement lease** bound to your user and machine.
+- `hanzod` caches the signed lease locally so you can keep working offline (on flights or in air-gapped networks) for the duration of the lease window without phoning home on every click.
+- Before downloading a commercial `.zip` bundle or serving a gated route on loopback (`http://127.0.0.1:<port>`), `hanzod` verifies the lease signature, expiration, and app entitlement scope. Missing or expired entitlements return **`HTTP 402 Payment Required`** with an actionable prompt to sign in or purchase at `hanzo.ai/pay`.
+
+---
+
+## Local `.zip` App Webserver & Native MCP / ZAP Control
+
+Instead of packaging 99 separate Electron apps (each bundling its own Chromium runtime and consuming gigabytes of RAM), Hanzo OS runs commercial and open-source Hanzo apps through **`hanzod`'s single local `.zip` webserver**:
+
+1. **Zero-copy loopback serving**: `hanzod` verifies the bundle signature and entitlement lease, then serves static web assets directly from verified `.zip` archives over loopback (`127.0.0.1`).
+2. **Unified shell rendering**: Quickshell / Desktop Harness opens each app in a lightweight system webview or browser surface sharing one GPU process and monochrome HIP-0504 theme tokens.
+3. **Native MCP & ZAP hooks**: Every local app binds to `hanzod`'s 19 canonical [MCP tools](/docs/mcp) and low-latency [ZAP RPC](/docs/zap) sockets so agents and apps operate on local files, git repositories, terminal sessions, and local Zen models with explicit permission gates.
+
+### Managing Entitlements from the CLI
+
+```bash
+# Authenticate with Hanzo IAM to refresh your local entitlement lease
+hanzo auth login
+
+# Inspect active entitlements and offline lease expiry
+hanzod status --entitlements
+
+# List installed local app bundles and verification state
+hanzod apps list
+
+# Revoke local session and clear cached entitlement leases
+hanzo auth logout
+```
+
+## Related Documentation
+
+- [Installing Hanzo OS](/docs/os/install)
+- [Hanzo MCP Tools](/docs/mcp)
+- [ZAP RPC Protocol](/docs/zap)
+- [Pricing & Cloud Plans](/docs/pricing)

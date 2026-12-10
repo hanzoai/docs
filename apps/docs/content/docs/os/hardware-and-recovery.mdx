@@ -1,0 +1,120 @@
+---
+title: Hardware Support, GPU Preservation & Rollback
+description: Supported GPU/CPU hardware, NVIDIA CUDA and DGX OS preservation guarantees, AMD/Intel/ARM64/Apple Silicon support, and rollback & recovery procedures.
+---
+
+# Hardware Support, GPU Preservation & Rollback
+
+Hanzo OS is engineered for real production workstations — from NVIDIA DGX Spark (GB10) AI workstations and RTX desktops to AMD ROCm rigs, ARM64 boards, and Apple Silicon laptops. Stability and recoverability are treated as first-class invariants.
+
+## Hardware Support Matrix
+
+| Hardware Platform | Recommended Foundation | GPU / Local AI Backend | Display & Compositor Notes |
+| :--- | :--- | :--- | :--- |
+| **NVIDIA DGX OS / DGX Spark (GB10)** | Ubuntu / DGX OS alongside GNOME | CUDA (`hanzo-engine` CUDA, FP16/BF16/PQ2/Q8) | Preserves OEM kernel, `nvidia-driver`, `/usr/local/cuda-*`, NCCL, and container toolkit |
+| **NVIDIA GeForce / RTX / Workstation** | Ubuntu alongside GNOME or Native NixOS | CUDA + Vulkan | Wayland DRM KMS (`nvidia_drm.modeset=1`) with Hyprland |
+| **AMD Radeon / Ryzen AI / Instinct** | Ubuntu alongside GNOME or Native NixOS | ROCm + Vulkan | Native open-source Mesa / `amdgpu` Wayland support |
+| **Intel Arc / Core Ultra iGPU** | Ubuntu alongside GNOME or Native NixOS | Vulkan / oneAPI / CPU | Native Mesa `i915` / `xe` Wayland support |
+| **ARM64 (`aarch64`) Linux** | Ubuntu ARM64 or Native NixOS `aarch64` | CUDA (GB10/Jetson) / Vulkan / NEON FP16 | First-class `#hanzo-os-aarch64` NixOS flake output |
+| **Apple Silicon (M1–M4)** | macOS Desktop Harness + `nix-darwin` | Apple Metal | Native macOS windowing + local `hanzod` Metal inference |
+| **Windows 11 + NVIDIA/AMD GPU** | Windows MSIX Harness + WSL2 | WSL2 CUDA / DirectML / CPU | Native Windows host UI paired with WSL2 Linux `hanzod` |
+
+---
+
+## The NVIDIA & DGX OS GPU Preservation Rule
+
+On Ubuntu and NVIDIA DGX OS systems, breaking vendor-validated kernel modules or CUDA toolkits is unacceptable. The Hanzo OS Ubuntu/DGX installer enforces five strict preservation guarantees:
+
+1. **Never replace the host kernel or DKMS stack**: Your OEM Ubuntu or DGX OS kernel and signed NVIDIA kernel modules stay untouched.
+2. **Never uninstall or pin over `nvidia-driver-*`**: APT driver packages, `nvidia-container-toolkit`, NCCL, and cuDNN remain managed by your existing OS package manager.
+3. **Never alter `/usr/local/cuda*`**: Existing CUDA 12/13 installations and `nvcc` toolchains are detected and consumed read-only by `hanzod` and `hanzo-engine`.
+4. **Never remove GNOME or your display manager**: GDM3 / SDDM stays intact, and GNOME remains selectable at every login.
+5. **Isolate Hanzo packages inside `/nix`**: All Hanzo OS user packages, Hyprland, Quickshell, and developer stacks live cleanly inside `/nix/store`, preventing shared-library (`glibc`, `libcuda`, `OpenSSL`) conflicts with host APT software.
+
+Verify GPU preservation after installation:
+
+```bash
+nvidia-smi
+ls -d /usr/local/cuda*
+hanzod doctor --gpu
+```
+
+---
+
+## Local Inference Backend Selection
+
+`hanzod` automatically detects the fastest supported local inference backend on your machine and exposes an OpenAI-compatible API on loopback (`127.0.0.1`) with zero cloud token metering:
+
+```bash
+# Check detected hardware backend and memory availability
+hanzod status --hardware
+
+# Serve a local Zen open-weight model explicitly
+hanzo engine serve --model zen-3-8b
+```
+
+| Backend | Hardware | Notes |
+| :--- | :--- | :--- |
+| `cuda` | NVIDIA RTX / Hopper / Blackwell / DGX GB10 | Uses host CUDA driver & toolkit; supports quantized GGUF & speculative decoding |
+| `metal` | Apple Silicon (M1/M2/M3/M4) | Unified memory zero-copy inference on macOS |
+| `rocm` / `vulkan` | AMD Radeon / Instinct & Intel Arc | Hardware-accelerated compute on Linux |
+| `cpu` | x86_64 AVX2/AVX-512 & ARM64 NEON FP16 | Runs everywhere, including headless VMs and thin laptops |
+
+---
+
+## Rollback, Uninstall & Recovery Procedures
+
+Every Hanzo OS foundation includes a deterministic, tested recovery path.
+
+### 1. Ubuntu & NVIDIA DGX OS Recovery
+
+- **Instant session fallback (zero commands):** Log out (or press `Ctrl + Alt + F2` if a compositor hangs, run `loginctl terminate-user $USER`), return to GDM3/SDDM, and choose **Ubuntu (GNOME)** from the session menu.
+- **Snapshot rollback (keep Hanzo OS, revert last config update):**
+  ```bash
+  cd ~/os # or your clone of github.com/hanzoai/os
+  ./installers/ubuntu/rollback.sh
+  ```
+- **Complete clean uninstall (restore pre-install Ubuntu/DGX state):**
+  ```bash
+  ./installers/ubuntu/uninstall.sh
+  ```
+  This removes the Hanzo OS Wayland session entry, disables `hanzod`, restores backed-up dotfiles, and optionally removes `/nix`, while leaving GNOME, APT, user data, and NVIDIA CUDA untouched.
+
+### 2. Native NixOS Recovery
+
+- **Bootloader generation rollback:** Reboot and select any previous numbered **Hanzo OS / NixOS Generation** in GRUB or systemd-boot.
+- **CLI generation rollback:**
+  ```bash
+  sudo nixos-rebuild switch --rollback
+  ```
+- **Home Manager rollback:**
+  ```bash
+  home-manager generations
+  /nix/store/<previous-generation-hash>-home-manager-generation/activate
+  ```
+
+### 3. Arch Linux / Omarchy Recovery
+
+```bash
+# Stop and disable the hanzod user daemon
+systemctl --user disable --now hanzod
+
+# Restore your pre-migration Hyprland backup if needed
+mv ~/.config/hypr ~/.config/hypr.hanzo.bak
+mv ~/.config/hypr.pre-hanzo ~/.config/hypr
+```
+
+### 4. Headless / SSH Diagnostics
+
+When recovering a remote server or DGX node over SSH, use `hanzod doctor` to inspect service health, GPU drivers, disk space, and recent systemd failures:
+
+```bash
+hanzod doctor
+journalctl --user -u hanzod -n 100 --no-pager
+```
+
+## Related Documentation
+
+- [Welcome to Hanzo OS](/docs/os)
+- [Installing Hanzo OS](/docs/os/install)
+- [Self-Hosting & Air-Gapped Deployments](/docs/self-hosting)
