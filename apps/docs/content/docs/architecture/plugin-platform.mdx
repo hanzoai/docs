@@ -11,11 +11,15 @@ This page describes a **design direction**, not a shipped feature. The runtime i
 **If you came here to build something, you want [Extend](/docs/extend)** — the shipped extension contract, with the three ways to add a tool today. For the rest of what runs, see the product pages under [Platform & Services](/docs/openapi).
 </Callout>
 
-Hanzo Cloud is **one contract**. Every subsystem — IAM, KMS, ingress, billing, MPC, observability, agents, and the rest — is written in Go against the same request tier and served under a single `/v1` surface described by the document the binary emits, [hanzoai/cloud](https://github.com/hanzoai/cloud)'s `openapi.yaml`. Routing and ingress are themselves native subsystems, so the design point is that **one entry point answers everything** — not a stack of gateway and ingress tiers layered in front of it.
+Hanzo Cloud is **one contract** served through three cleanly separated serving tiers ([HIP-0520](https://hips.hanzo.ai/hip-0520-serving-topology)):
 
-How that surface is *packaged* has already moved once. HIP-0106 collapsed the former per-service fleet into a single fused binary; that binary is now gone in turn, and the shipped shape is a light host that mounts each subsystem as **its own process**, started on the first request that reaches it (`cmd/cloud/main.go`). The host knows where each app lives and what path it answers, never what the app does, so a subsystem changing rebuilds only itself.
+- **Ingress** (`hanzoai/ingress`) is the unified L4/L7 networking plane: TLS termination, service discovery, consensus-backed connection pinning, and protocol-aware failover (retiring and absorbing the transitional standalone `hanzo-ha-proxy`).
+- **Gateway** (`hanzoai/gateway`) is the independently scalable stateless API trust boundary: credential verification, identity header minting, policy, and rate limiting.
+- **Cloud** (`hanzoai/cloud`) is the application runtime hosting every capability — IAM, KMS, Commerce (`/v1/commerce`, embedded in-process), billing, MPC, observability, agents, and the rest — under a single `/v1` surface described by [hanzoai/cloud](https://github.com/hanzoai/cloud)'s `openapi.yaml`.
 
-What the plugin platform adds is the **next** step, and it is *not* a re-layering: one entry point stays one entry point. Each subsystem becomes a **placed plugin** so that nodes **specialize** — every node can serve any subsystem, but each runs a dynamic *subset* of them rather than all — with a **small consensus control plane** deciding where each plugin's write side lives. The goal is that a subsystem author writes almost none of the hard parts — placement, failover, replication, high availability — and inherits them from the platform.
+How Cloud is *packaged* has evolved across two steps: HIP-0106 collapsed the former per-service fleet into a unified binary, and the shipped runtime mounts subsystems either in-process (e.g., IAM, KMS, Commerce, DNS, Skills) or as lazy isolated child processes started on first request (`cmd/cloud/main.go`).
+
+What the consensus-backed plugin platform ([HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform)) adds is coordinated **placement** through **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms, with **Kine** retained as the Kubernetes etcd adapter): nodes **specialize** by running a dynamic subset of plugins while the coordination authority owns writer leases and monotonic fencing epochs. **Universe** defines desired state and **Operator** reconciles lifecycle.
 
 The design rests on one principle: **consensus orders decisions, not bytes.**
 
@@ -94,7 +98,8 @@ The plugin platform is defined across a set of Hanzo Improvement Proposals. Stat
 
 | HIP | Title | Status |
 |-----|-------|--------|
-| HIP-0125 | Consensus-Backed Plugin-Placement Platform | Draft |
+| HIP-0125 | Consensus-Backed Plugin-Placement Platform | Final (partial) |
+| HIP-0520 | Serving Topology — Three Tiers, Horizontally Scalable, Pinned Per Entity | Final (partial) |
 | HIP-0105 | In-Process Extension Runtime Standard | Draft |
 | HIP-0106 | Unified Hanzo Cloud Binary | Draft |
 | HIP-0107 | Streaming Replication over VFS | Draft |
