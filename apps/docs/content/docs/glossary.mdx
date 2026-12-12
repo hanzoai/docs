@@ -97,7 +97,8 @@ The house vocabulary. None of these is guessable, so each gets a sentence.
 | **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy plugins including IAM, KMS, Commerce, DNS, and Skills). |
 | **Quasar** | The Lux Consensus engine with a post-quantum certificate profile. |
 | **zt** | Hanzo Zero Trust — the identity-addressed overlay network. Built on OpenZiti. |
-| **zrok** | The sharing layer over that overlay: one command publishes a local port. |
+| **Forge** | Hanzo's IAM-native Git hosting, package registry (`oci.hanzo.ai`), and CI surface (`forge.hanzo.ai` / `git.hanzo.ai`). Git-over-SSH (`ssh.hanzo.ai`) is ringfenced behind Zero Trust with no public port 22. |
+| **hrok** | Hanzo's fork of zrok (`oci.hanzo.ai/hanzoai/hrok`) — the sharing layer over `zt` powering `hanzo share` (`*.share.hanzo.ai`): one command publishes a local port. |
 
 ## Distribution and storage
 

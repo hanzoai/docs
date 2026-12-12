@@ -4,7 +4,7 @@ description: "Run the complete self-hosted Hanzo OSS Cloud, warm k3s substrate, 
 icon: Server
 ---
 
-Run the **exact same Hanzo OSS Cloud** (`ghcr.io/hanzoai/cloud-oss:main`) that powers `api.hanzo.ai` and `platform.hanzo.ai` directly on your laptop, workstation, or private bare-metal server — backed by a warm local `k3s` Kubernetes substrate and the `hanzod` runtime controller.
+Run the **exact same Hanzo OSS Cloud** (`oci.hanzo.ai/hanzoai/cloud-oss:main`) that powers `api.hanzo.ai` and `platform.hanzo.ai` directly on your laptop, workstation, or private bare-metal server — backed by a warm local `k3s` Kubernetes substrate and the `hanzod` runtime controller.
 
 ## Three-Layer Lifecycle Architecture
 
@@ -119,7 +119,7 @@ HANZO_BASE_URL=http://localhost:8000 npx -y @hanzo/mcp serve
 
 ## 2. Run Multi-Project Apps Side-by-Side (`Cloud` + `Solar CRM`)
 
-Because `hanzo up` scopes every repository to its own Kubernetes namespace and ingress hostname on the shared warm `k3s` cluster, you can run `ghcr.io/hanzoai/cloud-oss:main` alongside business apps (like Solar CRM, Commerce, or Studio) and tear down one without disturbing the others:
+Because `hanzo up` scopes every repository to its own Kubernetes namespace and ingress hostname on the shared warm `k3s` cluster, you can run `oci.hanzo.ai/hanzoai/cloud-oss:main` alongside business apps (like Solar CRM, Commerce, or Studio) and tear down one without disturbing the others:
 
 ```bash
 # Terminal 1: Keep Hanzo OSS Cloud running in namespace `hanzo-cloud`

@@ -1,0 +1,176 @@
+---
+icon: GitBranch
+title: Forge
+description: IAM-native Git hosting, packages, and CI at forge.hanzo.ai — HTTPS pushes with zero setup, and Git-over-SSH ringfenced behind Zero Trust (no public port 22).
+---
+
+import { Callout } from '@hanzo/docs-base-ui/components/callout'
+import { Cards, Card } from '@hanzo/docs-base-ui/components/card'
+import { Steps, Step } from '@hanzo/docs-base-ui/components/steps'
+
+# Hanzo Forge
+
+**Hanzo Forge** (`forge.hanzo.ai`, alias `git.hanzo.ai`) is Hanzo's IAM-native Git
+hosting, code review, container/package registry, and CI surface.
+
+<Callout type="info">
+**No public TCP port 22.** Forge deliberately ringfences Git-over-SSH behind
+Zero Trust rather than exposing raw SSH (`:22`) to the public internet. Use
+**HTTPS** for zero-setup access from anywhere, or configure the **Zero Trust SSH
+bridge** once on your workstation for `git@ssh.hanzo.ai` pushes.
+</Callout>
+
+## Endpoints
+
+| Host | Purpose | Transport |
+|---|---|---|
+| `https://forge.hanzo.ai` | Web UI, code review, HTTPS Git | HTTPS (443) — zero client setup |
+| `https://git.hanzo.ai` | Canonical HTTPS Git alias | HTTPS (443) — zero client setup |
+| `ssh.hanzo.ai` | Git-over-SSH endpoint (`git@ssh.hanzo.ai`) | Zero Trust tunnel (no raw public `:22`) |
+| `oci.hanzo.ai` / `pkg.hanzo.ai` | Container & package registry | HTTPS (443) |
+
+## Option 1: HTTPS (zero setup — recommended for CI & quick clones)
+
+HTTPS works from every laptop, container, and CI runner with no extra client
+software:
+
+```bash
+git clone https://forge.hanzo.ai/<org>/<repo>.git
+# or
+git clone https://git.hanzo.ai/<org>/<repo>.git
+```
+
+For private repositories, authenticate with your Hanzo Forge personal access
+token (Settings → Applications → Generate Token) and store it with your OS Git
+credential helper:
+
+```bash
+git config --global credential.helper osxkeychain   # macOS
+# or: git config --global credential.helper store  # Linux / CI
+```
+
+## Option 2: Git over SSH (ringfenced via Zero Trust)
+
+Because Forge does not open TCP port `22` to the public internet, plain
+`ssh git@ssh.hanzo.ai` will time out until your SSH client routes through the
+Zero Trust tunnel.
+
+<Steps>
+
+<Step>
+
+### Install the tunnel client
+
+Install `cloudflared` once on your machine:
+
+```bash
+# macOS (Homebrew)
+brew install cloudflared
+
+# Debian / Ubuntu
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+sudo apt-get update && sudo apt-get install -y cloudflared
+
+# Windows (winget)
+winget install --id Cloudflare.cloudflared
+```
+
+</Step>
+
+<Step>
+
+### Configure `~/.ssh/config`
+
+Add this block to `~/.ssh/config` so `git@ssh.hanzo.ai`, `git@git.hanzo.ai`,
+`git@forge.hanzo.ai`, and `git@hanzo.codes` automatically dial over Zero Trust:
+
+```sshconfig
+Host ssh.hanzo.ai git.hanzo.ai forge.hanzo.ai hanzo.codes
+  HostName ssh.hanzo.ai
+  User git
+  ProxyCommand cloudflared access ssh --hostname %h
+  IdentityFile ~/.ssh/git-hanzo-ai
+  IdentitiesOnly yes
+```
+
+On Apple Silicon Macs where Homebrew installs under `/opt/homebrew/bin` and
+GUI tools do not inherit Homebrew's `PATH`, use the full path:
+
+```sshconfig
+  ProxyCommand /opt/homebrew/bin/cloudflared access ssh --hostname %h
+```
+
+</Step>
+
+<Step>
+
+### Register your public key & verify
+
+Upload your public key (`~/.ssh/git-hanzo-ai.pub`) under **Settings → SSH / GPG
+Keys** at `https://forge.hanzo.ai`, then test the handshake:
+
+```bash
+ssh -T git@ssh.hanzo.ai
+```
+
+Expected output:
+
+```text
+Hi there, <user>! You've successfully authenticated with the key named <key>, but Forge does not provide shell access.
+```
+
+The Forge ED25519 host key fingerprint is:
+
+```text
+SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU
+```
+
+Once verified, clone and push over SSH as usual:
+
+```bash
+git clone git@ssh.hanzo.ai:<org>/<repo>.git
+```
+
+</Step>
+
+</Steps>
+
+## Hanzo Zero Trust (`zt`) & local sharing (`hrok` / `hanzo share`)
+
+Install the standard Hanzo suite (`hanzo`, `hanzod`, `zt`) in one command:
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+```
+
+Hanzo's native Zero Trust overlay (**Hanzo ZT**, Go module `hanzo.ai/zt`,
+managed through [`/v1/network`](/docs/openapi/network)) carries dark,
+IAM-authenticated services between org devices and the cloud without opening
+inbound firewall ports:
+
+- **Publish a local port over the overlay (`hrok`):** `hanzo share <port>`
+  provisions a per-org `hrok` account (`oci.hanzo.ai/hanzoai/hrok`)
+  automatically from your `hanzo auth login` identity and publishes
+  `https://<token>.share.hanzo.ai` (with optional IAM OAuth gating) while
+  keeping the service bound to `127.0.0.1`.
+- **Dial dark services with `zt`:** Authenticated org members dial internal
+  services by name over the ZT fabric (`zt tunnel proxy <service>:<port>`) using
+  their `hanzo.ai` IAM token.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `ssh: connect to host ssh.hanzo.ai port 22: Operation timed out` | Direct TCP `:22` is intentionally closed; `ProxyCommand` is missing | Add `ProxyCommand cloudflared access ssh --hostname %h` to `~/.ssh/config` |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Stale host key cached in `~/.ssh/known_hosts` | Run `ssh-keygen -R ssh.hanzo.ai` and verify fingerprint `SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU` |
+| `Permission denied (publickey)` | SSH key not attached to your Forge account or wrong `IdentityFile` | Add your `.pub` key in Forge **Settings → SSH / GPG Keys** and confirm `IdentityFile` matches |
+| `cloudflared: command not found` in IDE / Git GUI | GUI app doesn't inherit shell `PATH` | Set the absolute binary path in `ProxyCommand` (e.g., `/opt/homebrew/bin/cloudflared` or `/usr/local/bin/cloudflared`) |
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Node (hanzod) & Device Linking" href="/docs/hanzod" description="Install hanzod on macOS, Linux, and Windows, auto-link devices, and SSH over <network>.zt." />
+  <Card title="The Network" href="/docs/network" description="Run the unified cloud binary and join the Hanzo network with hanzod." />
+  <Card title="The hanzo CLI" href="/docs/cli" description="Authenticate with Hanzo IAM, share local ports, and manage deployments." />
+  <Card title="Glossary" href="/docs/glossary" description="Canonical terms for Forge, zt, and the sharing layer." />
+</Cards>

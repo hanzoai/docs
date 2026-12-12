@@ -47,6 +47,14 @@ repository or supply the Developer ID certificate and notarization used to
 distribute a release to other Macs. Those distribution features require Apple
 Developer Program membership. See [Apple's developer account overview](https://developer.apple.com/help/account/basics/about-your-developer-account).
 
+## Background Node (`hanzod`) & Standalone Node Console
+
+Hanzo Desktop ships with a built-in **Node** manager so you can turn any Mac, Windows, or Linux machine into an automatically linked node on your org's `<network>.zt` Zero Trust overlay:
+
+1. Open **Settings → Node** and click **Start Node** to run `hanzod` (`:3690` daemon API, `:9630` sovereign L1 RPC, `:9631` P2P) in the background.
+2. Click **Open Node Console** to trigger the standalone **Hanzo Node Console** window — inspect live blockchain details (chain ID `36963` / `36962` / `36964` / `1337`, block height, peers), local AI cluster status, `<network>.zt` overlay identity, local models, and live logs independently of the main chat window.
+3. For headless Macs (`launchd` LaunchAgent/LaunchDaemon), Linux (`systemd --user` + `loginctl enable-linger`), and Zero-Trust SSH access into linked machines, see **[Hanzo Node (`hanzod`) & Device Linking](/docs/hanzod)**.
+
 ## Local Cloud & Custom API Endpoint
 
 To point Hanzo Desktop at a local Cloud stack (`hanzo up` or `make boot` in [`hanzoai/cloud`](https://github.com/hanzoai/cloud) on `http://127.0.0.1:8080`), Devnet (`https://api-dev.hanzo.ai`), or any custom endpoint:
@@ -54,11 +62,13 @@ To point Hanzo Desktop at a local Cloud stack (`hanzo up` or `make boot` in [`ha
 1. Open **Settings → Environments & Machines → Cloud API Endpoint** (or **Settings → Advanced → Local services**).
 2. Select **`Local Cloud`** (`http://127.0.0.1:8080`), click **Test** to verify `/v1/health`, and click **Apply & Reload** (or launch from the terminal with `HANZO_CLOUD_API=http://127.0.0.1:8080 hanzo-desktop`).
 
-## Build from source (Open Source)
+## Build from source (Open Source Edition — Zen 7 Free for Life)
 
-Core desktop clients are open source under [`github.com/hanzoai`](https://github.com/hanzoai):
+Every client surface ships as a standalone open-source top-level framework and SDK under [`forge.hanzo.ai/hanzoai`](https://forge.hanzo.ai/hanzoai) — build your own **Open Source Edition** with local private **Zen 7** AI via `hanzod` (`curl -fsSL https://hanzo.sh | sh && hanzo start`), **free for life forever** with zero cloud account required:
 
-- **Hanzo Desktop** ([`hanzoai/desktop`](https://github.com/hanzoai/desktop)) — Chat, local inference, and workspace shell for macOS, Windows, and Linux.
+- **Hanzo Desktop** ([`hanzoai/desktop`](https://forge.hanzo.ai/hanzoai/desktop)) — Top-level Tauri v2 + React 19 + Rust desktop framework, `@hanzo/desktop-sdk`, and Open Source Edition (legacy `desktop-v1` is retired).
+- **Hanzo Web** ([`hanzoai/web`](https://forge.hanzo.ai/hanzoai/web)) — Top-level `@hanzo/web` framework, SDK, and zero-Next/zero-Vite standalone Open Source Edition.
+- **Hanzo Mobile** ([`hanzoai/mobile`](https://forge.hanzo.ai/hanzoai/mobile)) — Top-level Expo/React Native iOS & Android framework, SDK, and Open Source Edition targeting local `hanzod` + Zen 7.
 - **Hanzo Dev Desktop** ([`hanzoai/dev`](https://github.com/hanzoai/dev)) — Standalone open-source coding workspace and Tauri desktop app:
 
 ```bash

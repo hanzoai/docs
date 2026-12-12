@@ -95,7 +95,7 @@ curl -s -X POST https://api.hanzo.ai/v1/security/scans \
   -d '{"files":[{"path":"config/deploy.env","content":"DATABASE_URL=postgres://app@db.internal/prod"}]}' | jq '.'
 
 # 3. Inspect container image SBOM by digest or tag
-curl -s "https://api.hanzo.ai/v1/sbom/ghcr.io/hanzoai/cloud:latest" \
+curl -s "https://api.hanzo.ai/v1/sbom/oci.hanzo.ai/hanzoai/cloud:latest" \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```
 </Tab>
