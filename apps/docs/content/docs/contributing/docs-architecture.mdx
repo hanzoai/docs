@@ -126,7 +126,7 @@ duplication, ever. Everything else is a hub section.
 - **Primary:** static export → Cloudflare Pages project `hanzo-docs`
   (`scripts/cf-pages-deploy.ts`). The deploy token comes from KMS
   (`kms.hanzo.ai`) at run time — never hard-coded.
-- **In-cluster option:** `ghcr.io/hanzoai/docs` behind **hanzoai/ingress**
+- **In-cluster option:** `oci.hanzo.ai/hanzoai/docs` behind **hanzoai/ingress**
   (`k8s/docs-landing.yml`). No nginx, no caddy — the Hanzo ingress + static
   plugin only.
 

@@ -20,8 +20,41 @@ The Hanzo stack is built in **Go** (control plane, Base, Commerce, VFS) and **Ru
 | **MicroVM & Substrate** | [`hanzoai/vm`](https://github.com/hanzoai/vm) · [`hanzoai/visor`](https://github.com/hanzoai/visor) | Rust + Go | Hardware-isolated microVMs, warm local `k3s` VM host, and `/v1/sandbox` fleet scheduler |
 | **Virtual Filesystem** | [`hanzoai/vfs`](https://github.com/hanzoai/vfs) | Go | S3-backed virtual block filesystem for stateful services and agent sandboxes |
 | **Compute Node** | [`hanzoai/node`](https://github.com/hanzoai/node) | Rust | Sovereign node daemon joining local/cluster GPUs to Hanzo Network |
+| **Web Framework & OSS Edition** | [`hanzoai/web`](https://github.com/hanzoai/web) | TS / React 19 | Top-level `@hanzo/web` framework, SDK, and standalone Open Source Edition with local private **Zen 7** AI (free for life) |
+| **Desktop Framework & OSS Edition** | [`hanzoai/desktop`](https://github.com/hanzoai/desktop) | Rust / Tauri v2 / React 19 | Top-level `@hanzo/desktop-sdk` framework, crates, and standalone Open Source Edition with local private **Zen 7** AI (`desktop-v1` retired) |
+| **Mobile Framework & OSS Edition** | [`hanzoai/mobile`](https://github.com/hanzoai/mobile) | React Native / Expo | Top-level `@hanzo/mobile` iOS/Android framework, SDK, and Open Source Edition targeting local `hanzod` + **Zen 7** |
+| **Workspace App Standard** | [`hanzoai/app`](https://github.com/hanzoai/app) | TS / `@hanzo/gui` | Shared `@hanzo/app` shell & first-party modules across Web, Desktop, and Mobile |
 | **Identity & Secrets** | [`hanzoai/iam`](https://github.com/hanzoai/iam) · [`hanzoai/kms`](https://github.com/hanzoai/kms) | Go | OIDC/SAML/Web3 identity (`hanzo.ai`) and envelope-encrypted secret vaults |
 | **Realtime Data & Billing** | [`hanzoai/base`](https://github.com/hanzoai/base) · [`hanzoai/commerce`](https://github.com/hanzoai/commerce) | Go | Realtime SQL/GraphQL/Auth backend and usage metering, subscriptions & x402 ledger |
+
+> **Open Source (`hanzoai/*`) vs Private Commercial (`hanzo-inc/*`):** Everything in `hanzoai/*` runs locally everywhere with zero SaaS or cloud account required, defaulting to local private **Zen 7** via `hanzod` (`http://127.0.0.1:3690`) and `hanzo engine` (`http://127.0.0.1:1234`). Commercial SaaS, hosted billing/console, and the signed-out `hanzo.ai` marketing site live privately in `hanzo-inc/*`.
+
+## Plain Local Edition Everywhere (Zero SaaS Required)
+
+Run any surface locally on macOS, Linux, Windows, LAN (`.local`), or your `<network>.zt` Zero-Trust mesh:
+
+```bash
+# 1. Install CLI + hanzod daemon (macOS / Linux / WSL)
+curl -fsSL https://hanzo.sh | sh
+
+# 2. Plain local Web app (Zen 7 local default; auto-local on localhost, *.local, *.zt)
+git clone https://forge.hanzo.ai/hanzoai/web.git && cd web
+bun install && bun run dev
+# Or serve the built static edition locally (bind HOST=0.0.0.0 for LAN/.zt):
+bun run build && PORT=3000 bun start
+
+# 3. Plain local Desktop app (Tauri v2 + @hanzo/desktop-sdk + Zen 7)
+git clone https://forge.hanzo.ai/hanzoai/desktop.git && cd desktop
+bun install && bun --cwd examples/minimal-chat-desktop dev
+
+# 4. Plain local Mobile app (Expo / React Native -> local hanzod / *.zt + Zen 7)
+git clone https://forge.hanzo.ai/hanzoai/mobile.git && cd mobile
+bun install && bun run start
+
+# 5. Plain local Cloud control plane (native loopback binaries, zero Docker/VM)
+git clone https://forge.hanzo.ai/hanzoai/cloud.git && cd cloud
+make boot
+```
 
 ## Canonical Repository `Makefile` Contract
 
@@ -41,12 +74,12 @@ make lint     # Static analysis, formatting, and OpenAPI / schema contract check
 # 1. Install the Hanzo CLI + Dev agent + MCP server
 curl -fsSL https://hanzo.sh | sh
 
-# 2. Boot warm k3s substrate + local OSS Cloud (`ghcr.io/hanzoai/cloud-oss:main`)
+# 2. Boot warm k3s substrate + local OSS Cloud (`oci.hanzo.ai/hanzoai/cloud:main`)
 hanzo start
 hanzo up --cloud
 
-# 3. Clone any OSS subsystem (from GitHub or forge.hanzo.ai) and hack locally
-git clone https://github.com/hanzoai/cloud.git ~/work/hanzo/cloud
+# 3. Clone any OSS subsystem from Forge primary (or GitHub mirror) and hack locally
+git clone https://forge.hanzo.ai/hanzoai/cloud.git ~/work/hanzo/cloud
 cd ~/work/hanzo/cloud
 make dev
 

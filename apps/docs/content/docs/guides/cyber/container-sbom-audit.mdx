@@ -41,7 +41,7 @@ curl -s https://api.hanzo.ai/v1/sbom/health -H "Authorization: Bearer $HANZO_API
 <Tabs items={['TypeScript', 'Python']}>
 <Tab value="TypeScript">
 ```ts
-const res = await fetch('https://api.hanzo.ai/v1/sbom/ghcr.io/hanzoai/cloud:latest', {
+const res = await fetch('https://api.hanzo.ai/v1/sbom/oci.hanzo.ai/hanzoai/cloud:latest', {
   headers: { Authorization: `Bearer ${process.env.HANZO_API_KEY}` },
 });
 console.log(await res.json());
@@ -52,7 +52,7 @@ console.log(await res.json());
 import os, requests
 
 r = requests.get(
-    "https://api.hanzo.ai/v1/sbom/ghcr.io/hanzoai/cloud:latest",
+    "https://api.hanzo.ai/v1/sbom/oci.hanzo.ai/hanzoai/cloud:latest",
     headers={"Authorization": f"Bearer {os.environ['HANZO_API_KEY']}"},
 )
 print(r.json())
@@ -65,7 +65,7 @@ print(r.json())
 curl -s https://api.hanzo.ai/v1/sbom/health \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 
-curl -s "https://api.hanzo.ai/v1/sbom/ghcr.io/hanzoai/cloud:latest" \
+curl -s "https://api.hanzo.ai/v1/sbom/oci.hanzo.ai/hanzoai/cloud:latest" \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```
 </Tab>
