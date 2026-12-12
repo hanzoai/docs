@@ -1,0 +1,228 @@
+---
+title: Independent Hosting & Deployment Tutorials
+description: Host Hanzo SPA bundles anywhere — Local FS, hanzod, Hanzo Ingress, Hanzo S3, generic S3, Nginx/Caddy, optional CDN, or air-gapped networks — with zero private infrastructure.
+icon: Globe
+---
+
+Because `spa build` outputs a self-contained static directory (`dist/`), every Hanzo SPA runs with **zero vendor lock-in, zero private Hanzo infrastructure, and zero mandatory CDN**. Third-party CDNs such as Cloudflare are strictly **optional**.
+
+## Independent Hosting Matrix
+
+| # | Hosting Mode | Static Artifact | Server / Runtime | `/v1/*` API Boundary | External Dependencies |
+|---:|---|---|---|---|---|
+| 1 | **Local FS** | `dist/` on disk | `spa serve -root dist` or desktop webview | Local `hanzod` or remote `api.hanzo.ai` | None |
+| 2 | **`hanzod` (`hanzoai/node`)** | Local static bundle dir | Local `hanzod` daemon | Co-located loopback `/v1/<svc>` | None (works offline) |
+| 3 | **Hanzo Ingress** | `ghcr.io/hanzoai/spa` scratch container or S3 backend | [`hanzoai/ingress`](https://github.com/hanzoai/ingress) | Routes `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` | Self-hosted K8s or Docker |
+| 4 | **Hanzo S3** | Synced `dist/` prefix in `hanzoai/s3` | `hanzoai/ingress` static plugin | Separate `/v1/*` route (never SPA fallback) | `hanzoai/s3` + `hanzoai/ingress` |
+| 5 | **Generic S3 / Object Storage** | Synced `dist/` in AWS S3, MinIO, GCS, R2, Ceph RGW, or Spaces | Bucket static endpoint or reverse proxy | Separate `/v1/*` origin | Any S3-compatible bucket |
+| 6 | **Nginx / Caddy (Self-Hosted)** | `dist/` mounted read-only | Independent Nginx or Caddy | Reverse-proxy `/v1/*` and `/zap/*` before SPA fallback | Standard HTTP server |
+| 7 | **Optional CDN** *(e.g. Cloudflare, Fastly, CloudFront)* | Any origin above | Edge cache honoring `immutable` on `assets/` and `no-cache` on HTML/`config.json` | Pass-through `/v1/*` with cache bypassed | **Explicitly optional** |
+| 8 | **Air-Gapped / Offline** | Vendored `dist/` or offline OCI tarball of `ghcr.io/hanzoai/spa` | `spa serve` or `hanzod` on isolated LAN | Local `hanzod` or private `hanzoai/cloud` | Zero internet, zero DNS, zero CDN |
+
+<Callout type="info">
+**Two universal hosting invariants:** Regardless of which target you choose, always (1) serve `assets/*` with `Cache-Control: public, max-age=31536000, immutable` and `index.html`, `404.html`, and `config.json` with `Cache-Control: no-cache`, and (2) never serve `index.html` as a `200 OK` fallback for `/v1/*` or `/zap/*` requests.
+</Callout>
+
+## 1. Local Filesystem (`spa serve`)
+
+Serve any built `dist/` bundle directly on your workstation with runtime environment templating:
+
+```bash
+spa build -root . -entry src/main.tsx -out dist -title "My App"
+
+SPA_ENV=local \
+SPA_API_ORIGIN=http://127.0.0.1:8080 \
+spa serve -port 3000 -root dist
+```
+
+Verify the health endpoint and templated runtime config:
+
+```bash
+curl -fsS http://127.0.0.1:3000/health
+curl -fsS http://127.0.0.1:3000/config.json
+```
+
+`spa serve` automatically negotiates `.br` and `.gz` precompressed sidecars, sets security headers, serves `assets/*` as immutable, and excludes `/v1/*` from HTML fallback.
+
+## 2. Local Daemon (`hanzod` / `hanzoai/node`)
+
+Run completely offline on a developer laptop or workstation by pairing `spa` with your local `hanzod` daemon ([Self-Hosting & Air-Gapped](/docs/self-hosting)):
+
+```bash
+# Development mode proxying /v1/* and /zap/* to local hanzod / hanzoai/cloud
+spa dev -host 127.0.0.1 -port 3000 -api http://127.0.0.1:8080
+
+# Production bundle served locally alongside hanzod
+SPA_API_ORIGIN=http://127.0.0.1:8080 spa serve -port 3000 -root dist
+```
+
+Because `hanzod` exposes the identical `/v1/<svc>` surface on loopback, your frontend code runs unchanged between offline laptop mode and cloud deployment.
+
+## 3. Digest-Pinned Scratch OCI Container (`ghcr.io/hanzoai/spa`)
+
+Package `dist/` into a minimal `CGO_ENABLED=0` scratch image with zero Node.js runtime, shell, or package manager. Always pin the multi-arch OCI index digest (replace `<short>` and `<digest>` with the verified release digest from `ghcr.io/hanzoai/spa`):
+
+```dockerfile
+ARG SPA_IMAGE=ghcr.io/hanzoai/spa:sha-<short>@sha256:<digest>
+
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile
+
+FROM ${SPA_IMAGE} AS spa-bin
+
+FROM deps AS build
+COPY --from=spa-bin /spa /usr/local/bin/spa
+COPY . .
+RUN spa build -root . -entry src/main.tsx -out dist -title "My App"
+
+FROM ${SPA_IMAGE}
+COPY --from=build /app/dist /public
+```
+
+Run the same immutable image across staging and production by swapping `SPA_*` environment variables at container startup:
+
+```bash
+docker run --rm -p 3000:3000 \
+  -e SPA_ENV=production \
+  -e SPA_API_ORIGIN=https://api.example.com \
+  my-app:v1.0.0
+```
+
+## 4. Hanzo Ingress + Hanzo S3
+
+For managed or self-hosted Kubernetes clusters running [`hanzoai/ingress`](https://github.com/hanzoai/ingress) ([HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard)):
+
+1. **Container backend:** Deploy the digest-pinned scratch `ghcr.io/hanzoai/spa` image behind `hanzoai/ingress`, routing `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` and `/` to the SPA service.
+2. **S3 static plugin:** Upload hashed `assets/` first (immutable cache header), then upload `index.html`, `404.html`, and `config.json` (`no-cache`) to your `hanzoai/s3` bucket prefix served by the `hanzoai/ingress` static plugin:
+
+```bash
+# 1. Sync immutable hashed assets first
+aws --endpoint-url "${HANZO_S3_ENDPOINT}" s3 sync dist/assets "s3://${BUCKET}/${APP}/assets" \
+  --cache-control "public, max-age=31536000, immutable"
+
+# 2. Sync root shells and runtime config with no-cache
+aws --endpoint-url "${HANZO_S3_ENDPOINT}" s3 sync dist "s3://${BUCKET}/${APP}" \
+  --exclude "assets/*" \
+  --cache-control "no-cache"
+```
+
+## 5. Generic S3 / Object Storage (AWS S3, MinIO, R2, GCS, Ceph RGW)
+
+Any S3-compatible object store works identically using the same two-pass upload (`assets/` immutable first, then HTML and `config.json` with `no-cache`):
+
+```bash
+# Example with MinIO or any S3-compatible endpoint
+aws --endpoint-url "https://s3.example.com" s3 sync dist/assets "s3://my-app-bucket/assets" \
+  --cache-control "public, max-age=31536000, immutable"
+
+aws --endpoint-url "https://s3.example.com" s3 sync dist "s3://my-app-bucket" \
+  --exclude "assets/*" \
+  --cache-control "no-cache"
+```
+
+Configure the bucket's static site index document to `index.html` and error document to `index.html` (for client-side SPA routing) or `404.html` (for strict static sites), while keeping `/v1/*` on your API domain or reverse proxy.
+
+## 6. Self-Hosted Nginx or Caddy
+
+Independent operators outside managed Hanzo clusters can serve `dist/` directly from standard Nginx or Caddy with zero Node.js processes.
+
+### Caddy (`Caddyfile`)
+
+```caddyfile
+app.example.com {
+  root * /var/www/my-app/dist
+
+  # Never swallow /v1/* or /zap/* into SPA HTML fallback
+  handle /v1/* {
+    reverse_proxy 127.0.0.1:8080
+  }
+  handle /zap/* {
+    reverse_proxy 127.0.0.1:8080
+  }
+
+  # Immutable caching for content-hashed assets
+  @assets path /assets/*
+  header @assets Cache-Control "public, max-age=31536000, immutable"
+
+  # Never cache HTML shells or runtime config.json
+  @shells path / /index.html /404.html /config.json
+  header @shells Cache-Control "no-cache"
+
+  # Serve precompressed .br / .gz sidecars and fall back to index.html
+  handle {
+    try_files {path} /index.html
+    file_server {
+      precompressed br gzip
+    }
+  }
+}
+```
+
+### Nginx (`nginx.conf`)
+
+```nginx
+server {
+  listen 80;
+  server_name app.example.com;
+  root /var/www/my-app/dist;
+
+  # Proxy canonical /v1/* and /zap/* APIs before SPA fallback
+  location ^~ /v1/ {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+  }
+
+  location ^~ /zap/ {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+  }
+
+  # Immutable hashed assets
+  location ^~ /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    gzip_static on;
+    try_files $uri =404;
+  }
+
+  # Never cache runtime config or HTML shells
+  location = /config.json {
+    add_header Cache-Control "no-cache" always;
+    try_files $uri =404;
+  }
+
+  location / {
+    add_header Cache-Control "no-cache" always;
+    try_files $uri /index.html;
+  }
+}
+```
+
+## 7. Optional CDN (Cloudflare, Fastly, CloudFront)
+
+Placing a CDN in front of any origin above is **completely optional**. If you choose to front your origin with a CDN such as Cloudflare, Fastly, or CloudFront:
+
+1. **Respect origin `Cache-Control` headers** so `/assets/*` caches globally for 1 year (`immutable`) while `/index.html`, `/404.html`, and `/config.json` revalidate (`no-cache`).
+2. **Bypass cache on `/v1/*` and `/zap/*`** so authenticated API responses and streaming SSE/WebSocket connections pass directly to your API origin.
+3. **Never rewrite `/v1/*` errors to `/index.html`** — preserve origin HTTP status codes and JSON error bodies.
+
+## 8. Air-Gapped & Offline Environments
+
+`hanzoai/spa` compiles and serves with zero internet access, zero external DNS, and zero CDN calls:
+
+```bash
+# 1. On a staging machine with public registry access, install deps and build (or export OCI image)
+pnpm install --frozen-lockfile
+spa build -root . -entry src/main.tsx -out dist -title "Offline App"
+
+# Optional: verify offline cold build with network disabled
+spa build -no-cache -root . -entry src/main.tsx -out dist-verify -title "Offline App"
+diff -rq dist dist-verify
+
+# 2. Transfer the single static spa binary + dist/ directory (or docker save tarball)
+# 3. On the air-gapped host, serve against local hanzod or private hanzoai/cloud
+SPA_ENV=airgap SPA_API_ORIGIN=http://127.0.0.1:8080 ./spa serve -port 3000 -root ./dist
+```
+
+Because `dist/` contains hashed local fonts (`Zen Mono`), CSS, JS chunks, and SVG/media assets with zero third-party script tags, the application renders identically on completely isolated networks.

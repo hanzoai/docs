@@ -1,0 +1,265 @@
+---
+title: Benchmark Methodology & Standalone Example App
+description: Reproducible build and runtime benchmark methodology plus a complete minimal hanzoai/spa + Zen Mono application walkthrough.
+icon: Terminal
+---
+
+This page provides (1) a transparent, reproducible benchmark protocol for measuring `hanzoai/spa` against your current bundler on your own hardware, and (2) a complete standalone example app you can copy, run, build, and serve with zero private infrastructure.
+
+## Reproducible Benchmark Methodology
+
+Every repository has a different dependency graph, CPU topology, and filesystem cache behavior. Rather than publishing unverified marketing numbers, run the exact protocol below on your own workstation or CI runner to compare **cold build**, **warm CAS cache hit**, **incremental HMR rebuild**, and **output artifact footprint**.
+
+### Metrics to Measure
+
+| Metric | What It Measures | How to Collect |
+|---|---|---|
+| **Cold Build Wall Time (`ms`)** | Full compilation + minification + hashing + `.gz`/`.br` precompression with empty cache | Run `spa build -no-cache` (compare against `vite build` / `next build` / `webpack --mode production`) across 5 runs; report median and p95 |
+| **Warm CAS Cache Hit (`ms`)** | Shared CAS key computation + digest-verified artifact materialization on unchanged inputs | Run `spa build` (with `-cache=true`, warm `.spa-cache`) across 5 runs; verify identical `dist/` SHA-256 tree |
+| **Incremental Dev Rebuild (`ms`)** | Time from source file write to SSE `/__gui_hmr` reload event | Touch one leaf TSX component while `spa dev` is running; measure delta to `data: reload` |
+| **Deterministic Output Check** | Byte-for-byte reproducibility across independent cold builds | Run two cold builds to `dist-a` and `dist-b` (same source + lockfile + pinned `spa` binary) and verify `diff -rq dist-a dist-b` exits `0` |
+| **Container Image Footprint (`MB`)** | Production runtime attack surface & pull latency | Compare scratch `ghcr.io/hanzoai/spa` + `dist/` image size against a Node.js SSR or Nginx container |
+| **Transfer Size (`KB`)** | Initial JS + CSS bytes transferred over the wire (Brotli `.br`) | Inspect `dist/build-manifest.json` (`totalBytes`, `assetCount`, `precompressed`) and `.br` sidecar sizes |
+
+### Reproducible Benchmark Script
+
+Run this script inside any React/TypeScript project to capture local receipts:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ENTRY="${1:-src/main.tsx}"
+
+echo "=== 1. Cold build (5 runs, cache bypassed) ==="
+for i in 1 2 3 4 5; do
+  rm -rf dist
+  t0=$(python3 -c 'import time; print(int(time.time()*1000))')
+  spa build -no-cache -root . -entry "$ENTRY" -out dist >/dev/null
+  t1=$(python3 -c 'import time; print(int(time.time()*1000))')
+  echo "cold_run_${i}_ms=$((t1 - t0))"
+done
+
+echo "=== 2. Warm CAS cache hit (5 runs) ==="
+spa build -root . -entry "$ENTRY" -out dist >/dev/null
+for i in 1 2 3 4 5; do
+  rm -rf dist
+  t0=$(python3 -c 'import time; print(int(time.time()*1000))')
+  spa build -root . -entry "$ENTRY" -out dist >/dev/null
+  t1=$(python3 -c 'import time; print(int(time.time()*1000))')
+  echo "warm_run_${i}_ms=$((t1 - t0))"
+done
+
+echo "=== 3. Byte-for-byte determinism check ==="
+rm -rf dist-a dist-b
+spa build -no-cache -root . -entry "$ENTRY" -out dist-a >/dev/null
+spa build -no-cache -root . -entry "$ENTRY" -out dist-b >/dev/null
+diff -rq dist-a dist-b && echo "DETERMINISTIC: PASS"
+rm -rf dist-a dist-b
+
+echo "=== 4. Manifest summary ==="
+cat dist/build-manifest.json
+```
+
+Record your OS, CPU architecture, Go/Node versions, dependency count, and `spa version` alongside the script output whenever sharing benchmark comparisons.
+
+---
+
+## Complete Standalone Example App
+
+Build and run a working React + TypeScript + `Zen Mono` SPA from scratch in under two minutes using only public packages.
+
+### Step 1 — Create Project Directory
+
+```bash
+mkdir hanzo-spa-starter && cd hanzo-spa-starter
+mkdir -p src
+```
+
+### Step 2 — `package.json`
+
+```json
+{
+  "name": "hanzo-spa-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "spa dev -port 3000 -root . -entry src/main.tsx -api https://api.hanzo.ai",
+    "build": "spa build -root . -entry src/main.tsx -out dist -title \"Hanzo SPA Starter\"",
+    "serve": "spa serve -port 3000 -root dist"
+  },
+  "dependencies": {
+    "@hanzo/font": "latest",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
+```
+
+Install public npm dependencies:
+
+```bash
+pnpm install
+```
+
+*(Add `@hanzo/gui` and `@hanzo/ui` to `dependencies` whenever you want the full cross-platform component library — `hanzoai/spa` automatically deduplicates `react` and `@hanzo/gui`.)*
+
+### Step 3 — `index.html`
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hanzo SPA Starter</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+### Step 4 — `src/app.css`
+
+```css
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111114;
+  --border: #27272a;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  font-family: "Zen Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.shell {
+  max-width: 720px;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.card {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+```
+
+### Step 5 — `src/main.tsx`
+
+```tsx
+import '@hanzo/font/css';
+import './app.css';
+import { StrictMode, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+
+type RuntimeConfig = {
+  v?: number;
+  env?: string;
+  apiOrigin?: string;
+};
+
+function readRuntimeConfig(): RuntimeConfig {
+  const globalObj = window as { __HANZO_SPA_CONFIG__?: RuntimeConfig };
+  return globalObj.__HANZO_SPA_CONFIG__ ?? { env: 'dev' };
+}
+
+function App() {
+  const [count, setCount] = useState(0);
+  const config = readRuntimeConfig();
+
+  return (
+    <main className="shell">
+      <h1>Hanzo SPA Starter</h1>
+      <p className="muted">
+        Compiled natively with hanzoai/spa and rendered with Zen Mono.
+      </p>
+
+      <section className="card">
+        <p>Runtime env: <strong>{config.env ?? 'local'}</strong></p>
+        <p>API origin: <strong>{config.apiOrigin ?? 'https://api.hanzo.ai'}</strong></p>
+        <button type="button" onClick={() => setCount((c) => c + 1)}>
+          Clicks: {count}
+        </button>
+      </section>
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+```
+
+### Step 6 — Develop, Build, and Serve Walkthrough
+
+#### 1. Start incremental SSE HMR development (`spa dev`)
+
+```bash
+pnpm dev
+# Or via Hanzo CLI:
+# hanzo dev --serve --port 3000
+```
+
+Open `http://127.0.0.1:3000`. Edit any line in `src/main.tsx` or `src/app.css` and save — `spa dev` incrementally recompiles the changed module and triggers an immediate browser reload over `/__gui_hmr`. Any `fetch('/v1/...')` call proxies cleanly to `-api`.
+
+#### 2. Compile deterministic production bundle (`spa build`)
+
+```bash
+pnpm build
+ls -la dist dist/assets
+cat dist/build-manifest.json
+```
+
+Verify that `dist/` contains:
+- `index.html` and `404.html` referencing content-hashed `assets/main-<hash>.js` and `assets/main-<hash>.css`
+- `assets/media/` containing hashed `Zen Mono` `.woff2` font files
+- `config.json` (uncompressed placeholder, schema `"v": 1`)
+- `build-manifest.json` (deterministic asset inventory)
+- `.gz` and `.br` sidecar files alongside compressible assets (excluding `config.json`)
+
+#### 3. Serve with runtime environment templating (`spa serve`)
+
+```bash
+SPA_ENV=staging SPA_API_ORIGIN=http://127.0.0.1:8080 pnpm serve
+```
+
+In a second terminal, verify both `/health` and `/config.json`:
+
+```bash
+curl -fsS http://127.0.0.1:3000/health
+# {"status":"ok"}
+
+curl -fsS http://127.0.0.1:3000/config.json
+# {"apiOrigin":"http://127.0.0.1:8080","env":"staging","v":1}
+```
+
+Notice that changing `SPA_ENV` or `SPA_API_ORIGIN` required **zero rebuild** — the exact same immutable `dist/` directory runs across local, staging, and production.

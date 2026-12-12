@@ -1,0 +1,63 @@
+---
+title: Standalone 11-Subsystem Architecture Whitepaper
+description: Public architecture whitepaper detailing the 11-subsystem standalone Hanzo stack, shared CAS build pipeline, independent hosting, and 369-HIP semantic alignment.
+icon: Blocks
+---
+
+The Hanzo developer and production stack is decomposed into **eleven public, orthogonal subsystems** governed by the [Hanzo Improvement Proposals (HIPs)](https://hips.hanzo.ai). Every layer has one canonical boundary, runs locally or self-hosted with zero private infrastructure, and scales cleanly from a single developer laptop to multi-region sovereign clusters.
+
+## 11-Subsystem Standalone Architecture Matrix
+
+| # | Subsystem | Public Repository / Artifact | Governing HIP(s) | Responsibility |
+|---:|---|---|---|---|
+| 1 | **SPA** | [`hanzoai/spa`](https://github.com/hanzoai/spa) | [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery) | Native Go frontend compiler (`spa build`), shared CAS build cache, incremental SSE HMR dev server (`spa dev`), and scratch static runtime (`spa serve`) |
+| 2 | **GUI / UI** | [`hanzoai/gui`](https://github.com/hanzoai/gui), [`hanzoai/ui`](https://github.com/hanzoai/ui) | [HIP-0504](https://hips.hanzo.ai/hip-0504-unified-design-system) | Cross-platform UI substrate (`@hanzo/gui`), component library (`@hanzo/ui`), semantic tokens (`@hanzo/design`), `Zen Mono` (`@hanzo/font`), and brand overlays |
+| 3 | **zip** | [`zap-proto/zip`](https://github.com/zap-proto/zip) | [HIP-0122](https://hips.hanzo.ai/hip-0122-zip-zap-native-application-server), [HIP-0106](https://hips.hanzo.ai/hip-0106-hanzo-plugin-contract) | Typed Go application server core, router, OpenAPI/MCP/CLI projection, tenant guard, and opt-in language adaptors |
+| 4 | **ZAP** | [`zap-proto/zap`](https://github.com/zap-proto/zap) | [HIP-0114](https://hips.hanzo.ai/hip-0114-zap-inter-vm-cognitive-transport) | Zero-copy typed binary inter-process and cognitive call transport over Unix sockets and edge bridges |
+| 5 | **Ingress** | [`hanzoai/ingress`](https://github.com/hanzoai/ingress) | [HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard), [HIP-0520](https://hips.hanzo.ai/hip-0520-serving-topology) | Unified L4/L7 edge TLS termination, host/path routing, S3 static serving plugin, and first-party analytics header cooperation |
+| 6 | **hanzod** | [`hanzoai/node`](https://github.com/hanzoai/node) | [HIP-1325](https://hips.hanzo.ai/hip-1325-node-your-machines-on-a-socket), [HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) | Local machine daemon exposing the identical `/v1/<svc>` contract locally and offline for desktop, CLI, `spa dev`, and embedded HA coordination (`hanzoai/ha`) |
+| 7 | **Cloud** | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | [HIP-0106](https://hips.hanzo.ai/hip-0106-hanzo-plugin-contract), [HIP-0117](https://hips.hanzo.ai/hip-0117-cloud-in-a-box), [HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform) | Reference plugin host serving canonical `/v1/<svc>` APIs with unified IAM, KMS, billing, plugin lifecycle, and Quasar consensus placement (`hanzoai/ha`) |
+| 8 | **Enso / Kai / Zen** | [`hanzoai/llm`](https://github.com/hanzoai/llm), [`hanzoai/engine`](https://github.com/hanzoai/engine), `zenlm` weights | [HIP-0510](https://hips.hanzo.ai/hip-0510-enso-learned-router), [HIP-1332](https://hips.hanzo.ai/hip-1332-kai-the-decision-model), [HIP-0039](https://hips.hanzo.ai/hip-0039-zen-model-architecture) | Intelligence triad: **Zen** generates (open-weight & hosted models), **Enso** routes per-request on CPU, and **Kai** produces calibrated structured decisions at `/v1/decisions` |
+| 9 | **Factory** | `hanzoai/build` (`/v1/build`), `hanzoai/ci` | [HIP-1472](https://hips.hanzo.ai/hip-1472-decentralized-intelligence-factory-and-poui), [HIP-0036](https://hips.hanzo.ai/hip-0036-ci-cd-build-system-standard) | Shared-CAS remote BuildKit/OCI image and frontend artifact build plane emitting digest-pinned releases, SBOMs, and signed provenance |
+| 10 | **Universe** | `hanzoai/universe` | [HIP-0400](https://hips.hanzo.ai/hip-0400-service-crd) | Declarative desired state pinning immutable OCI digests (`releases/lockfile.yaml`), composable cluster profiles, and operator Custom Resources |
+| 11 | **HIPs** | [`hanzoai/hips`](https://github.com/hanzoai/hips) | [HIP-0000](https://hips.hanzo.ai/hip-0000-hanzo-ai-architecture-framework), [HIP-1400](https://hips.hanzo.ai/hip-1400-os-conformance-and-specification-manifest) | Normative public specification corpus, automated conformance gates, and machine-verified reconciliation inventory across all 369 specifications |
+
+## End-to-End Execution & Delivery Flow
+
+```text
+Developer Workstation (hanzo dev --serve / spa dev)
+   │  @hanzo/gui + @hanzo/ui + Zen Mono  ──►  local /v1/<svc> (hanzod or api.hanzo.ai)
+   ▼
+Shared CAS Build Plane (spa build / hanzo build / Factory POST /v1/build)
+   │  deterministic dist/ + .gz/.br + build-manifest.json + SBOM
+   │  identical sha256 cache key across local, CI, and Factory (zero secrets in cache)
+   ▼
+Immutable Release Artifact (hanzoai/s3, generic S3, or ghcr.io/hanzoai/spa@sha256:...)
+   │  pinned in hanzoai/universe (operator CRs) OR hosted independently anywhere
+   ▼
+Edge & Runtime (hanzoai/ingress, Nginx/Caddy, Local FS, or Air-Gapped ──► Browser)
+   │  Browser calls /v1/<svc> ──► hanzoai/cloud (zip + ZAP + Enso/Kai/Zen)
+```
+
+## Four Architectural Invariants
+
+1. **One canonical API surface (`/v1/<svc>`):** Local (`hanzod`), self-hosted (`hanzoai/cloud`), and hosted (`api.hanzo.ai`) expose the identical `/v1/<svc>` resource contract ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard)). Operational probes (`/healthz`, `/readyz`, `/metrics`) stay off the API prefix, and static SPA fallbacks never swallow `/v1/*` errors.
+2. **One shared CAS build cache:** `hanzoai/spa`, `hanzoai/build`, `hanzoai/ci`, and Hanzo Factory key build outputs on the identical length-delimited `sha256` tuple (source dependency graph + compiler version/digest + resolved deps + target platform + build options + allowlisted non-secret build env), with local-only default operation, optional remote CAS, and strict secret exclusion ([Hanzo SPA Compiler Design](/docs/spa)).
+3. **Immutable digest-pinned releases:** Production containers, CI pipelines, and cluster declarations pin immutable multi-arch OCI digests (`<semver>@sha256:<digest>`), accompanied by SBOMs ([HIP-0074](https://hips.hanzo.ai/hip-0074-software-bill-of-materials-standard)) and signed build provenance. Mutable tags exist strictly for local development pulls.
+4. **Zero lock-in hosting:** Every frontend compiles to a self-contained static `dist/` directory that serves cleanly from Local FS, `hanzod`, Hanzo Ingress, Hanzo S3, generic S3/object storage, self-hosted Nginx/Caddy, an optional CDN (such as Cloudflare), or air-gapped networks ([Independent Hosting & Deployment](/docs/spa/hosting)).
+
+## 369-HIP Corpus Alignment
+
+All **369** specifications in [`hanzoai/hips`](https://github.com/hanzoai/hips) are continuously verified against these four invariants (see [HIP-0115 §9](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery)):
+
+- **369 HIPs audited** across frontend toolchains, `/v1/<svc>` route boundaries, and immutable OCI digest pinning.
+- **350 HIPs** aligned without contradiction, **15 HIPs** reconciled in the latest pass, and **4 bounded platform/transitional exceptions** explicitly preserved (`HIP-0014`, `HIP-0106`, `HIP-0108`, `HIP-1252`).
+
+## Related Guides
+
+<Cards>
+  <Card title="Hanzo SPA Compiler & CLI" href="/docs/spa" description="CLI flags, 18-point compiler contract, shared CAS cache, and security guarantees." />
+  <Card title="Independent Hosting Tutorials" href="/docs/spa/hosting" description="Step-by-step configs for Local FS, hanzod, Ingress, S3, Nginx/Caddy, optional CDN, and air-gapped hosts." />
+  <Card title="Frontend Migration Guides" href="/docs/spa/migrations" description="Migrate from Vite, Next.js, Webpack, and Tailwind CSS to hanzoai/spa + @hanzo/gui." />
+  <Card title="Self-Hosting & Air-Gapped" href="/docs/self-hosting" description="Run Cloud Core, Model Engine, IAM, and hanzod locally with zero cloud dependency." />
+</Cards>

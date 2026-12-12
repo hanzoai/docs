@@ -1,0 +1,12 @@
+{
+  "title": "Hanzo SPA",
+  "description": "Native Go frontend compiler, shared CAS build cache, SSE HMR dev server, independent hosting, and migration guides.",
+  "icon": "Layers",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "hosting",
+    "migrations",
+    "benchmarks-and-example"
+  ]
+}

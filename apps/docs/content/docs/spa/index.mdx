@@ -1,0 +1,142 @@
+---
+title: Hanzo SPA Architecture & Compiler Design
+description: Single-binary Go frontend compiler, shared CAS dependency-graph cache, SSE HMR dev server, and scratch static runtime specified in HIP-0115.
+icon: Layers
+---
+
+**Hanzo SPA** ([`hanzoai/spa`](https://github.com/hanzoai/spa), governed by [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery)) is a single `CGO_ENABLED=0` static Go binary that compiles, hot-reloads, and serves modern React, TypeScript, MDX, and `@hanzo/gui` + `@hanzo/ui` web applications with zero Node.js runtime server and zero private infrastructure dependencies.
+
+Use `spa` directly or through [`hanzoai/cli`](/docs/cli) (`hanzo build` and `hanzo dev --serve`). Both expose the identical compiler pipeline and output contract.
+
+<Cards>
+  <Card title="Independent Hosting & Deployment" href="/docs/spa/hosting" description="Deploy dist/ to Local FS, hanzod, Hanzo Ingress, Hanzo S3, generic S3, Nginx/Caddy, optional CDN, or air-gapped hosts." />
+  <Card title="Migration Guides" href="/docs/spa/migrations" description="Move cleanly from Vite, Next.js, Webpack, and Tailwind CSS to hanzoai/spa + @hanzo/gui + @hanzo/ui + Zen Mono." />
+  <Card title="Benchmarks & Example App" href="/docs/spa/benchmarks-and-example" description="Reproducible benchmark methodology plus a complete minimal TypeScript + Zen Mono app walkthrough." />
+  <Card title="11-Subsystem Architecture" href="/docs/architecture/standalone-stack" description="How SPA composes with GUI/UI, zip, ZAP, Ingress, hanzod, Cloud, Enso/Kai/Zen, Factory, Universe, and HIPs." />
+</Cards>
+
+## Installation
+
+Install `spa` from public source or through the Hanzo CLI — no private registry credentials, cluster access, or cloud account is required:
+
+```bash
+# Option 1: Build from public source (Go 1.24+)
+go install github.com/hanzoai/spa@latest
+
+# Option 2: Clone and compile a local static binary
+git clone https://github.com/hanzoai/spa
+cd spa && CGO_ENABLED=0 go build -o spa .
+
+# Option 3: Use via Hanzo CLI (delegates to hanzoai/spa)
+npm i -g hanzo
+hanzo build --help
+```
+
+## CLI & Flags Reference
+
+`spa` exposes four subcommands covering every stage of the frontend lifecycle:
+
+| Subcommand | Equivalent `hanzo` CLI | Role |
+|---|---|---|
+| `spa build [flags]` | `hanzo build [flags]` | Deterministic production build, hashed ESM/CSS/media assets, `index.html`, `404.html`, `config.json`, `build-manifest.json`, and `.gz`/`.br` sidecars |
+| `spa dev [flags]` | `hanzo dev --serve [flags]` | Incremental watch compiler, built-in SSE HMR on `/__gui_hmr`, `/v1/*` and `/zap/*` API proxy (`-api`), custom prefix proxies (`-proxy`), and local static serving |
+| `spa serve [flags]` | — | Zero-config static SPA production server with `SPA_*` runtime `/config.json` templating, per-host overlays, optional IAM PKCE gate, and `GET /health` |
+| `spa version` | `hanzo version` | Print compiler and runtime version metadata |
+
+### `spa build` Flags
+
+| Flag | Default | Description |
+|---|---|---|
+| `-root` | `.` | Project root directory |
+| `-entry` | auto-detect | Entry file (auto-detects `<script type="module">` in `index.html`, or `src/main.tsx`, `src/index.tsx`, `src/main.ts`, `src/index.ts`) |
+| `-out` | `dist` | Output directory (refuses unsafe paths overlapping `/` or `-root`) |
+| `-base-path` | `/` | URL base path prefix (e.g. `/admin`) rewritten across assets, HTML shells, `import.meta.env.BASE_URL`, and `config.json` |
+| `-title` | `package.json` `name` or `"Hanzo"` | HTML `<title>` injected into generated shells |
+| `-public` | `<root>/public` | Static directory copied verbatim into `-out` if present |
+| `-html` | `<root>/index.html` | Custom HTML template file if present |
+| `-alias` | *(repeatable)* | Module alias override `from=to` (relative targets resolve against `-root`) |
+| `-sourcemap` | `none` | Source map mode: `none`, `linked`, `external`, or `inline` |
+| `-cache` | `true` | Enable content-addressed build cache |
+| `-no-cache` | `false` | Bypass build cache and force a cold compilation |
+| `-cache-dir` | `<root>/.spa-cache` | Override local CAS cache directory |
+| `-compress` | `true` | Emit gzip (`.gz`) and brotli (`.br`) precompressed sidecars (excluding `config.json`) |
+
+### `spa dev` Flags
+
+`spa dev` accepts the same `-root`, `-entry`, `-out`, `-base-path`, `-title`, `-public`, `-html`, `-alias`, and `-sourcemap` (default `inline`) flags, plus:
+
+| Flag | Default | Description |
+|---|---|---|
+| `-host` | `127.0.0.1` | Bind host for the local development server |
+| `-port` | `$PORT` or `3000` | Listen port |
+| `-api` | `$HANZO_API_ORIGIN` or `https://api.hanzo.ai` | Upstream origin for `/v1/*` and `/zap/*` reverse proxying (point at `http://127.0.0.1:8080` for local `hanzod` / `hanzoai/cloud`) |
+| `-proxy` | *(repeatable)* | Custom reverse proxy rule: `/prefix=https://target` (preserve prefix) or `/prefix=>https://target` (strip prefix) |
+
+### `spa serve` Flags & Environment
+
+| Flag | Env Var | Default | Description |
+|---|---|---|---|
+| `-port` | `PORT` | `3000` | HTTP listen port |
+| `-root` | `ROOT` | `/public` | Built static bundle directory (`dist/`) |
+| `-multi-app` | `MULTI_APP` | `false` | Hostname-prefix routing to `<root>/<app>/` |
+| `-default-app` | `DEFAULT_APP` | — | Fallback app directory in multi-app mode |
+
+Additional runtime environment variables on `spa serve`:
+
+- `SPA_*`: Public runtime settings templated into `/config.json` (camelCase keys, schema `"v": 1`) at startup without rebuilding.
+- `REDIRECTS`: Comma-separated exact-match 301 rules (`/old=/new,/legacy=/docs`).
+- `ALLOW_FRAMING=true`: Relaxes default `X-Frame-Options` when embedding inside an authorized desktop shell or workspace iframe.
+- `SPA_PROTECT=iam`: Enables a fail-closed Hanzo IAM OIDC Authorization-Code + PKCE gate over the static site.
+
+## Compiler Capabilities
+
+`hanzoai/spa` implements the complete 18-point compiler contract defined in [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery):
+
+1. **Native TypeScript & JSX (ES2022 ESM):** Compiles `.ts`, `.tsx`, `.js`, and `.jsx` using the automatic JSX runtime (`react/jsx-runtime` / `react/jsx-dev-runtime`) with tree shaking and minification in `build`, and readable unminified bundles in `dev`.
+2. **React Native Web & `.web.*` Resolution:** Resolves platform extensions in strict web-first order (`.web.tsx`, `.web.ts`, `.web.jsx`, `.web.js`, `.tsx`, `.ts`, `.jsx`, `.js`, `.json`), defines `process.env.GUI_TARGET="web"` and `process.env.TAMAGUI_TARGET="web"`, and maps `react-native` / `react-native-web` to `@hanzogui/react-native-web-lite` (falling back to `react-native-web`) and `react-native-svg` to `@hanzogui/react-native-svg`.
+3. **Single-Instance `@hanzo/gui` & `react` Deduping:** Walks `node_modules` from `-root` (supporting workspace hoisting) and pins a single canonical module instance for `react`, `react-dom`, `@hanzo/gui`, `@hanzo/ui`, `@hanzogui/core`, `@hanzogui/web`, `@hanzogui/portal`, and `@hanzogui/toast`, plus `~/` to `<root>/src/`. Uninstalled packages are skipped so plain React/TypeScript apps compile unmodified.
+4. **Route-Level Code Splitting:** Dynamic `import()` emits content-hashed lazy chunks under `assets/chunks/[name]-[hash].js` with automatic modulepreload hints in the generated HTML shell.
+5. **CSS Tokens & `Zen Mono` Typography:** Bundles `.css` imports natively, resolves `@hanzo/font/css` (`Zen Mono`) and `@hanzo/design` CSS custom property tokens without PostCSS or utility-CSS Node daemons, and hashes fonts/SVGs/images under `assets/media/[name]-[hash]`.
+6. **Native Go MDX:** Compiles `.mdx` content and documentation modules directly inside the Go pipeline without an external Node framework build chain.
+7. **SSG & i18n Support:** Supports pre-rendered static route shells, subpath prefixes (`-base-path` such as `/en` or `/admin`), and per-host shell overlays (`_host/<hostname>/`) so localized and multi-brand bundles ship from a single deterministic build.
+8. **WebAssembly (`.wasm`) & Web Workers:** Emits `.wasm` binaries as content-hashed assets served with `Content-Type: application/wasm` and bundles ESM Web Workers cleanly for off-main-thread compute.
+9. **Source Maps:** Defaults to `inline` in `spa dev` and `none` in `spa build` (configurable via `-sourcemap=linked|external|inline|none`) so internal filesystem paths are never leaked into public bundles by accident.
+10. **Incremental Rebuilds & SSE HMR:** `spa dev` keeps a persistent module graph, recompiles only affected subgraphs on file change, and pushes `data: reload` over `/__gui_hmr` (Server-Sent Events).
+11. **Precompression & Deterministic Manifests:** Emits `.gz` and `.br` sidecars for compressible assets (explicitly skipping `config.json` so runtime templating is never shadowed), plus sorted-key `build-manifest.json` recording `entryJs`, `css`, `assets`, `assetCount`, `totalBytes`, `precompressed`, and `durationMs`.
+12. **100% Offline Builds:** Runs with zero outbound network calls once dependencies are installed or vendored locally.
+
+## Shared CAS & Dependency-Graph Build Cache
+
+`hanzoai/spa`, `hanzoai/build`, `hanzoai/ci`, and Hanzo Factory (`POST /v1/build`) share a single content-addressed storage (CAS) cache contract (HIP-0115 §3.3).
+
+### Canonical Cache Key (`sha256`)
+
+Every build computes a deterministic length-delimited SHA-256 key over six sorted input dimensions:
+
+```text
+cache_key = sha256(
+  1. resolved_source_graph   // entry + transitive src/CSS/MDX/WASM/media + HTML + public/
+  2. compiler_version_digest // schema version + hanzoai/spa release version/digest
+  3. resolved_dependencies   // package.json + lockfile + tsconfig + probed runtime packages
+  4. target_platform         // os/arch + ESM ES2022 + GUI_TARGET=web
+  5. normalized_build_opts   // -base-path, -title, sorted -alias, -sourcemap, -compress
+  6. non_secret_build_env    // allowlisted public SPA_* defaults written into config.json
+)
+```
+
+### Local-Only Default + Optional Remote CAS
+
+- **Local-only (default):** `spa build` caches verified `dist/` outputs under `<root>/.spa-cache` (customizable with `-cache-dir`, bypassed with `-no-cache`) with bounded local retention and zero network access.
+- **Optional remote CAS:** CI runners and Hanzo Factory workers can attach an optional remote CAS backend (S3, OCI, or CAS HTTP store) using the exact same `sha256` key. Restored bundles are digest-verified before materializing `dist/`.
+
+### Explicit Secret & Host Exclusion
+
+- Credentials, API keys, bearer tokens, cookies, signing keys, and any environment variable matching `*SECRET*`, `*TOKEN*`, `*KEY*`, `*PASSWORD*`, or `*PRIVATE*` **never** enter the cache key, cached outputs, or `build-manifest.json`.
+- Non-deterministic host data — absolute filesystem paths outside `-root`, usernames, hostnames, `-out` path, and wall-clock timestamps — is excluded so cold and warm builds produce byte-identical `dist/` trees across machines and CPU architectures.
+
+## Security & Reproducibility Guarantees
+
+- **Immutable multi-arch releases:** Production Dockerfiles, CI workflows, and cluster manifests pin `ghcr.io/hanzoai/spa` by multi-arch OCI index digest (`sha-<short>@sha256:<digest>`), never floating tags.
+- **Public `/config.json` vs. secrets:** `spa` actively refuses to serialize any `SPA_*` key containing `SECRET`, `PASSWORD`, or `PRIVATE` into `/config.json`.
+- **Hardened default headers:** `spa serve` sets `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `X-Frame-Options` by default, serves hashed `assets/*` with `Cache-Control: public, max-age=31536000, immutable`, and serves `index.html`, `404.html`, and `config.json` with `no-cache`.
+- **Strict `/v1/*` API boundary:** Unknown `/v1/*` and `/zap/*` paths pass through to the API layer and return structured JSON errors ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard)) — never a `200 text/html` SPA fallback.

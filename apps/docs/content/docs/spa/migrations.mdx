@@ -1,0 +1,153 @@
+---
+title: Migration Guides (Vite, Next.js, Webpack, Tailwind)
+description: Step-by-step migration from Vite, Next.js, Webpack, and Tailwind CSS to hanzoai/spa + @hanzo/gui + @hanzo/ui + Zen Mono, plus documented mobile and SSG exceptions.
+icon: ArrowRightLeft
+---
+
+This guide shows how to migrate existing web applications from **Vite**, **Next.js**, **Webpack**, and **Tailwind CSS** onto the canonical [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery) + [HIP-0504](https://hips.hanzo.ai/hip-0504-unified-design-system) stack (`hanzoai/spa`, `@hanzo/gui`, `@hanzo/ui`, `@hanzo/design`, and `Zen Mono`), while documenting the explicit platform exceptions that stay on native toolchains.
+
+## Quick Mapping Matrix
+
+| Previous Toolchain | Hanzo Canonical Equivalent | Key Removal |
+|---|---|---|
+| `vite` / `@vitejs/plugin-react` | `spa dev` / `spa build` (`hanzo dev --serve` / `hanzo build`) | `vite.config.ts`, Rollup/Vite plugin chains |
+| `next dev` / `next build` / `next start` | `spa dev` / `spa build` / `spa serve` | `next.config.*`, Node.js SSR server container, legacy non-`/v1` route handlers |
+| `webpack` / `webpack-dev-server` / `babel-loader` | `spa dev` / `spa build` | `webpack.config.js`, `.babelrc`, `ts-loader`, `css-loader`, `html-webpack-plugin` |
+| `tailwindcss` / `postcss` / `autoprefixer` | `@hanzo/gui` + `@hanzo/ui` + `@hanzo/design` CSS tokens + `@hanzo/font/css` (`Zen Mono`) | `tailwind.config.*`, `postcss.config.*`, utility-class build daemons |
+
+## Migrating from Vite
+
+Vite SPAs are the fastest migration because `hanzoai/spa` already supports `index.html` entry discovery, `import.meta.env.BASE_URL`, `~/` path aliases, `.web.*` platform resolution, and dev API proxying natively.
+
+### 1. Replace scripts and remove Vite devDependencies
+
+```json
+{
+  "scripts": {
+    "dev": "spa dev -port 3000 -root . -entry src/main.tsx -api https://api.hanzo.ai",
+    "build": "spa build -root . -entry src/main.tsx -out dist -title \"My App\"",
+    "serve": "spa serve -port 3000 -root dist"
+  }
+}
+```
+
+Remove `vite`, `@vitejs/plugin-react`, `@vitejs/plugin-react-swc`, and `vite.config.ts`.
+
+### 2. Map Vite config features to `spa` flags
+
+| `vite.config.ts` Option | `hanzoai/spa` Equivalent |
+|---|---|
+| `base: '/admin/'` | `-base-path /admin` |
+| `resolve.alias: { '@': '/src' }` | `-alias @=./src` (`~/` maps to `<root>/src/` automatically) |
+| `server.proxy: { '/v1': 'http://127.0.0.1:8080' }` | `-api http://127.0.0.1:8080` (or `-proxy /custom=https://target`) |
+| `build.sourcemap: true` | `-sourcemap external` or `-sourcemap linked` |
+| `VITE_*` build-time env vars | Runtime `SPA_*` env vars read from `window.__HANZO_SPA_CONFIG__` / `/config.json` |
+
+### 3. Replace build-time `VITE_*` variables with runtime `/config.json`
+
+Instead of rebuilding separate bundles for staging and production, read runtime configuration injected by `spa serve`:
+
+```ts
+// Before (Vite build-time env baked into JS)
+const apiOrigin = import.meta.env.VITE_API_ORIGIN ?? 'https://api.hanzo.ai';
+
+// After (Hanzo SPA immutable bundle + runtime /config.json)
+type SpaConfig = { apiOrigin?: string; env?: string };
+const cfg = (window as { __HANZO_SPA_CONFIG__?: SpaConfig }).__HANZO_SPA_CONFIG__ ?? {};
+const apiOrigin = cfg.apiOrigin ?? 'https://api.hanzo.ai';
+```
+
+## Migrating from Next.js
+
+Most Next.js web consoles, dashboards, and marketing sites do not need a persistent Node.js SSR container once data fetching moves to canonical `/v1/<svc>` APIs.
+
+### 1. Move backend handlers to `/v1/<svc>`
+
+- Any server-side Next.js route handler or server action that talks to databases, secrets, or AI models belongs in your backend service (or [`hanzoai/cloud`](https://github.com/hanzoai/cloud) plugin) under `/v1/<svc>` ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard)).
+- Replace NextAuth / Auth.js server routes with [`@hanzo/iam`](https://hips.hanzo.ai/hip-0111-iam-authentication-standard) browser OIDC PKCE (`hanzo.id` `/v1/iam/oauth/*`), or enable `SPA_PROTECT=iam` on `spa serve` for fail-closed site-wide protection.
+
+### 2. Replace Next.js runtime primitives with standard SPA primitives
+
+| Next.js Primitive | Hanzo SPA Equivalent |
+|---|---|
+| `next/link` & `next/navigation` | Client router (e.g. React Router or TanStack Router) with SPA fallback |
+| `next/image` | Standard `<img>` referencing hashed `assets/media/*` or `public/` assets |
+| `next/font` | `import '@hanzo/font/css'` (`Zen Mono` + system/sans tokens hashed natively) |
+| `NEXT_PUBLIC_*` env vars | Runtime `SPA_*` env vars via `/config.json` (`window.__HANZO_SPA_CONFIG__`) |
+| `output: 'standalone'` Node container | Scratch `ghcr.io/hanzoai/spa:sha-<short>@sha256:<digest>` container or static S3/Ingress |
+
+### 3. Add explicit entry point `src/main.tsx`
+
+Mount your root `<App />` directly with `createRoot(document.getElementById('root')!)`, remove `next.config.*` and `next`, and build with `spa build`.
+
+## Migrating from Webpack
+
+Webpack projects typically carry hundreds of lines of loader and plugin configuration for tasks `hanzoai/spa` handles out of the box:
+
+1. **Delete loader boilerplate:** Remove `webpack`, `webpack-cli`, `webpack-dev-server`, `babel-loader`, `ts-loader`, `css-loader`, `style-loader`, `mini-css-extract-plugin`, `html-webpack-plugin`, and `compression-webpack-plugin`.
+2. **Convert CommonJS (`require`) to ESM (`import`):** `hanzoai/spa` emits tree-shaken ES2022 modules (`format: esm`) with native dynamic `import()` route splitting.
+3. **Translate `resolve.alias` to `-alias`:** Pass repeatable `-alias from=to` flags (for example `-alias @components=./src/components`).
+4. **Move `DefinePlugin` runtime values to `SPA_*`:** Keep compile-time constants minimal and inject environment-specific endpoints through `/config.json`.
+5. **Precompression & hashing are automatic:** `spa build` hashes JS, CSS, SVG, fonts, images, and `.wasm` assets and emits `.gz` and `.br` sidecars automatically (`-compress=true`).
+
+## Migrating from Tailwind CSS to `@hanzo/gui` + `@hanzo/ui` + `Zen Mono`
+
+Hanzo standardizes on [`@hanzo/gui`](https://github.com/hanzoai/gui) + [`@hanzo/ui`](https://github.com/hanzoai/ui) + `@hanzo/design` CSS custom property tokens + **`Zen Mono`** ([HIP-0504](https://hips.hanzo.ai/hip-0504-unified-design-system)) so components share one cross-platform implementation across web, desktop, and mobile without PostCSS or Tailwind utility daemons.
+
+### 1. Remove Tailwind & PostCSS toolchain
+
+Remove `tailwindcss`, `@tailwindcss/postcss`, `postcss`, `autoprefixer`, `tailwind.config.*`, and `postcss.config.*`.
+
+### 2. Import `@hanzo/font/css` and semantic design tokens
+
+```tsx
+import '@hanzo/font/css';
+import './tokens.css';
+```
+
+### 3. Replace utility classes with `@hanzo/gui` primitives and CSS tokens
+
+```tsx
+// Before (Tailwind utility classes)
+export function StatusCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono">
+      <span className="text-xs uppercase tracking-wider text-zinc-400">{label}</span>
+      <strong className="text-lg text-zinc-50">{value}</strong>
+    </div>
+  );
+}
+
+// After (@hanzo/gui + semantic tokens + Zen Mono)
+import { Stack, Text } from '@hanzo/gui';
+
+export function StatusCard({ label, value }: { label: string; value: string }) {
+  return (
+    <Stack
+      gap="$2"
+      padding="$4"
+      borderRadius="$3"
+      borderWidth={1}
+      borderColor="$borderColor"
+      backgroundColor="$background"
+    >
+      <Text fontFamily="$mono" fontSize="$2" color="$colorMuted" textTransform="uppercase">
+        {label}
+      </Text>
+      <Text fontFamily="$mono" fontSize="$6" fontWeight="600" color="$color">
+        {value}
+      </Text>
+    </Stack>
+  );
+}
+```
+
+For lightweight standalone apps that do not need the full component catalog, standard CSS files referencing semantic custom properties (`--bg`, `--fg`, `--border`, `--accent`) and `font-family: "Zen Mono", ui-monospace, monospace` bundle natively in `spa build` with zero PostCSS plugins.
+
+## Documented Platform Exceptions
+
+Standardizing web delivery on `hanzoai/spa` does not force non-web targets onto web bundlers. Per [HIP-0115 §6](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery), the following exceptions are explicitly authorized:
+
+1. **Native Mobile Compilers:** iOS and Android native apps remain compiled with Expo, React Native Metro, Xcode, and Android Gradle. Shared UI code still uses `@hanzo/gui` + `@hanzo/ui` with `.native.*` and `.web.*` extensions so the web build compiles cleanly via `hanzoai/spa` from the same source tree.
+2. **Native Desktop Shells & Rust/C++ WASM Engines:** Tauri/Cargo desktop packaging and compiled WebAssembly engines (`cargo` / `wasm-pack`) remain authorized for their native targets, while their embedded webviews compile with `hanzoai/spa`.
+3. **Transitional SSG Documentation & Specialized Tooling:** Existing multi-brand `@hanzo/docs` Fumadocs static-export sites ([HIP-0045](https://hips.hanzo.ai/hip-0045-documentation-framework-standard)) and explicitly justified specialized builds (such as committed WebRTC media UIs in [HIP-1252](https://hips.hanzo.ai/hip-1252-meet-the-join-decision) or IDE extension hosts) remain bounded exceptions when documented in the repository's `LLM.md` with a migration plan or permanent platform rationale.

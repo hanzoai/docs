@@ -3,6 +3,7 @@
   "description": "How Hanzo Cloud is built today, and the plugin-platform direction it is evolving toward",
   "icon": "LayoutGrid",
   "pages": [
+    "standalone-stack",
     "philosophy",
     "algebra",
     "plugin-platform"
