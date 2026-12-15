@@ -26,38 +26,185 @@ background and your machine automatically links to your Hanzo org:
   models, and `<network>.zt` overlay state in the standalone **Hanzo Node
   Console** window.
 
-## Standard Install (`curl -fsSL https://hanzo.sh | sh`)
+## Easy Install (macOS, Linux & Windows)
 
-One command installs the entire verified, checksummed native suite into
-`~/.local/bin` (`hanzo`, `hanzod`, `zt` / `hanzozt`, `hanzo-mcp`, `hanzo-cloud`,
-`hanzo-gen`) with zero package managers or runtimes required:
+Three commands get the native binaries installed, authenticated, and running as a persistent background service across reboots:
 
 ```bash
-# macOS & Linux (installs hanzo, hanzod, zt, hanzo-mcp, hanzo-cloud)
+# macOS & Linux — installs hanzo, hanzod, zt, hanzo-gen, hanzo-mcp, hanzo-cloud
 curl -fsSL https://hanzo.sh | sh
-
-# Or install a single binary
-curl -fsSL https://hanzo.sh/node | sh   # hanzod (Hanzo Node) only
-curl -fsSL https://hanzo.sh/zt | sh     # zt (Hanzo Zero Trust) only
+hanzo auth login
+hanzod install
 ```
 
 ```powershell
 # Windows (PowerShell)
 irm https://hanzo.sh/install.ps1 | iex
+hanzo auth login
+hanzod install
 ```
 
-Sign in once with Hanzo IAM:
+Need only `hanzod` (or only `zt`) without the rest of the suite?
 
 ```bash
-hanzo auth login
+curl -fsSL https://hanzo.sh/node | sh   # hanzod (Hanzo Node) only
+curl -fsSL https://hanzo.sh/zt | sh     # zt (Hanzo Zero Trust) only
 ```
 
-## Run in the Background
+### All-Platforms Service Matrix
 
-Pick whichever service manager fits your machine — all of them talk to the same
-per-machine `hanzod` daemon and the same Hanzo IAM identity.
+`hanzod install` installs the native service manager unit for your OS (`hanzod uninstall` cleanly removes it):
 
-### Option 1: Hanzo Desktop (easiest — macOS, Windows, Linux)
+| Platform | Service Manager | Unit / Task Name | Installed Path | Native Tray / Menu Bar | Headless Boot Mode |
+|---|---|---|---|---|---|
+| **Linux** | `systemd --user` + linger | **`hanzo.service`** *(alias: `hanzo-hanzod.service`)* | `~/.config/systemd/user/hanzo.service` | Built into `hanzod` (D-Bus `StatusNotifierItem` — zero GTK deps, no-op on headless hosts) | `sudo hanzod install --system` (`/etc/systemd/system/hanzo.service`) |
+| **macOS** | `launchd` LaunchAgent | **`ai.hanzo.hanzod`** | `~/Library/LaunchAgents/ai.hanzo.hanzod.plist` | Hanzo Desktop menu bar (`Hanzo.app`) + `hanzod` daemon | `sudo hanzod install --system` (`/Library/LaunchDaemons/ai.hanzo.hanzod.plist`) |
+| **Windows** | Task Scheduler (`schtasks`) | **`HanzoNode`** | Task `\HanzoNode` (runs `hanzod.exe` at logon) | Hanzo Desktop tray (`hanzo-desktop.exe`) | Run elevated with `--system` (`AtStartup` as `SYSTEM`) |
+
+## Run in the Background (Per-OS Details)
+
+Pick whichever setup fits your machine — all of them run the same `hanzod` binary (`127.0.0.1:3690`) with the same Hanzo IAM identity.
+
+### Linux (`hanzo.service` via `systemd`)
+
+**Recommended (Workstations, Ubuntu GNOME/KDE desktops, DGX / Strix Halo GPU boxes):**
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+hanzo auth login
+hanzod install
+```
+
+`hanzod install` writes `~/.config/systemd/user/hanzo.service`, enables linger (`loginctl enable-linger "$USER"`) so the daemon starts at boot even before login, and starts `hanzo.service` immediately.
+
+**Canonical `~/.config/systemd/user/hanzo.service`:**
+
+```ini
+[Unit]
+Description=Hanzo Unified Node Daemon (hanzod)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment="PATH=%h/.hanzo/bin:%h/.local/bin:%h/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=%h/.local/bin/hanzod
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+Nice=-10
+
+[Install]
+WantedBy=default.target
+Alias=hanzo-hanzod.service
+```
+
+**Manage `hanzo.service`:**
+
+```bash
+systemctl --user status hanzo.service
+systemctl --user restart hanzo.service
+journalctl --user -u hanzo.service -f
+hanzod uninstall
+```
+
+**Native Linux Top-Bar Tray Icon:** On desktop sessions with `StatusNotifierWatcher` (Ubuntu GNOME `ubuntu-appindicators` or KDE Plasma), `hanzod` registers the monochrome Hanzo mark directly in the top bar via pure-Rust D-Bus (`ksni`, zero C/GTK dependencies). Click it to view live loaded models (`zen7`, `kai`, `enso`), GPU/RAM usage, local models on disk (click to load/unload), and local service toggles. Set `HANZOD_TRAY=0` in the unit environment to disable; on headless servers without a desktop session bus it is automatically a zero-cost no-op.
+
+**Headless Linux servers (`/etc/systemd/system/hanzo.service`):**
+
+```bash
+sudo hanzod install --system
+sudo systemctl status hanzo.service
+sudo journalctl -u hanzo.service -f
+```
+
+**Optional Zero-Trust SSH over `<host>-ssh.<org>.zt`:**
+
+```bash
+hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
+```
+
+### macOS (`launchd` LaunchAgent & LaunchDaemon)
+
+**Recommended (MacBook, Mac Studio, Mac mini):**
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+hanzo auth login
+hanzod install
+```
+
+`hanzod install` writes and bootstraps `~/Library/LaunchAgents/ai.hanzo.hanzod.plist` (`RunAtLoad=true`, `KeepAlive=true`, logs at `~/Library/Logs/hanzo/hanzod.log`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.hanzo.hanzod</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOU/.local/bin/hanzod</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/Users/YOU/.hanzo/bin:/Users/YOU/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/hanzo/hanzod.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/hanzo/hanzod.log</string>
+</dict>
+</plist>
+```
+
+**Manage on macOS:**
+
+```bash
+launchctl print "gui/$(id -u)/ai.hanzo.hanzod"
+tail -f ~/Library/Logs/hanzo/hanzod.log
+hanzod uninstall
+```
+
+**Boot before login (LaunchDaemon — ideal for headless Mac mini / Mac Studio):**
+
+```bash
+sudo hanzod install --system
+sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
+```
+
+For the macOS menu bar UI + Node Console window, install **Hanzo Desktop** (`Hanzo.app`) from [hanzo.ai/download](https://hanzo.ai/download).
+
+### Windows (PowerShell + Task Scheduler or Hanzo Desktop)
+
+**Recommended (PowerShell):**
+
+```powershell
+irm https://hanzo.sh/install.ps1 | iex
+hanzo auth login
+hanzod install
+```
+
+`hanzod install` registers a hidden background Scheduled Task (`HanzoNode`) triggered at logon and starts `hanzod.exe` immediately on `127.0.0.1:3690`.
+
+**Manage on Windows (PowerShell):**
+
+```powershell
+Get-ScheduledTask -TaskName HanzoNode
+Start-ScheduledTask -TaskName HanzoNode
+Stop-ScheduledTask -TaskName HanzoNode
+hanzod uninstall
+```
+
+**Boot before login (elevated PowerShell):**
+
+```powershell
+hanzod install --system
+```
+
+Or install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download), enable **Start at login**, and turn on **Node** in **Settings → Node**.
+
+### Hanzo Desktop (GUI — macOS, Windows & Linux)
 
 1. Install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
    and sign in with Hanzo IAM.
@@ -66,119 +213,6 @@ per-machine `hanzod` daemon and the same Hanzo IAM identity.
 3. Click **Open Node Console** (or use the system tray) to open the standalone
    **Hanzo Node Console** window for blockchain RPC (`:9630`), local AI cluster
    status, `<network>.zt` overlay identity, models, and live logs.
-
-### Option 2: macOS (`launchd` — LaunchAgent at login or LaunchDaemon at boot)
-
-After `curl -fsSL https://hanzo.sh | sh && hanzo auth login`:
-
-**Automatic device link + LaunchAgent (runs at login, restarts automatically):**
-
-```bash
-# Publish SSH on your org's Zero Trust overlay (<host>-ssh.<org>.zt) and install a LaunchAgent
-hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
-```
-
-`--install` writes and loads `~/Library/LaunchAgents/com.ai.hanzo.link.host.plist`
-with `RunAtLoad` and `KeepAlive` enabled.
-
-**Run at boot before any user logs in (LaunchDaemon — ideal for Mac mini / Mac Studio):**
-
-```bash
-sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
-```
-
-`--install --system` writes `/Library/LaunchDaemons/com.ai.hanzo.link.host.plist`.
-
-**Keep fleet presence alive in interactive shells or headless Macs:**
-
-```bash
-# Quiet shell hook + background fleet heartbeat (bash, zsh, or fish)
-hanzo shell install
-```
-
-Or install a dedicated `LaunchAgent` plist at
-`~/Library/LaunchAgents/com.ai.hanzo.hanzod.plist`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>com.ai.hanzo.hanzod</string>
-  <key>ProgramArguments</key>
-  <array>
-    <string>/Users/YOU/.local/bin/hanzo</string>
-    <string>start</string>
-  </array>
-  <key>RunAtLoad</key><true/>
-  <key>KeepAlive</key><true/>
-  <key>StandardOutPath</key><string>/tmp/com.ai.hanzo.hanzod.log</string>
-  <key>StandardErrorPath</key><string>/tmp/com.ai.hanzo.hanzod.log</string>
-</dict>
-</plist>
-```
-
-Load it immediately:
-
-```bash
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.ai.hanzo.hanzod.plist
-```
-
-### Option 3: Linux (`systemd --user` with linger, or system unit)
-
-After `curl -fsSL https://hanzo.sh | sh && hanzo auth login`:
-
-**User unit (recommended for workstations and GPU boxes like DGX / Strix Halo):**
-
-```bash
-# Installs ~/.config/systemd/user/hanzo-link-host.service and starts it immediately
-hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
-
-# Keep user units running at boot even when nobody is logged in
-loginctl enable-linger "$USER"
-```
-
-**System unit (runs at boot as a system service under `/etc/systemd/system/`):**
-
-```bash
-sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
-```
-
-**Dedicated `systemd --user` unit for fleet heartbeat (`~/.config/systemd/user/hanzo-beat.service`):**
-
-```ini
-[Unit]
-Description=Hanzo fleet presence
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-ExecStart=%h/.local/bin/hanzo beat
-Restart=always
-RestartSec=30
-Nice=19
-
-[Install]
-WantedBy=default.target
-```
-
-Enable it:
-
-```bash
-systemctl --user daemon-reload
-systemctl --user enable --now hanzo-beat.service
-loginctl enable-linger "$USER"
-```
-
-### Option 4: Windows
-
-1. **Hanzo Desktop:** Install from [hanzo.ai/download](https://hanzo.ai/download),
-   enable **Start at login**, and turn on **Node** in **Settings → Node**.
-2. **CLI + Task Scheduler:** Install `hanzo`, sign in (`hanzo auth login`), and
-   create a Scheduled Task triggered **At log on** or **At startup** running:
-   ```powershell
-   hanzo link host "$env:COMPUTERNAME-ssh" 127.0.0.1:22
-   ```
 
 ## Automatic Device Linking & Zero-Trust SSH (`<service>.<org>.zt`)
 
