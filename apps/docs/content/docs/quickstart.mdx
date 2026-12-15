@@ -18,25 +18,40 @@ reachable.
 
 ## 1. Install
 
-<Tabs items={['npm', 'Script', 'Homebrew', 'From source']}>
-<Tab value="npm">
-```bash
-npm i -g hanzo
-```
-
-Any OS, Windows included. This installs the `hanzo` launcher only; each native binary is downloaded the first time you use it, and checked against a SHA-256 when its release publishes one: `hanzo dev` (the coding agent), `hanzo mcp` (the MCP server over stdio), `hanzo engine serve <model>` (local inference, macOS and Linux only; engine releases publish no SHA-256, so it is not checked).
-</Tab>
-<Tab value="Script">
+<Tabs items={['macOS & Linux', 'Windows', 'Homebrew', 'npm', 'From source']}>
+<Tab value="macOS & Linux">
 ```bash
 curl -fsSL https://hanzo.sh | sh
 ```
 
-Native binaries, checksummed, into `~/.local/bin`: the CLI, the MCP server, Hanzo Dev and ZT. `https://hanzo.sh/cli` installs the CLI alone, and `hanzo upgrade` keeps them current.
+Native checksummed binaries into `~/.local/bin`: `hanzo` (CLI), `hanzod` (Node daemon), `zt` (Zero Trust), `hanzo-gen`, `hanzo-mcp`, and `hanzo-cloud` — zero runtimes or package managers required. Run `hanzo upgrade` anytime to stay current.
+
+To keep `hanzod` running in the background across reboots (with the native top-bar system tray icon on Linux desktops showing live models and GPU/RAM):
+
+```bash
+hanzod install
+```
+
+See [Hanzo Node (`hanzod`)](/docs/hanzod) for Linux `hanzo.service`, macOS `launchd`, and Windows service details.
+</Tab>
+<Tab value="Windows">
+```powershell
+irm https://hanzo.sh/install.ps1 | iex
+```
+
+Installs native checksummed Windows binaries and adds them to your user `PATH`. Run `hanzod install` afterward to register the `HanzoNode` background task at logon (see [Hanzo Node (`hanzod`)](/docs/hanzod)).
 </Tab>
 <Tab value="Homebrew">
 ```bash
 brew install hanzoai/tap/hanzo
 ```
+</Tab>
+<Tab value="npm">
+```bash
+npm i -g hanzo
+```
+
+Any OS, Windows included. Installs the `hanzo` launcher; each native binary is downloaded and SHA-256 verified on first use.
 </Tab>
 <Tab value="From source">
 ```bash
