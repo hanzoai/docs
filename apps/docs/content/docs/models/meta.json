@@ -1,10 +1,11 @@
 {
   "title": "Models",
-  "description": "Enso routes, Kai decides, Zen reasons, Policy governs.",
+  "description": "Enso 2 routes, Kai 2 decides, Jin 2 predicts, Zen reasons, Policy governs.",
   "icon": "Boxes",
   "pages": [
     "enso",
     "kai",
+    "jin",
     "zen",
     "creative"
   ]

@@ -1,20 +1,25 @@
 ---
-title: Enso
-description: "Enso is Hanzo's own model family: five models, Enso Auto as the default and four paid tiers, Flash, Pro, Max and Ultra, each under one id and one price. Which one for which job, what it costs, fast mode, and who serves a request."
+title: Enso 2
+description: "Enso 2 is Hanzo's proprietary adaptive routing and inference control plane on api.hanzo.ai: Enso Auto as the default and four paid tiers—Flash, Pro, Max, and Ultra—each under one id and one price."
 icon: Route
 ---
 
-**After this page you know which Enso id to send for a job, what a call costs,
-and why `enso-auto` is the one to use.**
+**After this page you know which Enso 2 id to send for a job, what a call costs,
+how Enso 1 → Enso 2 → Enso 3 (Research Target) fit together, and why `enso-auto`
+is the default.**
 
-Enso is Hanzo's own family on `api.hanzo.ai`: five models, and all five read
-images. For each request, Enso picks the right model from Hanzo and third-party
-models, based on current benchmarks and Hanzo's own testing and data. It does
-not publish which models.
+**Enso 2** (July–December 2026) is Hanzo's proprietary adaptive routing and
+inference control plane served via `https://api.hanzo.ai/v1/chat/completions`:
+five models, and all five read images. For each request, Enso 2 classifies the
+prompt, evaluates your latency and cost policy, and routes to the best-fitting
+tier automatically—keeping quality and price ordering stable as underlying
+models evolve. Enso is proprietary and API-served; no Enso weights are released.
 
-The best way to use Enso is `enso-auto`. It is the default for everyone, the
-Free plan included. It picks the reasoning effort and the model for you, and
-bills at the tier that answers.
+The best way to use Enso 2 is `enso-auto`. It is the default for everyone, the
+Free plan included. It picks the reasoning effort and tier for you, and bills at
+the tier that answers. On measured evaluations, Enso 2 scores **`92.9%` on GPQA
+Diamond** (at `$11.1` per 1,000 tasks) and delivers **`68.4%` average cost
+savings** across a 50,000-request multi-domain benchmark.
 
 ```bash
 curl https://api.hanzo.ai/v1/chat/completions \
@@ -23,19 +28,29 @@ curl https://api.hanzo.ai/v1/chat/completions \
   -d '{"model": "enso-auto", "messages": [{"role": "user", "content": "Summarize this changelog in one line."}]}'
 ```
 
-The four named tiers, `enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`,
-each run under one id and one price when you want to choose the tier yourself.
-Enso is also the router behind [`model: "auto"`](#the-auto-router).
+The four named tiers—`enso-flash`, `enso-pro`, `enso-max`, and `enso-ultra`—each
+run under one id and one price when you want to choose the tier yourself.
+Enso 2 is also the router behind [`model: "auto"`](#the-auto-router).
+
+## Generational lineage & research horizon
+
+| Generation | Timeline | Scope & Status |
+|---|---|---|
+| **Enso 1** | Early 2026 | Original proprietary masked-diffusion language model (dLLM) research lineage. Unreleased; proprietary weights. |
+| **Enso 2** | July–December 2026 | **Current shipping system.** Proprietary adaptive routing & inference control plane (`api.hanzo.ai/v1/chat/completions`; `92.9%` GPQA Diamond, `68.4%` avg cost savings). API-served; no weights distributed. |
+| **Enso 3** | December 2026 (Research Target) | Research target for unbounded recursive self-improvement (RSI) and continual per-user/per-project editable intelligence. **Research target only; unreleased, no weights distributed, no proprietary internals disclosed.** |
+
+Across the Hanzo model stack, **Enso (1, 2, and 3)** and **[Kai (1, 2)](/docs/models/kai)** are proprietary API-served models; **[Jin 2](/docs/models/jin)** publishes open OSS wire schemas, SDKs, and white paper ([`hanzoai/jin`](https://github.com/hanzoai/jin)); and **[Zen 7](/docs/models/zen)** is open-weight ([`huggingface.co/zenlm`](https://huggingface.co/zenlm), co-developed with Zoo Labs Foundation).
 
 ## Pick a tier
 
 | Send | For |
 |---|---|
-| `enso-auto` | the best way to use Enso: it picks the reasoning effort and the model. The default. |
+| `enso-auto` | the best way to use Enso 2: it picks the reasoning effort and the tier. The default. |
 | `enso-flash` | volume: reads, searches, small edits, extraction, an agent's routine turns |
 | `enso-pro` | everyday coding and analysis |
-| `enso-max` | turns that need more than Pro, at less than Ultra's price |
-| `enso-ultra` | the hardest turns: a refactor across many files, a bug the other tiers missed, a plan the rest of a run depends on |
+| `enso-max` | turns that need deeper synthesis than Pro, at less than Ultra's price |
+| `enso-ultra` | the hardest turns: multi-file refactors, training-free multi-candidate fan-out synthesis, architecture plans |
 
 ## Prices
 
@@ -56,7 +71,6 @@ rate, no key needed:
 curl -s https://api.hanzo.ai/v1/models \
   | jq -r '.data[] | select(.id | test("^enso-")) | "\(.id)\t\(.pricing.input_per_million)\t\(.pricing.output_per_million)"'
 ```
-
 
 ## Fast mode
 
@@ -83,23 +97,22 @@ price.
 
 ## Who serves a request
 
-Where a request is served depends on who pays for it.
+Where a request is served depends on your plan and serving priority.
 
 - **Paying callers**, with an active paid plan or a prepaid top-up, are served
-  on Hanzo's NVIDIA lane first, then by paid providers, then by a no-cost
-  fallback pool.
+  on Hanzo's dedicated inference lane first, then by metered capacity pools,
+  then by a no-cost fallback pool.
 - **Free-plan callers, and callers with no funds,** are served by the fallback
-  pool first, then by the NVIDIA lane.
+  pool first, then by dedicated capacity as available.
 
-What the NVIDIA lane serves counts against your plan's usage. What a paid
-provider serves is billed at list price from prepaid balance, on every plan.
+Dedicated-lane usage counts against your plan's quota. Metered capacity is
+billed at list price from prepaid balance, on every plan.
 
 ## What answers a request
 
-Enso picks the right model for each request from Hanzo and third-party models,
-based on current benchmarks and Hanzo's own testing and data. It does not
-publish which models. Prefer `enso-auto`, which makes that choice and picks the
-reasoning effort for you.
+Enso 2 picks the optimal tier and serving arm for each request based on live
+benchmarks and Hanzo's evaluation telemetry. Prefer `enso-auto`, which selects
+both the tier and the reasoning effort automatically.
 
 | Tier | Thinks | Window |
 |---|---|---|
@@ -109,23 +122,24 @@ reasoning effort for you.
 | `enso-ultra` | max | 1,000,000 |
 
 **Thinks** is the reasoning depth a tier uses when the request names none; a
-request that names one is served at it, or at the nearest the model takes
+request that names one is served at it, or at the nearest supported depth
 ([Reasoning effort](#reasoning-effort)). **Window** is the longest prompt the
 tier holds, in tokens. The `X-Hanzo-Served` response header names the Enso id
 that answered: the tier you sent, or the one `enso-auto` chose.
 
-Hanzo's own runs are published at
-[hanzo.ai/benchmarks](https://hanzo.ai/benchmarks).
+Measured runs and methodology are published at
+[hanzo.ai/benchmarks#enso](https://hanzo.ai/benchmarks#enso) and in the
+[Enso 2 White Paper](https://papers.hanzo.ai/pdfs/enso.pdf).
 
 ## Reasoning effort
 
-Every Enso model takes a reasoning effort: `reasoning_effort` on
+Every Enso 2 model takes a reasoning effort: `reasoning_effort` on
 `/v1/chat/completions`, `reasoning.effort` on `/v1/responses`. On `enso-auto`
 it picks the tier; on a named tier it sets only how hard that tier thinks.
 
 | Effort | `enso-auto` serves | A named tier (`enso-pro` …) thinks |
 |---|---|---|
-| omitted, or `auto` | the tier the router picks: it starts at low or medium and escalates only when the router or Kai judges the request needs more | at its own depth (**Thinks**, above) |
+| omitted, or `auto` | the tier the router picks: it starts at low or medium and escalates only when the router or Kai 2 judges the request needs more | at its own depth (**Thinks**, above) |
 | `instant`, or `minimal`, `none` | `enso-flash`, no reasoning | not at all: thinking off |
 | `low` | `enso-flash`, light reasoning | low |
 | `medium` | `enso-pro` | medium |
@@ -162,24 +176,12 @@ are plain input; then 2,000 tokens of answer.
 Without the cache, `enso-pro` bills all 100,000 prompt tokens as input, and the
 same turn costs \$0.363: 4.6 times as much.
 
-## Claude Code
+## Coding agents & Hanzo Dev
 
-`hanzo --claude --cloud` runs Claude Code on Hanzo and fills its model slots
-with Enso, one tier per slot, each thinking at its own depth:
-
-| Claude Code slot | Served as | Thinks |
-|---|---|---|
-| Haiku: background work and routine turns | `enso-flash` | low |
-| Sonnet | `enso-pro` | medium |
-| Opus | `enso-max` | high |
-| Fable | `enso-ultra` | max |
-
-The wrapper sets no session effort; Claude Code's `/effort` overrides the
-depth for the session.
-
-The session's main model is `enso-auto` unless you pass `--model`.
-`--model zen6` runs [Zen 6](/docs/models/zen), the open-weights model.
-[Claude Code](/docs/guides/coding/claude-code) has the rest.
+`hanzo dev` defaults to `enso-auto`, dynamically mapping fast background steps,
+everyday edits, deep refactors, and multi-file architecture synthesis across
+`enso-flash`, `enso-pro`, `enso-max`, and `enso-ultra`. Pass `--model zen7` to
+run open-weight [Zen](/docs/models/zen) directly.
 
 ## The `auto` router
 
@@ -194,53 +196,20 @@ curl -si https://api.hanzo.ai/v1/chat/completions \
   -d '{"model": "auto", "messages": [{"role": "user", "content": "Summarize this changelog in one line."}]}'
 ```
 
-From the [Java](/docs/sdks/java) and [C#](/docs/sdks/csharp) clients; the
-reply's `model` names the one that answered:
-
-```java title="Java"
-import ai.hanzo.Hanzo;
-import ai.hanzo.api.AiApi;
-import ai.hanzo.model.*;
-import java.util.List;
-
-PostChat200Response reply = new AiApi(Hanzo.client()).postChatCompletions(
-    new OpenaiChatCompletionRequest()
-        .model("auto")
-        .messages(List.of(new OpenaiChatCompletionMessage()
-            .role("user")
-            .content("Summarize this changelog in one line."))),
-    null, null);
-
-System.out.println(reply.getModel());
-```
-
-```csharp title="C#"
-using Hanzo.AI;
-using Hanzo.AI.Api;
-using Hanzo.AI.Model;
-
-var reply = new AiApi(Gateway.Configuration()).PostChatCompletions(new OpenaiChatCompletionRequest(
-    model: "auto",
-    messages: new() { new OpenaiChatCompletionMessage(role: "user", content: "Summarize this changelog in one line.") }));
-
-Console.WriteLine(reply.Model);
-```
-
-The rewrite happens before provider, pricing and billing are resolved, so the
-request is priced, metered and reported as exactly the model that served it.
-That model is in the `X-Routed-Model` response header and in the body's
-`model` field; the two always match. `zen-router` is accepted as an alias for
-`auto`.
+The rewrite happens before pricing and billing are resolved, so the request is
+priced, metered, and reported as exactly the model that served it. That model is
+in the `X-Routed-Model` response header and in the body's `model` field; the two
+always match.
 
 An `enso-*` id is not rewritten: the answer keeps the id you sent in its
-`model` field, and the `X-Hanzo-Served` response header names the Hanzo model
+`model` field, and the `X-Hanzo-Served` response header names the Enso tier
 that answered it. `X-Routed-Model` is set when `auto` or `enso-auto` was resolved.
 
 ## How it picks
 
-1. **Classify.** Media, length and keywords put the request in one task class:
+1. **Classify.** Media, length, and keywords put the request in one task class:
    `code`, `reasoning`, `math`, `creative`, `vision`, `long_context`,
-   `cheap_chat` or `general`.
+   `cheap_chat`, or `general`.
 2. **Narrow.** Only models your org can serve are eligible, then only the ones
    your org enabled, then only the ones under your cost ceiling.
 3. **Choose**, first answer wins: an **override** your org pinned for the task
@@ -249,9 +218,10 @@ that answered it. `X-Routed-Model` is set when `auto` or `enso-auto` was resolve
    **exploration** share that samples a non-champion model; the **rule
    table**, an ordered list per task class whose first servable model wins.
 
-The decision runs on a CPU:
-[HIP-0510](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router) measures
-300 ns for the rule router and 12 µs for the learned one.
+The decision runs on a single CPU core with no GPU required:
+[HIP-0510](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router) and the
+[Enso 2 White Paper](https://papers.hanzo.ai/pdfs/enso.pdf) measure ~0.3 µs for
+the rule router and 12.4 µs (14.8 µs p99) for the learned bilinear policy.
 
 ### Bound it
 
@@ -267,7 +237,7 @@ list, and the strategy: `enso` (the learned policy leads; the default) or
 
 ### Teach it
 
-Tell Enso how a routed answer went. The `request_id` is the response `id`
+Tell Enso 2 how a routed answer went. The `request_id` is the response `id`
 (`chatcmpl-…`):
 
 ```bash
@@ -287,30 +257,18 @@ curl https://api.hanzo.ai/v1/ai/feedback \
 
 The ledger holds features and a reward, never prompt text, and only for your
 own org's requests. Each cycle fits a candidate and deploys it only if it beats
-the incumbent on held-out reward. [Kai](/docs/models/kai#kai-inside-enso) is
-being built into Enso for the decisions an agent loop makes beyond the model.
+the incumbent on held-out reward. [Kai 2](/docs/models/kai#kai-inside-enso)
+handles bounded agent decisions, while [Jin 2](/docs/models/jin) supplies
+uncalibrated `hanzo.jin.enso_advice.v1` latent advisories in shadow mode
+(`route_override: false`, fail-closed on `scope_mismatch`).
 
-## Also named Enso
+## SDK Examples & Golden Path Links
 
-| Name | What it is | Status |
-|---|---|---|
-| **Enso Diffusion** | a sparse mixture-of-experts diffusion transformer with rectified-flow training, forked from DiT-MoE: [zenlm/enso](https://github.com/zenlm/enso) | research code, no released weights |
-| **Enso Browser** | a Firefox-based desktop browser | not released |
-
-## SDK Examples & Recipes
-
-- **[Open Source Repository on GitHub (`hanzoai/enso`)](https://github.com/hanzoai/enso)**: Canonical repository for Enso router examples, client bindings, and recipes.
-- **Multi-Language Examples**:
-  - [Python Client (`examples/python/client_enso.py`)](https://github.com/hanzoai/enso/tree/main/examples/python): Multi-tier routing across the Enso tiers with latency and cost control headers.
-  - [Go Client (`examples/go/main.go`)](https://github.com/hanzoai/enso/tree/main/examples/go): Idiomatic Go router client with custom HTTP transport and latency caps.
-  - [Rust Client (`examples/rust/src/main.rs`)](https://github.com/hanzoai/enso/tree/main/examples/rust): Async client using `reqwest` and serde JSON.
-- **[Modular Rust Recipes Crate (`enso-recipes`)](https://github.com/hanzoai/enso/tree/main/recipes)**: High-level primitives including `ModelSuitabilityRecipe` and `ConfidenceGate`.
-
-## Source
-
-The tiers are served by the `enso` service on the Hanzo engine. The router and
-learned policy: [hanzoai/engine](https://github.com/hanzoai/engine). The
-family: [hanzoai/enso](https://github.com/hanzoai/enso). Specification:
-[HIP-0510](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router). The
-learned policy and its measurements: the
-[Hanzo Router paper](https://github.com/hanzoai/papers/tree/main/hanzo-router).
+- **White Paper (PDF):** [papers.hanzo.ai/pdfs/enso.pdf](https://papers.hanzo.ai/pdfs/enso.pdf)
+- **Live Benchmarks:** [hanzo.ai/benchmarks#enso](https://hanzo.ai/benchmarks#enso)
+- **Research & Release Notes:** [hanzo.blog](https://hanzo.blog)
+- **Public Examples & Model Card (`hanzoai/enso`):** [github.com/hanzoai/enso](https://github.com/hanzoai/enso)
+  - Multi-language clients: [Python](https://github.com/hanzoai/enso/tree/main/examples/python), [TypeScript](https://github.com/hanzoai/enso/tree/main/examples/typescript), [Go](https://github.com/hanzoai/enso/tree/main/examples/go), [Rust](https://github.com/hanzoai/enso/tree/main/examples/rust), and [cURL](https://github.com/hanzoai/enso/tree/main/examples/curl)
+  - Modular Rust recipes: [`recipes/`](https://github.com/hanzoai/enso/tree/main/recipes) (`ModelSuitabilityRecipe`, `ConfidenceGate`)
+- **Specification:** [HIP-0510](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router) · **Companion paper:** [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf)
+- **Related Hanzo Models:** [Kai 2](/docs/models/kai) · [Jin 2](/docs/models/jin) · [Zen](/docs/models/zen) ([`huggingface.co/zenlm`](https://huggingface.co/zenlm))

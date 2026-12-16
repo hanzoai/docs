@@ -1,0 +1,116 @@
+---
+title: Jin 2
+description: "Jin 2 is Hanzo's predictive latent world-model state and bounded one-step dynamics layer, publishing open OSS wire schemas (hanzo.jin.*.v1), SDKs, and white paper in hanzoai/jin."
+icon: Layers
+---
+
+**After this page you know what Jin 2 predicts, how its `hanzo.jin.*.v1` wire
+contracts compose with Enso 2, Kai 2, and Zen 7, what is open-source in
+`hanzoai/jin`, and what has been measured end-to-end.**
+
+**Jin 2** (December 2026) is Hanzo AI Research's predictive latent world-model
+state and bounded one-step dynamics layer. Autonomous agents execute sequences
+of state-mutating tool actions; rather than asking a generative language model
+to hallucinate full textual rollouts of every candidate action, Jin 2 projects
+multi-view observations from frozen pretrained encoders into a coordinate-bound
+latent space and predicts one-step action-conditioned transitions:
+
+```text
+ẑ_{t+1} = z_t + W_s z_t + W_a a_t + b
+```
+
+Jin 2 runs as a fail-closed, SHA-256-verified native Rust candidate ranker
+restricted strictly to an independent caller-supplied allowlist.
+
+## Generational lineage & openness
+
+| Generation | Timeline | Scope & Distribution |
+|---|---|---|
+| **Jin 1** | 2023–2025 | Early visual-latent predictive architecture prototypes. **Archived privately**; historical speculative drafts were never shipped as a verified checkpoint. |
+| **Jin 2** | December 2026 | **Current deployed & audited latent dynamics layer.** Publishes open MIT-licensed JSON Schemas (`hanzo.jin.*.v1` and `hanzo.sekai.plan.v1`), zero-dependency Python/TypeScript/Go/Rust SDKs & examples, Model Card, sanitized Open Science receipts, and technical white paper in [`hanzoai/jin`](https://github.com/hanzoai/jin). Training code, native runtime internals, and fitted weights remain proprietary. |
+
+## Role in the Hanzo model stack
+
+```text
+Observed State ──▶ Jin 2 (predictive latent state & bounded one-step dynamics)
+                      ├──▶ Enso 2:  hanzo.jin.enso_advice.v1 (uncalibrated shadow advisory, route_override: false)
+                      ├──▶ Kai 2:   POST https://api.hanzo.ai/v1/decisions (bounded evidence + __jin_abstain__)
+                      └──▶ Zen 7:   grounded top-k latent action hints (open weights at huggingface.co/zenlm)
+```
+
+- **With [Enso 2](/docs/models/enso):** Jin 2 emits `hanzo.jin.enso_advice.v1`
+  envelopes as uncalibrated auxiliary features (`route_override: false`,
+  `calibration_status: "uncalibrated"`). Scope mismatches fail closed
+  (`scope_mismatch`), so an uncalibrated latent signal can never override
+  routing authority directly.
+- **With [Kai 2](/docs/models/kai):** Jin 2 emits `hanzo.jin.action_proposal.v1`
+  candidate rankings (`execution_verified: false`) paired with Kai 2's explicit
+  `__jin_abstain__` sentinel over `POST https://api.hanzo.ai/v1/decisions`.
+- **With [Zen 7](/docs/models/zen):** Supplying Jin 2's top-ranked candidate
+  hints to open-weight Zen 7 improves next-action selection while preserving
+  zero regressions when Jin 2's top hint is wrong.
+
+## Public wire schemas (`hanzo.jin.*.v1`)
+
+All public schemas follow JSON Schema Draft 2020-12 and are published under the
+MIT license in [`hanzoai/jin/schemas`](https://github.com/hanzoai/jin/tree/main/schemas):
+
+| Schema | Purpose | Key safety invariant |
+|---|---|---|
+| `hanzo.jin.state.v1` | Coordinate-bound latent observation state | Frozen encoder version pin + dimension check |
+| `hanzo.jin.transition.v1` | One-step action-conditioned prediction `(z_t, a_t) -> ẑ_{t+1}` | Bounded single-step horizon; no unconstrained rollout |
+| `hanzo.jin.rank_request.v1` | Candidate action ranking request | Independent caller-supplied allowlist required |
+| `hanzo.jin.action_proposal.v1` | Ranked candidate proposals for Kai 2 / Zen 7 | `execution_verified: false`; pairs with `__jin_abstain__` |
+| `hanzo.jin.enso_advice.v1` | Auxiliary latent advisory envelope for Enso 2 | `route_override: false`; fail-closed on `scope_mismatch` |
+| `hanzo.sekai.plan.v1` | Multi-step short-hop trajectory plan contract | Simulation-only active inference (`proposed` live coupling) |
+
+## Quickstart with the OSS SDK
+
+Clone [`hanzoai/jin`](https://github.com/hanzoai/jin) to validate wire payloads
+offline (no API key required) or run live examples against
+`https://api.hanzo.ai`:
+
+```bash
+git clone https://github.com/hanzoai/jin.git
+cd jin
+
+# Validate wire contracts offline (Python >= 3.9, zero dependencies)
+python3 examples/python/jin_workflow.py
+
+# Or run live against Kai 2 via Hanzo IAM / scoped API key
+export HANZO_API_KEY="$(hanzo auth token)"
+./examples/curl/jin_kai_decision.sh
+```
+
+Zero-dependency TypeScript, Go, and Rust contract validators and runnable
+examples live alongside Python in `hanzoai/jin/examples/`.
+
+## Measured benchmark receipts
+
+All receipts below carry the `[measured]` epistemic tag in the
+[Jin 2 White Paper](https://papers.hanzo.ai/pdfs/jin.pdf) and are published in
+sanitized JSON form in [`hanzoai/jin/receipts`](https://github.com/hanzoai/jin/tree/main/receipts):
+
+| Evaluation | Measured Result |
+|---|---|
+| **Real Hanzo trajectories** (`1,754` transitions, `156` provenance-grouped zero-overlap sessions, `38,496` trainable params, `17.0 s` CPU fit) | `dyn/pers = 0.2457`, `dyn/zero = 0.4302`, `dyn/shuf = 0.3590`, min effective rank `3.92`, `9/9` Python↔Rust parity checks within `7.15e-7`–`8.34e-7` |
+| **Standalone native Rust `jin rank`** (`20` held-out unseen transitions across `17` unseen sessions, 4-way real distractors, `25%` chance) | **`14/20` (`70.0%`) Top-1** · **`18/20` (`90.0%`) Top-2** · `0.063–0.162 ms` CPU latency |
+| **Live Zen 7 + Jin 2** (`temp = 0`, same 20 held-out transitions) | **`17/20` (`85.0%`) → `19/20` (`95.0%`, `+10.0 pp`)**, `2` wins, `0` losses, **`0` regressions** across all 6 wrong Jin Top-1 hints |
+| **Live Kai 2 + Jin 2** (`POST /v1/decisions`, same 20 held-out transitions) | **`20/20` valid typed payloads**, **`18/20` (`90.0%`)** accuracy sustained, **`1` conservative `__jin_abstain__`** |
+| **Enso 2 shadow contract** (`hanzo.jin.enso_advice.v1`) | **`20/20` envelopes validated**, fail-closed on `scope_mismatch`, `route_override: false` |
+| **Offline ShortHopsGraph planner** | **`0.0%` invalid transitions**, **`100.0%` abstention** on all 3 unreachable controls, `+4–7 pp` selective precision lift across horizons `H = 2..4` |
+
+*Honest epistemic boundaries:* Raw Jin 2 scores remain uncalibrated
+(`latent_rmse_uncalibrated`) until dedicated production calibration gates pass.
+Live multi-step belief-graph rollouts coupling Jin 2 with Sekai 1 remain
+specified (`[proposed]`) rather than measured end-to-end. Full academic
+methodology, regularization ablations, and upstream citations appear in the
+white paper.
+
+## Golden Path Links
+
+- **White Paper (PDF):** [papers.hanzo.ai/pdfs/jin.pdf](https://papers.hanzo.ai/pdfs/jin.pdf)
+- **Live Benchmarks:** [hanzo.ai/benchmarks#jin2](https://hanzo.ai/benchmarks#jin2)
+- **OSS SDK, Schemas & Model Card (`hanzoai/jin`):** [github.com/hanzoai/jin](https://github.com/hanzoai/jin)
+- **Research & Release Notes:** [hanzo.blog](https://hanzo.blog)
+- **Related Hanzo Models:** [Enso 2](/docs/models/enso) · [Kai 2](/docs/models/kai) · [Zen](/docs/models/zen) ([`huggingface.co/zenlm`](https://huggingface.co/zenlm))
