@@ -60,10 +60,11 @@ no account, only the link built from that token.
 | Recipient / Signer | `POST /v1/esign/documents/{id}/recipients` |
 | Tab (SignHere, DateSigned, Text) | Field — `POST /v1/esign/documents/{id}/fields` |
 | Routing order | `signingOrder` on the recipient |
-| Send envelope | `POST /v1/esign/documents/{id}/send` |
-| Signing ceremony URL | `GET /v1/esign/o/{org}/sign/{token}` |
-| Certificate of completion | `GET /v1/esign/documents/{id}/audit` |
-| Completed PDF | `GET /v1/esign/documents/{id}/download` |
+| Send envelope | `POST /v1/esign/documents/{id}/send` — mails each signer their link |
+| Signing ceremony URL | The `signingUrl` the send answers, which opens `GET /v1/esign/o/{org}/sign/{token}` |
+| Certificate of completion | The last page of the sealed PDF; the events behind it are `GET /v1/esign/documents/{id}/audit` |
+| Completed PDF | `GET /v1/esign/documents/{id}/download`, and `GET /v1/esign/o/{org}/sign/{token}/download` for a signer |
+| Void envelope | `POST /v1/esign/documents/{id}/void` |
 | Decline to sign | `POST /v1/esign/o/{org}/sign/{token}/reject` |
 | Template library | Hanzo Dataroom — `/v1/dataroom` (26), documents and the links that share them |
 
@@ -102,7 +103,7 @@ curl -sS -X POST "https://api.hanzo.ai/v1/esign/documents/$ID/fields" \
   -H 'Content-Type: application/json' \
   -d "{\"recipientId\":\"$RCPT\",\"type\":\"SIGNATURE\",\"page\":1,\"positionX\":120,\"positionY\":640}"
 
-# 4. send
+# 4. send — each signer is mailed their link, and the answer carries every link
 curl -sS -X POST "https://api.hanzo.ai/v1/esign/documents/$ID/send" \
   -H "Authorization: Bearer $HANZO_API_KEY"
 ```
@@ -110,6 +111,29 @@ curl -sS -X POST "https://api.hanzo.ai/v1/esign/documents/$ID/send" \
 A field's page and coordinates are the caller's numbers, kept as given — the
 route does not round them, so a template that positions fields fractionally
 ports without drift.
+
+When the last signer finishes, the PDF is sealed in that same call: the filled
+fields are stamped onto it, a certificate of completion — the SHA-256 of the
+upload, the sender, each signer with when and from where they signed, and the
+audit trail in UTC — becomes its last page, and the file carries an x509
+digital signature over all of it. `POST /v1/esign/documents/{id}/void` cancels a
+draft or pending document instead: every signing link then answers 410 and the
+reason goes on the trail.
+
+## Sharing without a signature
+
+A data room is the other half of a deal. A share link
+(`POST /v1/dataroom/links`) opens a room or one document for someone who has no
+account; it can ask for an address, a password, an allow or deny list, and an
+expiry, and the public viewer for it is `https://platform.hanzo.ai/room?l=<id>`.
+
+- `POST /v1/dataroom/links/{linkId}/archive` retires a link. It stops opening at
+  once, for a visitor already inside too, and the views it collected still count.
+- `GET /v1/dataroom/audit` reads what the owner did and what each visitor did
+  through a link: sessions, pages, downloads and the refusals on the way, newest
+  first. Events are only added, never changed.
+- A room can be linked to a Google Shared Drive and kept in sync with it:
+  `POST /v1/dataroom/datarooms/{id}/drive/link` and `/drive/sync`.
 
 ## What does not carry
 

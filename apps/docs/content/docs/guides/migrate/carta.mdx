@@ -70,6 +70,7 @@ died halfway resumes by running it again.
 | Financing round | `/v1/captable/rounds`, closed at `/{id}/close` |
 | Investment in a round | `POST /v1/captable/rounds/{id}/investments` |
 | Cap table view | `GET /v1/captable/summary` — computed |
+| Transaction history | `GET /v1/captable/ledger` — append-only |
 | 409A valuation | Nothing. See below |
 
 ## The call
@@ -101,6 +102,12 @@ Reading the table:
 curl -sS https://api.hanzo.ai/v1/captable/summary \
   -H "Authorization: Bearer $HANZO_API_KEY"
 ```
+
+`GET /v1/captable/ledger` is the table's history: every issuance, transfer and
+cancellation, oldest first. Deleting a certificate, grant, SAFE or note adds a
+cancellation beside its issuance instead of erasing it, so replaying the share
+entries gives each holder's certificates as `summary` counts them. It records
+what was entered in this cap table, not what an on-chain registry holds.
 
 Prices are decimal strings, not floats. A per-share price of `0.0001` and a
 position worth nine figures have to survive the same arithmetic, and binary

@@ -829,9 +829,9 @@
       "repo": "esign",
       "slug": "esign",
       "name": "Esign",
-      "description": "Hanzo eSign — open-source electronic document signing.",
+      "description": "Hanzo eSign: send a PDF for signature, sign by link, keep a sealed copy with a certificate of completion.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/esign",
+      "repoUrl": "https://github.com/hanzoai/cloud",
       "route": "/docs/projects/hanzoai/esign"
     },
     {
