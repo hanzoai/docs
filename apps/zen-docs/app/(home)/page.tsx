@@ -16,12 +16,12 @@ export default function HomePage() {
         <div className="mx-auto mb-9 max-w-3xl px-5 text-center">
           <div className="mb-3 flex justify-center"><ZenEnso size={88} animate /></div>
           <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-7xl">Zen LM</h1>
-          <p className="mx-auto max-w-xl text-lg leading-relaxed text-text-muted sm:text-xl">
+          <p className="mx-auto max-w-2xl text-balance text-lg leading-relaxed text-text-muted sm:text-xl">
             Eight generations of models for language, code, vision and speech.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a href="https://factory.hanzo.ai/zenlm" className="inline-flex items-center gap-2 rounded-xl bg-fd-foreground px-5 py-3 font-semibold text-fd-background hover:opacity-90">
-              Hanzo Factory <ArrowRight className="h-4 w-4" />
+              Hanzo Factory <ArrowRight aria-hidden className="h-4 w-4" />
             </a>
             <a href="https://huggingface.co/zenlm" className="inline-flex items-center gap-2 rounded-xl border border-fd-border px-5 py-3 font-semibold hover:bg-fd-muted">
               <Download className="h-4 w-4" /> Weights

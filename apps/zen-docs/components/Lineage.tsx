@@ -1,3 +1,4 @@
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
 const generations = [
@@ -21,9 +22,9 @@ export function Lineage() {
               href={`/docs/models#${id}`}
               className="group block h-full bg-fd-card p-4 transition-colors hover:bg-fd-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-fd-ring sm:p-6"
             >
-              <span className="flex justify-between gap-2 text-lg font-semibold">
+              <span className="flex items-center justify-between gap-2 text-lg font-semibold">
                 {name}
-                <span aria-hidden className="text-fd-muted-foreground group-hover:text-fd-primary">↗</span>
+                <ChevronRight aria-hidden size={16} className="text-fd-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-fd-foreground" />
               </span>
               <span className="mt-1 block text-sm text-text-muted">{focus}</span>
             </Link>

@@ -19,7 +19,7 @@ export default function ModelLibrary() {
       linkPrefix="/docs/models/"
       chatBaseUrl="https://hanzo.chat"
       requestAccessUrl="https://hanzo.ai/contact"
-      featuredIds={['zen4-max', 'zen-max', 'zen5']}
+      featuredIds={['zen6', 'zen6-flash', 'zen3-asr'].filter(id => allModels.some(model => model.id === id))}
     />
   );
 }
