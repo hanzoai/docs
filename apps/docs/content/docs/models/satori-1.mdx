@@ -1,0 +1,88 @@
+---
+title: Satori-1
+description: "Satori-1 (SATORI — Self-Adaptive Test-time Optimization for Recursive Intelligence) is Hanzo's proprietary Recursive Latent Architecture powered by Zen 8 Neural MoE. Research Preview Alpha — researcher access only."
+icon: Atom
+---
+
+> **Research Preview Alpha · Researcher Access Only (in training).** Satori-1
+> is proprietary to Hanzo AI and served exclusively through
+> [Hanzo’s Satori product](https://hanzo.ai) with **Kai + Nio safeguards** to
+> enterprise customers and vetted researchers. Weights are currently in
+> training and are **not publicly downloadable** — apply at
+> [hanzo.ai/beta/research](https://hanzo.ai/beta/research).
+
+**After this page you know what Satori-1 (`SATORI`) is, how its Recursive
+Latent Architecture builds on Zen 8 Neural MoE, Zen 7, and Jin 2 JEPA-TTT,
+and how researcher alpha access and verification gates work.**
+
+**Satori-1** (**SATORI** — *Self-Adaptive Test-time Optimization for Recursive
+Intelligence*, [HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture))
+is Hanzo's proprietary **Recursive Latent Architecture** for **recursive
+intelligence**. It operates directly in latent space to optimize reasoning,
+planning, and memory adaptation at test time, closing the loop between
+learned generation, adaptive execution, and verified improvement. Satori-1
+supersedes the retired, untrained `zenlm/satori` Open-Sora video scaffold — no
+prior Satori-1 weights were ever released.
+
+## Lineage & architecture stack
+
+Satori-1 sits atop three concrete foundations in the Hanzo model stack:
+
+```text
+Zen 7 (Sparse Hybrid MoE, 35B-A3B — initial reasoning teacher)
+  + Jin 2 (JEPA-TTT — predictive latent dynamics & test-time training)
+        │
+        ▼
+Zen 8 (Neural MoE — adaptive intelligence substrate & six-tier memory)
+        │
+        ▼
+Satori-1 (Recursive Latent Architecture — recursive intelligence)
+```
+
+| Layer | Model | Architecture | Intelligence Class | Role in Satori-1 |
+|---|---|---|---|---|
+| **Teacher** | **[Zen 7](/docs/models/zen)** | Sparse Hybrid MoE (35B-A3B) | Learned intelligence | Open-weight & hosted foundation model; initial reasoning teacher |
+| **World dynamics** | **[Jin 2](/docs/models/jin)** | JEPA-TTT | Predictive latent dynamics | Latent state transition modeling and test-time training signal |
+| **Substrate** | **[Zen 8](/docs/models/zen8)** | Neural MoE (*Neural Mixture of Experts*, [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) | Adaptive intelligence | Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context, Adaptive Depth, and six-tier memory |
+| **Recursive layer** | **Satori-1** | Recursive Latent Architecture (`SATORI`, [HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture)) | Recursive intelligence | Self-adaptive test-time optimization and verified recursive improvement |
+
+## Core design principles
+
+- **Latent-space test-time optimization:** Rather than scaling inference solely
+  through verbose token rollouts, Satori-1 performs bounded iterative
+  optimization directly over latent representations using Zen 8's adaptive
+  depth and Jin 2's JEPA-TTT predictive objective, subordinate to deterministic
+  Policy authority (Kai + Nio safeguards).
+- **Six-tier memory integration:** Satori-1 exercises Zen 8's full memory
+  hierarchy ([HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) —
+  Working (Sliding QSA) → Short-term (Recurrent neural state) → Adaptive (Fast
+  weights) → Episodic (HMEM) → Semantic (Neural edits) → Evolutionary
+  (Verified recursive improvement) — with cross-tier promotion gated by
+  consent and verification.
+- **Honest infinite-context processing:** Stream processing inherits Zen 8's
+  infinite-context discipline: **unbounded stream processing with bounded
+  active compute and bounded memory**, where **information retention** and
+  **exact verbatim recall** are measured separately rather than conflated with
+  stream length.
+- **Fail-closed verification (Gates M0 & M0b):** Neither Zen 8 nor Satori-1
+  has completed training or passed Gate M0 or Gate M0b. No held-out M0 or M0b
+  benchmark gains are claimed while checkpoints are in training.
+
+## Access, weights & evaluation policy
+
+| Property | Status |
+|---|---|
+| **Release stage** | Research Preview Alpha · Researcher Access Only (in training) |
+| **Access channel** | Exclusively via [Hanzo’s Satori product](https://hanzo.ai) (Kai + Nio safeguards) — apply at [hanzo.ai/beta/research](https://hanzo.ai/beta/research) |
+| **Governance** | Proprietary to Hanzo AI (outside open-weight Zen release track) |
+| **Weights** | In training — not publicly downloadable (no prior Satori-1 weights were ever released) |
+| **Substrate** | Powered by [Zen 8](/docs/models/zen8) (`Neural MoE`, [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) |
+| **Bootstrap** | [Zen 7](/docs/models/zen) reasoning teacher + [Jin 2](/docs/models/jin) JEPA-TTT |
+| **Specification & paper** | [HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture) · [Hanzo Factory research archive](https://factory.hanzo.ai/zenlm/papers) |
+| **Benchmarks** | None published while in training; future evaluations publish only after passing fail-closed M0/M0b Science Ledger verification gates |
+
+## Related models
+
+- **[Zen 8](/docs/models/zen8)** — Neural MoE adaptive intelligence substrate powering Satori-1 (Research Preview Alpha · Researcher Access Only, [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe))
+- **[Zen 7](/docs/models/zen)** — 35B-A3B Sparse Hybrid MoE open-weight & hosted foundation model (initial reasoning teacher)
+- **[Jin 2](/docs/models/jin)** — Predictive latent world-model dynamics (`JEPA-TTT`)

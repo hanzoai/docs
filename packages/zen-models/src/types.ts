@@ -4,7 +4,7 @@
  * There should be one — and preferably only one — obvious place to define these.
  */
 
-export type ModelGeneration = 'zen3' | 'zen4' | 'zen5' | 'zen6' | 'foundation'
+export type ModelGeneration = 'zen3' | 'zen4' | 'zen5' | 'zen6' | 'zen7' | 'zen8' | 'satori' | 'foundation'
 
 export type ModelTier =
   | 'pro'
@@ -15,6 +15,9 @@ export type ModelTier =
 export type ModelArchitecture =
   | 'Dense'
   | 'MoE'
+  | 'Sparse Hybrid MoE'
+  | 'Neural MoE'
+  | 'Recursive Latent Architecture'
   | 'MoE + CoT'
   | 'MoDE + CoT'
   | 'MoDE + Deep CoT'

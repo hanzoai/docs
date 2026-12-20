@@ -40,17 +40,17 @@ The [Zen 5 GGUF editions](https://huggingface.co/zenlm/zen5-gguf) offer local in
 
 ## Zen 7
 
-The current open-weight generation is a Sparse Hybrid Mixture of Experts. It activates about 3 billion of its 35 billion parameters per token. Start with the [Zen 7 weights](https://huggingface.co/zenlm/zen7-35b-a3b) or the [Hanzo model guide](https://docs.hanzo.ai/docs/models/zen).
+The current open-weight generation is a Sparse Hybrid Mixture of Experts. It activates about 3 billion of its 35 billion parameters per token. Start with the [Zen 7 guide](/docs/models/zen7), [Zen 7 weights](https://huggingface.co/zenlm/zen7-35b-a3b) or the [Hanzo model guide](https://docs.hanzo.ai/docs/models/zen).
 
 ## Zen 8
 
-**Neural Mixture of Experts · Research Preview by invitation**
+**Neural Mixture of Experts · Research Preview Alpha · Researcher Access Only (in training)**
 
-Zen 8 explores infinite context. Can a model follow a project indefinitely, using a fixed amount of active memory and compute per step? [See how the experiment measures recall and forgetting](https://docs.hanzo.ai/docs/models/zen8).
+Zen 8 ([HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) explores infinite context. Can a model follow a project indefinitely, using a fixed amount of active memory and compute per step? Read the [Zen 8 overview](/docs/models/zen8) or [see how the experiment measures recall and forgetting](https://docs.hanzo.ai/docs/models/zen8).
 
 Hanzo’s [Satori product](https://hanzo.ai) is the exclusive preview channel. Industry teams and researchers receive staged invitations with Kai and Nio safeguards while we evaluate plasticity, self-modification and regressions. Zen 8 weights and implementation remain private. Zen LM and Zoo Labs Foundation plan an open release.
 
-Satori-1 is Hanzo’s proprietary Recursive Latent Architecture. It stays private and is available exclusively through Satori to enterprise customers and vetted researchers under the same safeguards.
+**[Satori-1](/docs/models/satori-1)** ([HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture)) is Hanzo’s proprietary Recursive Latent Architecture (`SATORI`), powered by Zen 8 Neural MoE and bootstrapped from Zen 7 + Jin 2 JEPA-TTT. It is **Research Preview Alpha · Researcher Access Only (in training)** and stays private, available exclusively through Satori to enterprise customers and vetted researchers under the same safeguards.
 
 ## Code
 

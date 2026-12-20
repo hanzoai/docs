@@ -1,0 +1,51 @@
+---
+title: Zen 7 — Sparse Hybrid MoE
+description: 35B-A3B open-weight and hosted foundation model for learned intelligence; initial reasoning teacher for Zen 8 and Satori-1.
+---
+
+# Zen 7 — Sparse Hybrid MoE
+
+<Callout>
+  **Architecture:** Sparse Hybrid MoE (35B total, 3B active — `35B-A3B`) · **Intelligence class:** Learned intelligence · **Distribution:** Open weights on [Hugging Face (`zenlm`)](https://huggingface.co/zenlm/zen7-35b-a3b) & hosted via `api.hanzo.ai`
+</Callout>
+
+**Zen 7** is the current open-weight **Sparse Hybrid MoE** foundation model in the Zen LM family. With 35B total parameters and 3B active per token (`35B-A3B`), it delivers learned intelligence for reasoning, agentic coding, and local or hosted execution, and serves as the **initial reasoning teacher** for **[Zen 8](/docs/models/zen8)** and **[Satori-1](/docs/models/satori-1)**.
+
+## Specifications
+
+| Property | Value |
+|---|---|
+| **Model ID** | `zen7` |
+| **Architecture** | Sparse Hybrid MoE (`35B-A3B`: 30 GDN + 10 QSA + 256 routed MoE + PLE) |
+| **Parameters** | 35B total / 3B active (`35B-A3B`) |
+| **Intelligence class** | Learned intelligence |
+| **Distribution** | Open weights ([Hugging Face](https://huggingface.co/zenlm/zen7-35b-a3b)) & waitlisted hosted inference (`api.hanzo.ai`) |
+| **License** | Apache 2.0 |
+| **Role in lineage** | Initial reasoning teacher for [Zen 8](/docs/models/zen8) & [Satori-1](/docs/models/satori-1) |
+| **Specification** | [HIP-0039](https://hips.hanzo.ai/docs/hip-0039-zen-model-architecture) §4.1 |
+
+## API Usage
+
+```bash
+curl https://api.hanzo.ai/v1/chat/completions \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "zen7",
+    "messages": [{"role": "user", "content": "Explain sparse hybrid MoE routing."}]
+  }'
+```
+
+## Progression
+
+| Model | Architecture | Intelligence Class | Status |
+|---|---|---|---|
+| **Zen 7** | Sparse Hybrid MoE (`35B-A3B`) | Learned intelligence | Open-weight & waitlisted hosted |
+| **[Zen 8](/docs/models/zen8)** | Neural MoE (*Neural Mixture of Experts*, [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) | Adaptive intelligence | Research Preview Alpha · Researcher Access Only (in training) |
+| **[Satori-1](/docs/models/satori-1)** | Recursive Latent Architecture (`SATORI`, [HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture)) | Recursive intelligence | Research Preview Alpha · Researcher Access Only (in training) |
+
+## See Also
+
+- [Zen 8](/docs/models/zen8) — Neural MoE adaptive intelligence (Research Preview Alpha · Researcher Access Only)
+- [Satori-1](/docs/models/satori-1) — Recursive Latent Architecture powered by Zen 8 (Research Preview Alpha · Researcher Access Only)
+- [White Paper](https://papers.hanzo.ai/pdfs/zen7.pdf) · [Hanzo Factory research archive](https://factory.hanzo.ai/zenlm/papers) · [Models Overview](/docs/models)

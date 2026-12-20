@@ -1,0 +1,63 @@
+---
+title: Zen 8 — Neural MoE
+description: Neural Mixture of Experts (Neural MoE) for adaptive intelligence. Research Preview Alpha — researcher access only while weights are in training.
+---
+
+# Zen 8 — Neural MoE
+
+<Callout>
+  **Research Preview Alpha · Researcher Access Only (in training).** Access is exclusive to [Hanzo’s Satori product](https://hanzo.ai) with Kai and Nio safeguards. Weights are currently in training and are **not publicly downloadable** — apply at [hanzo.ai/beta/research](https://hanzo.ai/beta/research). Eventual open release is planned under Zen LM and Zoo Labs Foundation.
+</Callout>
+
+**Zen 8** introduces **Neural MoE** (*Neural Mixture of Experts*, [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe)) for **adaptive intelligence**. Bootstrapped from **[Zen 7](/docs/models/zen7)** (`Sparse Hybrid MoE`, 35B-A3B) as its initial reasoning teacher, Zen 8 moves beyond static learned inference and serves as the adaptive substrate powering **[Satori-1](/docs/models/satori-1)**.
+
+## Five Core Capabilities
+
+1. **Neural Plasticity** — Controlled session-scoped adaptation of fast weights without overwriting immutable base weights.
+2. **Neural Editing** — Surgical, null-space-projected reversible updates to knowledge and capabilities without full retraining.
+3. **Neural Hacking** — Fail-closed, statistically qualified self-modification of internal routing, depth, and memory controllers.
+4. **Infinite Context** — Unbounded stream processing with bounded active compute and bounded memory; information retention and exact recall are measured separately.
+5. **Adaptive Depth** — Dynamic per-token and per-step recurrent depth matched to task difficulty with calibrated halting.
+
+## Infinite Context: Honest Scientific Definition
+
+In Zen 8, **infinite context** strictly means **unbounded stream processing with bounded active compute and bounded memory** per step. It does **not** guarantee lossless verbatim recall over arbitrary distance: **information retention** and **exact recall** are measured separately under distinct evaluation protocols.
+
+## Six-Tier Memory Hierarchy
+
+```text
+Working (Sliding QSA)
+  -> Short-term (Recurrent neural state)
+    -> Adaptive (Fast weights)
+      -> Episodic (HMEM)
+        -> Semantic (Neural edits)
+          -> Evolutionary (Verified recursive improvement)
+```
+
+| Tier | Name | Mechanism |
+|---|---|---|
+| 1 | **Working** | Sliding QSA |
+| 2 | **Short-term** | Recurrent neural state |
+| 3 | **Adaptive** | Fast weights |
+| 4 | **Episodic** | HMEM |
+| 5 | **Semantic** | Neural edits |
+| 6 | **Evolutionary** | Verified recursive improvement |
+
+## Access & Weights Policy
+
+| Property | Status |
+|---|---|
+| **Model ID** | `zen8` |
+| **Architecture** | Neural MoE (*Neural Mixture of Experts*) |
+| **Intelligence class** | Adaptive intelligence |
+| **Stage** | Research Preview Alpha · Researcher Access Only (in training) |
+| **Access channel** | [Hanzo’s Satori product](https://hanzo.ai) (Kai + Nio safeguards) — [hanzo.ai/beta/research](https://hanzo.ai/beta/research) |
+| **Weights** | In training — private during preview; eventual open release planned under Zen LM / Zoo Labs Foundation |
+| **Specification & paper** | [HIP-1491](https://hips.hanzo.ai/docs/hip-1491-zen8-neural-moe) · [Hanzo Factory research archive](https://factory.hanzo.ai/zenlm/papers) |
+| **Benchmarks** | None published while in training; evaluations publish only after passing fail-closed M0/M0b Science Ledger gates |
+
+## See Also
+
+- [Zen 7](/docs/models/zen7) — 35B-A3B Sparse Hybrid MoE (initial reasoning teacher)
+- [Satori-1](/docs/models/satori-1) — Recursive Latent Architecture powered by Zen 8 Neural MoE ([HIP-0369](https://hips.hanzo.ai/docs/hip-0369-satori1-recursive-latent-architecture))
+- [Hanzo Docs: Zen 8](https://docs.hanzo.ai/docs/models/zen8) · [Models Overview](/docs/models)
