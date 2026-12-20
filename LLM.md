@@ -4,9 +4,10 @@ Fork of [Hanzo Docs](https://github.com/hanzoai/docs) with all packages renamed 
 
 ## Zen models
 
-The model guide under `apps/docs/content/docs/models` links Zen 7 Sparse Hybrid
-MoE to its published weights. Zen 8 Neural MoE is the HIP-1489 proposal for
-unlimited stream length. Keep it out of the served model list until release.
+The model guide under `apps/docs/content/docs/models` lists Zen 1 through Zen 8.
+Zen 7 Sparse Hybrid MoE has public weights. Zen 8 Neural MoE is the HIP-1491
+Research Preview by invitation through Hanzo’s Satori product. Its open release
+is planned. Satori-1 stays proprietary. Keep both out of the public model list.
 Resource use and recall require separate measurements.
 
 ## How this ships
