@@ -2,6 +2,13 @@
 
 Fork of [Hanzo Docs](https://github.com/hanzoai/docs) with all packages renamed to `@hanzo/docs-*` namespace.
 
+## Zen models
+
+The model guide under `apps/docs/content/docs/models` links Zen 7 Sparse Hybrid
+MoE to its published weights. Zen 8 Neural MoE is the HIP-1489 proposal for
+unlimited stream length. Keep it out of the served model list until release.
+Resource use and recall require separate measurements.
+
 ## How this ships
 
 **Runbook: [`RELEASE.md`](./RELEASE.md).** One lane:

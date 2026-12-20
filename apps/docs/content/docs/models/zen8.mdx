@@ -1,0 +1,57 @@
+---
+title: Zen 8
+description: "How Neural MoE could carry useful context through an unbounded stream, what it should forget and how to test it."
+icon: Sparkle
+---
+
+**Neural Mixture of Experts**
+
+*Infinite context. Continuous learning. Recursive intelligence.*
+
+Zen 8 is a research proposal. For a model you can run today, start with
+[Zen 7](/docs/models/zen) and its [published weights](https://huggingface.co/zenlm/zen7-35b-a3b).
+
+## What infinite context means
+
+Imagine maintaining a project for years. In its first release, an import
+duration of `2` meant two seconds. From the next release on, the field
+uses milliseconds. Months later, you ask the model to compare an old record
+of `2` with a new record of `1500`.
+
+A useful answer says **the new import took half a second less**. It has to
+remember the change, know when it took effect and apply the right rule to
+each record. Remembering only the latest convention gives the wrong answer.
+
+Zen 8 aims to accept a stream **with no fixed total length**. Each request
+still fits a finite window. As the window moves, the model can consolidate
+what matters into neural state. With permission, it can also retrieve the
+original record. Active memory and work per page stay within a device budget.
+Storage, retrieval and total processing time have separate costs.
+
+A summary can lose detail. For an exact quotation, keep the original source
+and check it. Infinite context cannot guarantee perfect recall.
+
+## Five capabilities under study
+
+| Capability | Question to test |
+|---|---|
+| Neural plasticity | Can a session learn a new rule while the foundation weights stay fixed? |
+| Neural editing | Can a targeted, reversible update preserve unrelated skills? |
+| Neural hacking | Can changing an internal computation improve a fresh task under independent review? |
+| Infinite context | Does a decision stay correct long after the evidence leaves attention? |
+| Adaptive depth | Can the model spend extra reasoning effort where it helps most? |
+
+## How to tell whether it works
+
+Run the same project history with a frozen baseline, a moving window, neural
+updates and permissioned retrieval. Give each the same compute budget. Remove
+the original evidence from the window and any pinned prefix before asking
+the question. Then change the rule again and start a separate project.
+
+Measure exact recall, correct decisions, obsolete answers and accidental
+carryover separately. Track peak active memory and time per page as the
+history grows. A flat memory curve answers the resource question. The
+project decisions tell us whether the model learned anything useful.
+
+The [Zen architecture guide](https://docs.zenlm.org/docs/zen8) describes the
+six memory lifetimes in HIP-1489.
