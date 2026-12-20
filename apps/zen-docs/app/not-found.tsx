@@ -57,7 +57,7 @@ export default function NotFound() {
 
       {/* Brand footer */}
       <p className="mt-16 text-xs font-mono text-fd-muted-foreground opacity-50">
-        zenlm.org
+        zen.hanzo.ai
       </p>
     </main>
   );

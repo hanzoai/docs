@@ -13,13 +13,13 @@ export default function Layout({ children }: { children: ReactNode }) {
       sidebar={{
         banner: (
           <div className="p-3 rounded-lg bg-primary/10 text-sm">
-            <strong>zen4-max</strong> — 1T+ MoE frontier model
+            <a className="underline" href="/docs/models">Explore Zen 1 through Zen 8</a>
           </div>
         ),
       }}
       links={[
-        { text: 'HuggingFace', url: 'https://huggingface.co/zenlm' },
-        { text: 'GitHub', url: 'https://github.com/zenlm' },
+        { text: 'Hanzo Factory', url: 'https://factory.hanzo.ai/zenlm' },
+        { text: 'Weights', url: 'https://huggingface.co/zenlm' },
       ]}
     >
       {children}

@@ -11,9 +11,9 @@ import { Analytics } from '@hanzo/docs-analytics';
 export const metadata = createMetadata({
   title: {
     template: '%s | Zen LM',
-    default: 'Zen LM - Open Foundation Models',
+    default: 'Zen LM',
   },
-  description: 'Zen AI model family by Hanzo AI. 14 frontier models from 4B to 1T+ parameters for code, reasoning, vision, and multimodal tasks.',
+  description: 'Explore Zen 1 through Zen 8. Find model weights, run a released checkpoint and learn about the Neural MoE Research Preview.',
   metadataBase: baseUrl,
 });
 

@@ -10,6 +10,10 @@ Research Preview by invitation through Hanzo’s Satori product. Its open releas
 is planned. Satori-1 stays proprietary. Keep both out of the public model list.
 Resource use and recall require separate measurements.
 
+The companion site at zen.hanzo.ai lives in `apps/zen-docs`.
+`components/Lineage.tsx` links to eight sections of `content/docs/models.mdx`.
+Lead source links with https://factory.hanzo.ai/zenlm and link weights directly to Hugging Face.
+
 ## How this ships
 
 **Runbook: [`RELEASE.md`](./RELEASE.md).** One lane:

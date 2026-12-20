@@ -5,33 +5,33 @@ description: Get started with Zen models in minutes
 
 # Quickstart
 
-Get up and running with Zen models quickly.
+Start with [Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) for source and the [Zen 7 checkpoint](https://huggingface.co/zenlm/zen7-35b-a3b) for open weights. The [generation guide](/docs/models) covers Zen 1 through Zen 8.
 
 ## Hanzo Cloud API
 
-The fastest way to use Zen models — no GPU required:
+Choose a model that your [account can access](https://docs.hanzo.ai/docs/models#the-live-catalogue). The example uses `zen6`. Set `HANZO_API_KEY` in your environment.
 
 ```bash
-pip install hanzoai
+uv pip install hanzoai
 ```
 
 ```python
 from hanzoai import Hanzo
 
-client = Hanzo(api_key="sk-your-api-key")
+client = Hanzo()
 
 response = client.chat.completions.create(
-    model="zen4",
+    model="zen6",
     messages=[{"role": "user", "content": "Hello, Zen!"}],
 )
 print(response.choices[0].message.content)
 ```
 
-Get your API key at [platform.hanzo.ai](https://platform.hanzo.ai) — every new account gets **$5 free credit**.
+Get your API key at [platform.hanzo.ai](https://platform.hanzo.ai).
 
 ## Transformers
 
-The easiest way to use Zen models:
+The remaining examples use a Zen 5 coding checkpoint. Check the model card for the supported runtime and hardware before loading it.
 
 ```python
 import torch

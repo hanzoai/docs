@@ -5,35 +5,32 @@ description: Zen LM by Hanzo AI -- frontier models for code, reasoning, vision, 
 
 # Zen LM
 
-**Zen LM by Hanzo AI** is a frontier model family spanning code, reasoning, vision, multimodal, embeddings, and safety. Over 1T parameters. From the 4B zen3-nano for edge deployment to 1T+ parameters for frontier-scale reasoning, Zen MoE (Mixture of Experts) delivers state-of-the-art performance across every major AI task.
-
-## Model Lineup
+Explore [eight generations of Zen models](/docs/models) from Hanzo AI and Zoo Labs Foundation. Start with the source on [Hanzo Factory](https://factory.hanzo.ai/zenlm) or the published checkpoints on [Hugging Face](https://huggingface.co/zenlm).
 
 <Cards>
-  <Card title="Zen4 Generation" href="/docs/models#zen4">
-    9 models -- flagship, reasoning, and code. From 8B zen4-mini to ~400B zen4-ultra.
+  <Card title="Zen 1 through Zen 8" href="/docs/models">
+    Follow the family from the first multimodal design to Neural MoE.
   </Card>
-  <Card title="Zen3 Generation" href="/docs/models#zen3">
-    5 models -- multimodal, vision, edge, safety, and embeddings.
+  <Card title="Run a model" href="/docs/getting-started/quickstart">
+    Choose local weights or try hosted inference.
   </Card>
-  <Card title="API Reference" href="/docs/api">
-    Every Zen model at api.hanzo.ai, behind one key.
+  <Card title="Infinite context" href="/docs/models#zen-8">
+    Learn what Zen 8 could retain when old text leaves attention.
   </Card>
-  <Card title="Pricing" href="/docs/api/pricing">
-    Transparent pricing from $0.30/MTok.
+  <Card title="API reference" href="/docs/api">
+    Find supported requests and responses.
   </Card>
 </Cards>
 
 ## Quick Start
 
-Zen models are served at `https://api.hanzo.ai/v1`. Get a key from the
-[console](https://platform.hanzo.ai), then:
+Check the [hosted model list](https://docs.hanzo.ai/docs/models#the-live-catalogue). These examples use `zen6` with a Hanzo API key from the [console](https://platform.hanzo.ai).
 
 ```bash
 curl https://api.hanzo.ai/v1/chat/completions \
-  -H "Authorization: Bearer sk-your-api-key" \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "zen5", "messages": [{"role": "user", "content": "Hello, Zen."}]}'
+  -d '{"model": "zen6", "messages": [{"role": "user", "content": "Hello, Zen."}]}'
 ```
 
 ### Python
@@ -41,10 +38,10 @@ curl https://api.hanzo.ai/v1/chat/completions \
 ```python
 from hanzoai import Hanzo
 
-client = Hanzo(api_key="sk-your-api-key")
+client = Hanzo()
 
 response = client.chat.completions.create(
-    model="zen5",
+    model="zen6",
     messages=[{"role": "user", "content": "Hello, who are you?"}],
 )
 print(response.choices[0].message.content)
@@ -55,47 +52,36 @@ print(response.choices[0].message.content)
 ```ts
 import Hanzo from '@hanzo/ai'
 
-const client = new Hanzo({ apiKey: 'sk-your-api-key' })
+const client = new Hanzo({ apiKey: process.env.HANZO_API_KEY })
 
 const response = await client.chat.completions.create({
-  model: 'zen5',
+  model: 'zen6',
   messages: [{ role: 'user', content: 'Hello, who are you?' }],
 })
 console.log(response.choices[0].message.content)
 ```
 
-## Key Facts
-
-- **Zen models** covering all major AI tasks
-- **Zen MoDE** (Mixture of Diverse Experts) architecture
-- **Apache 2.0 weights** -- download and run the same models yourself
-- **Transparent pricing** from $0.30/MTok
-
-## Wire compatibility
+## HTTP clients
 
 `/v1/chat/completions` and `/v1/embeddings` take and return the standard
 chat-completions JSON shape, so an HTTP client already written against that
 shape works here once its base URL points at `https://api.hanzo.ai/v1` and it
-sends a Hanzo key:
+sends a Hanzo API key.
 
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.hanzo.ai/v1",
-    api_key="sk-your-api-key",
+    api_key="$HANZO_API_KEY",
 )
 
 response = client.chat.completions.create(
-    model="zen5",
+    model="zen6",
     messages=[{"role": "user", "content": "Hello, who are you?"}],
 )
 ```
-
-Model ids do not carry across vendors — `zen5` is a Hanzo model and resolves
-only here.
-- **API key prefix**: `sk-`
-- **Endpoint**: `api.hanzo.ai/v1`
 
 ## All Models
 
@@ -104,5 +90,5 @@ only here.
 ## Resources
 
 - [All Models on HuggingFace](https://huggingface.co/zenlm)
-- [GitHub Organization](https://github.com/zenlm)
+- [Source and papers on Hanzo Factory](https://factory.hanzo.ai/zenlm)
 - [Hanzo AI](https://hanzo.ai)

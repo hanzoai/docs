@@ -1,6 +1,6 @@
 # Zen LM Documentation
 
-Documentation site for [Zen LM](https://zenlm.org) - frontier AI models for code, reasoning, and multimodal understanding.
+[Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) · [Zen 1 through Zen 8](content/docs/models.mdx)
 
 Built with [Hanzo Docs](https://docs.hanzo.ai).
 
@@ -46,5 +46,5 @@ docs/
 ## Links
 
 - [HuggingFace](https://huggingface.co/zenlm)
-- [GitHub](https://github.com/zenlm)
-- [Website](https://zenlm.org)
+- [Hanzo Factory](https://factory.hanzo.ai/zenlm)
+- [Website](https://zen.hanzo.ai)

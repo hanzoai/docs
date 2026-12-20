@@ -1,12 +1,12 @@
 ---
 title: Zen 5 — Mixture of Diverse Experts
-description: 3.1T parameters, 0.8B to 100B+ active. Complexity-aware routing across 6 diverse model families. Training openly on Hanzo Network.
+description: Historical design for Zen 5 and the Mixture of Diverse Experts research program.
 ---
 
 # Zen 5 — Mixture of Diverse Experts (MoDE)
 
 <Callout>
-  **Status:** Training Q2-Q4 2026 · **Total parameters:** 3.1T · **Active parameters:** 0.8B to 100B+ · **GitHub:** [zenlm/zen5](https://github.com/zenlm/zen5) · **Open training:** [hanzo.network](https://hanzo.network)
+  This page records the original Zen 5 proposal. For released checkpoints, see [Zen 5 GGUF](https://huggingface.co/zenlm/zen5-gguf).
 </Callout>
 
 zen5 introduces **MoDE (Mixture of Diverse Experts)** — a novel architecture that routes across frozen expert modules harvested from the world's largest open-source models with **complexity-aware hierarchical routing**.
@@ -81,7 +81,7 @@ All expert weights are **frozen** — extracted and served as-is from source mod
 | **zen5-omni** | 2.5T | 0.8-100B | Omnimodal | Text + Vision + Video + 3D + Audio |
 | **zen5-max** | 3.1T | 0.8-100B+ | Frontier | All |
 
-All zen5 variants released under Apache 2.0.
+Check the license on each released model card.
 
 ## Training Phases
 
@@ -97,7 +97,7 @@ All zen5 variants released under Apache 2.0.
 
 zen5 is trained openly on [Hanzo Network](https://hanzo.network) — decentralized compute with verifiable execution via NVIDIA Trusted Execution Environments (TEE).
 
-All checkpoints, data pipelines, and training logs are published publicly.
+Published artifacts are listed with each release.
 
 ## Quick Start
 
@@ -151,6 +151,6 @@ client.submit_trace(
 ## See Also
 
 - [zen5 GitHub](https://github.com/zenlm/zen5) — Full source code and architecture doc
-- [Architecture Paper](https://zenlm.org/zen5-mode) — Coming soon
+- [Zen research archive](https://factory.hanzo.ai/zenlm/papers)
 - [Open Training Blog Post](/blog/open-training-hanzo-network) — Technical overview
 - [Hanzo Network](https://hanzo.network) — Live training dashboard

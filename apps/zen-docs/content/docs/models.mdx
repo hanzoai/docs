@@ -1,57 +1,62 @@
 ---
-title: Models
-description: Complete Zen LM model family — 80+ models across text, code, vision, audio, image, video, 3D, embedding, safety, and agent modalities
+title: Zen models
+description: Follow Zen 1 through Zen 8 and find the right weights, hosted model or research guide.
 ---
 
-# Zen Models
+[Hanzo Factory](https://factory.hanzo.ai/zenlm) hosts the source, documentation and papers. [Hugging Face](https://huggingface.co/zenlm) hosts published weights. The model card for each checkpoint describes its format, license and requirements.
 
-Zen LM by Hanzo AI is a comprehensive model family built using **Zen MoDE (Mixture of Diverse Experts)** — diverse expert specializations fused into a unified, high-performance family.
+## Zen 1
 
-All API models are accessed at `api.hanzo.ai`. API key prefix: `sk-`. Open-weight models are available on [HuggingFace](https://huggingface.co/zenlm).
+The [Omni design](https://factory.hanzo.ai/zenlm/zen-family) paired two modules.
+One interpreted multimodal input and the other spoke the answer.
 
----
+## Zen 2
 
-## Zen 6 — Frontier & Enterprise
+[Zen 2](https://factory.hanzo.ai/zenlm/zen) explored language and reasoning across several model sizes. The program also included vision, embeddings and smaller Nano models.
 
-Frontier-scale reasoning and enterprise MoE architecture. `zen6-max` brings 3.7T parameters of aggregate expert capacity, unified multimodal capability, and enterprise hardware deployment. `zen6` provides local dense 27B agentic coding with speculative diffusion drafting.
+## Zen 3
+
+Zen 3 included specialist vision, image and speech models. Use [ASR](https://huggingface.co/zenlm/zen3-asr) for transcription and [TTS](https://huggingface.co/zenlm/zen3-tts) for speech synthesis.
+
+<ModelTable ids={["zen3-omni", "zen3-vl", "zen3-nano", "zen3-guard"]} showArch showPricing={false} />
+
+## Zen 4
+
+Zen 4 included consumer and coding models. The family is retired. This table preserves the configuration archive.
+
+<ModelTable ids={["zen4-max", "zen4.1", "zen4", "zen4-ultra", "zen4-pro", "zen4-thinking", "zen4-mini"]} showArch showPricing={false} />
+
+## Zen 5
+
+The [Zen 5 GGUF editions](https://huggingface.co/zenlm/zen5-gguf) offer local inference for different memory budgets. The [Zen 5 research archive](/docs/models/zen5) covers the original MoDE proposal.
+
+<ModelTable ids={["zen5", "zen5-pro", "zen5-max", "zen5-ultra", "zen5-mini"]} showPricing={false} />
+
+## Zen 6
+
+[Zen 6](https://huggingface.co/zenlm/zen6) uses a dense 27B architecture for long documents and code. [Zen 6 Flash](https://huggingface.co/zenlm/zen6-flash) uses ternary weights to fit smaller devices.
 
 <ModelTable ids={["zen6-max", "zen6", "zen6-flash"]} showArch />
 
-Enterprise evaluation: [Request access](https://hanzo.ai/contact)
+## Zen 7
 
----
+The current open-weight generation is a Sparse Hybrid Mixture of Experts. It activates about 3 billion of its 35 billion parameters per token. Start with the [Zen 7 weights](https://huggingface.co/zenlm/zen7-35b-a3b) or the [Hanzo model guide](https://docs.hanzo.ai/docs/models/zen).
 
-## Zen 5 — Next Generation
+## Zen 8
 
-Next-generation agentic models with native chain-of-thought, currently in preview. Training on-chain via NVIDIA TEE on [hanzo.network](https://hanzo.network).
+**Neural Mixture of Experts · Research Preview by invitation**
 
-<ModelTable ids={["zen5", "zen5-pro", "zen5-max", "zen5-ultra", "zen5-mini"]} />
+Zen 8 explores infinite context. Can a model follow a project indefinitely, using a fixed amount of active memory and compute per step? [See how the experiment measures recall and forgetting](https://docs.hanzo.ai/docs/models/zen8).
 
-Request early access: [z@hanzo.ai](mailto:z@hanzo.ai)
+Hanzo’s [Satori product](https://hanzo.ai) is the exclusive preview channel. Industry teams and researchers receive staged invitations with Kai and Nio safeguards while we evaluate plasticity, self-modification and regressions. Zen 8 weights and implementation remain private. Zen LM and Zoo Labs Foundation plan an open release.
 
----
-
-## Zen 4 — Production API
-
-Latest generation production models with MoDE architecture. The recommended choice for all new applications.
-
-<ModelTable ids={["zen4-max", "zen4.1", "zen4", "zen4-ultra", "zen4-pro", "zen4-thinking", "zen4-mini"]} showArch />
-
----
+Satori-1 is Hanzo’s proprietary Recursive Latent Architecture. It stays private and is available exclusively through Satori to enterprise customers and vetted researchers under the same safeguards.
 
 ## Code
 
-Specialized models for code generation, review, debugging, and agentic programming.
+Specialist models for code generation, review and debugging. Some entries are historical. Check the [live catalog](https://docs.hanzo.ai/docs/models#the-live-catalogue) before choosing a hosted ID.
 
-<ModelTable ids={["zen4-coder", "zen4-coder-flash", "zen4-coder-pro", "zen5-coder", "zen5-coder-flash", "zen-code"]} showArch />
-
----
-
-## Zen 3 — Previous Generation API
-
-Earlier generation API models — language, vision, multimodal, and safety. Still production-ready and widely deployed.
-
-<ModelTable ids={["zen3-omni", "zen3-vl", "zen3-nano", "zen3-guard"]} showArch />
+<ModelTable ids={["zen4-coder", "zen4-coder-flash", "zen4-coder-pro", "zen5-coder", "zen5-coder-flash", "zen-code"]} showPricing={false} />
 
 ---
 
@@ -91,7 +96,7 @@ General-purpose open-weight models available on [HuggingFace](https://huggingfac
 
 Vision-language and multimodal open-weight models.
 
-<ModelTable ids={["zen-vl", "zen5"]} showPricing={false} />
+<ModelTable ids={["zen-vl", "zen6"]} showPricing={false} />
 
 ---
 
@@ -131,13 +136,15 @@ Agent-optimized models for tool use, planning, and autonomous workflows.
 
 ## API Usage
 
+Use a hosted model enabled on your account and set `HANZO_API_KEY` in the environment.
+
 ```python
 from hanzoai import Hanzo
 
-client = Hanzo(api_key="sk-your-api-key")
+client = Hanzo()
 
 response = client.chat.completions.create(
-    model="zen4",
+    model="zen6",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)
@@ -146,10 +153,10 @@ print(response.choices[0].message.content)
 ```typescript
 import Hanzo from '@hanzo/ai';
 
-const client = new Hanzo({ apiKey: 'sk-your-api-key' });
+const client = new Hanzo({ apiKey: process.env.HANZO_API_KEY });
 
 const response = await client.chat.completions.create({
-  model: 'zen4',
+  model: 'zen6',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
 console.log(response.choices[0].message.content);

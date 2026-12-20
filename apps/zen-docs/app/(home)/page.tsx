@@ -1,206 +1,54 @@
 import Link from 'next/link';
 import {
-  MessageSquare, Download, Terminal, ArrowRight, ExternalLink, Code, FlaskConical, Network, Database,
+  MessageSquare, Download, Terminal, ArrowRight, ExternalLink, Code,
 } from 'lucide-react';
 import { allModels } from '@zenlm/models';
 import ModelLibrary from './ModelLibrary';
 import DownloadSection from './DownloadSection';
+import { Lineage } from '@/components/Lineage';
 import { ZenEnso } from '@/components/ZenEnso';
 
 export default function HomePage() {
   return (
     <main className="min-h-screen">
 
-      {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative border-b border-fd-border overflow-hidden">
-        {/* subtle gradient bg */}
-        <div className="absolute inset-0 bg-gradient-to-b from-fd-primary/5 to-transparent pointer-events-none" />
-
-        <div className="relative mx-auto max-w-4xl px-6 py-28 md:py-40 text-center">
-          <div className="flex justify-center mb-8">
-            <ZenEnso size={120} color="white" animate />
-          </div>
-
-          <div className="inline-flex items-center rounded-full border border-fd-border px-4 py-1.5 text-xs text-fd-muted-foreground mb-8">
-            Open-source · Apache 2.0 · {allModels.length} models
-          </div>
-
-          <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-6 leading-none">
-            Zen AI
-          </h1>
-
-          <p className="text-xl md:text-2xl text-fd-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed">
-            A family of open-source AI models you can chat with for free — or download and run privately on your own machine.
+      <section className="border-b border-fd-border bg-gradient-to-b from-fd-accent to-transparent pt-24 pb-12 sm:pt-28 sm:pb-16">
+        <div className="mx-auto mb-9 max-w-3xl px-5 text-center">
+          <div className="mb-3 flex justify-center"><ZenEnso size={88} animate /></div>
+          <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-7xl">Zen LM</h1>
+          <p className="mx-auto max-w-xl text-lg leading-relaxed text-text-muted sm:text-xl">
+            Eight generations of models for language, code, vision and speech.
           </p>
-
-          {/* PRIMARY CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <a
-              href="https://hanzo.chat"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-fd-primary px-8 py-4 text-base font-semibold text-fd-primary-foreground hover:opacity-90 transition shadow-lg"
-            >
-              <MessageSquare className="h-5 w-5" />
-              Start chatting — free
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="https://factory.hanzo.ai/zenlm" className="inline-flex items-center gap-2 rounded-xl bg-fd-foreground px-5 py-3 font-semibold text-fd-background hover:opacity-90">
+              Hanzo Factory <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="#download"
-              className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-fd-border bg-fd-background px-8 py-4 text-base font-semibold hover:bg-fd-muted transition"
-            >
-              <Download className="h-5 w-5" />
-              Download weights
-            </a>
-          </div>
-
-          <p className="text-sm text-fd-muted-foreground">
-            No account needed to chat &middot; Open weights on{' '}
-            <a href="https://huggingface.co/zenlm" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fd-foreground">HuggingFace</a>
-            {' '}&middot; Built by{' '}
-            <a href="https://hanzo.ai" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fd-foreground">Hanzo AI</a>
-          </p>
-
-          {/* External app links */}
-          <div className="flex flex-wrap gap-3 justify-center mt-6 text-sm">
-            <a href="https://hanzo.chat" target="_blank" rel="noopener noreferrer"
-               className="rounded-full border border-fd-border px-3 py-1 hover:bg-fd-muted transition text-fd-muted-foreground hover:text-fd-foreground">
-              Hanzo Chat
-            </a>
-            <a href="https://hanzo.app" target="_blank" rel="noopener noreferrer"
-               className="rounded-full border border-fd-border px-3 py-1 hover:bg-fd-muted transition text-fd-muted-foreground hover:text-fd-foreground">
-              Hanzo App
-            </a>
-            <a href="https://platform.hanzo.ai" target="_blank" rel="noopener noreferrer"
-               className="rounded-full border border-fd-border px-3 py-1 hover:bg-fd-muted transition text-fd-muted-foreground hover:text-fd-foreground">
-              API Console
-            </a>
-            <a href="https://hanzo.ai" target="_blank" rel="noopener noreferrer"
-               className="rounded-full border border-fd-border px-3 py-1 hover:bg-fd-muted transition text-fd-muted-foreground hover:text-fd-foreground">
-              Hanzo AI
+            <a href="https://huggingface.co/zenlm" className="inline-flex items-center gap-2 rounded-xl border border-fd-border px-5 py-3 font-semibold hover:bg-fd-muted">
+              <Download className="h-4 w-4" /> Weights
             </a>
           </div>
         </div>
+        <Lineage />
       </section>
 
-      {/* ── Zen 5 Research Preview ───────────────────────── */}
-      <section className="border-b border-fd-border bg-gradient-to-r from-fd-primary/10 via-fd-primary/5 to-transparent">
-        <div className="mx-auto max-w-5xl px-6 py-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
-            <div className="flex-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-fd-primary/30 bg-fd-primary/10 px-3 py-1 text-xs font-semibold text-fd-primary mb-3">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-fd-primary opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-fd-primary" />
-                </span>
-                Zen 5 — Training now
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
-                Next generation. Open training.
-              </h2>
-              <p className="text-fd-muted-foreground text-sm md:text-base max-w-lg">
-                Zen 5 trains openly on Hanzo Network with verifiable compute. Contribute agentic training data and help shape the model.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Link
-                href="/docs/models/zen5"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-fd-primary px-5 py-2.5 text-sm font-semibold text-fd-primary-foreground hover:opacity-90 transition"
-              >
-                <FlaskConical className="h-4 w-4" /> Research preview
-              </Link>
-              <a
-                href="https://hanzo.ai/zen5/contribute"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-5 py-2.5 text-sm font-semibold hover:bg-fd-muted transition"
-              >
-                <Database className="h-4 w-4" /> Submit training data
-              </a>
-              <a
-                href="https://hanzo.network"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-fd-border bg-fd-background px-5 py-2.5 text-sm font-semibold hover:bg-fd-muted transition"
-              >
-                <Network className="h-4 w-4" /> Live training
-              </a>
-            </div>
-          </div>
-
-          {/* Three pillars */}
-          <div className="grid sm:grid-cols-3 gap-4 mt-8">
-            <div className="rounded-xl border border-fd-border bg-fd-background/60 p-4">
-              <div className="text-xs font-semibold text-fd-primary mb-1">Zen MoDE Architecture</div>
-              <p className="text-xs text-fd-muted-foreground leading-relaxed">
-                The largest open-source LLM ever built. Zen MoDE — Mixture of Diverse Experts — training now on Hanzo Network.
-              </p>
-            </div>
-            <div className="rounded-xl border border-fd-border bg-fd-background/60 p-4">
-              <div className="text-xs font-semibold text-fd-primary mb-1">Verifiable Open Training</div>
-              <p className="text-xs text-fd-muted-foreground leading-relaxed">
-                Every training step runs inside NVIDIA TEE on Hanzo Network. Cryptographic proof of compute. Loss curves and evals published live.
-              </p>
-            </div>
-            <div className="rounded-xl border border-fd-border bg-fd-background/60 p-4">
-              <div className="text-xs font-semibold text-fd-primary mb-1">Community Data Program</div>
-              <p className="text-xs text-fd-muted-foreground leading-relaxed">
-                Submit agentic trajectories, reasoning chains, and domain expert data. Get attribution, API credits, and early model access.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Chat Free ────────────────────────────────────── */}
-      <section className="mx-auto max-w-5xl px-6 py-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-            Chat with Zen — no signup required
-          </h2>
-          <p className="text-fd-muted-foreground max-w-xl mx-auto">
-            Try any Zen model instantly on Hanzo Chat. Free tier includes access to zen4, zen4-mini, zen3-nano and more.
+      <section className="mx-auto grid max-w-5xl gap-9 px-5 py-12 sm:grid-cols-2 sm:px-8 sm:py-16">
+        <div>
+          <p className="mb-2 text-sm text-text-muted">Zen 7 · Open weights</p>
+          <h2 className="text-2xl font-semibold tracking-tight">Run Zen on your own machine</h2>
+          <p className="my-4 leading-relaxed text-text-muted">
+            Zen 7 activates about 3 billion of its 35 billion parameters per token.
+            Choose a checkpoint for your hardware or use hosted inference.
           </p>
+          <a className="underline underline-offset-4" href="https://docs.hanzo.ai/docs/models/zen">Run Zen 7</a>
         </div>
-
-        {/* Model pick cards → hanzo.chat links */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-          <ChatModelCard
-            id="zen4-max"
-            name="Zen4 Max"
-            tag="Most capable"
-            desc="1M context · Max intelligence"
-            color="primary"
-          />
-          <ChatModelCard
-            id="zen4"
-            name="Zen4"
-            tag="Flagship"
-            desc="744B MoE · 202K context"
-          />
-          <ChatModelCard
-            id="zen4-coder"
-            name="Zen4 Coder"
-            tag="Code"
-            desc="480B MoE · Code & debugging"
-          />
-          <ChatModelCard
-            id="zen4-mini"
-            name="Zen4 Mini"
-            tag="Fast · Free"
-            desc="128K ctx · Ultra-fast"
-            color="muted"
-          />
-        </div>
-
-        <div className="text-center">
-          <a
-            href="https://hanzo.chat"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
-          >
-            See all models on Hanzo Chat <ArrowRight className="h-4 w-4" />
-          </a>
+        <div>
+          <p className="mb-2 text-sm text-text-muted">Zen 8 · Research Preview</p>
+          <h2 className="text-2xl font-semibold tracking-tight">What survives an infinite context?</h2>
+          <p className="my-4 leading-relaxed text-text-muted">
+            Neural MoE explores how a model could keep learning as a project grows.
+            Which decisions should it remember, and when should it forget an old rule?
+          </p>
+          <a className="underline underline-offset-4" href="https://docs.hanzo.ai/docs/models/zen8">Explore infinite context</a>
         </div>
       </section>
 
@@ -236,7 +84,7 @@ export default function HomePage() {
           <WhyCard
             icon={<Code className="h-6 w-6" />}
             title="Build with the API"
-            desc="Every Zen model at api.hanzo.ai, one key, from $0.15/MTok. Python and TypeScript SDKs, or plain HTTP."
+            desc="Use the Hanzo API with Python, TypeScript or HTTP. Check the catalog for hosted models."
           />
         </div>
       </section>
@@ -275,7 +123,7 @@ export default function HomePage() {
         <div className="flex items-end justify-between mb-8">
           <div>
             <h2 className="text-3xl font-bold tracking-tight mb-2">Developer API</h2>
-            <p className="text-fd-muted-foreground">One host, one key, every Zen model.</p>
+            <p className="text-fd-muted-foreground">Use a model enabled for your account.</p>
           </div>
           <Link href="/docs/api" className="hidden sm:inline-flex items-center gap-2 text-sm font-medium hover:underline">
             Full docs <ArrowRight className="h-4 w-4" />
@@ -287,13 +135,13 @@ export default function HomePage() {
             <div className="flex items-center gap-2 border-b border-fd-border px-4 py-2.5 text-xs text-fd-muted-foreground bg-fd-muted/50">
               <Terminal className="h-3.5 w-3.5" /> Python
             </div>
-            <pre className="p-5 text-sm overflow-x-auto"><code>{`pip install hanzoai
+            <pre className="p-5 text-sm overflow-x-auto"><code>{`uv pip install hanzoai
 
 from hanzoai import Hanzo
 
-client = Hanzo(api_key="sk-...")
+client = Hanzo()
 r = client.chat.completions.create(
-    model="zen5",
+    model="zen6",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(r.choices[0].message.content)`}</code></pre>
@@ -304,10 +152,10 @@ print(r.choices[0].message.content)`}</code></pre>
               <Terminal className="h-3.5 w-3.5" /> curl
             </div>
             <pre className="p-5 text-sm overflow-x-auto"><code>{`curl https://api.hanzo.ai/v1/chat/completions \\
-  -H "Authorization: Bearer sk-..." \\
+  -H "Authorization: Bearer $HANZO_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "zen5",
+    "model": "zen6",
     "messages": [
       {"role": "user", "content": "Hello!"}
     ]
@@ -392,7 +240,7 @@ print(r.choices[0].message.content)`}</code></pre>
             </Link>
             <Link href="/docs/models/zen5"
               className="rounded-xl border border-fd-border bg-fd-background p-5 hover:bg-fd-muted/30 transition block">
-              <div className="text-[10px] font-semibold tracking-widest uppercase text-fd-muted-foreground mb-2">Research Preview</div>
+              <div className="text-[10px] font-semibold tracking-widest uppercase text-fd-muted-foreground mb-2">Archive</div>
               <h4 className="text-sm font-bold mb-2 leading-snug">Zen 5 — Zen MoDE, 2M Context, Open Training</h4>
               <p className="text-xs text-fd-muted-foreground leading-relaxed">Architecture overview, training data program, research access, and live training dashboard.</p>
             </Link>
@@ -400,11 +248,11 @@ print(r.choices[0].message.content)`}</code></pre>
               className="rounded-xl border border-fd-border bg-fd-background p-5 hover:bg-fd-muted/30 transition block">
               <div className="text-[10px] font-semibold tracking-widest uppercase text-fd-muted-foreground mb-2">Launch</div>
               <h4 className="text-sm font-bold mb-2 leading-snug">Zen LM: 100+ Open-Source Models for Every Use Case</h4>
-              <p className="text-xs text-fd-muted-foreground leading-relaxed">The full catalog: Zen 1 through Zen 4, AI safety research variants, specialist verticals. Apache 2.0.</p>
+              <p className="text-xs text-fd-muted-foreground leading-relaxed">The first four generations, specialist models and safety research.</p>
             </Link>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="https://papers.zenlm.org" target="_blank" rel="noopener noreferrer"
+            <a href="https://factory.hanzo.ai/zenlm/papers" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-fd-border bg-fd-background px-4 py-2.5 text-sm font-medium hover:bg-fd-muted transition">
               <ArrowRight className="h-3.5 w-3.5" /> All papers
             </a>
@@ -426,13 +274,13 @@ print(r.choices[0].message.content)`}</code></pre>
             <div className="lg:col-span-2">
               <div className="text-lg font-bold mb-3">🪷 Zen LM</div>
               <p className="text-sm text-fd-muted-foreground mb-4 max-w-xs">
-                Open-source AI models by Hanzo AI. Apache 2.0. Runs on your machine or in the cloud.
+                Models by Hanzo AI and Zoo Labs Foundation. Each release has its own license and availability.
               </p>
               <div className="flex gap-3">
                 <a href="https://huggingface.co/zenlm" target="_blank" rel="noopener noreferrer"
                   className="text-fd-muted-foreground hover:text-fd-foreground transition text-xs">HuggingFace</a>
-                <a href="https://github.com/zenlm" target="_blank" rel="noopener noreferrer"
-                  className="text-fd-muted-foreground hover:text-fd-foreground transition text-xs">GitHub</a>
+                <a href="https://factory.hanzo.ai/zenlm" target="_blank" rel="noopener noreferrer"
+                  className="text-fd-muted-foreground hover:text-fd-foreground transition text-xs">Hanzo Factory</a>
               </div>
             </div>
             <FooterColumn title="Use it" links={[
@@ -448,11 +296,11 @@ print(r.choices[0].message.content)`}</code></pre>
               { text: 'Pricing', href: '/docs/api/pricing' },
             ]} />
             <FooterColumn title="Research" links={[
-              { text: 'Zen 5 preview', href: '/docs/models/zen5' },
+              { text: 'Zen 5 archive', href: '/docs/models/zen5' },
               { text: 'Hanzo Network', href: 'https://hanzo.network', external: true },
               { text: 'Submit training data', href: 'https://hanzo.ai/zen5/contribute', external: true },
               { text: 'Blog', href: '/blog' },
-              { text: 'Papers', href: 'https://papers.zenlm.org', external: true },
+              { text: 'Papers', href: 'https://factory.hanzo.ai/zenlm/papers', external: true },
             ]} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-fd-border pt-6 text-xs text-fd-muted-foreground">
@@ -469,30 +317,6 @@ print(r.choices[0].message.content)`}</code></pre>
 }
 
 /* ─── Sub-components ─────────────────────────────────── */
-
-function ChatModelCard({ id, name, tag, desc, color }: {
-  id: string; name: string; tag: string; desc: string; color?: 'primary' | 'muted';
-}) {
-  return (
-    <a
-      href={`https://hanzo.chat?model=${id}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group rounded-2xl border p-5 hover:scale-[1.02] transition-transform block ${
-        color === 'primary'
-          ? 'border-fd-primary/40 bg-fd-primary/5'
-          : 'border-fd-border bg-fd-background hover:bg-fd-muted/30'
-      }`}
-    >
-      <span className="text-[10px] font-semibold tracking-widest uppercase text-fd-muted-foreground">{tag}</span>
-      <h3 className="text-base font-bold mt-1 mb-1">{name}</h3>
-      <p className="text-xs text-fd-muted-foreground mb-4">{desc}</p>
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-fd-primary">
-        <MessageSquare className="h-3 w-3" /> Chat now →
-      </span>
-    </a>
-  );
-}
 
 function WhyCard({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) {
   return (
