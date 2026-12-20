@@ -5,9 +5,11 @@
 
 test:
   - name: benchmark-publish-gate
-    # Fail-closed Layer 5b guard: blocks unverified, gateway-aliased
-    # (zen7/api.hanzo.ai), high-error (>5%), CONSISTENT/INVALID, or
-    # sealed-test-leaking benchmark claims before docs.hanzo.ai publishes.
+    # Fail-closed Layer 5b guard: enforces the unified 4-kind anti-forgery
+    # contract (eval, dataset, training, neural_edit), blocks --no-sandbox
+    # (confined: false), gateway-aliased (zen7/api.hanzo.ai), high-error (>5%),
+    # partial/non-significant, CONSISTENT/INVALID, or sealed-test-leaking
+    # benchmark claims before docs.hanzo.ai publishes.
     run: |
       set -euo pipefail
       if ! command -v python3 >/dev/null 2>&1; then
