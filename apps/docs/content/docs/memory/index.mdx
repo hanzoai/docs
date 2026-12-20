@@ -1,0 +1,128 @@
+---
+title: Programmable Memory Banks (.hmem)
+description: Portable weight-space memory overlays you train locally, sanitize before sharing, mount per request with zero cross-tenant leakage, and trade on Hanzo Market.
+icon: Layers
+---
+
+**After this page you can compile a local repository or corpus into a `.hmem` memory bank, mount it onto a live Zen model without touching base weights, compare base vs. bank outputs in the A/B Transfer Lab, and publish it on `hanzo.market`.**
+
+A `.hmem` bank is a standalone binary overlay that attaches domain knowledge to an immutable pretrained base model (`E_0`) without full-weight fine-tuning. Instead of cloning a multi-gigabyte checkpoint per team or task, you package quantized sparse N-gram row deltas, discriminative contextual routing (`MoDEGate::Contextual`), and optional reversible low-rank value deltas (`ΔW = U V^T`) into one content-addressed file bound to `baseModelSha256`.
+
+<Callout type="info">
+Specifications live on **[hips.hanzo.ai](https://hips.hanzo.ai)**: **[HIP-1489](https://hips.hanzo.ai)** defines the `.hmem` v1 container, MVCC serving runtime, and `Market.sol` settlement; **[HIP-1490](https://hips.hanzo.ai)** defines the Open Intelligence Standard (local training, fail-closed sanitization, and visibility tiers); **[HIP-1488](https://hips.hanzo.ai)** defines continuous learning. For document search and per-user chat recall, see [Memory Concepts](/docs/concepts/memory).
+</Callout>
+
+## Verified architecture baseline
+
+Measured on `hanzoai/engine@main` (`74bf64e5b`) against the native Rust overlay engine:
+
+| Property | Verified measurement (`hanzoai/engine@main`, `74bf64e5b`) |
+| --- | --- |
+| Preserved-subspace drift (AlphaEdit) | `0.000000` |
+| Compiled footprint & scale | `82.75 MB` Int4 for `100,000` compiled facts |
+| Compilation time & hash integrity | `4.36s` build time, `0.000000%` hash collisions |
+| Native Rust overlay test suite | `19/19` passing |
+
+Domain mastery qualifications run under pre-registered direct-engine verification (no gateway aliases, quiet host, sealed test exclusion) and remain **`Candidate`** until independently qualified.
+
+## Quickstart: train, mount, and publish in 3 steps
+
+Every bank starts locally on your machine and authenticates with [Hanzo IAM](/docs/openapi/iam) (`hanzo.id`).
+
+<Steps>
+
+<Step>
+
+### Train and sanitize locally
+
+Compile a local codebase, documentation tree, or structured corpus into a `.hmem` bank bound to your base checkpoint, then run fail-closed PII and secret sanitization:
+
+```bash
+hanzo memory train \
+  --source ./docs-and-src \
+  --base-model zen6-coder \
+  --namespace acme/payments \
+  --out ./acme-payments.hmem
+
+hanzo memory sanitize ./acme-payments.hmem --fail-closed
+```
+
+`train` binds `baseModelSha256` and `contentSha256` inside the 16-byte framed `.hmem` v1 header (`magic: "HMEM"`, `version: 1`, payload `<= 512 MiB`). `sanitize` strips secrets and PII before any upload and writes a verifiable `sanitization_sha256` commitment into the manifest.
+
+</Step>
+
+<Step>
+
+### Mount and query per request
+
+Mount the bank onto a running engine (advancing `overlay_rev` atomically without interrupting in-flight traffic) and pass `"memory_banks"` on `POST /v1/chat/completions`:
+
+```bash
+hanzo memory mount ./acme-payments.hmem --visibility private
+
+curl -X POST https://api.hanzo.ai/v1/chat/completions \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "zen6-coder",
+    "memory_banks": ["acme/payments"],
+    "messages": [{"role": "user", "content": "Explain our idempotent settlement retry rule."}]
+  }'
+```
+
+The response carries `X-Hanzo-Memory-Overlay-Rev` in the headers and an `x_hanzo_memory_usage` breakdown in the JSON body. Unmounted or unauthorized requests never see your bank.
+
+</Step>
+
+<Step>
+
+### Publish, buy, and track earnings
+
+Publish a sanitized bank to `hanzo.market` (backed by `Market.sol` on Hanzo L1 `36963`), license or meter someone else's bank, and withdraw settled `$AI` earnings:
+
+```bash
+# Publish as metered blind-enclave serving or licensed download
+hanzo memory publish ./acme-payments.hmem \
+  --visibility metered-resell \
+  --price-per-call 0.002AI \
+  --license-price 25AI
+
+# Buy a license or deposit prepaid metering credit for a published bank
+hanzo memory buy acme/payments --mode meter --deposit 5AI
+
+# Inspect settled PoAI metering balance and claim $AI earnings
+hanzo memory earnings
+hanzo memory earnings --withdraw
+```
+
+</Step>
+
+</Steps>
+
+## `hanzo memory` CLI reference
+
+| Command | What it does |
+| --- | --- |
+| `hanzo memory train` | Compiles local files or corpora into a `.hmem` v1 overlay bound to `baseModelSha256`. |
+| `hanzo memory sanitize` | Runs fail-closed PII and secret scrubbing and records `sanitization_sha256` in the manifest. |
+| `hanzo memory mount` | Atomically mounts a `.hmem` bank via `/v1/memory/banks/mount` and increments `overlay_rev`. |
+| `hanzo memory publish` | Registers a sanitized bank on `Market.sol` (`KIND_HMEM`) with chosen visibility and `$AI` pricing. |
+| `hanzo memory buy` | Purchases a perpetual license, 1-of-1 ownership, or deposits prepaid `$AI` metering credit on Hanzo L1. |
+| `hanzo memory earnings` | Reports accrued creator, contributor, and node `$AI` balances and executes pull-payment `withdraw()`. |
+
+## A/B Transfer Lab (Hanzo Desktop & `hanzo.app/memory`)
+
+Both **Hanzo Desktop** and **`hanzo.app/memory`** include an interactive **A/B Transfer Lab** for validating a `.hmem` bank before publishing or promoting it to production:
+
+1. **Pin two lanes**: run the immutable base model (`overlay_rev = 0`) side by side against one or more mounted `.hmem` banks under the same prompt, seed, and sampling parameters.
+2. **Inspect per-turn telemetry**: view active `X-Hanzo-Memory-Overlay-Rev`, routed bank IDs, and `x_hanzo_memory_usage` token/row hits directly beside each response.
+3. **One-click rollback**: revert to any of the last `16` MVCC snapshots (or `target_rev = 0` for pure base weights) without restarting the engine.
+
+## Next steps
+
+<Cards>
+  <Card title="Private Sanitization & OIP" href="/docs/memory/sanitization" description="Fail-closed PII/secret scrubbing, sanitization_sha256 proofs, and the 4 visibility tiers (HIP-1490)." />
+  <Card title="Tenant-Isolated Serving" href="/docs/memory/serving" description="POST /v1/chat/completions memory_banks, MVCC overlay_rev, and /v1/memory/banks control plane." />
+  <Card title="Hanzo Market & PQ DeFi" href="/docs/market" description="Trade .hmem banks, agents, experts, datasets, and skills via Market.sol and HMMPool on Hanzo L1." />
+  <Card title="Self-Improvement Loop" href="/docs/self-improvement" description="Continuous local memory consolidation and pre-registered research studies." />
+</Cards>

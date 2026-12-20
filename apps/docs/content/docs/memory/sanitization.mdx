@@ -1,0 +1,56 @@
+---
+title: Private Training & Sanitization (OIP)
+description: Train .hmem banks locally without uploading raw source data, enforce fail-closed PII and secret sanitization, and choose among four visibility tiers under HIP-1490.
+icon: ShieldCheck
+---
+
+**After this page you can sanitize a local `.hmem` bank with a verifiable `sanitization_sha256` proof and pick the right visibility tier before sharing or monetizing it.**
+
+Under the **Open Intelligence Standard ([HIP-1490](https://hips.hanzo.ai))**, raw source files never need to leave your workstation or private cluster to create reusable intelligence. You compile weights locally, scrub sensitive material fail-closed, and choose whether the resulting `.hmem` bank stays private, serves your organization, publishes openly, or earns metered `$AI` inside blind confidential enclaves.
+
+## Fail-closed PII and secret sanitization
+
+Before any `.hmem` bank can leave `private` scope (`org`, `public`, or `metered & resell`), it must pass `hanzo memory sanitize`:
+
+```bash
+hanzo memory sanitize ./acme-payments.hmem \
+  --fail-closed \
+  --report ./sanitization-report.json
+```
+
+The sanitizer runs deterministically over both the training corpus manifest and the compiled N-gram vocabulary before signing:
+
+- **Secrets & credentials**: API keys, bearer tokens, private keys, KMS paths, connection strings, and high-entropy credential tokens.
+- **PII & restricted identifiers**: emails, phone numbers, government IDs, payment card numbers, and org-configured regex/entity deny-lists.
+- **Fail-closed gating**: if any unredacted secret, PII match, or unreadable payload frame is detected, sanitization aborts with a non-zero exit code and emits no publishable manifest.
+- **Cryptographic commitment (`sanitization_sha256`)**: on a clean pass, the sanitizer computes `sanitization_sha256` over the policy version, scanner digest, and scrubbed bank payload and embeds it in the `.hmem` manifest. `hanzo memory publish` and `/v1/memory/banks/mount` reject banks whose `sanitization_sha256` is missing or fails verification.
+
+## Four visibility tiers
+
+| Tier | CLI flag | Who can invoke | Weight visibility & isolation |
+| --- | --- | --- | --- |
+| **Private** | `--visibility private` | Creator IAM principal only (`hanzo.id`) | Local or private KMS-encrypted store; never leaves tenant scope |
+| **Org** | `--visibility org` | Members of the owning Hanzo IAM organization | Shared across the org's isolated `RequestMemoryScope`; zero cross-org access |
+| **Public** | `--visibility public` | Any caller (free open intelligence) | Inspectable `.hmem` artifact; zero `$AI` license or call fee |
+| **Metered & Resell** | `--visibility metered-resell` | Licensed or prepaid callers on `Market.sol` | **Blind enclave serving**: runs inside confidential TEE/CC nodes so callers get inference answers without downloading or inspecting raw bank weights |
+
+<Callout type="info">
+**Blind enclave serving (`metered-resell`)**: PoAI serving nodes load the encrypted `.hmem` overlay inside NVIDIA Confidential Compute / TEE enclaves, verify caller entitlement against `Market.sol` `hasAccess(assetId, user)` on Hanzo L1 (`36963`), execute inference under a pinned tenant scope, and emit ML-DSA-65 attested receipts for `$AI` settlement. Neither the node operator nor the caller can extract the raw weights.
+</Callout>
+
+## Provenance and decontamination contract
+
+Every `.hmem` manifest records immutable provenance fields verified by the runtime and marketplace:
+
+- **`contentSha256`**: SHA-256 over the canonical `.hmem` payload.
+- **`baseModelSha256`**: exact 64-hex checkpoint digest of the target base model (`E_0`); loading against a mismatched base checkpoint fails closed.
+- **`sanitization_sha256`**: fail-closed PII/secret sanitization digest required for `org`, `public`, and `metered-resell` tiers.
+- **Decontamination & qualification cap**: self-reported training provenance is capped at `candidate_consistent`. Sealed benchmark items are excluded prior to compilation, and verified badges (`setAssetCurated`) are granted only after independent pre-registered direct-engine evaluation passes.
+
+## Related pages
+
+<Cards>
+  <Card title="Memory Banks Quickstart" href="/docs/memory" description="3-step CLI quickstart and Hanzo Desktop / hanzo.app/memory A/B Transfer Lab." />
+  <Card title="Tenant-Isolated Serving" href="/docs/memory/serving" description="Per-request memory_banks routing, MVCC snapshots, and HTTP control plane." />
+  <Card title="HIP-1490 & HIP-1489" href="https://hips.hanzo.ai" description="Normative Open Intelligence Standard and Programmable Memory Bank specifications." />
+</Cards>

@@ -1,0 +1,112 @@
+---
+title: Tenant-Isolated Serving & MVCC Control Plane
+description: Pass memory_banks on POST /v1/chat/completions, inspect x_hanzo_memory_usage and X-Hanzo-Memory-Overlay-Rev, and hot-mount or roll back .hmem banks via /v1/memory/banks.
+icon: Server
+---
+
+**After this page you can invoke one or more `.hmem` banks per request on `/v1/chat/completions`, verify zero cross-tenant leakage invariants, and manage live MVCC mounts without restarting the engine.**
+
+## Per-request bank selection
+
+Pass `"memory_banks"` on `POST https://api.hanzo.ai/v1/chat/completions` (or a local `hanzo-engine` instance speaking the same `/v1/` contract):
+
+```bash
+curl -i -X POST https://api.hanzo.ai/v1/chat/completions \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "zen6-coder",
+    "memory_banks": ["acme/payments", "hanzo/rust-std"],
+    "messages": [
+      {"role": "user", "content": "Write a pull-payment withdrawal helper matching our settlement invariant."}
+    ]
+  }'
+```
+
+### Response headers and usage telemetry
+
+Every response that evaluates memory overlays returns two deterministic observability fields:
+
+- **`X-Hanzo-Memory-Overlay-Rev` (HTTP header)**: the exact monotone `overlay_rev` pinned when the request entered the engine (`0` = pure base model with zero overlays).
+- **`x_hanzo_memory_usage` (JSON body)**: per-bank routing and metering telemetry for auditability and PoAI receipt verification.
+
+```json
+{
+  "id": "chatcmpl_01j...",
+  "model": "zen6-coder",
+  "choices": [
+    {
+      "index": 0,
+      "message": { "role": "assistant", "content": "..." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 164,
+    "total_tokens": 202
+  },
+  "x_hanzo_memory_usage": {
+    "overlay_rev": 7,
+    "scope_fingerprint": "9f8c...3a1e",
+    "banks": [
+      {
+        "namespace": "acme/payments",
+        "content_sha256": "4b21...e809",
+        "active_tokens": 142,
+        "routed": true,
+        "metered_calls": 1
+      },
+      {
+        "namespace": "hanzo/rust-std",
+        "content_sha256": "7d10...c441",
+        "active_tokens": 96,
+        "routed": true,
+        "metered_calls": 0
+      }
+    ]
+  }
+}
+```
+
+## Fail-closed tenant isolation (`RequestMemoryScope`)
+
+Multi-tenant serving fails closed by default:
+
+1. **Empty default scope**: every request starts with `RequestMemoryScope::none()`. Unless authorized, zero overlays participate in routing or forward passes.
+2. **IAM + on-chain entitlement only**: the gateway builds `RequestMemoryScope` solely from the verified [Hanzo IAM](/docs/openapi/iam) (`hanzo.id`) principal and, for paid/metered banks, verified on-chain entitlement via `Market.sol` `hasAccess(assetId, user)` on Hanzo L1 (`36963`). Unverified client headers never expand scope.
+3. **Cache and decode-graph partitioning**: both prefix KV cache blocks and captured CUDA/Metal/ROCm decode graphs are keyed by `(overlay_rev, scope_fingerprint)`. A graph or KV prefix computed for Tenant A is never replayed for Tenant B.
+4. **Bit-identical isolation**: for any two requests with disjoint authorized bank sets, Tenant B's logits under identical prompt and seed remain bit-identical whether Tenant A's `.hmem` bank is mounted or unmounted.
+
+## Live MVCC control plane (`/v1/memory/banks`)
+
+All mounted banks live inside an immutable `OverlaySnapshot` swapped atomically on mount, unmount, or rollback. In-flight requests hold their admitted snapshot until completion, and the engine retains up to **`16`** historical snapshots for instant rollback.
+
+| Method & Path | Purpose |
+| --- | --- |
+| `GET /v1/memory/banks` | List active `overlay_rev`, mounted manifests, `contentSha256`, and Int4 memory footprint (`?model=` optional). |
+| `POST /v1/memory/banks/mount` | Validate `.hmem` framing, path containment under `HANZO_MEMORY_BANK_DIR`, `baseModelSha256`, and `sanitization_sha256`; atomically publish `overlay_rev + 1`. |
+| `POST /v1/memory/banks/unmount` | Remove a bank by `(bank_id, namespace)` and advance `overlay_rev`. |
+| `POST /v1/memory/banks/rollback` | Atomically restore a retained revision (`target_rev = 0` restores pure base model weights). |
+
+All mutating control-plane calls fail closed behind Hanzo IAM (`hanzo.id`) JWKS verification requiring SuperAdmin (`owner == "admin"`) or an allowlisted service app (`ENGINE_ADMIN_APPS`).
+
+```bash
+# Inspect mounted banks and current overlay_rev
+curl https://api.hanzo.ai/v1/memory/banks \
+  -H "Authorization: Bearer $ADMIN_TOKEN"
+
+# Atomically roll back to pure base weights (overlay_rev = 0)
+curl -X POST https://api.hanzo.ai/v1/memory/banks/rollback \
+  -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"target_rev": 0}'
+```
+
+## Related pages
+
+<Cards>
+  <Card title="Memory Banks Quickstart" href="/docs/memory" description="Train, sanitize, mount, and publish .hmem banks with the hanzo CLI." />
+  <Card title="Private Sanitization (OIP)" href="/docs/memory/sanitization" description="Fail-closed PII scrubbing, sanitization_sha256, and blind enclave tiers." />
+  <Card title="Market.sol & Metered Settlement" href="/docs/market" description="How hasAccess, prepaid $AI escrow, and PoAI settleUsage work on Hanzo L1." />
+</Cards>
