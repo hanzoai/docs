@@ -1,0 +1,63 @@
+---
+title: Native Post-Quantum (ML-DSA-65) Wallet & DeFi
+description: Strict post-quantum ML-DSA-65 (FIPS 204) wallets, EIP-2718 0x50 transactions, and unified DeFi across hanzo.app, Hanzo Desktop, and Hanzo Mobile on Hanzo L1 (36963).
+icon: Lock
+---
+
+**After this page you can configure Hanzo L1 (`36963`) over `/v1/chain/hanzo/rpc`, understand how strict post-quantum `ML-DSA-65` transaction signing works end to end, and use the unified Wallet & DeFi surface across `hanzo.app`, Hanzo Desktop, and Hanzo Mobile.**
+
+## Strict post-quantum by default
+
+Strict post-quantum cryptography is the unconditional default on Hanzo L1 — there is no classical fallback mode to misconfigure:
+
+- **Signatures**: **ML-DSA-65** (NIST FIPS 204) and **SLH-DSA** over native **EIP-2718 type `0x50`** EVM transactions.
+- **Consensus & finality**: **Quasar v4** finality sealed on the Pulsar-65 Q-Chain (`QUASAR-Q-BLOCK-V1`) per [HIP-0005](https://hips.hanzo.ai) and [HIP-1486](https://hips.hanzo.ai).
+- **Zero `ecrecover` assumptions**: `Market.sol`, `HMMPool`, and the `$SI` governance contracts authenticate callers strictly through native `msg.sender` derived from the verified `0x50` post-quantum transaction envelope. Classical signatures are isolated strictly to external legacy bridge edges.
+
+For wire-level ML-DSA-65 key sizes and ZAP message authentication, see [ZAP Post-Quantum Cryptography](/docs/zap/advanced/post-quantum).
+
+## Hanzo L1 network configuration
+
+All JSON-RPC traffic uses the canonical `/v1/chain/hanzo/rpc` path:
+
+| Network | Chain ID / Network ID | Canonical JSON-RPC endpoint | Settlement coin |
+| --- | --- | --- | --- |
+| **Mainnet** | `36963` | `https://api.hanzo.ai/v1/chain/hanzo/rpc` | `$AI` (`0`-premine, PoAI-only) |
+| **Testnet** | `36962` | `https://api-test.hanzo.ai/v1/chain/hanzo/rpc` | Testnet `$AI` |
+| **Devnet** | `36964` | `https://api-dev.hanzo.ai/v1/chain/hanzo/rpc` | Devnet `$AI` |
+
+```bash
+# Verify Hanzo L1 chain ID over the canonical RPC path
+curl -s -X POST https://api.hanzo.ai/v1/chain/hanzo/rpc \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+# {"jsonrpc":"2.0","id":1,"result":"0x9063"}  (36963)
+```
+
+## Unified Wallet & DeFi surfaces
+
+The same ML-DSA-65 wallet and DeFi flows ship natively across three surfaces, backed by [Hanzo IAM](/docs/openapi/iam) (`hanzo.id`) or self-custodial local keystores:
+
+| Surface | Where to open | Capabilities |
+| --- | --- | --- |
+| **Web (`hanzo.app`)** | `hanzo.app/wallet` & `hanzo.market` | Send/receive `$AI` & `$SI`, swap on `HMMPool`, stake `sAI`, mint `$SI` / `xSI` / `veSI`, buy/license `.hmem` banks, and inspect A/B Transfer Lab metering. |
+| **Hanzo Desktop** | Built-in Wallet & Memory tabs | Hardware-backed local ML-DSA-65 signing, offline `.hmem` training + sanitization, direct `Market.sol` publishing, and pull-payment `withdraw()`. |
+| **Hanzo Mobile** | Native iOS & Android Wallet | Biometric-gated ML-DSA-65 signing, QR transaction approvals, `HMMPool` swaps, `veSI` governance voting, and push alerts for `Market.sol` sales and PoAI earnings. |
+
+## End-to-end DeFi flows
+
+From any of the three wallet surfaces (or the `hanzo` CLI):
+
+1. **Hold & transfer `$AI`**: sign native EIP-2718 `0x50` transactions with ML-DSA-65 keys directly on chain `36963`.
+2. **Provide liquidity or swap on `HMMPool`**: execute constant-product swaps ($xy = k$) or deposit 50/50 liquidity pairs using 30-minute TWAP quotes.
+3. **Deposit `$AI` -> `$SI` -> `xSI` or `veSI`**: mint `$SI` via `GovMinter`, choose liquid fee capture (`xSI`) or vote-escrowed governance (`veSI`), and vote on `48h`-timelocked protocol proposals.
+4. **Trade & meter on `hanzo.market`**: buy 1-of-1 assets, purchase or transfer licenses, top up or refund metered `$AI` escrow (`depositCredit` / `withdrawUnusedCredit`), and claim accrued creator/node payouts (`withdraw`).
+
+## Related pages
+
+<Cards>
+  <Card title="Hanzo Market (Market.sol)" href="/docs/market" description="Register, buy, license, and meter assets on Hanzo L1 (36963)." />
+  <Card title="HMM & $AI / $SI Tokenomics" href="/docs/market/hmm-and-tokens" description="Constant-product liquidity, 30-min TWAP, and xSI vs. veSI governance." />
+  <Card title="ZAP Post-Quantum Cryptography" href="/docs/zap/advanced/post-quantum" description="ML-DSA-65 and ML-KEM-768 cryptographic primitives across the Hanzo wire." />
+  <Card title="The Network" href="/docs/network" description="Run a hanzod node and earn $AI through Proof of AI." />
+</Cards>

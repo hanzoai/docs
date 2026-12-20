@@ -1,0 +1,68 @@
+---
+title: HMM Liquidity & $AI / $SI Tokenomics
+description: Fungible compute and token liquidity via HMMPool (HIP-0008) with 30-minute TWAP and 48-hour $SI timelock, paired with the $AI + $SI dual-token architecture (HIP-1480).
+icon: Gauge
+---
+
+**After this page you understand the four-primitive economic separation on Hanzo L1 (`36963`): how `HMMPool` provides fungible liquidity, how `$AI` settles commerce and compute, and how `$SI` (`xSI` and `veSI`) governs protocol parameters.**
+
+Hanzo separates token exchange, compute scarcity pricing, work verification, and governance into four orthogonal contracts so no single pool can conflate spot liquidity with token issuance or administrative overrides.
+
+## Four-primitive economic architecture
+
+| Primitive | Role | Explicit boundary |
+| --- | --- | --- |
+| **`HMMPool` ([HIP-0008](https://hips.hanzo.ai))** | Constant-product AMM ($xy = k$) for fungible token and compute liquidity | Never mints `$AI` or `$SI`; never overrides compute scheduling |
+| **Compute Scarcity Pricing** | Monotone utilization curve $V(u) = -\ln(1 - u)$ with a `95%` hard admission cap and provider floors | Never holds LP reserves; settles in assets priced by `HMMPool` |
+| **Proof of AI (PoAI)** | Work verification, fraud challenges, slashing, and epoch `$AI` emissions | Sole emission path for `$AI` (1T hard cap, `0`-premine on Hanzo L1 `36963`) |
+| **`$SI` DAO Governance ([HIP-1480](https://hips.hanzo.ai))** | `48h` timelocked governance of global protocol parameters | Never overrides spot prices or mints synthetic liquidity |
+
+## Hamiltonian Market Maker (`HMMPool`, HIP-0008)
+
+`HMMPool` implements a minimal, integer-only constant-product automated market maker governed by the logarithmic Hamiltonian $H(x, y) = \ln x + \ln y$ ($xy = k$) with symmetric 50/50 two-asset pools at genesis:
+
+- **Continuous spot discovery**: permissionless swaps and liquidity provision for `$AI`, `$SI`, and compute-backed fungible assets.
+- **30-minute TWAP oracle**: cumulative price accumulators expose manipulation-resistant 30-minute time-weighted average prices for downstream pricing and collateral checks.
+- **48-hour `$SI` timelock**: protocol fee bounds and global pool parameters change exclusively through a passed `$SI` `Governor` proposal queued for at least `48 hours` in the `Timelock` — zero owner keys or instant operator overrides.
+
+## `$AI` + `$SI` dual-token model (HIP-1480)
+
+Hanzo L1 (`36963`) strictly separates utility settlement (`$AI`) from protocol governance (`$SI`), and separates fee capture (`xSI`) from voting power (`veSI`):
+
+| Symbol | Role | How you acquire it | Governance votes? | Earns protocol fees? |
+| --- | --- | --- | --- | --- |
+| **`$AI`** | Native settlement coin for `Market.sol`, metered PoAI inference, gas, and compute | Fair-mined via PoAI (`0`-premine, 1T cap) or swapped on `HMMPool` | No | No |
+| **`sAI`** | Staked validator and miner security bond | Stake `$AI` | No | Validator/miner rewards |
+| **`$SI`** | Protocol governance token (`0`-premine) | Deposit `$AI` via `GovMinter` (redeemable by burning `$SI`) or DAO-approved collateral via `Bond` | Via `veSI` only | Via `xSI` only |
+| **`xSI`** | Liquid fee-earning vault share | Deposit `$SI` | **No** | **Yes** |
+| **`veSI`** | Vote-escrowed governance lock (up to 4 years) | Lock `$SI` | **Yes** | **No** |
+| **`K` (Karma)** | Soul-bound reputation bound to `did:hanzo` | Earned via attested network contribution | Scales `veSI` votes | No |
+
+### Clean separation of `xSI` and `veSI`
+
+One `$SI` position cannot simultaneously earn protocol fees and cast governance votes:
+
+- Deposit `$SI` into **`xSI`** to receive protocol fees (including `Market.sol` treasury inflows routed to `xSI`) with zero voting rights.
+- Lock `$SI` into **`veSI`** to vote in `Governor` proposals with zero fee distribution.
+- Effective voting power scales with soul-bound Karma `K` snapshotted at proposal creation:
+
+```text
+votes(account, t) = veSI_power(account, t) * sqrt(K(account, t) / 100)
+```
+
+### What `$SI` governs
+
+`Governor -> 48h Timelock` is the sole writer for:
+
+- `Market.sol` (`setSettler`, `setTreasury`, `setMaxProtocolFeeBps`, `setAssetCurated`, `freezeAsset`)
+- `HMMPool` global parameter bounds (`HIP-0008`)
+- `AIParams` epoch emission parameters (within constitutional bounds of `HIP-0001`; the 1T cap and `0`-premine rule are immutable and cannot be altered by vote)
+- `SI` collateral list, weights, and `GaugeController` allocations
+
+## Related pages
+
+<Cards>
+  <Card title="Hanzo Market (Market.sol)" href="/docs/market" description="Asset kinds, 1-of-1 sales, royalties, licenses, and metered PoAI escrow." />
+  <Card title="Native PQ Wallet & DeFi" href="/docs/market/pq-wallet-defi" description="Sign swaps, staking, and market orders with ML-DSA-65 on hanzo.app, Desktop, and Mobile." />
+  <Card title="HIP-0008 & HIP-1480" href="https://hips.hanzo.ai" description="Normative HMM and $AI / $SI governance token specifications." />
+</Cards>

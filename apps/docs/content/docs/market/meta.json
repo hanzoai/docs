@@ -1,0 +1,10 @@
+{
+  "title": "Market, HMM & PQ DeFi",
+  "description": "Trade .hmem banks, agents, experts, datasets, skills, and collections on Hanzo L1 (36963) via Market.sol, HMMPool, $AI/$SI, and native ML-DSA-65 wallets.",
+  "icon": "ArrowRightLeft",
+  "pages": [
+    "index",
+    "hmm-and-tokens",
+    "pq-wallet-defi"
+  ]
+}

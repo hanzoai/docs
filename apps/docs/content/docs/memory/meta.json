@@ -1,0 +1,10 @@
+{
+  "title": "Memory Banks (.hmem)",
+  "description": "Train, sanitize, mount, and trade programmable .hmem memory banks with fail-closed tenant isolation and the Open Intelligence Standard.",
+  "icon": "Layers",
+  "pages": [
+    "index",
+    "sanitization",
+    "serving"
+  ]
+}

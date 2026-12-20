@@ -1,0 +1,89 @@
+---
+title: Hanzo Market (Market.sol)
+description: Trade .hmem memory banks, AI agents, human experts, datasets, skills, NFTs, and compute passes through one universal contract on Hanzo L1 (chainID 36963).
+icon: ArrowRightLeft
+---
+
+**After this page you know how `hanzo.market` settles 1-of-1 buyouts, secondary creator royalties, transferable access licenses, and metered PoAI escrow through one canonical Solidity contract (`Market.sol`) on Hanzo L1 (`36963`).**
+
+Instead of splitting memory banks, agents, datasets, and collections across incompatible contracts, `hanzo.market` settles every tradeable intelligence asset through **`src/Market.sol`** (`hanzoai/contracts`, Solidity `^0.8.24`, zero external dependencies, strict Checks-Effects-Interactions, pull-payment withdrawals).
+
+<Callout type="info">
+Specifications live on **[hips.hanzo.ai](https://hips.hanzo.ai)**: **[HIP-1489](https://hips.hanzo.ai)** specifies `Market.sol` and `.hmem` settlement; **[HIP-0008](https://hips.hanzo.ai)** specifies `HMMPool`; **[HIP-1480](https://hips.hanzo.ai)** specifies the `$AI` + `$SI` dual-token governance stack; **[HIP-1490](https://hips.hanzo.ai)** specifies the Open Intelligence Standard.
+</Callout>
+
+## One contract, every asset kind
+
+Every listing carries an immutable `assetKind` discriminator alongside its `contentSha256`, `parentSha256` (for example, `baseModelSha256` for `.hmem` banks), `namespace`, and `metadataUri`:
+
+| Constant | Discriminator | Asset type on `hanzo.market` |
+| --- | --- | --- |
+| `KIND_HMEM` | `keccak256("hmem")` | Programmable `.hmem` memory banks |
+| `KIND_AGENT` | `keccak256("agent")` | Autonomous AI agents and workflows |
+| `KIND_EXPERT` | `keccak256("expert")` | Verified human experts and advisory sessions |
+| `KIND_DATASET` | `keccak256("dataset")` | Curated, decontaminated training and evaluation datasets |
+| `KIND_SKILL` | `keccak256("skill")` | Reusable agent skills and tool bundles |
+| `KIND_NFT` | `keccak256("nft")` | 1-of-1 digital artifacts and collections |
+| `KIND_COMPUTE` | `keccak256("compute")` | Prepaid compute and inference passes |
+
+## Three commercial modes on one asset
+
+Every registered asset in `Market.sol` supports any combination of three native `$AI` settlement modes:
+
+### 1. 1-of-1 ownership and secondary royalties
+
+- Set or update a buyout price with `setSalePrice(assetId, salePriceWei)` (or transfer directly via `transferOwnership(assetId, to)`).
+- Any buyer can acquire ownership with `buyAsset(assetId)` paying exact `$AI` (`msg.value == salePriceWei`).
+- On every secondary sale, `Market.sol` automatically credits `royaltyBps` to the original `creator`, `protocolFeeBps` to `treasury`, configured `contributors` (up to `16`), and the exact remainder to the seller — zero rounding dust.
+
+### 2. Transferable access licenses
+
+- Call `purchaseLicense(assetId)` with exact `licensePriceWei` in `$AI` to receive an on-chain entitlement (`hasLicense[assetId][buyer] = true`).
+- License holders can resell or reassign access with `transferLicense(assetId, to)`, clearing the sender's entitlement atomically.
+
+### 3. Metered PoAI escrow
+
+- Callers deposit prepaid `$AI` escrow with `depositCredit(assetId)` and can withdraw unused credit at any time via `withdrawUnusedCredit(assetId, amount)`.
+- Authorized Proof-of-AI settlers submit attested usage batches via `settleUsage(assetId, caller, servingNode, calls, receiptRoot)`.
+- Replay protection is enforced on-chain via `usedReceiptRoots[receiptRoot]`. Every settled unit splits deterministically across the PoAI serving node (`nodeShareBps`), protocol treasury (`protocolFeeBps`), up to `16` data contributors (`setContributors`), and the asset owner.
+- All payouts accrue to `claimable[account]` and are collected via pull-payment `withdraw()` — immune to recipient revert DoS.
+
+## On-chain views and direct RPC access
+
+Serving nodes, `hanzo.market`, and CLI clients verify catalog state and caller entitlement directly against Hanzo L1 over `/v1/chain/hanzo/rpc` with zero off-chain ledger:
+
+| View function | What it returns |
+| --- | --- |
+| `assetCount()` / `assetIdAt(index)` | Deterministic on-chain enumeration of all registered assets |
+| `getAsset(assetId)` | Full `Asset` record (`creator`, `owner`, `assetKind`, hashes, pricing, splits, `totalSettledUnits`) |
+| `getContributors(assetId)` | Active contributor payout addresses and basis-point shares |
+| `hasAccess(assetId, user)` | `true` iff asset is active (unfrozen) and `user` is owner, free asset, license holder, or holds `creditBalance >= pricePerCallWei` |
+
+```bash
+# Query total registered assets on Hanzo L1 (chainID 36963)
+cast call "$MARKET_ADDRESS" "assetCount()(uint256)" \
+  --rpc-url https://api.hanzo.ai/v1/chain/hanzo/rpc
+
+# Verify whether a caller holds live access before serving a .hmem bank
+cast call "$MARKET_ADDRESS" "hasAccess(uint256,address)(bool)" \
+  "$ASSET_ID" "$USER_ADDRESS" \
+  --rpc-url https://api.hanzo.ai/v1/chain/hanzo/rpc
+```
+
+## `$SI` governance safety controls
+
+`Market.sol` binds an immutable `siToken` reference and delegates protocol administration strictly to `governor` (the `$SI` `Timelock` / `Governor` per [HIP-1480](https://hips.hanzo.ai)):
+
+- `setSettler(settler, allowed)`: manage authorized PoAI settlement relays.
+- `setTreasury(newTreasury)`: route protocol fees to the DAO Safe or `xSI` fee vault.
+- `setMaxProtocolFeeBps(newMaxBps)`: adjust the registration fee cap (`2000` bps / 20% initial cap).
+- `setAssetCurated(assetId, curated)`: assign or revoke the verified curation badge (`isAssetCurated`).
+- `freezeAsset(assetId, frozen, reason)`: halt poisoned or fraudulent assets immediately across `hasAccess`, `buyAsset`, `purchaseLicense`, `transferLicense`, `depositCredit`, and `settleUsage` — while **never blocking** buyers from calling `withdrawUnusedCredit()` or participants from calling `withdraw()`.
+
+## Next steps
+
+<Cards>
+  <Card title="HMM & $AI / $SI Tokenomics" href="/docs/market/hmm-and-tokens" description="Fungible liquidity via HMMPool (HIP-0008), 30-min TWAP, 48h timelock, and $AI / $SI governance (HIP-1480)." />
+  <Card title="Native PQ Wallet & DeFi" href="/docs/market/pq-wallet-defi" description="ML-DSA-65 EIP-2718 0x50 transactions across hanzo.app, Hanzo Desktop, and Mobile." />
+  <Card title="Memory Banks (.hmem)" href="/docs/memory" description="Train, sanitize, mount, and publish .hmem banks to hanzo.market." />
+</Cards>
