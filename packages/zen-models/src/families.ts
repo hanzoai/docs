@@ -6,6 +6,27 @@ import type { ModelFamily } from './types'
 
 export const families: ModelFamily[] = [
   {
+    id: 'satori',
+    name: 'Satori-1',
+    description: 'Recursive Latent Architecture — Research Preview Alpha · Researcher Access Only (weights in training).',
+    icon: 'Atom',
+    models: ['satori-1'],
+  },
+  {
+    id: 'zen8',
+    name: 'Zen 8',
+    description: 'Neural MoE (Adaptive intelligence) — Research Preview Alpha · Researcher Access Only (weights in training).',
+    icon: 'Cpu',
+    models: ['zen8'],
+  },
+  {
+    id: 'zen7',
+    name: 'Zen 7',
+    description: 'Sparse Hybrid MoE (35B-A3B) open-weight and hosted foundation model; initial reasoning teacher for Zen 8 & Satori-1.',
+    icon: 'Zap',
+    models: ['zen7'],
+  },
+  {
     id: 'zen5',
     name: 'Zen 5',
     description: 'Next-generation agentic models with native chain-of-thought.',

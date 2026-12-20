@@ -1,12 +1,14 @@
 {
   "title": "Models",
-  "description": "Enso 2 routes, Kai 2 decides, Jin 2 predicts, Zen reasons, Policy governs.",
+  "description": "Enso 2 routes, Kai 2 decides, Jin 2 predicts, Zen reasons, Zen 8 adapts, Satori-1 optimizes recursively, Policy governs.",
   "icon": "Boxes",
   "pages": [
     "enso",
     "kai",
     "jin",
     "zen",
+    "zen8",
+    "satori-1",
     "creative"
   ]
 }

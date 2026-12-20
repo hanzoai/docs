@@ -1,0 +1,98 @@
+---
+title: Zen 8
+description: "Zen 8 is Hanzo's Neural Mixture of Experts (Neural MoE) architecture for adaptive intelligence. Research Preview Alpha — researcher access only while weights are in training."
+icon: Cpu
+---
+
+> **Research Preview Alpha · Researcher Access Only.** Zen 8 weights are currently
+> in training and are **not publicly downloadable**. Access is restricted to
+> approved researchers — apply at
+> [hanzo.ai/beta/research](https://hanzo.ai/beta/research).
+
+**After this page you know what Zen 8 (`Neural MoE`) adds beyond static
+learned models, its five core capabilities, its six-level memory hierarchy, how
+infinite context is defined and measured, and how researcher alpha access works.**
+
+**Zen 8** introduces **Neural MoE** (*Neural Mixture of Experts*) — an
+**adaptive intelligence** architecture that moves beyond fixed-weight
+inference. Where **[Zen 7](/docs/models/zen)** (`Sparse Hybrid MoE`, 35B-A3B)
+provides static **learned intelligence** and serves as the initial reasoning
+teacher, Zen 8 adapts its active computation, working state, and memory across
+an ongoing stream. Zen 8 is also the substrate powering
+**[Satori-1](/docs/models/satori-1)** (`Recursive Latent Architecture`).
+
+| Model | Architecture | Intelligence Class | Access & Weights |
+|---|---|---|---|
+| **[Zen 7](/docs/models/zen)** | Sparse Hybrid MoE (35B-A3B) | Learned intelligence | Open-weight & hosted; initial reasoning teacher for Zen 8 & Satori-1 |
+| **Zen 8** | Neural MoE (*Neural Mixture of Experts*) | Adaptive intelligence | **Research Preview Alpha · Researcher Access Only** (weights in training) |
+| **[Satori-1](/docs/models/satori-1)** | Recursive Latent Architecture (`SATORI`) | Recursive intelligence | **Research Preview Alpha · Researcher Access Only** (weights in training) |
+
+## Five core capabilities
+
+1. **Neural Plasticity** — Controlled test-time adaptation of fast weights and
+   routing state so the model adjusts to new domains, codebases, and long
+   sessions without overwriting frozen base knowledge.
+2. **Neural Editing** — Targeted, localized updates to semantic parameters and
+   knowledge representations, allowing facts, policies, and behaviors to be
+   corrected or updated without full retraining.
+3. **Neural Hacking** — Direct mechanistic inspection, probing, and
+   interventional steering of internal representations and expert routing for
+   interpretability, alignment, and researcher experimentation.
+4. **Infinite Context** — Unbounded stream processing with bounded active
+   compute and bounded active memory per step. See [Infinite context: honest
+   definition](#infinite-context-honest-definition) below.
+5. **Adaptive Depth** — Per-token and per-step dynamic computation depth,
+   allocating more latent compute to hard reasoning steps and less to routine
+   tokens.
+
+## Infinite context: honest definition
+
+In Zen 8, **infinite context** means **unbounded stream processing with bounded
+active compute and bounded memory**: the model accepts an arbitrarily long
+input stream without quadratic KV-cache blowup or a hard token cutoff.
+
+Stream length is **not** conflated with lossless recall. **Retention** (what
+information persists across memory levels as the stream advances) and
+**recall** (exact or semantic retrieval accuracy at arbitrary distance) are
+**measured separately** under distinct protocols rather than assumed from
+stream capacity alone.
+
+## Six-level memory hierarchy
+
+Zen 8 organizes state across six explicit timescales, from active attention
+windows to verified long-horizon updates:
+
+```text
+Working (Sliding QSA)
+  ──▶ Short-term (Recurrent neural state)
+        ──▶ Adaptive (Fast weights)
+              ──▶ Episodic (HMEM)
+                    ──▶ Semantic (Neural edits)
+                          ──▶ Evolutionary (Verified recursive improvement)
+```
+
+| Level | Memory Tier | Mechanism | Role |
+|---|---|---|---|
+| 1 | **Working** | Sliding QSA | High-resolution active token window with bounded compute |
+| 2 | **Short-term** | Recurrent neural state | Continuous compressed state carried across the token stream |
+| 3 | **Adaptive** | Fast weights | Rapid test-time weight updates scoped to the active task or session |
+| 4 | **Episodic** | HMEM | Hierarchical episodic memory for cross-session recall and indexing |
+| 5 | **Semantic** | Neural edits | Persistent, localized parameter edits for durable knowledge updates |
+| 6 | **Evolutionary** | Verified recursive improvement | Gated, verification-bound self-improvement feeding into [Satori-1](/docs/models/satori-1) |
+
+## Access, weights & evaluation policy
+
+| Property | Status |
+|---|---|
+| **Release stage** | Research Preview Alpha |
+| **Access policy** | Researcher Access Only — apply at [hanzo.ai/beta/research](https://hanzo.ai/beta/research) |
+| **Weights** | In training — not publicly downloadable |
+| **Reasoning teacher** | Bootstrapped from [Zen 7](/docs/models/zen) (Sparse Hybrid MoE, 35B-A3B) |
+| **Benchmarks** | None published while in training; future evaluations publish only after passing Hanzo's fail-closed Science Ledger verification gate |
+
+## Related models
+
+- **[Zen 7 & Zen Family](/docs/models/zen)** — Open-weight & hosted learned intelligence (35B-A3B Sparse Hybrid MoE, initial reasoning teacher)
+- **[Satori-1](/docs/models/satori-1)** — Recursive Latent Architecture powered by Zen 8 Neural MoE and bootstrapped from Zen 7 + Jin 2 JEPA-TTT
+- **[Jin 2](/docs/models/jin)** — Predictive latent world-model state and bounded one-step dynamics
+- **[Models Overview](/docs/models)** — Full Hanzo model architecture map

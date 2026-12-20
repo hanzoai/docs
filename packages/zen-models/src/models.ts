@@ -962,6 +962,112 @@ export const zen6Flash: ZenModel = {
 }
 
 // ---------------------------------------------------------------------------
+// Zen7 Generation — Learned Intelligence (Sparse Hybrid MoE)
+// ---------------------------------------------------------------------------
+
+export const zen7: ZenModel = {
+  id: 'zen7',
+  name: 'Zen 7',
+  fullName: 'Zen 7 — Sparse Hybrid MoE',
+  description: '35B-A3B open-weight and hosted foundation model for learned intelligence; serves as the initial reasoning teacher for Zen 8 and Satori-1.',
+  generation: 'zen7',
+  tier: 'ultra',
+  category: 'flagship',
+  modalities: ['text', 'code', 'math', 'agents'],
+  spec: {
+    params: '35B',
+    activeParams: '3B',
+    context: 262_144,
+    arch: 'Sparse Hybrid MoE',
+  },
+  pricing: null,
+  features: [
+    '35B total / 3B active parameters (35B-A3B)',
+    'Sparse Hybrid MoE (learned intelligence)',
+    'Open-weight on HuggingFace & hosted on api.hanzo.ai',
+    'Initial reasoning teacher for Zen 8 and Satori-1',
+  ],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm',
+  github: 'https://github.com/hanzoai/zen',
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  paper: 'https://papers.hanzo.ai/pdfs/zen7.pdf',
+  aliases: ['zen-7'],
+}
+
+// ---------------------------------------------------------------------------
+// Zen8 Generation — Adaptive Intelligence (Neural MoE · Research Preview Alpha)
+// ---------------------------------------------------------------------------
+
+export const zen8: ZenModel = {
+  id: 'zen8',
+  name: 'Zen 8',
+  fullName: 'Zen 8 — Neural MoE (Research Preview Alpha)',
+  description: 'Neural Mixture of Experts (Neural MoE) for adaptive intelligence: Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (unbounded stream processing with bounded active compute & memory; retention and recall measured separately), and Adaptive Depth. Research Preview Alpha · Researcher Access Only (weights in training; apply at https://hanzo.ai/beta/research).',
+  generation: 'zen8',
+  tier: 'ultra max',
+  category: 'flagship',
+  modalities: ['text', 'code', 'math', 'agents'],
+  spec: {
+    params: 'In Training',
+    activeParams: null,
+    context: 0,
+    arch: 'Neural MoE',
+  },
+  pricing: null,
+  features: [
+    'Research Preview Alpha · Researcher Access Only (https://hanzo.ai/beta/research)',
+    'Weights in training — not publicly downloadable',
+    'Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context, Adaptive Depth',
+    'Six-level memory hierarchy: Working (Sliding QSA) → Short-term (Recurrent neural state) → Adaptive (Fast weights) → Episodic (HMEM) → Semantic (Neural edits) → Evolutionary (Verified recursive improvement)',
+    'Unbounded stream processing with bounded active compute & memory (retention and recall measured separately)',
+  ],
+  status: 'preview',
+  huggingface: null,
+  github: null,
+  weights_access: 'private',
+  access_policy: 'research_approval',
+  aliases: ['zen-8'],
+}
+
+// ---------------------------------------------------------------------------
+// Satori — Recursive Intelligence (Recursive Latent Architecture · Research Preview Alpha)
+// ---------------------------------------------------------------------------
+
+export const satori1: ZenModel = {
+  id: 'satori-1',
+  name: 'Satori-1',
+  fullName: 'Satori-1 — Self-Adaptive Test-time Optimization for Recursive Intelligence',
+  description: 'Recursive Latent Architecture (SATORI: Self-Adaptive Test-time Optimization for Recursive Intelligence) powered by Zen 8 Neural MoE and bootstrapped from Zen 7 teacher + Jin 2 JEPA-TTT. Research Preview Alpha · Researcher Access Only (weights in training; apply at https://hanzo.ai/beta/research).',
+  generation: 'satori',
+  tier: 'ultra max',
+  category: 'flagship',
+  modalities: ['text', 'code', 'math', 'agents'],
+  spec: {
+    params: 'In Training',
+    activeParams: null,
+    context: 0,
+    arch: 'Recursive Latent Architecture',
+  },
+  pricing: null,
+  features: [
+    'Research Preview Alpha · Researcher Access Only (https://hanzo.ai/beta/research)',
+    'Weights in training — not publicly downloadable',
+    'SATORI: Self-Adaptive Test-time Optimization for Recursive Intelligence',
+    'Powered by Zen 8 Neural MoE; bootstrapped from Zen 7 teacher + Jin 2 JEPA-TTT',
+  ],
+  status: 'preview',
+  huggingface: null,
+  github: null,
+  weights_access: 'private',
+  access_policy: 'research_approval',
+  aliases: ['satori'],
+}
+
+// ---------------------------------------------------------------------------
 // Foundation Models — Local Weights (HuggingFace)
 // ---------------------------------------------------------------------------
 
@@ -1511,6 +1617,12 @@ export const allModels: ZenModel[] = [
   zen3Audio, zen3AudioFast, zen3Asr, zen3AsrV1,
   // Zen3 TTS
   zen3Tts, zen3TtsHd, zen3TtsFast,
+  // Satori recursive intelligence (Research Preview Alpha · Researcher Access Only)
+  satori1,
+  // Zen8 adaptive intelligence (Research Preview Alpha · Researcher Access Only)
+  zen8,
+  // Zen7 learned intelligence (Sparse Hybrid MoE)
+  zen7,
   // Zen6 next-gen enterprise & agentic
   zen6Max, zen6, zen6Flash,
   // Zen5 next-gen (contact sales)
@@ -1560,6 +1672,9 @@ export const apiModels: ZenModel[] = allModels.filter(m => m.pricing !== null)
 export const localModels: ZenModel[] = allModels.filter(m => m.huggingface !== null)
 
 /** Models by generation. */
+export const satoriModels: ZenModel[] = allModels.filter(m => m.generation === 'satori')
+export const zen8Models: ZenModel[] = allModels.filter(m => m.generation === 'zen8')
+export const zen7Models: ZenModel[] = allModels.filter(m => m.generation === 'zen7')
 export const zen6Models: ZenModel[] = allModels.filter(m => m.generation === 'zen6')
 export const zen5Models: ZenModel[] = allModels.filter(m => m.generation === 'zen5')
 export const zen4Models: ZenModel[] = allModels.filter(m => m.generation === 'zen4')

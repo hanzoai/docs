@@ -1,0 +1,62 @@
+---
+title: Zen 8 — Neural MoE
+description: Neural Mixture of Experts (Neural MoE) for adaptive intelligence. Research Preview Alpha — researcher access only while weights are in training.
+---
+
+# Zen 8 — Neural MoE
+
+<Callout>
+  **Research Preview Alpha · Researcher Access Only.** Weights are currently in training and are **not publicly downloadable**. Available only to approved researchers — apply at [hanzo.ai/beta/research](https://hanzo.ai/beta/research).
+</Callout>
+
+**Zen 8** introduces **Neural MoE** (*Neural Mixture of Experts*) for **adaptive intelligence**. Bootstrapped from **[Zen 7](/docs/models/zen7)** (`Sparse Hybrid MoE`, 35B-A3B) as its initial reasoning teacher, Zen 8 moves beyond static learned inference and serves as the adaptive substrate powering **[Satori-1](/docs/models/satori-1)**.
+
+## Five Core Capabilities
+
+1. **Neural Plasticity** — Controlled test-time adaptation of fast weights and routing state without overwriting frozen base knowledge.
+2. **Neural Editing** — Targeted, localized semantic updates without full retraining.
+3. **Neural Hacking** — Direct mechanistic probing, inspection, and interventional steering of internal representations and expert routing.
+4. **Infinite Context** — Unbounded stream processing with bounded active compute and bounded memory; retention and recall are measured separately.
+5. **Adaptive Depth** — Dynamic per-token and per-step computation depth matched to task difficulty.
+
+## Infinite Context: Honest Scientific Definition
+
+In Zen 8, **infinite context** strictly means **unbounded stream processing with bounded active compute and bounded memory** per step. It does **not** imply lossless recall over arbitrary distance: **retention** across memory levels and **recall** accuracy are measured separately under distinct evaluation protocols.
+
+## Six-Level Memory Hierarchy
+
+```text
+Working (Sliding QSA)
+  -> Short-term (Recurrent neural state)
+    -> Adaptive (Fast weights)
+      -> Episodic (HMEM)
+        -> Semantic (Neural edits)
+          -> Evolutionary (Verified recursive improvement)
+```
+
+| Level | Tier | Mechanism |
+|---|---|---|
+| 1 | **Working** | Sliding QSA |
+| 2 | **Short-term** | Recurrent neural state |
+| 3 | **Adaptive** | Fast weights |
+| 4 | **Episodic** | HMEM |
+| 5 | **Semantic** | Neural edits |
+| 6 | **Evolutionary** | Verified recursive improvement |
+
+## Access & Weights Policy
+
+| Property | Status |
+|---|---|
+| **Model ID** | `zen8` |
+| **Architecture** | Neural MoE (*Neural Mixture of Experts*) |
+| **Intelligence class** | Adaptive intelligence |
+| **Stage** | Research Preview Alpha |
+| **Access** | Researcher Access Only — [hanzo.ai/beta/research](https://hanzo.ai/beta/research) |
+| **Weights** | In training — not publicly downloadable |
+| **Benchmarks** | None published while in training; evaluations publish only after passing Hanzo's fail-closed Science Ledger gate |
+
+## See Also
+
+- [Zen 7](/docs/models/zen7) — 35B-A3B Sparse Hybrid MoE (initial reasoning teacher)
+- [Satori-1](/docs/models/satori-1) — Recursive Latent Architecture powered by Zen 8 Neural MoE
+- [Models Overview](/docs/models)
