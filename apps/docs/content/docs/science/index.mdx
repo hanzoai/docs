@@ -1,6 +1,6 @@
 ---
 title: Science & research
-description: "Run empirical AI research on Hanzo: controlled experiments (/v1/research/experiments), evidence pre-registration (/v1/research/evidence), claims (/v1/research/claims), studies (/v1/research/studies), runs (/v1/research/runs), and totals (/v1/research/totals). GPU workloads run through /v1/compute/fleet/jobs."
+description: "Run empirical AI research on Hanzo: controlled experiments (/v1/research/experiments), evidence pre-registration (/v1/research/evidence), claims (/v1/research/claims), studies (/v1/research/studies), runs (/v1/research/runs), and totals (/v1/research/totals). Compute runs execute on /v1/fleet."
 icon: FlaskConical
 product: science
 level: practitioner
@@ -9,7 +9,7 @@ prerequisites:
   - A Hanzo secret key (`sk-...`)
 objectives:
   - Replace ad-hoc vibe checks with falsifiable studies, controlled A/B experiments, and paired benchmarks
-  - Map Hanzo's empirical planes (`/v1/research/experiments`, `/v1/research/evidence`, `/v1/research/claims`, `/v1/research/studies`, `/v1/research/runs`, `/v1/research/totals`, `/v1/compute/fleet/jobs`) to the scientific lifecycle
+  - Map Hanzo's empirical planes (`/v1/research/experiments`, `/v1/research/evidence`, `/v1/research/claims`, `/v1/research/studies`, `/v1/research/runs`, `/v1/research/totals`, `/v1/fleet/runs`) to the scientific lifecycle
   - Launch autonomous research pipelines governed by strict acceptance criteria
 surfaces:
   - cli
@@ -36,7 +36,7 @@ status: shipped
 | **Studies** | `GET/POST /v1/research/studies` | Questions runs were run to answer, findings reached, keeps runs from being standalone scores | `shipped` |
 | **Runs** | `GET/POST /v1/research/runs` | Recorded executions with derived completion, key-based deduplication, public grant filtering | `shipped` |
 | **Totals** | `GET /v1/research/totals` | Headline aggregate + per-kind breakdown, canonical + retained counts together | `shipped` |
-| **GPU jobs** | `POST /v1/compute/fleet/jobs`, `GET /v1/compute/fleet/jobs/{id}`, `POST /v1/compute/fleet/jobs/{id}/cancel` | Fleet queue for GPU workloads, submit/status/result/cancel, targeting specific nodes | `shipped` |
+| **Fleet runs** | `POST /v1/fleet/runs`, `GET /v1/fleet/runs/{id}`, `POST /v1/fleet/runs/{id}/cancel` | Flat fleet runs across linked nodes (`hanzo run`, `ps`, `logs`, `watch`, `stop`, `resume`, `retry`, `inspect`) | `shipped` |
 
 ## Explore Science & research
 
@@ -59,8 +59,8 @@ status: shipped
   <Card title="Continuous Improvement" href="/docs/science/continuous-improvement">
     Close the recursive improvement loop safely across memory, skills, tools, and agent harnesses.
   </Card>
-  <Card title="GPU Jobs" href="/docs/science/gpu-jobs">
-    Submit GPU workloads to the fleet queue, poll status, fetch results.
+  <Card title="Fleet Runs" href="/docs/science/fleet-runs">
+    Submit compute runs on `/v1/fleet`, stream logs, and manage execution with flat CLI verbs.
   </Card>
 </Cards>
 

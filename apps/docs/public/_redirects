@@ -134,9 +134,9 @@
 /docs/kms          /docs/openapi/kms                301
 /docs/machines     /docs/openapi/compute            301
 # The product cards on /docs linked /docs/<product> until those pages were
-# folded into the reference; each old address lands on its capability. Hanzo
-# Tasks is the durable workflow engine (/v1/workflow), not the task board, and
-# the zero-trust routers are /v1/network/routers.
+# folded into the reference; each old address lands on its capability. Durable
+# flows run on /v1/flow, and the zero-trust overlay is documented at
+# /docs/zero-trust (control plane /v1/network).
 /docs/authz        /docs/openapi/authz              301
 /docs/base         /docs/openapi/base               301
 /docs/billing      /docs/openapi/billing            301
@@ -156,9 +156,10 @@
 /docs/search       /docs/openapi/search             301
 /docs/sql          /docs/projects/hanzoai/sql       301
 /docs/storage      /docs/openapi/s3                 301
-/docs/tasks        /docs/openapi/workflow           301
-/docs/zero-trust   /docs/openapi/network            301
-/docs/zt           /docs/openapi/network            301
+/docs/tasks        /docs/openapi/flow               301
+/docs/zt           /docs/zero-trust                 301
+/docs/forge        /docs/factory                    301
+/docs/science/gpu-jobs /docs/science/fleet-runs     301
 /docs/getting-started  /docs/quickstart             301
 /contributing          /docs/contributing           301
 

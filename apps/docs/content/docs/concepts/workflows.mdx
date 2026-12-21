@@ -4,21 +4,22 @@ description: Work that runs itself — on a schedule, on a webhook, or on a canv
 ---
 
 
-**After this page you know which of the four "run it for me" capabilities you
+**After this page you know which of the three "run it for me" capabilities you
 want, and why none of them is called a loop.**
 
-## Four, and they do not overlap
+## Three, and they do not overlap
 
 | | What it is | Address |
 |---|---|---|
-| **[auto](/docs/openapi/auto)** | workflows that run themselves, on a schedule or a webhook | `/v1/auto` |
-| **[flow](/docs/openapi/flow)** | an agent workflow built on a visual canvas | `/v1/flow` |
-| **[workflow](/docs/openapi/workflow)** | the durable engine underneath | `/v1/workflow` |
+| **[auto](/docs/openapi/auto)** | automations that run themselves, on a schedule or a webhook | `/v1/auto` |
+| **[flow](/docs/openapi/flow)** | durable multi-step flows and visual agent workflows | `/v1/flow` |
 | **[agents](/docs/concepts/agents)** | a model deciding what to do next | `/v1/agent` |
 
 Pick by who decides the next step. **auto** and **flow**: you did, in advance.
-**agents**: the model does, at runtime. **tasks** is the queue the other three
-put work on, not something you usually reach for directly.
+**agents**: the model does, at runtime. Every execution across `/v1/flow`,
+`/v1/fleet`, and `/v1/research` is a flat **run** (`hanzo run`, `hanzo ps`,
+`hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`,
+`hanzo inspect`).
 
 ## auto — schedule or event
 
@@ -77,7 +78,7 @@ four operations rather than forty.
   `/v1/auto/hooks/{source}/{event}` brings it in;
 - a **schedule** → a five-field cron on the flow, or on an
   [agent](/docs/concepts/agents) that runs continuously;
-- a **queue** → [workflow](/docs/openapi/workflow), for work you enqueue yourself.
+- a **run** → [flow](/docs/openapi/flow) (`/v1/flow/runs`) or [fleet runs](/docs/science/fleet-runs) (`/v1/fleet/runs`), for work you enqueue yourself.
 
 ## Next
 

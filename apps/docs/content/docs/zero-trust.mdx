@@ -1,0 +1,167 @@
+---
+icon: ShieldCheck
+title: Zero Trust Networking (zt)
+description: One command (`hanzo link`) for post-quantum Git (`git.zt`), IAM-secured machine SSH (`ssh.zt`), and localhost sharing (`*.share.hanzo.ai`) over Hanzo Zero Trust — zero open ports, zero cloudflared, zero ngrok.
+---
+
+import { Callout } from '@hanzo/docs-base-ui/components/callout'
+import { Cards, Card } from '@hanzo/docs-base-ui/components/card'
+
+# Hanzo Zero Trust (`zt`)
+
+**No public port 22. No `cloudflared`. No ngrok. No static tunnel tokens.**
+Hanzo Zero Trust (`zt`) connects your machines, repositories, and local ports over one IAM-authenticated, post-quantum encrypted overlay.
+
+## Four commands (`hanzo link`)
+
+Sign in once with `hanzo login`, then use the top-level `hanzo link` surface:
+
+```bash
+hanzo login                 # authenticate once with Hanzo IAM
+hanzo link                  # link this machine to Hanzo ZT & Fleet
+hanzo link ssh              # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git              # configure PQ Factory Git over git.zt
+hanzo link 3000             # publish localhost:3000 -> https://<token>.share.hanzo.ai
+```
+
+| Command | What it does |
+|---|---|
+| `hanzo link` | Joins this machine to your org's ZT identity, registers CPU/GPUs with Fleet (`/v1/fleet`), and publishes an IAM-scoped multiplexed `tmux` terminal |
+| `hanzo link ssh` | Hosts SSH over `ssh.zt` (`127.0.0.1:22` only, zero public `:22`) and configures your local dialer |
+| `hanzo link git` | Configures `hanzo-git-ssh`, FIPS 203/204 PQ keys, and `[url "git@git.zt:"]` for Hanzo Factory |
+| `hanzo link <port>` | Publishes any local port to `https://<token>.share.hanzo.ai` via native zrok over Hanzo ZT |
+
+---
+
+## 1. Post-Quantum Git (`git.zt`)
+
+All Factory repositories (`git@git.zt:<org>/<repo>.git`) travel exclusively over the Hanzo ZT native fabric via `hanzo-git-ssh` — **fail-closed ZT-only**, with zero `cloudflared` and zero public TCP `:22` fallback.
+
+```bash
+hanzo link git
+git clone git@git.zt:<org>/<repo>.git
+```
+
+### Cryptography & policy
+
+- **Key exchange:** FIPS 203 ML-KEM (`mlkem768x25519-sha256` / `ML-KEM-1024`)
+- **Host & user keys:** FIPS 204 ML-DSA (`ml-dsa-44` / `ml-dsa-65` / `ml-dsa-87`)
+- **Fail-closed transport:** Refuses raw TCP and `cloudflared` fallback if the ZT tunnel is down (`fail-closed: ZT-only, no Cloudflare or public TCP fallback`)
+- **Factory-only push guard:** Blocks direct GitHub pushes so every push lands on Hanzo Factory first
+- **Audit trail:** Every Git SSH session appends a JSON record to `~/.hanzo/audit/git-push.jsonl` (`ts_utc`, `host`, `transport`, `kex_negotiated`, `host_key_sha256`, `identity`, `remote_cmd`, `exit_code`, `bytes_in`, `bytes_out`, `error`)
+
+### `~/.gitconfig`
+
+`hanzo link git` writes this configuration automatically:
+
+```ini
+[core]
+  sshCommand = ~/.local/bin/hanzo-git-ssh
+
+[url "git@git.zt:"]
+  insteadOf = https://git.hanzo.ai/
+  insteadOf = https://factory.hanzo.ai/
+  insteadOf = git@git.hanzo.ai:
+  pushInsteadOf = https://github.com/
+  pushInsteadOf = git@github.com:
+```
+
+See [Hanzo Factory](/docs/factory) for full Git, key registration, and troubleshooting details.
+
+---
+
+## 2. IAM-Secured Machine SSH (`ssh.zt`)
+
+Reach any linked workstation, GPU box, or cloud node over Hanzo ZT with **zero public TCP port 22**. Sessions authenticate with your Hanzo IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`).
+
+### On the host machine
+
+Keep `sshd` bound to loopback (`127.0.0.1:22`) and publish it on your org's ZT fabric:
+
+```bash
+hanzo login
+hanzo link ssh
+```
+
+`hanzo link ssh` installs a persistent background service so the host stays reachable across reboots without opening any firewall port.
+
+### From any authorized client
+
+```sshconfig
+# ~/.ssh/config (written automatically by `hanzo link ssh`)
+Host ssh.zt *.ssh.zt
+  HostName 127.0.0.1
+  Port 2223
+  ProxyCommand none
+  ServerAliveInterval 60
+  ServerAliveCountMax 10
+```
+
+Connect directly:
+
+```bash
+ssh <user>@ssh.zt
+# or target a specific linked node
+ssh <user>@<node>.ssh.zt
+```
+
+<Callout type="info">
+**Strict identity & audience scoping.** Dialing and hosting use distinct ZT identities so a client laptop never accidentally hosts production services. Published shells require both the IAM provider (`hanzo`) and the exact authorized email identity — never opening access to every account on a provider.
+</Callout>
+
+---
+
+## 3. Zero-Trust Share (`hanzo link <port>`)
+
+Publish any localhost service to `https://<token>.share.hanzo.ai` over Hanzo ZT while keeping the service bound strictly to `127.0.0.1` — zero public firewall ports, zero Cloudflare Tunnel, zero ngrok.
+
+```bash
+# HTTP reverse proxy (default)
+hanzo link 3000
+
+# Optional reserved name or backend mode
+hanzo link 3000 --name my-app
+hanzo link ./dist --backend-mode static
+hanzo link 5432 --backend-mode tcpTunnel
+```
+
+Supported `--backend-mode` values: `proxy` (default), `web`, `static` (`caddy`), `tcpTunnel`, `udpTunnel`.
+
+### Zero-config IAM provisioning (`POST /v1/share/enable`)
+
+Per-org zrok accounts are provisioned **server-side** directly from your `hanzo login` IAM JWT via `POST /v1/share/enable`:
+
+- No separate signup
+- No manual `zrok enable`
+- No hand-edited config file
+- Your org is derived server-side from the IAM JWT
+
+```bash
+curl -s -X POST https://api.hanzo.ai/v1/share/enable \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}' | jq '.'
+```
+
+---
+
+## 4. Flat CLI & Control Plane Reference
+
+Every Hanzo workflow uses flat top-level commands backed by canonical `/v1/` planes:
+
+| Surface | Commands | Canonical Plane |
+|---|---|---|
+| **Setup & Diagnostics** | `hanzo login`, `hanzo init`, `hanzo doctor` | `/v1/iam` |
+| **Zero Trust & Linking** | `hanzo link`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/share/enable` |
+| **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git.zt` (Factory) |
+| **Intelligence & Compute** | `hanzo science`, `hanzo model`, `hanzo data`, `hanzo memory`, `hanzo compute` | `/v1/research`, `/v1/fleet`, `/v1/flow` |
+| **Flat Run Lifecycle** | `hanzo run`, `hanzo ps`, `hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`, `hanzo inspect` | `/v1/fleet`, `/v1/flow`, `/v1/research` |
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Factory (git.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT, hanzo-git-ssh, and ~/.hanzo/audit/git-push.jsonl." />
+  <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Persistent background node daemon, device linking, and ssh.zt setup." />
+  <Card title="Zero-Trust Overlay Mesh Guide" href="/docs/guides/infrastructure/zero-trust-overlay-mesh" description="Inspect /v1/network identities, services, and routers across CLI, SDK, HTTP, and MCP." />
+  <Card title="Sovereign Zero-Trust AI" href="/docs/cybersecurity/sovereign-zero-trust" description="Default-deny AuthZ, KMS secrets, and air-gapped Zen inference." />
+</Cards>

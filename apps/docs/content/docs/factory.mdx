@@ -1,0 +1,167 @@
+---
+icon: GitBranch
+title: Factory
+description: IAM-native Git hosting, CI/CD, and post-quantum Git over Hanzo Zero Trust (`git.zt`) via `hanzo-git-ssh` — FIPS 203 ML-KEM KEX, FIPS 204 ML-DSA keys, fail-closed ZT-only with zero cloudflared or public port 22.
+---
+
+import { Callout } from '@hanzo/docs-base-ui/components/callout'
+import { Cards, Card } from '@hanzo/docs-base-ui/components/card'
+import { Steps, Step } from '@hanzo/docs-base-ui/components/steps'
+
+# Hanzo Factory (`git.zt`)
+
+**Hanzo Factory** (`git.hanzo.ai` / `factory.hanzo.ai`) is Hanzo's IAM-native Git host, package registry (`oci.hanzo.ai`), and CI/CD plane (`hanzo git`, `hanzo ci`, `hanzo cd`).
+
+<Callout type="info">
+**Fail-closed Zero Trust only — zero public port 22, zero `cloudflared`.**
+All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.zt:<org>/<repo>.git` using `hanzo-git-ssh` with post-quantum key exchange and signatures.
+</Callout>
+
+## Endpoints
+
+| Host | Purpose | Transport |
+|---|---|---|
+| `git@git.zt:<org>/<repo>.git` | Canonical Git push & clone | Post-quantum SSH over Hanzo ZT (`hanzo-git-ssh`, fail-closed) |
+| `https://git.hanzo.ai` | Web UI, code review, HTTPS clones | HTTPS (443) |
+| `https://factory.hanzo.ai` | Factory UI & CI/CD runner surface | HTTPS (443) |
+| `oci.hanzo.ai` / `pkg.hanzo.ai` | Container & package registry | HTTPS (443) |
+
+## Quick setup
+
+<Steps>
+
+<Step>
+
+### Install & link Git over Hanzo ZT
+
+```bash
+curl -fsSL https://hanzo.sh | sh
+hanzo login
+hanzo link git
+```
+
+`hanzo link git` installs and wires `hanzo-git-ssh`, configures your ZT tunnel for `git.zt`, and writes the `[url "git@git.zt:"]` rewrite block to `~/.gitconfig`.
+
+</Step>
+
+<Step>
+
+### Verify `~/.gitconfig` and `~/.ssh/config`
+
+`~/.gitconfig`:
+
+```ini
+[core]
+  sshCommand = ~/.local/bin/hanzo-git-ssh
+
+[url "git@git.zt:"]
+  insteadOf = https://git.hanzo.ai/
+  insteadOf = https://factory.hanzo.ai/
+  insteadOf = git@git.hanzo.ai:
+  insteadOf = git@ssh.hanzo.ai:
+  insteadOf = git@git-ssh.hanzo.zt:
+  pushInsteadOf = https://github.com/
+  pushInsteadOf = git@github.com:
+  pushInsteadOf = ssh://git@github.com/
+```
+
+`~/.ssh/config`:
+
+```sshconfig
+Host git.zt git.hanzo.zt factory.hanzo.zt git.hanzo.ai factory.hanzo.ai
+  HostName git.zt
+  Port 22
+  User git
+  ProxyCommand none
+```
+
+</Step>
+
+<Step>
+
+### Register your public key & clone
+
+Upload your public key under **Settings → SSH / GPG Keys** at `https://git.hanzo.ai`, then clone and push over `git.zt`:
+
+```bash
+git clone git@git.zt:<org>/<repo>.git
+```
+
+Host key fingerprint:
+
+```text
+SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU
+```
+
+</Step>
+
+</Steps>
+
+## Post-Quantum Cryptography & Policy
+
+`hanzo-git-ssh` enforces strict post-quantum transport and Factory-only routing:
+
+- **KEX (FIPS 203):** `mlkem768x25519-sha256` / `ML-KEM-1024`
+- **Keys & certificates (FIPS 204):** `ml-dsa-44`, `ml-dsa-65`, `ml-dsa-87`
+- **Fail-closed ZT-only:** Never falls back to `cloudflared` or public TCP `:22`. If the ZT tunnel is unreachable, `hanzo-git-ssh` exits non-zero immediately.
+- **Factory-only push policy:** Direct pushes to `github.com` are refused (`host "github.com" blocked by Factory-only policy`); Factory is the source of truth and mirrors outbound when configured.
+
+## Local Audit Trail (`~/.hanzo/audit/git-push.jsonl`)
+
+Every invocation of `hanzo-git-ssh` appends a structured JSON line to `~/.hanzo/audit/git-push.jsonl`:
+
+```json
+{
+  "ts_utc": "2026-12-21T06:13:59Z",
+  "host": "git.zt",
+  "transport": "hanzo-zt",
+  "kex_negotiated": "mlkem768x25519-sha256",
+  "host_key_sha256": "SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU",
+  "identity": "git@workstation",
+  "remote_cmd": "git-receive-pack 'hanzoai/docs.git'",
+  "exit_code": 0,
+  "bytes_in": 4120,
+  "bytes_out": 8912,
+  "error": ""
+}
+```
+
+Inspect recent Git operations locally:
+
+```bash
+tail -n 20 ~/.hanzo/audit/git-push.jsonl | jq .
+```
+
+## Read-only HTTPS clones
+
+Public repositories also support plain HTTPS with zero client setup:
+
+```bash
+git clone https://git.hanzo.ai/<org>/<repo>.git
+```
+
+## CLI commands
+
+```bash
+hanzo git status            # repository & Factory remote status
+hanzo ci runs               # inspect Factory CI runs
+hanzo cd status             # inspect deployment promotion state
+```
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Hanzo ZT tunnel unreachable ... (fail-closed: ZT-only, no Cloudflare or public TCP fallback)` | Local ZT tunnel for `git.zt` is stopped | Run `hanzo link git` (or check `hanzo doctor`) |
+| `host "github.com" blocked by Factory-only policy` | Remote points directly at GitHub instead of `git.zt` | Re-run `hanzo link git` or set remote to `git@git.zt:<org>/<repo>.git` |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Stale entry in `~/.ssh/known_hosts` | Run `ssh-keygen -R git.zt` and verify `SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU` |
+| `Permission denied (publickey)` | Public key not registered on Factory | Add your `.pub` key in **Settings → SSH / GPG Keys** at `https://git.hanzo.ai` |
+
+## Related
+
+<Cards>
+  <Card title="Zero Trust Networking (zt)" href="/docs/zero-trust" description="hanzo link, git.zt, ssh.zt, and localhost sharing over Hanzo ZT." />
+  <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Persistent node daemon, automatic device linking, and ssh.zt." />
+  <Card title="The Network" href="/docs/network" description="One static cloud binary across workstations, GPUs, and hanzod nodes." />
+  <Card title="Glossary" href="/docs/glossary" description="Canonical terms for Factory, zt, and Zero-Trust Share." />
+</Cards>

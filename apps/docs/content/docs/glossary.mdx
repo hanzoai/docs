@@ -96,9 +96,9 @@ The house vocabulary. None of these is guessable, so each gets a sentence.
 | **Gateway** | Stateless API trust boundary (`hanzoai/gateway`: credential verification, identity header minting, policy, rate limits). |
 | **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy plugins including IAM, KMS, Commerce, DNS, and Skills). |
 | **Quasar** | The Lux Consensus engine with a post-quantum certificate profile. |
-| **zt** | Hanzo Zero Trust — the identity-addressed overlay network. Built on OpenZiti. |
-| **Forge** | Hanzo's IAM-native Git hosting, package registry (`oci.hanzo.ai`), and CI surface (`forge.hanzo.ai` / `git.hanzo.ai`). Git-over-SSH (`ssh.hanzo.ai`) is ringfenced behind Zero Trust with no public port 22. |
-| **hrok** | Hanzo's fork of zrok (`oci.hanzo.ai/hanzoai/hrok`) — the sharing layer over `zt` powering `hanzo share` (`*.share.hanzo.ai`): one command publishes a local port. |
+| **zt** | Hanzo Zero Trust — the IAM-authenticated, post-quantum overlay network (`hanzo link`, `git.zt`, `ssh.zt`). Zero public port 22, zero `cloudflared`. |
+| **Factory** | Hanzo's IAM-native Git host, package registry (`oci.hanzo.ai`), and CI/CD plane (`git.hanzo.ai` / `factory.hanzo.ai`). Git-over-SSH runs fail-closed over `git.zt` via `hanzo-git-ssh` (FIPS 203 ML-KEM KEX + FIPS 204 ML-DSA keys). |
+| **hrok** | Hanzo's native zrok sharing layer over `zt` (`hanzo link <port>` → `https://<token>.share.hanzo.ai`, provisioned server-side via `POST /v1/share/enable`). |
 
 ## Distribution and storage
 

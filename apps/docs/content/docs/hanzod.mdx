@@ -118,10 +118,10 @@ sudo systemctl status hanzo.service
 sudo journalctl -u hanzo.service -f
 ```
 
-**Optional Zero-Trust SSH over `<host>-ssh.<org>.zt`:**
+**Optional Zero-Trust SSH (`ssh.zt`):**
 
 ```bash
-hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install
+hanzo link ssh
 ```
 
 ### macOS (`launchd` LaunchAgent & LaunchDaemon)
@@ -170,7 +170,7 @@ hanzod uninstall
 
 ```bash
 sudo hanzod install --system
-sudo hanzo link host "$(hostname -s)-ssh" 127.0.0.1:22 --install --system
+hanzo link ssh
 ```
 
 For the macOS menu bar UI + Node Console window, install **Hanzo Desktop** (`Hanzo.app`) from [hanzo.ai/download](https://hanzo.ai/download).
@@ -214,13 +214,17 @@ Or install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
    **Hanzo Node Console** window for blockchain RPC (`:9630`), local AI cluster
    status, `<network>.zt` overlay identity, models, and live logs.
 
-## Automatic Device Linking & Zero-Trust SSH (`<service>.<org>.zt`)
+## Automatic Device Linking, `ssh.zt`, `git.zt` & Local Sharing (`hanzo link`)
 
-When a machine runs `hanzo link` or `hanzo link host`, Hanzo Cloud automatically
-provisions a Zero Trust identity for your IAM subject via `/v1/network/identities`
-and publishes services under `<service>.<org>.zt` via `/v1/network/services`.
-The `hanzo` CLI automatically fetches and verifies the pinned `zt` tunneler
-binary — no manual enrollment or open router ports required.
+One top-level command connects your machine to Hanzo Zero Trust, Fleet (`/v1/fleet`), post-quantum Git (`git.zt`), IAM-secured SSH (`ssh.zt`), and localhost sharing (`*.share.hanzo.ai`):
+
+```bash
+hanzo login          # authenticate once with Hanzo IAM
+hanzo link           # link this machine to Hanzo ZT & Fleet
+hanzo link ssh       # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git       # configure PQ Factory Git over git.zt
+hanzo link 3000      # publish localhost:3000 -> https://<token>.share.hanzo.ai
+```
 
 <Steps>
 
@@ -228,59 +232,40 @@ binary — no manual enrollment or open router ports required.
 
 ### Host SSH on the target machine (zero public port 22)
 
-On the machine you want to reach (e.g., `dgx`, `evo`, or your Mac Studio):
+On any workstation, GPU node, or cloud host:
 
 ```bash
-hanzo link host dgx-ssh 127.0.0.1:22 --install
+hanzo link ssh
 ```
 
-This publishes **`dgx-ssh.<org>.zt`** on your org's Zero Trust overlay and
-keeps the host tunnel running across reboots.
+`sshd` stays bound strictly to `127.0.0.1:22`. Sessions authenticate with your Hanzo IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`) with zero open inbound ports.
 
 </Step>
 
 <Step>
 
-### Dial & SSH from any authorized device in your org
+### SSH from any authorized device in your org
 
-On your laptop:
+`hanzo link ssh` writes the `~/.ssh/config` block (`Host ssh.zt *.ssh.zt` → `127.0.0.1:2223`, `ProxyCommand none`), so you connect directly:
 
 ```bash
-# Forward dgx-ssh.<org>.zt to local port 2222 (add --install to keep it always-on)
-hanzo link dial dgx-ssh 2222
-
-# SSH directly over the encrypted Hanzo ZT overlay
-ssh -p 2222 <user>@127.0.0.1
+ssh <user>@ssh.zt
+# or target a specific linked node
+ssh <user>@<node>.ssh.zt
 ```
 
 <Callout type="info">
-**Hosting and dialing use distinct ZT identities.** `hanzo link dial` enforces
-dial-only mode so a laptop dialing into your cluster never accidentally becomes
-a second host for production services. On a machine that also hosts, pass
-`--token-command` with a dial-only identity.
+**Hosting and dialing use distinct ZT identities.** Dialers never become hosts for org services, and published terminals enforce strict IAM audience scoping (provider + exact user email).
 </Callout>
 
 </Step>
 
 <Step>
 
-### Or open a browser/Console terminal (`hanzo link`)
+### Publish a local port or open a Console shell
 
-Running bare `hanzo link` on any machine registers its CPU/GPUs with your fleet
-and publishes an IAM-gated multiplexed `tmux` shell over **`hrok`**
-(`hanzo share`, `oci.hanzo.ai/hanzoai/hrok`), letting you attach from
-[Console](/docs/console) with zero SSH setup:
-
-```bash
-hanzo link
-```
-
-Check active links or remove a published service at any time:
-
-```bash
-hanzo link status
-hanzo link rm dgx-ssh
-```
+- `hanzo link 3000` publishes `127.0.0.1:3000` to `https://<token>.share.hanzo.ai` using server-side IAM zrok provisioning (`POST /v1/share/enable` — zero manual `zrok enable`, zero Cloudflare Tunnel, zero ngrok).
+- Bare `hanzo link` registers CPU/GPUs with Fleet and publishes an IAM-scoped multiplexed `tmux` terminal visible in [Console](/docs/console).
 
 </Step>
 
@@ -312,8 +297,8 @@ Settings → Node → Open Node Console** (or from the tray menu) to inspect:
 ## Related
 
 <Cards>
-  <Card title="Hanzo Forge" href="/docs/forge" description="Zero-trust Git-over-SSH (ssh.hanzo.ai) and zero-setup HTTPS Git." />
+  <Card title="Zero Trust Networking (zt)" href="/docs/zero-trust" description="hanzo link, ssh.zt, git.zt, and localhost sharing over Hanzo ZT." />
+  <Card title="Hanzo Factory (git.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT via hanzo-git-ssh (zero cloudflared, zero public port 22)." />
   <Card title="Hanzo Desktop" href="/docs/apps/desktop" description="Install Hanzo Desktop, run hanzod in the background, and launch the Node Console." />
   <Card title="The Network" href="/docs/network" description="One static cloud binary across your laptop, GPUs, and hanzod nodes." />
-  <Card title="Local Cloud (hanzo up)" href="/docs/guides/local-cloud" description="Boot warm k3s and the full OSS Cloud stack alongside hanzod." />
 </Cards>

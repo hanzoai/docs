@@ -23,6 +23,22 @@ status: shipped
 
 **Expose zero public ports on your private GPU workers and internal databases.** `/v1/network` builds an identity-authenticated zero-trust overlay across cloud clusters, edge nodes, and developer workstations.
 
+## Quick start (`hanzo link`)
+
+Connect any workstation, GPU box, or cloud host with zero open inbound ports, zero `cloudflared`, and zero ngrok:
+
+```bash
+hanzo login                 # authenticate once with Hanzo IAM
+hanzo link                  # join org ZT overlay & register with /v1/fleet
+hanzo link ssh              # host IAM-secured ssh.zt (127.0.0.1:22 only)
+hanzo link git              # configure PQ Factory Git over git.zt (hanzo-git-ssh)
+hanzo link 3000             # share localhost:3000 -> https://<token>.share.hanzo.ai
+```
+
+- **`git.zt`**: Fail-closed PQ Git SSH (`hanzo-git-ssh`, FIPS 203 ML-KEM KEX + FIPS 204 ML-DSA keys, audited to `~/.hanzo/audit/git-push.jsonl`).
+- **`ssh.zt`**: IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`) with `Host ssh.zt *.ssh.zt` in `~/.ssh/config`.
+- **Zero-Trust Share (`POST /v1/share/enable`)**: Server-side IAM zrok provisioning from your `hanzo login` JWT (no manual `zrok enable`, supports `proxy`, `web`, `static`/`caddy`, `tcpTunnel`, `udpTunnel` via `--backend-mode` and optional `--name`).
+
 ## Architecture & contract
 
 Each node receives a cryptographic identity enrolled via Hanzo IAM; traffic flows strictly between explicitly authorized identities and services with end-to-end encryption.
@@ -104,7 +120,7 @@ curl -s -X POST https://api.hanzo.ai/v1/mcp \
 
 ## Next steps & Hanzo University
 
-- [Sovereign Zero-Trust AI](/docs/cybersecurity/sovereign-zero-trust) · [The Network](/docs/network)
+- [Zero Trust Networking (zt)](/docs/zero-trust) · [Hanzo Factory (`git.zt`)](/docs/factory) · [Sovereign Zero-Trust AI](/docs/cybersecurity/sovereign-zero-trust) · [The Network](/docs/network)
 
 - **[SYS 103 — Systems Engineering](https://hanzo.university/systems-engineering)** ([Launch interactive lab on hanzo.app/learn](https://hanzo.app/learn/systems-engineering))
 - **[CYB 401 — Sovereign Zero-Trust AI](https://hanzo.university/sovereign-zero-trust-ai)** ([Launch interactive lab on hanzo.app/learn](https://hanzo.app/learn/sovereign-zero-trust-ai))

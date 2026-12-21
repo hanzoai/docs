@@ -148,6 +148,11 @@ const STAGED = [
   '/v1/transport/agent',
   '/v1/transport/inbox',
   '/v1/transport/slack/send',
+  // /v1/fleet/* flat runs surface (held until openapi-specs/.spec-lock advances).
+  '/v1/fleet/runs',
+  '/v1/fleet/runs/run-1',
+  '/v1/fleet/runs/run-1/cancel',
+  '/v1/fleet/workers',
   // Headless agentic commerce checkout & discovery endpoints (docs/agentic-commerce.mdx).
   '/v1/billing/discovery',
   '/v1/billing/catalog',

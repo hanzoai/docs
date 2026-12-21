@@ -1,0 +1,226 @@
+---
+title: Fleet runs
+description: "Submit and track compute runs on /v1/fleet using flat top-level CLI verbs (hanzo run, ps, logs, watch, stop, resume, retry, inspect). Target linked nodes or the shared fleet queue."
+icon: Cpu
+product: science
+level: practitioner
+duration: 15 min
+prerequisites:
+  - A Hanzo secret key (`sk-...`)
+  - A linked compute node (`hanzo link`) or access to the org fleet
+objectives:
+  - Submit a run on `/v1/fleet/runs` targeting a linked node or shared fleet capacity
+  - Stream logs and inspect run status with flat CLI verbs (`hanzo ps`, `logs`, `watch`, `inspect`)
+  - Stop, resume, or retry runs cleanly across CLI, SDK, HTTP, and MCP
+surfaces:
+  - cli
+  - sdk
+  - http
+  - mcp
+related_courses:
+  - SCI 201
+  - AUTO 101
+status: shipped
+---
+
+**Every compute, training, and evaluation execution is a flat `run` on `/v1/fleet`.** Target a specific linked node (`node: "gpu-01"`) or omit `node` to schedule across any eligible machine in your org fleet.
+
+## Run lifecycle
+
+```mermaid
+flowchart LR
+    S["POST /v1/fleet/runs<br/>(submit: node?, kind, input)"] --> P["GET /v1/fleet/runs/{id}<br/>(status, node, result)"]
+    P --> C{"status == completed?"}
+    C -->|No| P
+    C -->|Yes| R["result.exitCode, stdout, stderr"]
+    P -.-> X["POST /v1/fleet/runs/{id}/cancel<br/>(reason)"]
+```
+
+## Flat CLI verbs
+
+Link any machine once with `hanzo link`, then drive runs directly with flat top-level commands:
+
+```bash
+hanzo run --node gpu-01 -- nvidia-smi
+hanzo ps                        # list active & recent runs
+hanzo watch <run-id>            # follow live status transitions
+hanzo logs <run-id>             # stream stdout / stderr
+hanzo inspect <run-id>          # inspect full run metadata & receipt
+hanzo stop <run-id>             # cancel a queued or running execution
+hanzo resume <run-id>           # resume a paused run
+hanzo retry <run-id>            # re-enqueue a failed run with the same spec
+```
+
+## Submit a run (`POST /v1/fleet/runs`)
+
+```bash
+curl -s -X POST https://api.hanzo.ai/v1/fleet/runs \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "node": "gpu-01",
+    "kind": "research.eval",
+    "input": {
+      "name": "gpu-probe",
+      "command": ["nvidia-smi"]
+    }
+  }' | jq '.'
+```
+
+Response:
+
+```json
+{
+  "id": "run-1",
+  "node": "gpu-01",
+  "status": "queued",
+  "kind": "research.eval"
+}
+```
+
+- `node` (optional): Target a linked node by name (e.g., `"gpu-01"`). Omit to schedule across your org's shared fleet capacity.
+- `kind` (optional): Run kind (`research.eval`, `research.train`, `research.bench`, or `custom.*`).
+- `input.command`: Command and arguments to execute on the worker.
+- **Idempotent on `id`**: Re-submitting an existing run ID returns that run without duplicating or resetting an active claim.
+
+## Poll status & fetch result (`GET /v1/fleet/runs/{id}`)
+
+```bash
+curl -s "https://api.hanzo.ai/v1/fleet/runs/run-1" \
+  -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
+```
+
+Response (completed):
+
+```json
+{
+  "id": "run-1",
+  "node": "gpu-01",
+  "status": "completed",
+  "kind": "research.eval",
+  "attempt": 1,
+  "result": {
+    "exitCode": 0,
+    "stdout": "...",
+    "stderr": ""
+  }
+}
+```
+
+Fields:
+- `status`: `queued` | `running` | `completed` | `failed` | `canceled`
+- `node`: The linked node that claimed the run
+- `attempt`: Retry attempt number
+- `result.exitCode`: Process exit code (`0` = success)
+- `result.stdout` / `result.stderr`: Captured output
+
+## Cancel a run (`POST /v1/fleet/runs/{id}/cancel`)
+
+```bash
+curl -s -X POST "https://api.hanzo.ai/v1/fleet/runs/run-1/cancel" \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"reason": "superseded"}' | jq '.'
+```
+
+Only `queued` or `running` runs can be canceled (finished runs return `409`). Cancellation is strictly org-scoped.
+
+## List fleet runs & workers
+
+```bash
+curl -s "https://api.hanzo.ai/v1/fleet/runs?node=gpu-01&status=queued" \
+  -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
+
+curl -s "https://api.hanzo.ai/v1/fleet/workers" \
+  -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
+```
+
+## Run on all four surfaces
+
+<Tabs items={['CLI', 'SDK', 'HTTP', 'MCP']}>
+<Tab value="CLI">
+```bash
+hanzo run --node gpu-01 --kind research.eval -- nvidia-smi
+hanzo ps --node gpu-01
+hanzo inspect run-1
+hanzo logs run-1
+hanzo stop run-1
+```
+</Tab>
+<Tab value="SDK">
+<Tabs items={['Python', 'Rust']}>
+<Tab value="Python">
+```python
+import os
+from hanzo_research import HanzoResearch
+
+client = HanzoResearch(api_key=os.environ["HANZO_API_KEY"])
+
+run = client.fleet.runs.submit(
+    node="gpu-01",
+    kind="research.eval",
+    input={"name": "gpu-probe", "command": ["nvidia-smi"]},
+)
+status = client.fleet.runs.get(run["id"])
+client.fleet.runs.cancel(run["id"], reason="superseded")
+```
+</Tab>
+<Tab value="Rust">
+```rust
+use hanzo_research::{HanzoResearch, FleetRunSubmit};
+
+let client = HanzoResearch::new(std::env::var("HANZO_API_KEY")?);
+
+let run = client.fleet().runs().submit(FleetRunSubmit {
+    node: Some("gpu-01".into()),
+    kind: Some("research.eval".into()),
+    input: serde_json::json!({"name": "gpu-probe", "command": ["nvidia-smi"]}),
+}).await?;
+
+let status = client.fleet().runs().get(&run.id).await?;
+client.fleet().runs().cancel(&run.id, "superseded").await?;
+```
+</Tab>
+</Tabs>
+</Tab>
+<Tab value="HTTP">
+```bash
+curl -s -X POST https://api.hanzo.ai/v1/fleet/runs \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"node":"gpu-01","kind":"research.eval","input":{"name":"gpu-probe","command":["nvidia-smi"]}}' | jq '.'
+```
+</Tab>
+<Tab value="MCP">
+```bash
+curl -X POST https://api.hanzo.ai/v1/mcp \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "compute",
+      "arguments": {"op": "submit_fleet_run", "input": {"node": "gpu-01", "kind": "research.eval", "input": {"name": "gpu-probe", "command": ["nvidia-smi"]}}}
+    }
+  }'
+```
+</Tab>
+</Tabs>
+
+## Run kinds
+
+| Kind | Description |
+|---|---|
+| `research.eval` | Evaluation run |
+| `research.train` | Training run |
+| `research.bench` | Paired benchmark run |
+| `custom.*` | Custom BYO workloads |
+
+## Related
+
+- [Zero Trust Networking (zt)](/docs/zero-trust) — link nodes with `hanzo link` and `hanzo link ssh`
+- [Experiments & Evidence](/docs/science/experiments-evidence) — pre-register, run, claim, study on `/v1/research`
+- [Research Autopilot](/docs/science/research-autopilot) — event-triggered automations on `/v1/flow`
+- [Scientific Method](/docs/science/scientific-method) — hypothesis, baselines, paired observations

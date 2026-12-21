@@ -116,6 +116,20 @@ curl -X POST https://api.hanzo.ai/v1/mcp \
 </Tab>
 </Tabs>
 
+## Post-quantum transport (`git.zt`, `ssh.zt`, `hanzo link`)
+
+Eliminate public port 22, `cloudflared`, and ngrok across developer laptops and GPU nodes with one top-level command:
+
+```bash
+hanzo login
+hanzo link          # join org ZT identity & /v1/fleet
+hanzo link ssh      # IAM-secured ssh.zt (TLS 1.3 ML-KEM-1024 / X25519MLKEM768)
+hanzo link git      # PQ Factory Git over git.zt (FIPS 203 ML-KEM + FIPS 204 ML-DSA)
+hanzo link 3000     # share 127.0.0.1:3000 via POST /v1/share/enable
+```
+
+See [Zero Trust Networking (zt)](/docs/zero-trust) and [Hanzo Factory (`git.zt`)](/docs/factory) for full configuration and audit log details.
+
 ## Air-gapped deployment
 
 For defense, healthcare, and sovereign financial workloads with zero internet egress, pair [Self-Hosting & Air-Gapped](/docs/self-hosting) with local `zen6` / `zen6-flash` weights (`hf download zenlm/zen6-flash`) and local `hanzoai/cloud` + `hanzoai/iam`.
@@ -124,4 +138,4 @@ For defense, healthcare, and sovereign financial workloads with zero internet eg
 
 - [CYB 401 — Sovereign Zero-Trust AI](https://hanzo.university/sovereign-zero-trust-ai) ([Interactive Lab](https://hanzo.app/learn/sovereign-zero-trust-ai))
 - [SYS 103 — Systems Engineering](https://hanzo.university/systems-engineering) ([Interactive Lab](https://hanzo.app/learn/systems-engineering))
-- [Self-Hosting & Air-Gapped](/docs/self-hosting) · [The Network](/docs/network)
+- [Zero Trust Networking (zt)](/docs/zero-trust) · [Hanzo Factory (`git.zt`)](/docs/factory) · [Self-Hosting & Air-Gapped](/docs/self-hosting) · [The Network](/docs/network)
