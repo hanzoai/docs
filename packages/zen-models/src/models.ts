@@ -1022,7 +1022,7 @@ export const zen8: ZenModel = {
     'Research Preview Alpha · Researcher Access Only (in training; https://hanzo.ai/beta/research)',
     'Weights in training — private during preview; eventual open release planned under Zen LM / Zoo Labs Foundation',
     'Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context, Adaptive Depth (HIP-1491)',
-    'Six-tier memory hierarchy: Working (Sliding QSA) → Short-term (Recurrent neural state) → Adaptive (Fast weights) → Episodic (HMEM) → Semantic (Neural edits) → Evolutionary (Verified recursive improvement)',
+    'Six-tier memory hierarchy: Working (Sliding QSA) → Short-term (Recurrent neural state) → Adaptive (Fast weights) → Episodic (Hierarchical Memory / HMEM) → Semantic (Neural edits) → Evolutionary (Verified recursive improvement)',
     'Unbounded stream processing with bounded active compute & memory (retention and recall measured separately)',
   ],
   status: 'preview',

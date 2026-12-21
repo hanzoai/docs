@@ -6,7 +6,7 @@ icon: Layers
 
 **After this page you can compile a local repository or corpus into a `.hmem` memory bank, mount it onto a live Zen model without touching base weights, compare base vs. bank outputs in the A/B Transfer Lab, and publish it on `hanzo.market`.**
 
-A `.hmem` bank is a standalone binary overlay that attaches domain knowledge to an immutable pretrained base model (`E_0`) without full-weight fine-tuning. Instead of cloning a multi-gigabyte checkpoint per team or task, you package quantized sparse N-gram row deltas, discriminative contextual routing (`MoDEGate::Contextual`), and optional reversible low-rank value deltas (`ΔW = U V^T`) into one content-addressed file bound to `baseModelSha256`.
+A `.hmem` **Hierarchical Memory (HMEM)** bank is a standalone binary overlay that attaches domain knowledge to an immutable pretrained base model (`E_0`) without full-weight fine-tuning. Instead of cloning a multi-gigabyte checkpoint per team or task, you package quantized sparse N-gram row deltas, discriminative contextual routing (`MoDEGate::Contextual`), and optional reversible low-rank value deltas (`ΔW = U V^T`) into one content-addressed file bound to `baseModelSha256`.
 
 <Callout type="info">
 Specifications live on **[hips.hanzo.ai](https://hips.hanzo.ai)**: **[HIP-1489](https://hips.hanzo.ai)** defines the `.hmem` v1 container, MVCC serving runtime, and `Market.sol` settlement; **[HIP-1490](https://hips.hanzo.ai)** defines the Open Intelligence Standard (local training, fail-closed sanitization, and visibility tiers); **[HIP-1488](https://hips.hanzo.ai)** defines continuous learning. For document search and per-user chat recall, see [Memory Concepts](/docs/concepts/memory).
