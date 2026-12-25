@@ -1600,47 +1600,37 @@ export const uta: ZenModel = {
 // Collections
 // ---------------------------------------------------------------------------
 
-/** All Zen models — the canonical list. */
+/** All Zen models — the canonical list (locked Zen 1–8 taxonomy). */
 export const allModels: ZenModel[] = [
-  // Zen4 production API models
-  zen4, zen4Pro, zen4Max, zen4_1, zen4Mini, zen4Ultra, zen4Thinking,
-  zen4Coder, zen4CoderFlash, zen4CoderPro,
-  // Zen3 production API models (chat)
-  zen3Omni, zen3Vl, zen3Nano, zen3Guard,
-  // Zen3 embedding & reranker
-  zen3Embedding, zen3EmbeddingMedium, zen3EmbeddingSmall,
-  zen3Reranker, zen3RerankerMedium, zen3RerankerSmall,
-  // Zen3 image
-  zen3Image, zen3ImageMax, zen3ImageDev, zen3ImageFast,
-  zen3ImageSdxl, zen3ImagePlayground, zen3ImageSsd, zen3ImageJp,
-  // Zen3 audio
-  zen3Audio, zen3AudioFast, zen3Asr, zen3AsrV1,
-  // Zen3 TTS
-  zen3Tts, zen3TtsHd, zen3TtsFast,
+  // Zen4 flagship
+  zen4,
+  // Permanent safety, image, audio, TTS specialists (legacy HF slugs preserved)
+  zen3Guard,
+  zen3Image, zen3ImageFast, zen3ImageSsd,
+  zen3Asr,
+  zen3Tts,
   // Satori recursive intelligence (Research Preview Alpha · Researcher Access Only, HIP-0369)
   satori1,
-  // Zen8 adaptive intelligence (Research Preview Alpha · Researcher Access Only, HIP-1491)
+  // Zen8 adaptive intelligence (Private Research — no public weights, HIP-1491)
   zen8,
-  // Zen7 learned intelligence (Sparse Hybrid MoE)
+  // Zen7 flagship (Sparse Hybrid MoE)
   zen7,
-  // Zen6 next-gen enterprise & agentic
-  zen6Max, zen6, zen6Flash,
-  // Zen5 next-gen (contact sales)
-  zen5, zen5Pro, zen5Max, zen5Ultra, zen5Mini,
-  // Foundation local models
-  zenNano, zenEco, zen, zenPro, zenMax, zenNext,
+  // Zen6 flagship (27B Dense)
+  zen6,
+  // Zen5 (35B-A3B pending weights; Zen 5 Nano 9B live)
+  zen5,
+  // Efficient & domain preset models
+  zenEco, zen, zenPro,
   // Code
-  zenCoder, zenCoderFlash, zenCode,
-  // Vision & Image (open weights)
-  zenVl, zenOmni,
+  zenCoder, zenCode,
   // Safety
   zenGuard,
-  // Embedding (open weights)
+  // Embedding & reranker (open weights)
   zenEmbedding, zenReranker,
   // Agents
   zenAgent,
   // Creative Open Foundation (Zen)
-  zenDirector, zen3D, zenFoley, zenMusician,
+  zenDirector, zen3D, zenMusician,
   // Creative Proprietary Research Previews (Hanzo)
   koma, iro, mori, oto, koe, uta,
 ]
@@ -1650,7 +1640,6 @@ export const creativeOpenModels: ZenModel[] = [
   zenDirector,
   zen3Image,
   zen3D,
-  zenFoley,
   zen3Tts,
   zenMusician,
 ]

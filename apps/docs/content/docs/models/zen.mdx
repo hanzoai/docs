@@ -20,40 +20,42 @@ It asks how a model can carry useful information across an unbounded stream
 as old text leaves attention. Its Research Preview opens by invitation
 exclusively through [Hanzo’s Satori product](https://hanzo.ai).
 
-## Using Zen 6
+## Using Zen 6 & Zen 7
 
-**Agentic coding that runs locally.** `zen6` is a 27B dense model that reads
-262,144 tokens natively and 1,048,576 with YaRN, and ships a speculative drafter
-for faster decoding; its card reports 141 tokens a second on code completion on
-one DGX Spark. `zen6-flash` is the same generation in ternary weights, 5.95 GB,
-for an Apple Silicon laptop or one GPU. Check the [catalogue](/docs/models#the-live-catalogue) for the hosted window.
+**Agentic coding and reasoning that run locally.** **Zen 7 35B-A3B** (`zenlm/zen7-35b-a3b`) is the active Apache-2.0 flagship (BF16, NVFP4, GGUF, MLX), paired with **Zen 7 Mini 35B-A3B** (true ternary `PTQ1_0` GGUF and exact ternary MLX), **Zen 7 Coder 35B-A3B**, and **Zen 7 Cyber 35B-A3B**. **Zen 6 27B** (`zen6`) reads 262,144 tokens natively and 1,048,576 with YaRN, and ships a bundled speculative drafter for faster decoding; its card reports 141 tokens a second on code completion on one DGX Spark. **Zen 6 Mini 27B** (`zenlm/zen6-gguf`) provides the verified true ternary `PTQ1_0` (5.95 GB) / `PQ2_0` (7.21 GB) build for an Apple Silicon laptop or one GPU, alongside small dense **Zen 6 Nano (`0.8B / 2B / 4B / 9B`)** and true ternary **Zen 6 Mini (`2B / 4B / 9B / 27B`)**. Check the [catalogue](/docs/models#the-live-catalogue) for the hosted window.
 
 **Marketing work.** [`POST /v1/content/generate`](/docs/openapi/content/post-content-generate) drafts
 campaigns and social posts from a brief, with the brand-voice guidance you pass
 and the Zen model you name, and files each one in the CMS as a draft. `zen6`
-reads images and video beside the brief, and `zen-vl` reads images, documents
-and charts. The Zen 3 weights make the images
-(`zen3-image`) and speech (`zen3-tts`) that go with the copy.
+reads images and video beside the brief, while permanent specialists generate images
+(**Zen Image**, repo `zenlm/zen3-image`) and speech (**Zen TTS**, repo `zenlm/zen3-tts`) that go with the copy.
 
 Weights are published under [huggingface.co/zenlm](https://huggingface.co/zenlm); each model card states its
 license, base and serving instructions. Check `GET /v1/models` before choosing a hosted ID.
 
 ## Generations
 
-| Generation | Focus | Availability |
-|---|---|---|
-| [Zen 1](https://zen.hanzo.ai/docs/models#zen-1) | Omni paired multimodal reasoning with speech | Historical design |
-| [Zen 2](https://zen.hanzo.ai/docs/models#zen-2) | Language, reasoning and vision | Research archive |
-| [Zen 3](https://zen.hanzo.ai/docs/models#zen-3) | Speech, images, Omni and Nano | [Open weights](https://huggingface.co/zenlm) |
-| [Zen 4](https://zen.hanzo.ai/docs/models#zen-4) | Consumer and coding models | Retired |
-| [Zen 5](https://zen.hanzo.ai/docs/models#zen-5) | GGUF editions for local inference | [Open weights](https://huggingface.co/zenlm/zen5-gguf) |
-| [Zen 6](#zen-6-weights) | Dense and ternary models with long context | [Zen 6](https://huggingface.co/zenlm/zen6) and [Flash](https://huggingface.co/zenlm/zen6-flash) |
-| [Zen 7](https://zen.hanzo.ai/docs/models#zen-7) | Sparse Hybrid MoE, 35B-A3B | [Current open weights](https://huggingface.co/zenlm/zen7-35b-a3b) |
-| [Zen 8](/docs/models/zen8) | Neural MoE and infinite context | Research Preview via Satori |
+Generation numbers (`Zen 1`–`Zen 8`) apply exclusively to the core intelligence lineage (no fractional releases, no `Flash` tier, no `125B` candidate). **Nano** denotes small dense models; **Mini** denotes verified true ternary builds. Public weight availability, licensing clearance, and benchmark qualification are tracked independently per checkpoint.
 
-Task lines sit beside the generations: `zen-embedding` and `zen-reranker`
-(0.6B, 4B, 8B) for retrieval, `zen-guard` for safety, `zen-vl`
-for vision. `zen-embedding-2` embeds text in 768 dimensions and takes `dimensions`
+| Generation | Flagship & Efficiency Tiers | Availability |
+|---|---|---|
+| **Zen 1** | **Zen 1 7B** (Dense · Standard) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen1) |
+| **Zen 2** | **Zen 2 7B** (Dense · Standard) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen2) |
+| **Zen 3** | **Zen 3 8B** (Dense · Switchable) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen3) |
+| **Zen 4** | **Zen 4 80B-A3B** (Sparse MoE · Instruct, no thinking switch) | [Open weights (Apache 2.0)](https://huggingface.co/zenlm/zen4) |
+| **Zen 5** | **Zen 5 35B-A3B** (pending weights, docs only) · **Zen 5 Nano 9B** (Small Dense) | [Zen 5 Nano 9B](https://huggingface.co/zenlm/zen5) · [Zen 5 docs](https://huggingface.co/zenlm/zen5-gguf) |
+| **Zen 6** | **Zen 6 27B** · **Zen 6 Nano** (`0.8B / 2B / 4B / 9B` small dense) · **Zen 6 Mini** (`2B / 4B / 9B / 27B` true ternary) | [Zen 6 27B](https://huggingface.co/zenlm/zen6) · [Zen 6 Mini GGUF](https://huggingface.co/zenlm/zen6-gguf) |
+| **Zen 7** | **Zen 7 35B-A3B** · **Zen 7 Mini 35B-A3B** (true ternary) · **Zen 7 Coder** · **Zen 7 Cyber** | [Active Flagship (Apache 2.0)](https://huggingface.co/zenlm/zen7-35b-a3b) |
+| **[Zen 8](/docs/models/zen8)** | Neural MoE and continual learning | Private Research (no public weights) |
+
+Permanent non-generational specialists sit beside the core generations:
+**Zen Image / Fast / SSD / Edit**, **Zen Designer 235B-A22B Instruct / Thinking**,
+**Zen ASR / Aligner / TTS / Custom Voice / Voice Design / Dub Live / Translator / Musician**,
+**Zen Video I2V / Director / World / 3D**,
+**Zen Embedding 0.6B / 4B / 8B / 2** and **Zen Reranker 0.6B / 4B / 8B** for retrieval,
+**Zen Guard 5.8B / Gen 4B / Gen 8B / Stream 0.6B / Stream 4B** for safety,
+**Zen Agent 4B**, **Zen Eco 4B Instruct**, **Zen Router 0.6B**, **Zen Blog 8B**, and shared-weight domain presets (Pro / Finance / Legal / Medical / Multilingual / SQL / Translate).
+`zen-embedding-2` embeds text in 768 dimensions and takes `dimensions`
 of 512, 256 or 128 for shorter vectors; a query prefix (`task: search result | query: `)
 and a document prefix (`title: none | text: `) belong in the text. Its vectors are not
 `zen-embedding`'s, so an index is built with one of the two. `hanzo/zen` answers on the gateway too.
@@ -63,9 +65,9 @@ classifier, not a generator; the gateway also accepts its name as an alias for
 
 ## Zen 6 weights
 
-| | [`zenlm/zen6`](https://huggingface.co/zenlm/zen6) | [`zenlm/zen6-flash`](https://huggingface.co/zenlm/zen6-flash) |
+| | **Zen 6 27B** ([`zenlm/zen6`](https://huggingface.co/zenlm/zen6)) | **Zen 6 Mini 27B** ([`zenlm/zen6-gguf`](https://huggingface.co/zenlm/zen6-gguf)) |
 |---|---|---|
-| Weights | 27.3B dense, NVFP4 MLP and LM head, FP8 attention | ternary: 1.77 bits per weight packed (5.95 GB), 2.14 in 2-bit slots (7.21 GB) |
+| Weights | 27.3B dense, NVFP4 MLP and LM head, FP8 attention | true ternary: 1.77 bits per weight packed `PTQ1_0` (5.95 GB), 2.14 in 2-bit slots `PQ2_0` (7.21 GB) |
 | Layers | 64: 48 linear-attention, 16 full-attention | the same 27B |
 | Attention | 24 query heads, 4 key/value, head size 256 | |
 | Vocabulary | 248,320 tokens | |
@@ -131,12 +133,13 @@ that command disagree, believe the command.
 ## Run one yourself
 
 ```bash
+hf download zenlm/zen7-35b-a3b-nvfp4 --local-dir zen7
 hf download zenlm/zen6 --local-dir zen6
-hf download zenlm/zen6-flash --local-dir zen6-flash
+hf download zenlm/zen6-gguf --local-dir zen6-mini
 ```
 
-Each card carries the serving command its model was built for: SGLang for
-`zen6`, llama.cpp for `zen6-flash` and the GGUF builds. Choose a server that supports the published format.
+Each card carries the serving command its model was built for: `hanzo-engine` for
+`zen7` and `zen6-mini` GGUF builds, SGLang for `zen6`. Choose a server that supports the published format.
 
 ## SDK Examples & Recipes
 
@@ -164,8 +167,9 @@ repository on Hugging Face holds.
 
 Each repository's own license governs its files; the model card names it.
 
+- `zenlm/zen7-35b-a3b`: Apache-2.0.
 - `zenlm/zen6`: Apache-2.0.
-- `zenlm/zen6-flash`: Apache-2.0.
+- `zenlm/zen6-gguf`: Apache-2.0.
 - `zen-embedding-2`: Apache-2.0. EmbeddingGemma 2 by Google DeepMind
   (`google/embeddinggemma-2`), served unchanged.
 
