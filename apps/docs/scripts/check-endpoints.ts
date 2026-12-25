@@ -153,6 +153,15 @@ const STAGED = [
   '/v1/fleet/runs/run-1',
   '/v1/fleet/runs/run-1/cancel',
   '/v1/fleet/workers',
+  // /v1/network/* public compute cohort & /v1/devices linking surface (held until openapi-specs/.spec-lock advances).
+  '/v1/devices',
+  '/v1/network/cohort',
+  '/v1/network/settlements',
+  '/v1/network/nodes/register',
+  '/v1/network/nodes/heartbeat',
+  '/v1/network/tasks/enqueue',
+  '/v1/network/tasks/lease',
+  '/v1/network/tasks/submit',
   // Headless agentic commerce checkout & discovery endpoints (docs/agentic-commerce.mdx).
   '/v1/billing/discovery',
   '/v1/billing/catalog',

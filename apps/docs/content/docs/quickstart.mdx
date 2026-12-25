@@ -291,7 +291,7 @@ curl -sS -X POST http://127.0.0.1:8080/v1/mcp \
 
 Stop the loopback server with `make dev-stop`.
 
-To add local open-weight model inference ([`hanzoai/engine`](https://github.com/hanzoai/engine)), local OIDC identity ([`hanzoai/iam`](https://github.com/hanzoai/iam)), desktop/mobile clients ([Desktop](/docs/apps/desktop) · [Mobile](/docs/apps/mobile)), or build custom apps with the [`@hanzo/mod` App SDK](/docs/apps/mods), see [Self-Hosting & Air-Gapped](/docs/self-hosting). See [The Network](/docs/network) for joining `hanzod` compute nodes.
+To add local open-weight model inference ([`hanzoai/engine`](https://github.com/hanzoai/engine)), local OIDC identity ([`hanzoai/iam`](https://github.com/hanzoai/iam)), desktop/mobile clients ([Desktop](/docs/apps/desktop) · [Mobile](/docs/apps/mobile)), or build custom apps with the [`@hanzo/mod` App SDK](/docs/apps/mods), see [Self-Hosting & Air-Gapped](/docs/self-hosting). See [The Network](/docs/network#contribute-idle-compute) to join any machine and contribute idle compute (`hanzo link --name "$(hostname -s)" --contribute` / `hanzo contribute`), and [Hanzo Node (`hanzod`)](/docs/hanzod#native-microvm-workloads) for native GPU-accelerated microVMs (`hanzo-vm`).
 
 ## Where to go next
 

@@ -28,12 +28,15 @@ status: shipped
 Connect any workstation, GPU box, or cloud host with zero open inbound ports, zero `cloudflared`, and zero ngrok:
 
 ```bash
-hanzo login                 # authenticate once with Hanzo IAM
-hanzo link                  # join org ZT overlay & register with /v1/fleet
-hanzo link ssh              # host IAM-secured ssh.zt (127.0.0.1:22 only)
-hanzo link git              # configure PQ Factory Git over git.zt (hanzo-git-ssh)
-hanzo link 3000             # share localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo auth login                                # authenticate once with Hanzo IAM
+hanzo link                                      # join org ZT overlay & register with /v1/fleet
+hanzo link --name "$(hostname -s)" --contribute # link + opt in to public compute contribution
+hanzo link ssh                                  # host IAM-secured ssh.zt (127.0.0.1:22 only)
+hanzo link git                                  # configure PQ Factory Git over git.zt (hanzo-git-ssh)
+hanzo link 3000                                 # share localhost:3000 -> https://<token>.share.hanzo.ai
 ```
+
+- **`--contribute` & `hanzo contribute`**: Links the machine on ZT + `/v1/devices` (`share_scope = "network"`), Ed25519-signs `~/.hanzo/contribute/policy.json`, and joins the 48-hour cohort over `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, and `/v1/network/settlements` — see [The Network](/docs/network#contribute-idle-compute).
 
 - **`git.zt`**: Fail-closed PQ Git SSH (`hanzo-git-ssh`, FIPS 203 ML-KEM KEX + FIPS 204 ML-DSA keys, audited to `~/.hanzo/audit/git-push.jsonl`).
 - **`ssh.zt`**: IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`) with `Host ssh.zt *.ssh.zt` in `~/.ssh/config`.

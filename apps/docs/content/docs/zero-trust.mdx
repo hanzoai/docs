@@ -12,21 +12,24 @@ import { Cards, Card } from '@hanzo/docs-base-ui/components/card'
 **No public port 22. No `cloudflared`. No ngrok. No static tunnel tokens.**
 Hanzo Zero Trust (`zt`) connects your machines, repositories, and local ports over one IAM-authenticated, post-quantum encrypted overlay.
 
-## Four commands (`hanzo link`)
+## Five commands (`hanzo link` & `hanzo contribute`)
 
-Sign in once with `hanzo login`, then use the top-level `hanzo link` surface:
+Sign in once with `hanzo auth login`, then use the top-level `hanzo link` and `hanzo contribute` surface:
 
 ```bash
-hanzo login                 # authenticate once with Hanzo IAM
-hanzo link                  # link this machine to Hanzo ZT & Fleet
-hanzo link ssh              # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git              # configure PQ Factory Git over git.zt
-hanzo link 3000             # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo auth login                                # authenticate once with Hanzo IAM
+hanzo link                                      # link this machine to Hanzo ZT & Fleet
+hanzo link --name "$(hostname -s)" --contribute # link + opt in to public compute contribution
+hanzo link ssh                                  # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git                                  # configure PQ Factory Git over git.zt
+hanzo link 3000                                 # publish localhost:3000 -> https://<token>.share.hanzo.ai
 ```
 
 | Command | What it does |
 |---|---|
 | `hanzo link` | Joins this machine to your org's ZT identity, registers CPU/GPUs with Fleet (`/v1/fleet`), and publishes an IAM-scoped multiplexed `tmux` terminal |
+| `hanzo link --name <host> --contribute` | Links the machine on ZT + `/v1/devices` with `share_scope = "network"`, Ed25519-signs `~/.hanzo/contribute/policy.json`, and wakes `hanzod` (optional `--stake <amount>` for Stake-for-SI; personal `provider_accounts` and API keys never leave `personal`/`org` scope) |
+| `hanzo contribute` | Inspect, enable (`--zen8-beta --stake <n> --consent --sync`), or disable public compute contribution and the 48-hour cohort — see [The Network](/docs/network) |
 | `hanzo link ssh` | Hosts SSH over `ssh.zt` (`127.0.0.1:22` only, zero public `:22`) and configures your local dialer |
 | `hanzo link git` | Configures `hanzo-git-ssh`, FIPS 203/204 PQ keys, and `[url "git@git.zt:"]` for Hanzo Factory |
 | `hanzo link <port>` | Publishes any local port to `https://<token>.share.hanzo.ai` via native zrok over Hanzo ZT |
@@ -152,7 +155,8 @@ Every Hanzo workflow uses flat top-level commands backed by canonical `/v1/` pla
 | Surface | Commands | Canonical Plane |
 |---|---|---|
 | **Setup & Diagnostics** | `hanzo login`, `hanzo init`, `hanzo doctor` | `/v1/iam` |
-| **Zero Trust & Linking** | `hanzo link`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/share/enable` |
+| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `/v1/share/enable` |
+| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, `/v1/network/settlements` |
 | **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git.zt` (Factory) |
 | **Intelligence & Compute** | `hanzo science`, `hanzo model`, `hanzo data`, `hanzo memory`, `hanzo compute` | `/v1/research`, `/v1/fleet`, `/v1/flow` |
 | **Flat Run Lifecycle** | `hanzo run`, `hanzo ps`, `hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`, `hanzo inspect` | `/v1/fleet`, `/v1/flow`, `/v1/research` |

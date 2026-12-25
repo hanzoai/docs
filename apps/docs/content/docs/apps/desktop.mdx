@@ -53,7 +53,8 @@ Hanzo Desktop ships with a built-in **Node** manager so you can turn any Mac, Wi
 
 1. Open **Settings → Node** and click **Start Node** to run `hanzod` (`:3690` daemon API, `:9630` sovereign L1 RPC, `:9631` P2P) in the background.
 2. Click **Open Node Console** to trigger the standalone **Hanzo Node Console** window — inspect live blockchain details (chain ID `36963` / `36962` / `36964` / `1337`, block height, peers), local AI cluster status, `<network>.zt` overlay identity, local models, and live logs independently of the main chat window.
-3. For headless Macs (`launchd` LaunchAgent/LaunchDaemon), Linux (`systemd --user` + `loginctl enable-linger`), and Zero-Trust SSH access into linked machines, see **[Hanzo Node (`hanzod`) & Device Linking](/docs/hanzod)**.
+3. To opt in to public idle compute contribution and qualify for `zen8-beta`, open **Settings → Zen 8 Beta · Share Idle Compute (48 h)**. Desktop writes and Ed25519-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), keeps personal `provider_accounts` and API keys strictly in `personal`/`org` scope, and tracks your 48-hour `>99%` cohort timeline. See [The Network](/docs/network#contribute-idle-compute) for details.
+4. For headless Macs (`launchd` LaunchAgent/LaunchDaemon), Linux (`systemd --user` + `loginctl enable-linger`), OS-native GPU microVMs (`hanzo-vm`), and Zero-Trust SSH access into linked machines, see **[Hanzo Node (`hanzod`) & Device Linking](/docs/hanzod)**.
 
 ## Local Cloud & Custom API Endpoint
 

@@ -44,7 +44,23 @@ That one command exposes the full **19-tool canonical HIP-0300 surface** — one
 | **`coding`** | Autonomous cloud coding sessions (`/v1/agent/coding`: `start`, `progress`, `changes`, `artifacts`, `tree`, `blob`, `steer`, `pull`, `merge`, `stop`) |
 | **`research`** | Hanzo Science studies, runs & evidence ledger (`/v1/research`: `studies`, `runs`, `start`, `status`, `ledger`, `artifacts`, `search`) |
 | **`skills`** | [hanzoskills.com](https://hanzoskills.com) & org skills (`search`, `detect`, `get`, `install`, `list` into `~/.agents/skills/<slug>/SKILL.md`) |
-| **`hanzo`** | Unified Hanzo Cloud platform router (`service` + `action`: `auth`, `iam`, `kms`/`vault`, `connectors`, `platform`, `compute`, `billing`, `s3`, `social`, and every fleet capability at `api.hanzo.ai/v1`) |
+| **`hanzo`** | Unified Hanzo Cloud platform router (`service` + `action`: `auth`, `iam`, `kms`/`vault`, `connectors`, `platform`, `compute`, `network`, `billing`, `s3`, `social`, and every fleet capability at `api.hanzo.ai/v1`) |
+
+### Unified Flat CLI & MCP `/v1/network/*` Operations
+
+Public compute cohort, node registration, task leasing, receipt submission, and settlement inspection map 1-to-1 between the `hanzo network` CLI and the `/v1/network/*` MCP tool surface:
+
+| HTTP Address | CLI Command | Role |
+|---|---|---|
+| `GET /v1/network/cohort` | `hanzo network cohort` | Read active and next-UTC-day (`D+1`) cohort snapshots |
+| `GET /v1/network/settlements` | `hanzo network settlements` | Read `network_settlements` outbox records (SI credits and `SlashEvent` entries) |
+| `POST /v1/network/nodes/register` | `hanzo network nodes register` | Register a contributor node and its signed contribution policy |
+| `POST /v1/network/nodes/heartbeat` | `hanzo network nodes heartbeat` | Report liveness heartbeats toward the `>99%` availability gate |
+| `POST /v1/network/tasks/enqueue` | `hanzo network tasks enqueue` | Enqueue typed, sandboxed network tasks (SuperAdmin) |
+| `POST /v1/network/tasks/lease` | `hanzo network tasks lease` | Lease an eligible typed task for a locked Stage 2 node |
+| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit an Ed25519-signed `hanzo-community-receipt/1` task receipt |
+
+See [The Network](/docs/network#cli-and-mcp-network-surface) for full cohort rules, Stake-for-SI mechanics, and request details.
 
 ## Client setup
 

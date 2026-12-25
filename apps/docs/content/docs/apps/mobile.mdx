@@ -175,6 +175,15 @@ If you want Hanzo on your phone right now with no cable, Xcode, or signing certi
 2. Tap **Share → Add to Home Screen** in Safari (or **⋮ → Add to Home screen / Install app** in Chrome).
 3. Launch **Hanzo** from your Home Screen for full-screen standalone mode, Voice Mode, and live paired desktop environments.
 
+## Overnight Idle Compute on iOS (`BGProcessingTask`) [#ios-compute]
+
+Hanzo Mobile on iOS supports opt-in overnight compute contribution toward the [48-hour `zen8-beta` cohort](/docs/network#contribute-idle-compute):
+
+- **Scheduling:** Runs exclusively as an overnight charger + Wi-Fi `BGProcessingTask` (`ai.hanzo.app.compute.zen8`).
+- **Execution & memory bounds:** Uses native **Metal** with a strict **60% Jetsam memory cap** (`≤4B` inference or `≤2B` LoRA workloads only — never 35B models).
+- **Thermal protection:** Immediately aborts active tasks if iOS reports `.fair` or higher thermal pressure.
+- **Credential isolation:** Personal `provider_accounts` and API keys never leave `personal`/`org` scope.
+
 ## Pairing Mobile with Your Mac or Linux Desktop (`hanzod`) [#pair-desktop]
 
 Hanzo Mobile works both standalone against [Hanzo Cloud](https://platform.hanzo.ai) and paired with your own workstation:

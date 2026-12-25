@@ -214,17 +214,21 @@ Or install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
    **Hanzo Node Console** window for blockchain RPC (`:9630`), local AI cluster
    status, `<network>.zt` overlay identity, models, and live logs.
 
-## Automatic Device Linking, `ssh.zt`, `git.zt` & Local Sharing (`hanzo link`)
+## Automatic Device Linking, `ssh.zt`, `git.zt`, Sharing & Public Compute (`hanzo link`)
 
-One top-level command connects your machine to Hanzo Zero Trust, Fleet (`/v1/fleet`), post-quantum Git (`git.zt`), IAM-secured SSH (`ssh.zt`), and localhost sharing (`*.share.hanzo.ai`):
+One top-level command connects your machine to Hanzo Zero Trust, Fleet (`/v1/fleet`), post-quantum Git (`git.zt`), IAM-secured SSH (`ssh.zt`), localhost sharing (`*.share.hanzo.ai`), and optional public compute contribution:
 
 ```bash
-hanzo login          # authenticate once with Hanzo IAM
-hanzo link           # link this machine to Hanzo ZT & Fleet
-hanzo link ssh       # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git       # configure PQ Factory Git over git.zt
-hanzo link 3000      # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo auth login                                            # authenticate once with Hanzo IAM
+hanzo link                                                  # link this machine to Hanzo ZT & Fleet
+hanzo link --name "$(hostname -s)" --contribute             # link + opt in to public compute contribution
+hanzo link --name "$(hostname -s)" --contribute --stake 1000 # link + contribute with Stake-for-SI boost (LUX/AI/ZOO)
+hanzo link ssh                                              # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git                                              # configure PQ Factory Git over git.zt
+hanzo link 3000                                             # publish localhost:3000 -> https://<token>.share.hanzo.ai
 ```
+
+Passing `--contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and Ed25519-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state afterward with the flat `hanzo contribute` command — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
 
 <Steps>
 
@@ -270,6 +274,60 @@ ssh <user>@<node>.ssh.zt
 </Step>
 
 </Steps>
+
+## Native MicroVM Workloads with OS-Native GPU Acceleration (`hanzo-vm` + `hanzod`) [#native-microvm-workloads]
+
+Any joined machine can run hardware-isolated native microVMs (`hanzo-vm`) with OS-native GPU acceleration managed directly or through the local `hanzod` daemon (`127.0.0.1:3690`).
+
+### Per-OS Hypervisor & GPU Acceleration Matrix
+
+| Operating System | Native Hypervisor | GPU Acceleration Path | Notes |
+|---|---|---|---|
+| **macOS (Apple Silicon)** | Apple `Virtualization.framework` (`macos-vz`) | **Metal GPU over vsock bridge** | `HANZO_GPU_BRIDGE` connects the guest to authenticated host loopback `hanzod` / `hanzo-engine` Metal acceleration — zero PCI passthrough required |
+| **Linux (`x86_64` / `arm64`)** | Native **KVM** (`linux-kvm`) | **CUDA / ROCm / Vulkan** via host **vsock GPU bridge** or explicit **VFIO-PCI** (`/dev/vfio/*`, `--gpu vfio`) | Host vsock bridge keeps the primary desktop GPU usable; use `--gpu vfio` when dedicating a whole PCIe device |
+| **Windows** | Native **WHP** (`windows-whp`) | **WGPU / DirectML / CUDA** via host **vsock GPU bridge** | Uses Windows Hypervisor Platform without external VM software |
+
+### Inspect GPU backends & launch a microVM (`hanzo-vm`)
+
+Probe the host's detected hypervisor and GPU backends:
+
+```bash
+hanzo-vm gpu-info --json
+```
+
+Launch a microVM with automatic or explicit GPU backend selection (`auto`, `metal`, `cuda`, `rocm`, `vulkan`, `wgpu`, `vfio`, or `none`):
+
+```bash
+hanzo-vm --gpu auto|metal|cuda|rocm|vulkan|wgpu|vfio|none
+
+# Examples
+hanzo-vm --gpu auto      # select the native OS GPU bridge automatically
+hanzo-vm --gpu metal     # macOS Apple Silicon (macos-vz + HANZO_GPU_BRIDGE)
+hanzo-vm --gpu vfio      # Linux KVM explicit VFIO-PCI passthrough (/dev/vfio/*)
+```
+
+### Local `hanzod` VM & Network Worker Endpoints (`127.0.0.1:3690`)
+
+`hanzod` exposes typed local endpoints on loopback (`http://127.0.0.1:3690`) to create and list GPU-accelerated microVMs and inspect the node's public compute worker state:
+
+```bash
+# Create a native microVM with automatic OS-native GPU acceleration
+curl -s -X POST http://127.0.0.1:3690/v1/vm \
+  -H "Content-Type: application/json" \
+  -d '{"gpu": "auto"}' | jq '.'
+
+# List active microVMs managed by hanzod
+curl -s http://127.0.0.1:3690/v1/vm | jq '.'
+
+# Inspect local network compute worker status, heartbeats, and leased tasks
+curl -s http://127.0.0.1:3690/v1/node/network-worker | jq '.'
+```
+
+| Local `hanzod` Address | Purpose |
+|---|---|
+| `POST /v1/vm` | Spawn a hardware-isolated `hanzo-vm` microVM (pass `"gpu": "auto"` or an explicit backend) |
+| `GET /v1/vm` | List running microVMs, hypervisor backend (`macos-vz`, `linux-kvm`, `windows-whp`), and GPU bridge state |
+| `GET /v1/node/network-worker` | Inspect the node's `hanzo-contribution-v1` policy, cohort stage, heartbeat status, and active task leases |
 
 ## Standalone Hanzo Node Console & `<network>.zt` Blockchain Cluster
 

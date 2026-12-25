@@ -1,6 +1,6 @@
 ---
 title: The Network
-description: The AI cloud you can run yourself. hanzo.network is hanzod nodes that spawn the same unified cloud binary we run in production — OSS AI cloud in one binary, BYO GPU or K8s, mine on any device, free for public and open-source workloads.
+description: Join any machine to Hanzo ZT and contribute idle compute with hanzo link --contribute and hanzo contribute — 48-hour anti-flake cohort, two-path zen8-beta access, Stake-for-SI, OS-native GPU microVMs, and the unified /v1/network/* CLI & MCP surface.
 icon: Globe
 ---
 
@@ -52,6 +52,117 @@ are market-priced.
   <Card title="Public + OSS → free" description="Open-source and public workloads run at no cost on public hanzod nodes. Openness is the pricing tier." />
   <Card title="Private → market-priced" description="Private workloads are metered and priced by the market of providers — you pay for what you use, to whoever runs it." />
 </Cards>
+
+## Join Any Machine & Contribute Idle Compute [#contribute-idle-compute]
+
+Any machine you control can join your Hanzo Zero Trust overlay and opt in to public compute contribution with one command.
+
+### One-command join & public compute opt-in
+
+```bash
+hanzo auth login
+hanzo link --name "$(hostname -s)" --contribute
+# Optional Stake-for-SI boost (LUX/AI/ZOO):
+hanzo link --name "$(hostname -s)" --contribute --stake 1000
+```
+
+Running `hanzo link --contribute`:
+
+- Joins the machine to Hanzo ZT and registers it on `/v1/devices` with `share_scope = "network"`.
+- Keeps personal `provider_accounts` and API keys strictly in `personal` / `org` scope — they never leave your account or become visible to network workloads.
+- Writes and Ed25519-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and wakes local `hanzod` (`http://127.0.0.1:3690`).
+
+### Flat `hanzo contribute` command
+
+Manage contribution status, enrollment, staking preview, and opt-out with one top-level verb:
+
+```bash
+hanzo contribute                # status
+hanzo contribute status --json  # policy, 48h Zen 8 timeline, Stake-for-SI preview
+hanzo contribute enable --zen8-beta --stake 1000 --consent --sync
+hanzo contribute disable
+```
+
+### 48-Hour `>99%` Anti-Flake Cohort & Two-Path `zen8-beta` Access
+
+Public contributors qualify for **`zen8-beta`** and SI credit through a deterministic two-stage, 48-hour cohort protocol designed to reject intermittent or gaming nodes:
+
+1. **Stage 1 (Hours 0–24) — Availability Gate:** The node sends continuous liveness heartbeats (`POST /v1/network/nodes/heartbeat`) and must sustain **`>99%` availability** (`≤ 14.4 min` total downtime in 24 h). Mid-day pop-on into an already-active cohort is rejected.
+2. **UTC `D+1` Lock:** Nodes that clear Stage 1 lock into the next UTC day's cohort snapshot (`GET /v1/network/cohort`).
+3. **Stage 2 (Hours 24–48) — Verified Task Execution:** Locked nodes lease typed, sandboxed tasks (`POST /v1/network/tasks/lease`) — never arbitrary shell execution and never sealed blind holdouts — return Ed25519-signed `hanzo-community-receipt/1` receipts (`POST /v1/network/tasks/submit`), and maintain `>99%` uptime through the window.
+4. **Unlock & Stake-for-SI:** Completing both stages grants **`zen8-beta`** access and SI credit.
+
+<Callout type="info">
+**Two-Path `zen8-beta` Gate.** Access to `zen8-beta` is granted exclusively by either **`researcher_grant`** or **`verified_48h_contributor`**. It cannot be purchased via commerce `EarlyAccess`.
+</Callout>
+
+#### Stake-for-SI & Byzantine Slashing
+
+- **Concave `log1p` Stake-for-SI boost:** Staking `LUX`, `AI`, or `ZOO` applies a concave `log1p` multiplier capped at **`+150%`**. Stake multiplies verified work only: **`0` verified compute or `≤99%` availability yields `0` SI regardless of stake**.
+- **Byzantine penalties:** Forged receipts, norm/cosine tampering, or mid-cohort dropout forfeit epoch credit, revoke `zen8-beta`, and record a **10%–25% `SlashEvent`** in the `network_settlements` outbox (`chain_id: 36963` Hanzo L1 / `96369` Lux Mainnet), inspectable via `GET /v1/network/settlements`.
+
+### Every Surface Supported
+
+| Surface | How to contribute | Runtime constraints & notes |
+|---|---|---|
+| **CLI (`hanzo` v8.6.4)** | `hanzo link --name <host> --contribute`, `hanzo contribute status` | Signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and runs workloads through `hanzod` + native `hanzo-vm` microVMs |
+| **Desktop (`Hanzo App`)** | **Settings → Zen 8 Beta · Share Idle Compute (48 h)** | Manages local `hanzod` policy and 48-hour cohort progress without using a terminal — see [Hanzo Desktop](/docs/apps/desktop) |
+| **iOS (`Hanzo Mobile`)** | Overnight charger + Wi-Fi `BGProcessingTask` (`ai.hanzo.app.compute.zen8`) | Native Metal, 60% Jetsam memory cap (`≤4B` inference / `≤2B` LoRA, never 35B), and `.fair` thermal abort — see [Hanzo Mobile](/docs/apps/mobile) |
+| **Browser (Zero-Install WebGPU)** | `hanzo-wgpu` WGSL compute shaders via `navigator.gpu` | Zero-install Tier-0 edge workloads in WebGPU-capable browsers — see [Browser](/docs/apps/browser) |
+
+For hardware-isolated microVM execution with OS-native GPU acceleration on macOS (`macos-vz` + Metal vsock bridge), Linux (`linux-kvm` + CUDA/ROCm/Vulkan vsock bridge or VFIO-PCI), and Windows (`windows-whp` + WGPU/DirectML/CUDA vsock bridge), see [Native MicroVM Workloads (`hanzo-vm` + `hanzod`)](/docs/hanzod#native-microvm-workloads).
+
+## Unified Flat CLI & MCP `/v1/network/*` Surface [#cli-and-mcp-network-surface]
+
+Every network coordination route exposes a 1-to-1 mapping across HTTP (`/v1/network/*`), the `hanzo network` CLI, and the Hanzo MCP `network` / `hanzo` tool surface:
+
+| HTTP Address | CLI Command | Access / Purpose |
+|---|---|---|
+| `GET /v1/network/cohort` | `hanzo network cohort` | Inspect active and `D+1` cohort snapshots and node eligibility |
+| `GET /v1/network/settlements` | `hanzo network settlements` | Inspect `network_settlements` outbox entries (SI credits and 10%–25% `SlashEvent` records for chain IDs `36963` / `96369`) |
+| `POST /v1/network/nodes/register` | `hanzo network nodes register` | Register a contributor node and signed `hanzo-contribution-v1` policy |
+| `POST /v1/network/nodes/heartbeat` | `hanzo network nodes heartbeat` | Record continuous liveness heartbeats toward the `>99%` 24 h availability requirement |
+| `POST /v1/network/tasks/enqueue` | `hanzo network tasks enqueue` | Enqueue typed, sandboxed compute tasks (SuperAdmin) |
+| `POST /v1/network/tasks/lease` | `hanzo network tasks lease` | Lease a typed task for an active Stage 2 contributor node |
+| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit an Ed25519-signed `hanzo-community-receipt/1` receipt |
+
+<Tabs items={['CLI', 'HTTP', 'MCP']}>
+<Tab value="CLI">
+```bash
+hanzo network cohort
+hanzo network settlements
+hanzo network nodes register
+hanzo network nodes heartbeat
+hanzo network tasks lease
+hanzo network tasks submit
+```
+</Tab>
+<Tab value="HTTP">
+```bash
+curl -s https://api.hanzo.ai/v1/network/cohort \
+  -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
+
+curl -s https://api.hanzo.ai/v1/network/settlements \
+  -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
+```
+</Tab>
+<Tab value="MCP">
+```bash
+curl -s -X POST https://api.hanzo.ai/v1/mcp \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "hanzo",
+      "arguments": {"service": "network", "action": "cohort"}
+    }
+  }'
+```
+</Tab>
+</Tabs>
 
 ## Mine on any device
 
@@ -130,6 +241,8 @@ customer self-host; the commands are identical.
 ## Learn more
 
 <Cards>
+  <Card title="Hanzo Node (hanzod) & hanzo-vm" href="/docs/hanzod" description="Persistent node daemon, OS-native GPU microVMs (macos-vz, linux-kvm, windows-whp), and local /v1/vm & /v1/node/network-worker APIs." />
+  <Card title="Zero Trust Networking (zt)" href="/docs/zero-trust" description="hanzo link, hanzo contribute, ssh.zt, git.zt, and localhost sharing over Hanzo ZT." />
   <Card title="Self-Hosting & Air-Gapped" href="/docs/self-hosting" description="Repo-by-repo map, ports, local boot commands, and offline staging smoke tests." />
   <Card title="Architecture & Philosophy" href="/docs/architecture" description="One binary, one contract, the ZAP wire — the engineering principles behind the network." />
   <Card title="The hanzo CLI" href="/docs/cli" description="Install, log in, and drive every capability from one Rust binary." />

@@ -13,4 +13,12 @@ The extension is in no browser store yet. Its builds for Chrome, Firefox, Safari
 
 With nothing to install, [Hanzo Chat](https://hanzo.app) works in any browser: sign in with Hanzo, paste or drop in the page you are reading, and ask.
 
+## Zero-Install WebGPU Compute (`hanzo-wgpu`)
+
+WebGPU-capable browsers can participate in Tier-0 edge compute workloads with zero local binaries installed:
+
+- Executes **`hanzo-wgpu`** WGSL compute shaders directly through **`navigator.gpu`**.
+- Runs typed, sandboxed tasks only — never arbitrary shell execution and never sealed blind holdouts.
+- Links to the same Hanzo IAM identity as CLI, Desktop, and Mobile — see [The Network](/docs/network#contribute-idle-compute) for the 48-hour cohort protocol and Stake-for-SI rules.
+
 > **One identity, everywhere.** Sign in with Hanzo ([IAM](/docs/openapi/iam) OAuth) or paste an `sk-` [API key](/docs/api-keys). The same credential works in every Hanzo surface — see [Integrations & Extensions](/docs/apps).
