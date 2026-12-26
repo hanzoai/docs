@@ -12,14 +12,14 @@
 import type { ZenModel } from './types'
 
 // ---------------------------------------------------------------------------
-// Zen1–Zen3 Generations — Archival Open-Weight Models (HuggingFace)
+// Zen1–Zen3 Generations — Open-Weight Releases (HuggingFace)
 // ---------------------------------------------------------------------------
 
 export const zen1: ZenModel = {
   id: 'zen1',
   name: 'Zen 1',
-  fullName: 'Zen 1 — 7B Dense (Archival)',
-  description: 'First-generation 7B dense open-weight model (Qwen2 base, MLX 4-bit archival checkpoint).',
+  fullName: 'Zen 1 — 7B Dense',
+  description: 'First-generation 7B dense open-weight model (Qwen2 base, Apache-2.0 MLX 4-bit).',
   generation: 'zen1',
   tier: 'pro',
   category: 'flagship',
@@ -31,7 +31,7 @@ export const zen1: ZenModel = {
     arch: 'Dense',
   },
   pricing: null,
-  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  features: ['First-generation Zen release', 'Apache-2.0', 'MLX 4-bit weights'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen1',
   github: null,
@@ -45,8 +45,8 @@ export const zen1: ZenModel = {
 export const zen2: ZenModel = {
   id: 'zen2',
   name: 'Zen 2',
-  fullName: 'Zen 2 — 7B Dense (Archival)',
-  description: 'Second-generation 7B dense open-weight model (Qwen2.5 base, MLX 4-bit archival checkpoint).',
+  fullName: 'Zen 2 — 7B Dense',
+  description: 'Second-generation 7B dense open-weight model (Qwen2.5 base, Apache-2.0 MLX 4-bit).',
   generation: 'zen2',
   tier: 'pro',
   category: 'flagship',
@@ -58,7 +58,7 @@ export const zen2: ZenModel = {
     arch: 'Dense',
   },
   pricing: null,
-  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  features: ['Second-generation Zen release', 'Apache-2.0', 'MLX 4-bit weights'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen2',
   github: null,
@@ -72,8 +72,8 @@ export const zen2: ZenModel = {
 export const zen3: ZenModel = {
   id: 'zen3',
   name: 'Zen 3',
-  fullName: 'Zen 3 — 8B Dense (Archival)',
-  description: 'Third-generation 8B dense open-weight model (Qwen3 base, MLX 4-bit archival checkpoint).',
+  fullName: 'Zen 3 — 8B Dense',
+  description: 'Third-generation 8B dense open-weight model (Qwen3 base, Apache-2.0 MLX 4-bit).',
   generation: 'zen3',
   tier: 'pro',
   category: 'flagship',
@@ -85,7 +85,7 @@ export const zen3: ZenModel = {
     arch: 'Dense',
   },
   pricing: null,
-  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  features: ['Third-generation Zen release', 'Apache-2.0', 'MLX 4-bit weights'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen3',
   github: null,
@@ -97,7 +97,7 @@ export const zen3: ZenModel = {
 }
 
 // ---------------------------------------------------------------------------
-// Zen4 Generation — Archival Open-Weight & Production API Models
+// Zen4 Generation — Open-Weight & Production API Models
 // ---------------------------------------------------------------------------
 
 export const zen4: ZenModel = {
@@ -813,14 +813,14 @@ export const zen3TtsFast: ZenModel = {
 }
 
 // ---------------------------------------------------------------------------
-// Zen5 Generation — Archival / Historical (superseded in production by Zen 6 & Zen 7)
+// Zen5 Generation — Open-Weight Release
 // ---------------------------------------------------------------------------
 
 export const zen5: ZenModel = {
   id: 'zen5',
-  name: 'Zen 5 (Archival)',
-  fullName: 'Zen 5 Nano 9B — Archival / Historical (Superseded by Zen 6 & Zen 7)',
-  description: 'Archival fifth-generation 9B dense checkpoint (Qwen3.5 base, Apache-2.0 MLX 4-bit). Superseded in production by Zen 6 and Zen 7.',
+  name: 'Zen 5',
+  fullName: 'Zen 5 Nano 9B — Dense',
+  description: 'Fifth-generation 9B dense open-weight model (Qwen3.5 base, Apache-2.0 MLX 4-bit).',
   generation: 'zen5',
   tier: 'pro',
   category: 'flagship',
@@ -833,8 +833,8 @@ export const zen5: ZenModel = {
   },
   pricing: null,
   features: [
-    'Archival / Historical — superseded in production by Zen 6 & Zen 7',
-    'Live Apache-2.0 MLX 4-bit weights (zenlm/zen5)',
+    'Fifth-generation Zen release',
+    'Apache-2.0 MLX 4-bit open weights (zenlm/zen5)',
     '262K context window',
   ],
   status: 'available',
@@ -1767,7 +1767,7 @@ export const uta: ZenModel = {
 
 /** All Zen models — the canonical list (locked Zen 1–8 taxonomy). */
 export const allModels: ZenModel[] = [
-  // Archival generations (Zen 1–4 live Apache-2.0 open weights)
+  // Zen 1–4 open-weight generations (Apache-2.0)
   zen1, zen2, zen3, zen4,
   // Permanent safety, image, audio, TTS specialists
   zen3Guard,
@@ -1782,7 +1782,7 @@ export const allModels: ZenModel[] = [
   zen7, zen7Mini, zen7Coder, zen7Cyber,
   // Zen6 flagship (27B Dense), Nano (small dense), Mini (True Ternary PTQ1_0 GGUF only)
   zen6, zen6Nano, zen6Mini,
-  // Zen5 (Archival / Historical — superseded in production by Zen 6 & Zen 7)
+  // Zen 5 open-weight generation (Zen 5 Nano 9B)
   zen5,
   // Efficient & domain preset models
   zenEco, zen, zenPro,
