@@ -10,9 +10,8 @@ and speech. [Compare generations](#generations) or pick a checkpoint from the
 
 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><BrandIcon name="zen" size={22} /> **Zen LM**</span>
 
-**Zen 7** is the current open-weight Sparse Hybrid MoE. Its 35B-A3B model
-activates about 3 billion of its 35 billion parameters for each token.
-Choose a format for your device from the [Zen 7 model card](https://huggingface.co/zenlm/zen7-35b-a3b).
+**Zen 7** is the current open-weight Sparse Hybrid MoE (**56.82B total parameters = 20.50B auxiliary Per-Layer Embedding (PLE) + 36.32B core MoE + vision**, activating **3B** parameters per token).
+Choose a serving format quantized fresh from the canonical 16-bit BF16 master on the [Zen 7 model card](https://huggingface.co/zenlm/zen7-35b-a3b): **NVFP4** (NVIDIA Blackwell flagship), **MLX 4-bit** (Apple Silicon flagship), **GGUF (`Q4_K_M`/`Q8_0`)** (universal), or **True Ternary `PTQ1_0` GGUF** (`zenlm/zen7-mini-35b-a3b-GGUF`).
 Hosted access depends on your account's [model catalogue](/docs/models#the-live-catalogue).
 
 **[Zen 8](/docs/models/zen8)** introduces the Neural Mixture of Experts design.
@@ -22,30 +21,30 @@ exclusively through [Hanzo’s Satori product](https://hanzo.ai).
 
 ## Using Zen 6 & Zen 7
 
-**Agentic coding and reasoning that run locally.** **Zen 7 35B-A3B** (`zenlm/zen7-35b-a3b`) is the active Apache-2.0 flagship (BF16, NVFP4, GGUF, MLX), paired with **Zen 7 Mini 35B-A3B** (true ternary `PTQ1_0` GGUF and exact ternary MLX), **Zen 7 Coder 35B-A3B**, and **Zen 7 Cyber 35B-A3B**. **Zen 6 27B** (`zen6`) reads 262,144 tokens natively and 1,048,576 with YaRN, and ships a bundled speculative drafter for faster decoding; its card reports 141 tokens a second on code completion on one DGX Spark. **Zen 6 Mini 27B** (`zenlm/zen6-gguf`) provides the verified true ternary `PTQ1_0` (5.95 GB) / `PQ2_0` (7.21 GB) build for an Apple Silicon laptop or one GPU, alongside small dense **Zen 6 Nano (`0.8B / 2B / 4B / 9B`)** and true ternary **Zen 6 Mini (`2B / 4B / 9B / 27B`)**. Check the [catalogue](/docs/models#the-live-catalogue) for the hosted window.
+**Agentic coding and reasoning that run locally.** **Zen 7 35B-A3B** (`zenlm/zen7-35b-a3b`, `56.82B total = 20.50B auxiliary PLE + 36.32B core MoE + vision`, `3B` active) is the active Apache-2.0 flagship (`BF16` canonical master → `NVFP4`, `MLX 4-bit`, `GGUF`), paired with **Zen 7 Mini 35B-A3B** (`zenlm/zen7-mini-35b-a3b-GGUF` — **True Ternary `PTQ1_0` GGUF only**, `W_ij = d_g · t_ij`, `t_ij ∈ {-1, 0, +1}`, `1.75 bpw`, GGML type `143`, `10.35 GB` core + `11.52 GB` host-RAM `PLE-Q4_0` at `0 GiB` GPU VRAM, running natively on CUDA, Metal, ROCm, Vulkan, and CPU via `hanzo-engine`), **Zen 7 Coder 35B-A3B**, and **Zen 7 Cyber 35B-A3B**. **Zen 6 27B** (`zen6`) reads 262,144 tokens natively and 1,048,576 with YaRN, and ships a bundled speculative drafter for faster decoding; its card reports 141 tokens a second on code completion on one DGX Spark. **Zen 6 Mini 27B** (`zenlm/zen6-gguf`) provides the **True Ternary `PTQ1_0` GGUF** (`1.75 bpw`, GGML type `143`, `5.95 GB`) build for an Apple Silicon laptop or single GPU, alongside small dense **Zen 6 Nano (`0.8B / 2B / 4B / 9B`)** and True Ternary `PTQ1_0` GGUF **Zen 6 Mini (`2B / 4B / 9B / 27B`)**. Check the [catalogue](/docs/models#the-live-catalogue) for the hosted window.
 
 **Marketing work.** [`POST /v1/content/generate`](/docs/openapi/content/post-content-generate) drafts
 campaigns and social posts from a brief, with the brand-voice guidance you pass
 and the Zen model you name, and files each one in the CMS as a draft. `zen6`
 reads images and video beside the brief, while permanent specialists generate images
-(**Zen Image**, repo `zenlm/zen3-image`) and speech (**Zen TTS**, repo `zenlm/zen3-tts`) that go with the copy.
+(**Zen Image**, repo `zenlm/zen-image`) and speech (**Zen TTS**, repo `zenlm/zen-tts-1.7b`) that go with the copy.
 
 Weights are published under [huggingface.co/zenlm](https://huggingface.co/zenlm); each model card states its
 license, base and serving instructions. Check `GET /v1/models` before choosing a hosted ID.
 
 ## Generations
 
-Generation numbers (`Zen 1`–`Zen 8`) apply exclusively to the core intelligence lineage (no fractional releases, no `Flash` tier, no `125B` candidate). **Nano** denotes small dense models; **Mini** denotes verified true ternary builds. Public weight availability, licensing clearance, and benchmark qualification are tracked independently per checkpoint.
+Generation numbers (`Zen 1`–`Zen 8`) apply exclusively to the core intelligence lineage (no fractional releases, no `Flash` tier, no `125B` candidate; canonical open weights live under `zenlm/*` only). **Nano** and **Mini** are memory-efficiency tiers; **True Ternary = `PTQ1_0` GGUF ONLY** (`W_ij = d_g · t_ij`, `t_ij ∈ {-1, 0, +1}`, `1.75 bpw`, GGML type `143`, running natively on CUDA, Metal, ROCm, Vulkan, and CPU via `hanzo-engine`; 4-level 2-bit formats such as `mlx-2bit`/`PQ2_0`/`Q2_0` are retired from the ternary release ladder). Public weight availability, licensing clearance, and benchmark qualification are tracked independently per checkpoint.
 
 | Generation | Flagship & Efficiency Tiers | Availability |
 |---|---|---|
 | **Zen 1** | **Zen 1 7B** (Dense · Standard) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen1) |
 | **Zen 2** | **Zen 2 7B** (Dense · Standard) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen2) |
 | **Zen 3** | **Zen 3 8B** (Dense · Switchable) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen3) |
-| **Zen 4** | **Zen 4 80B-A3B** (Sparse MoE · Instruct, no thinking switch) | [Open weights (Apache 2.0)](https://huggingface.co/zenlm/zen4) |
-| **Zen 5** | **Zen 5 35B-A3B** (pending weights, docs only) · **Zen 5 Nano 9B** (Small Dense) | [Zen 5 Nano 9B](https://huggingface.co/zenlm/zen5) · [Zen 5 docs](https://huggingface.co/zenlm/zen5-gguf) |
-| **Zen 6** | **Zen 6 27B** · **Zen 6 Nano** (`0.8B / 2B / 4B / 9B` small dense) · **Zen 6 Mini** (`2B / 4B / 9B / 27B` true ternary) | [Zen 6 27B](https://huggingface.co/zenlm/zen6) · [Zen 6 Mini GGUF](https://huggingface.co/zenlm/zen6-gguf) |
-| **Zen 7** | **Zen 7 35B-A3B** · **Zen 7 Mini 35B-A3B** (true ternary) · **Zen 7 Coder** · **Zen 7 Cyber** | [Active Flagship (Apache 2.0)](https://huggingface.co/zenlm/zen7-35b-a3b) |
+| **Zen 4** | **Zen 4 80B-A3B** (Sparse MoE · Instruct, no thinking switch) | [Open weights (Archival · Apache 2.0)](https://huggingface.co/zenlm/zen4) |
+| **Zen 5** | **Zen 5 Nano 9B** (Small Dense) · **Zen 5 35B-A3B** *(superseded in production by Zen 6 & Zen 7)* | [Zen 5 Nano 9B (Archival / Historical · Apache 2.0)](https://huggingface.co/zenlm/zen5) · [Zen 5 archival stub](https://huggingface.co/zenlm/zen5-gguf) |
+| **Zen 6** | **Zen 6 27B** · **Zen 6 Nano** (`0.8B / 2B / 4B / 9B` small dense) · **Zen 6 Mini** (`2B / 4B / 9B / 27B` True Ternary `PTQ1_0` GGUF) | [Zen 6 27B](https://huggingface.co/zenlm/zen6) · [Zen 6 Mini `PTQ1_0` GGUF](https://huggingface.co/zenlm/zen6-gguf) |
+| **Zen 7** | **Zen 7 35B-A3B** (`56.82B` total = `20.50B` PLE + `36.32B` core, `3B` active) · **Zen 7 Mini 35B-A3B** (True Ternary `PTQ1_0` GGUF) · **Zen 7 Coder** · **Zen 7 Cyber** | [Active Flagship (Apache 2.0)](https://huggingface.co/zenlm/zen7-35b-a3b) · [Mini `PTQ1_0` GGUF](https://huggingface.co/zenlm/zen7-mini-35b-a3b-GGUF) |
 | **[Zen 8](/docs/models/zen8)** | Neural MoE and continual learning | Private Research (no public weights) |
 
 Permanent non-generational specialists sit beside the core generations:
@@ -67,14 +66,14 @@ classifier, not a generator; the gateway also accepts its name as an alias for
 
 | | **Zen 6 27B** ([`zenlm/zen6`](https://huggingface.co/zenlm/zen6)) | **Zen 6 Mini 27B** ([`zenlm/zen6-gguf`](https://huggingface.co/zenlm/zen6-gguf)) |
 |---|---|---|
-| Weights | 27.3B dense, NVFP4 MLP and LM head, FP8 attention | true ternary: 1.77 bits per weight packed `PTQ1_0` (5.95 GB), 2.14 in 2-bit slots `PQ2_0` (7.21 GB) |
+| Weights | 27.3B dense, NVFP4 MLP and LM head, FP8 attention | True Ternary `PTQ1_0` GGUF only (`W_ij = d_g · t_ij`, `t_ij ∈ {-1, 0, +1}`, `1.75 bpw`, GGML type `143`, `5.95 GB`) |
 | Layers | 64: 48 linear-attention, 16 full-attention | the same 27B |
 | Attention | 24 query heads, 4 key/value, head size 256 | |
 | Vocabulary | 248,320 tokens | |
 | Context | 262,144 native; 1,048,576 with YaRN | 262,144 |
 | Inputs | text, images, video | text, images |
 | Drafter | bundled, block-diffusion | bundled, 2.06 GB |
-| Runs on | SGLang, NVIDIA Blackwell | llama.cpp, Metal or one GPU |
+| Runs on | SGLang, NVIDIA Blackwell | `hanzo-engine` (CUDA, Metal, ROCm, Vulkan, CPU) |
 
 ## Call one
 

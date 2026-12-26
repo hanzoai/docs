@@ -12,30 +12,119 @@
 import type { ZenModel } from './types'
 
 // ---------------------------------------------------------------------------
-// Zen4 Generation — Production API Models
+// Zen1–Zen3 Generations — Archival Open-Weight Models (HuggingFace)
+// ---------------------------------------------------------------------------
+
+export const zen1: ZenModel = {
+  id: 'zen1',
+  name: 'Zen 1',
+  fullName: 'Zen 1 — 7B Dense (Archival)',
+  description: 'First-generation 7B dense open-weight model (Qwen2 base, MLX 4-bit archival checkpoint).',
+  generation: 'zen1',
+  tier: 'pro',
+  category: 'flagship',
+  modalities: ['text', 'code'],
+  spec: {
+    params: '7.6B',
+    activeParams: null,
+    context: 32_768,
+    arch: 'Dense',
+  },
+  pricing: null,
+  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen1',
+  github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-1'],
+}
+
+export const zen2: ZenModel = {
+  id: 'zen2',
+  name: 'Zen 2',
+  fullName: 'Zen 2 — 7B Dense (Archival)',
+  description: 'Second-generation 7B dense open-weight model (Qwen2.5 base, MLX 4-bit archival checkpoint).',
+  generation: 'zen2',
+  tier: 'pro',
+  category: 'flagship',
+  modalities: ['text', 'code'],
+  spec: {
+    params: '7B',
+    activeParams: null,
+    context: 131_072,
+    arch: 'Dense',
+  },
+  pricing: null,
+  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen2',
+  github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-2'],
+}
+
+export const zen3: ZenModel = {
+  id: 'zen3',
+  name: 'Zen 3',
+  fullName: 'Zen 3 — 8B Dense (Archival)',
+  description: 'Third-generation 8B dense open-weight model (Qwen3 base, MLX 4-bit archival checkpoint).',
+  generation: 'zen3',
+  tier: 'pro',
+  category: 'flagship',
+  modalities: ['text', 'code'],
+  spec: {
+    params: '8B',
+    activeParams: null,
+    context: 131_072,
+    arch: 'Dense',
+  },
+  pricing: null,
+  features: ['Archival generation', 'Apache-2.0', 'MLX 4-bit weights'],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen3',
+  github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-3'],
+}
+
+// ---------------------------------------------------------------------------
+// Zen4 Generation — Archival Open-Weight & Production API Models
 // ---------------------------------------------------------------------------
 
 export const zen4: ZenModel = {
   id: 'zen4',
-  name: 'Zen4',
-  fullName: 'Zen4 — Flagship',
-  description: 'Flagship MoE model for complex reasoning and multi-domain tasks.',
+  name: 'Zen 4',
+  fullName: 'Zen 4 — 80B-A3B Sparse MoE',
+  description: 'Fourth-generation 80B-A3B Sparse MoE model (512 experts, 10 active, Apache-2.0 MLX 4-bit open weights).',
   generation: 'zen4',
   tier: 'ultra max',
   category: 'flagship',
   modalities: ['text', 'code', 'math'],
   spec: {
-    params: '744B',
-    activeParams: '40B',
+    params: '80B',
+    activeParams: '3B',
     context: 202_000,
     arch: 'MoE',
   },
   pricing: { input: 1.5, output: 4.5, cacheRead: 0.38, cacheWrite: 1.88 },
-  features: ['202K context window', 'Flagship intelligence', '100+ languages'],
+  features: ['80B total / 3B active Sparse MoE', '202K context window', 'Apache-2.0 open weights'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4',
-  github: 'https://github.com/zenlm/zen4',
-  aliases: [],
+  github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-4'],
 }
 
 export const zen4Pro: ZenModel = {
@@ -56,8 +145,8 @@ export const zen4Pro: ZenModel = {
   pricing: { input: 0.8, output: 2.4, cacheRead: 0.2, cacheWrite: 1 },
   features: ['131K context window', 'MoE architecture'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-pro',
-  github: 'https://github.com/zenlm/zen4-pro',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -84,29 +173,6 @@ export const zen4Max: ZenModel = {
   aliases: ['zen-max'],
 }
 
-export const zen4_1: ZenModel = {
-  id: 'zen4.1',
-  name: 'Zen4.1',
-  fullName: 'Zen4.1 — Extended Context',
-  description: 'High-performance 1M context model for long-document analysis, large codebase reasoning, and agentic workflows. Best balance of intelligence and cost at million-token scale.',
-  generation: 'zen4',
-  tier: 'ultra',
-  category: 'flagship',
-  modalities: ['text', 'code', 'math'],
-  spec: {
-    params: 'N/A',
-    activeParams: null,
-    context: 1_000_000,
-    arch: 'Dense',
-  },
-  pricing: { input: 2, output: 8, cacheRead: 0.5, cacheWrite: 2.5 },
-  features: ['1M context window', 'Agentic coding', 'Long-document analysis', 'Cost efficient'],
-  status: 'available',
-  huggingface: null,
-  github: null,
-  aliases: [],
-}
-
 export const zen4Mini: ZenModel = {
   id: 'zen4-mini',
   name: 'Zen4 Mini',
@@ -125,8 +191,8 @@ export const zen4Mini: ZenModel = {
   pricing: { input: 0.1, output: 0.4, cacheRead: 0.03, cacheWrite: 0.13 },
   features: ['128K context window', 'Ultra-fast inference', 'Free tier'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-mini',
-  github: 'https://github.com/zenlm/zen4-mini',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -148,8 +214,8 @@ export const zen4Ultra: ZenModel = {
   pricing: { input: 2, output: 6, cacheRead: 0.5, cacheWrite: 2.5 },
   features: ['262K context window', 'Deep reasoning', 'Chain-of-thought'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-ultra',
-  github: 'https://github.com/zenlm/zen4-ultra',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -194,31 +260,8 @@ export const zen4Coder: ZenModel = {
   pricing: { input: 1, output: 3, cacheRead: 0.25, cacheWrite: 1.25 },
   features: ['163K context window', 'All major languages'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-coder',
-  github: 'https://github.com/zenlm/zen4-coder',
-  aliases: [],
-}
-
-export const zen4CoderFlash: ZenModel = {
-  id: 'zen4-coder-flash',
-  name: 'Zen4 Coder Flash',
-  fullName: 'Zen4 Coder Flash — Fast Code',
-  description: 'Lightweight code model optimized for speed and inline completions.',
-  generation: 'zen4',
-  tier: 'pro max',
-  category: 'code',
-  modalities: ['text', 'code'],
-  spec: {
-    params: '30B',
-    activeParams: '3B',
-    context: 262_000,
-    arch: 'MoE',
-  },
-  pricing: { input: 0.3, output: 0.9, cacheRead: 0.08, cacheWrite: 0.38 },
-  features: ['262K context window', 'Fast inference'],
-  status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-coder-flash',
-  github: 'https://github.com/zenlm/zen4-coder-flash',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -240,8 +283,8 @@ export const zen4CoderPro: ZenModel = {
   pricing: { input: 2, output: 6, cacheRead: 0.5, cacheWrite: 2.5 },
   features: ['131K context window', 'BF16 full precision'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen4-coder-pro',
-  github: 'https://github.com/zenlm/zen4-coder-pro',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -336,7 +379,7 @@ export const zen3Guard: ZenModel = {
   pricing: { input: 0.1, output: 0.1, cacheRead: null, cacheWrite: null },
   features: ['65K context window', 'Safety classifier', '119 languages'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-guard',
   github: null,
   aliases: [],
 }
@@ -363,7 +406,7 @@ export const zen3Embedding: ZenModel = {
   pricing: { input: 0.1, output: null, cacheRead: null, cacheWrite: null },
   features: ['8K context window', '3072 dimensions'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-embedding-8B',
   github: null,
   aliases: [],
 }
@@ -386,7 +429,7 @@ export const zen3EmbeddingMedium: ZenModel = {
   pricing: null,
   features: ['40K context window', '4B parameters'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen3-embedding-medium',
+  huggingface: 'https://huggingface.co/zenlm/zen-embedding-4B',
   github: null,
   aliases: [],
 }
@@ -409,7 +452,7 @@ export const zen3EmbeddingSmall: ZenModel = {
   pricing: null,
   features: ['32K context window', '0.6B parameters'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen3-embedding-small',
+  huggingface: 'https://huggingface.co/zenlm/zen-embedding-0.6B',
   github: null,
   aliases: [],
 }
@@ -436,7 +479,7 @@ export const zen3Reranker: ZenModel = {
   pricing: null,
   features: ['40K context window', '8B parameters'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen3-reranker',
+  huggingface: 'https://huggingface.co/zenlm/zen-reranker-8B',
   github: null,
   aliases: [],
 }
@@ -459,7 +502,7 @@ export const zen3RerankerMedium: ZenModel = {
   pricing: null,
   features: ['40K context window', '4B parameters'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen3-reranker-medium',
+  huggingface: 'https://huggingface.co/zenlm/zen-reranker-4B',
   github: null,
   aliases: [],
 }
@@ -482,7 +525,7 @@ export const zen3RerankerSmall: ZenModel = {
   pricing: null,
   features: ['40K context window', '0.6B parameters'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen3-reranker-small',
+  huggingface: 'https://huggingface.co/zenlm/zen-reranker-0.6B',
   github: null,
   aliases: [],
 }
@@ -493,9 +536,9 @@ export const zen3RerankerSmall: ZenModel = {
 
 export const zen3Image: ZenModel = {
   id: 'zen3-image',
-  name: 'Zen3 Image',
-  fullName: 'Zen3 Image',
-  description: 'Best general-purpose image generation.',
+  name: 'Zen Image',
+  fullName: 'Zen Image — Open Image Foundation',
+  description: 'Best general-purpose open-weight image generation.',
   generation: 'zen3',
   tier: 'pro max',
   category: 'vision',
@@ -504,9 +547,9 @@ export const zen3Image: ZenModel = {
   pricing: null,
   features: ['Text-to-image', 'Image editing'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-image',
   github: null,
-  aliases: [],
+  aliases: ['zen-image'],
 }
 
 export const zen3ImageMax: ZenModel = {
@@ -547,8 +590,8 @@ export const zen3ImageDev: ZenModel = {
 
 export const zen3ImageFast: ZenModel = {
   id: 'zen3-image-fast',
-  name: 'Zen3 Image Fast',
-  fullName: 'Zen3 Image Fast',
+  name: 'Zen Image Fast',
+  fullName: 'Zen Image Fast',
   description: 'Fastest image model for real-time generation.',
   generation: 'zen3',
   tier: 'pro',
@@ -558,9 +601,9 @@ export const zen3ImageFast: ZenModel = {
   pricing: null,
   features: ['Text-to-image', 'Ultra-fast'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-image-fast',
   github: null,
-  aliases: [],
+  aliases: ['zen-image-fast'],
 }
 
 export const zen3ImageSdxl: ZenModel = {
@@ -601,8 +644,8 @@ export const zen3ImagePlayground: ZenModel = {
 
 export const zen3ImageSsd: ZenModel = {
   id: 'zen3-image-ssd',
-  name: 'Zen3 Image SSD',
-  fullName: 'Zen3 Image SSD',
+  name: 'Zen Image SSD',
+  fullName: 'Zen Image SSD',
   description: 'Fastest diffusion model for real-time generation.',
   generation: 'zen3',
   tier: 'pro',
@@ -612,9 +655,9 @@ export const zen3ImageSsd: ZenModel = {
   pricing: null,
   features: ['Text-to-image', 'Fastest'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-image-ssd',
   github: null,
-  aliases: [],
+  aliases: ['zen-image-ssd'],
 }
 
 export const zen3ImageJp: ZenModel = {
@@ -677,20 +720,20 @@ export const zen3AudioFast: ZenModel = {
 
 export const zen3Asr: ZenModel = {
   id: 'zen3-asr',
-  name: 'Zen3 ASR',
-  fullName: 'Zen3 ASR',
+  name: 'Zen ASR',
+  fullName: 'Zen ASR — Speech Recognition',
   description: 'Real-time streaming speech recognition for live transcription and voice agents.',
   generation: 'zen3',
   tier: 'pro max',
   category: 'audio',
   modalities: ['audio', 'text'],
-  spec: { params: 'N/A', activeParams: null, context: 0, arch: 'Streaming ASR' },
+  spec: { params: '1.7B', activeParams: null, context: 0, arch: 'Streaming ASR' },
   pricing: null,
   features: ['Streaming', 'Real-time', 'Sub-500ms latency'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-asr',
   github: null,
-  aliases: [],
+  aliases: ['zen-asr'],
 }
 
 export const zen3AsrV1: ZenModel = {
@@ -717,20 +760,20 @@ export const zen3AsrV1: ZenModel = {
 
 export const zen3Tts: ZenModel = {
   id: 'zen3-tts',
-  name: 'Zen3 TTS',
-  fullName: 'Zen3 TTS',
-  description: 'High-quality text-to-speech with natural prosody. 40+ voices, 8 languages.',
+  name: 'Zen TTS',
+  fullName: 'Zen TTS — Speech Synthesis',
+  description: 'High-quality text-to-speech with natural prosody. 40+ voices, multilingual.',
   generation: 'zen3',
   tier: 'pro max',
   category: 'audio',
   modalities: ['audio', 'text'],
-  spec: { params: '82M', activeParams: null, context: 0, arch: 'TTS' },
+  spec: { params: '1.7B', activeParams: null, context: 0, arch: 'TTS' },
   pricing: null,
-  features: ['40+ voices', '8 languages', 'Natural prosody'],
+  features: ['40+ voices', 'Natural prosody', 'Apache-2.0 open weights'],
   status: 'available',
-  huggingface: null,
+  huggingface: 'https://huggingface.co/zenlm/zen-tts-1.7b',
   github: null,
-  aliases: [],
+  aliases: ['zen-tts'],
 }
 
 export const zen3TtsHd: ZenModel = {
@@ -770,30 +813,38 @@ export const zen3TtsFast: ZenModel = {
 }
 
 // ---------------------------------------------------------------------------
-// Zen5 Generation — Next-gen frontier models (Early Access)
+// Zen5 Generation — Archival / Historical (superseded in production by Zen 6 & Zen 7)
 // ---------------------------------------------------------------------------
 
 export const zen5: ZenModel = {
   id: 'zen5',
-  name: 'Zen5',
-  fullName: 'Zen5 — Next Generation',
-  description: 'Next-generation agentic frontier model trained on 10B+ tokens of real-world tool use, multi-step reasoning, and production workflows. 1M+ token context with native chain-of-thought.',
+  name: 'Zen 5 (Archival)',
+  fullName: 'Zen 5 Nano 9B — Archival / Historical (Superseded by Zen 6 & Zen 7)',
+  description: 'Archival fifth-generation 9B dense checkpoint (Qwen3.5 base, Apache-2.0 MLX 4-bit). Superseded in production by Zen 6 and Zen 7.',
   generation: 'zen5',
-  tier: 'ultra max',
+  tier: 'pro',
   category: 'flagship',
-  modalities: ['text', 'code', 'math'],
+  modalities: ['text', 'code', 'vision'],
   spec: {
-    params: 'TBA',
+    params: '9B',
     activeParams: null,
-    context: 1_048_576,
-    arch: 'MoDE + CoT',
+    context: 262_144,
+    arch: 'Dense',
   },
   pricing: null,
-  features: ['1M+ context window', 'Agentic-trained', 'Native CoT', 'Tool use', 'Multimodal native'],
-  status: 'contact-sales',
-  huggingface: null,
+  features: [
+    'Archival / Historical — superseded in production by Zen 6 & Zen 7',
+    'Live Apache-2.0 MLX 4-bit weights (zenlm/zen5)',
+    '262K context window',
+  ],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen5',
   github: null,
-  aliases: [],
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-5', 'zen5-nano'],
 }
 
 export const zen5Pro: ZenModel = {
@@ -917,9 +968,9 @@ export const zen6Max: ZenModel = {
 
 export const zen6: ZenModel = {
   id: 'zen6',
-  name: 'Zen6',
-  fullName: 'Zen6 — Dense 27B',
-  description: 'Dense 27B model for agentic coding and reasoning. 262K native context (1M with YaRN) with speculative diffusion drafter.',
+  name: 'Zen 6',
+  fullName: 'Zen 6 — Dense 27B',
+  description: 'Dense 27B model for agentic coding and reasoning. 262K native context (1M with YaRN) with speculative diffusion drafter (NVFP4, MLX 4-bit, GGUF).',
   generation: 'zen6',
   tier: 'ultra',
   category: 'code',
@@ -931,18 +982,49 @@ export const zen6: ZenModel = {
     arch: 'Dense',
   },
   pricing: { input: 2.28, output: 7.26, cacheRead: 0.57, cacheWrite: 2.85 },
-  features: ['262K native context', '1M with YaRN', 'Speculative diffusion drafter', 'NVFP4 / FP8'],
+  features: ['262K native context', '1M with YaRN', 'Speculative diffusion drafter', 'NVFP4 / MLX 4-bit / GGUF'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen6',
   github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen-6'],
+}
+
+export const zen6Nano: ZenModel = {
+  id: 'zen6-nano',
+  name: 'Zen 6 Nano',
+  fullName: 'Zen 6 Nano — On-Device Dense (0.8B / 2B / 4B / 9B)',
+  description: 'Small on-device dense Zen 6 series (0.8B, 2B, 4B, 9B) quantized fresh from canonical BF16 masters to MLX 4-bit and GGUF.',
+  generation: 'zen6',
+  tier: 'pro',
+  category: 'foundation',
+  modalities: ['text', 'code', 'vision'],
+  spec: {
+    params: '0.8B–9B',
+    activeParams: null,
+    context: 262_144,
+    arch: 'Dense',
+  },
+  pricing: null,
+  features: ['0.8B / 2B / 4B / 9B small dense tier', 'MLX 4-bit & GGUF', 'Apache-2.0 open weights'],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen6-nano-mlx',
+  github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
   aliases: [],
 }
 
-export const zen6Flash: ZenModel = {
-  id: 'zen6-flash',
-  name: 'Zen6 Flash',
-  fullName: 'Zen6 Flash — Ternary 27B',
-  description: 'Ternary 1.77-bit quantization of Zen6 (5.95 GB) for single GPU or local workstation deployment.',
+export const zen6Mini: ZenModel = {
+  id: 'zen6-mini',
+  name: 'Zen 6 Mini',
+  fullName: 'Zen 6 Mini — True Ternary PTQ1_0 GGUF (2B / 4B / 9B / 27B)',
+  description: 'Minimum-memory True Ternary PTQ1_0 GGUF builds (W_ij = d_g · t_ij, t_ij ∈ {-1, 0, +1}, 1.75 bpw, GGML type 143; 5.95 GB for 27B) running natively on CUDA, Metal, ROCm, Vulkan, and CPU via hanzo-engine.',
   generation: 'zen6',
   tier: 'pro',
   category: 'code',
@@ -954,37 +1036,45 @@ export const zen6Flash: ZenModel = {
     arch: 'Dense',
   },
   pricing: { input: 0.45, output: 1.8, cacheRead: 0.11, cacheWrite: 0.56 },
-  features: ['262K context window', 'Ternary weights (5.95 GB)', 'Runs on single GPU / Metal'],
+  features: [
+    'True Ternary PTQ1_0 GGUF only (1.75 bpw, GGML type 143, 5.95 GB at 27B)',
+    'Runs natively on CUDA, Metal, ROCm, Vulkan, and CPU via hanzo-engine',
+    '262K context window',
+  ],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen6-flash',
+  huggingface: 'https://huggingface.co/zenlm/zen6-gguf',
   github: null,
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
   aliases: [],
 }
 
 // ---------------------------------------------------------------------------
-// Zen7 Generation — Learned Intelligence (Sparse Hybrid MoE)
+// Zen7 Generation — Learned Intelligence (Sparse Hybrid MoE + PLE)
 // ---------------------------------------------------------------------------
 
 export const zen7: ZenModel = {
   id: 'zen7',
   name: 'Zen 7',
-  fullName: 'Zen 7 — Sparse Hybrid MoE',
-  description: '35B-A3B open-weight and waitlisted hosted foundation model for learned intelligence; serves as the initial reasoning teacher for Zen 8 and Satori-1.',
+  fullName: 'Zen 7 — Sparse Hybrid MoE (35B-A3B)',
+  description: 'Open-weight Sparse Hybrid MoE flagship: 56.82B total parameters = 20.50B auxiliary Per-Layer Embedding (PLE) + 36.32B core MoE + vision (3B active per token). Canonical 16-bit BF16 master quantized fresh to NVFP4, MLX 4-bit, and GGUF; serves as the initial reasoning teacher for Zen 8 and Satori-1.',
   generation: 'zen7',
   tier: 'ultra',
   category: 'flagship',
   modalities: ['text', 'code', 'math', 'agents'],
   spec: {
-    params: '35B',
+    params: '56.82B (20.50B PLE + 36.32B core)',
     activeParams: '3B',
     context: 1_048_576,
     arch: 'Sparse Hybrid MoE',
   },
   pricing: null,
   features: [
-    '35B total / 3B active parameters (35B-A3B)',
-    'Sparse Hybrid MoE (learned intelligence; 30 GDN + 10 QSA + 256 routed MoE + PLE)',
-    'Open-weight on Hugging Face (zenlm/zen7-35b-a3b) & waitlisted hosted inference on api.hanzo.ai',
+    '56.82B total = 20.50B auxiliary PLE + 36.32B core MoE + vision (3B active per token)',
+    'Sparse Hybrid MoE (30 GDN + 10 QSA + 256 routed MoE + PLE at layer 2)',
+    'Canonical 16-bit BF16 master (zenlm/zen7-35b-a3b) → NVFP4, MLX 4-bit, GGUF',
     'Initial reasoning teacher for Zen 8 (HIP-1491) and Satori-1 (HIP-0369)',
   ],
   status: 'available',
@@ -996,6 +1086,99 @@ export const zen7: ZenModel = {
   access_policy: 'public',
   paper: 'https://papers.hanzo.ai/pdfs/zen7.pdf',
   aliases: ['zen-7'],
+}
+
+export const zen7Mini: ZenModel = {
+  id: 'zen7-mini',
+  name: 'Zen 7 Mini',
+  fullName: 'Zen 7 Mini — True Ternary PTQ1_0 GGUF (35B-A3B)',
+  description: 'True Ternary PTQ1_0 GGUF build of Zen 7 (W_ij = d_g · t_ij, t_ij ∈ {-1, 0, +1}, 1.75 bpw, GGML type 143): 10.35 GB ternary core (30.60B routed MoE expert params) + 11.52 GB host-RAM PLE-Q4_0 (20.48B PLE params, 0 GiB GPU VRAM), running natively on CUDA, Metal, ROCm, Vulkan, and CPU via hanzo-engine.',
+  generation: 'zen7',
+  tier: 'pro',
+  category: 'flagship',
+  modalities: ['text', 'code', 'math', 'agents'],
+  spec: {
+    params: '56.82B (20.50B PLE + 36.32B core)',
+    activeParams: '3B',
+    context: 1_048_576,
+    arch: 'Sparse Hybrid MoE',
+  },
+  pricing: null,
+  features: [
+    'True Ternary PTQ1_0 GGUF only (1.75 bpw, GGML type 143, 10.35 GB core)',
+    'Host-RAM PLE-Q4_0 sidecar (11.52 GB, 0 GiB GPU VRAM)',
+    'Native CUDA, Metal, ROCm, Vulkan, and CPU execution in hanzo-engine',
+  ],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen7-mini-35b-a3b-GGUF',
+  github: 'https://factory.hanzo.ai/zenlm',
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen7-mini-35b-a3b'],
+}
+
+export const zen7Coder: ZenModel = {
+  id: 'zen7-coder',
+  name: 'Zen 7 Coder',
+  fullName: 'Zen 7 Coder — Software Engineering MoE (35B-A3B)',
+  description: 'Software-engineering specialist on the Zen 7 56.82B (20.50B PLE + 36.32B core, 3B active) Sparse Hybrid MoE architecture, published in NVFP4 and MLX 4-bit.',
+  generation: 'zen7',
+  tier: 'ultra',
+  category: 'code',
+  modalities: ['text', 'code', 'agents'],
+  spec: {
+    params: '56.82B (20.50B PLE + 36.32B core)',
+    activeParams: '3B',
+    context: 1_048_576,
+    arch: 'Sparse Hybrid MoE',
+  },
+  pricing: null,
+  features: [
+    '56.82B total = 20.50B PLE + 36.32B core MoE + vision (3B active)',
+    'Software engineering & agentic coding specialist',
+    'NVFP4 (NVIDIA Blackwell) & MLX 4-bit (Apple Silicon)',
+  ],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen7-coder-35b-a3b-nvfp4',
+  github: 'https://factory.hanzo.ai/zenlm',
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen7-coder-35b-a3b'],
+}
+
+export const zen7Cyber: ZenModel = {
+  id: 'zen7-cyber',
+  name: 'Zen 7 Cyber',
+  fullName: 'Zen 7 Cyber — Cybersecurity MoE (35B-A3B)',
+  description: 'Defensive cybersecurity specialist on the Zen 7 56.82B (20.50B PLE + 36.32B core, 3B active) Sparse Hybrid MoE architecture, published in NVFP4 and MLX 4-bit.',
+  generation: 'zen7',
+  tier: 'ultra',
+  category: 'safety',
+  modalities: ['text', 'code', 'safety', 'agents'],
+  spec: {
+    params: '56.82B (20.50B PLE + 36.32B core)',
+    activeParams: '3B',
+    context: 1_048_576,
+    arch: 'Sparse Hybrid MoE',
+  },
+  pricing: null,
+  features: [
+    '56.82B total = 20.50B PLE + 36.32B core MoE + vision (3B active)',
+    'Defensive cybersecurity & vulnerability analysis specialist',
+    'NVFP4 (NVIDIA Blackwell) & MLX 4-bit (Apple Silicon)',
+  ],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen7-cyber-35b-a3b-nvfp4',
+  github: 'https://factory.hanzo.ai/zenlm',
+  model_class: 'open',
+  weights_access: 'public',
+  license: 'Apache-2.0',
+  access_policy: 'public',
+  aliases: ['zen7-cyber-35b-a3b'],
 }
 
 // ---------------------------------------------------------------------------
@@ -1074,17 +1257,17 @@ export const satori1: ZenModel = {
 export const zenNano: ZenModel = {
   id: 'zen-nano',
   name: 'Zen Nano',
-  fullName: 'Zen Nano — 0.6B Edge',
+  fullName: 'Zen Nano — 0.8B Edge',
   description: 'Ultra-lightweight LLM for edge and mobile deployment.',
   generation: 'foundation',
   tier: 'pro',
   category: 'foundation',
   modalities: ['text', 'code', 'math'],
-  spec: { params: '0.6B', activeParams: null, context: 32_000, arch: 'Dense' },
+  spec: { params: '0.8B', activeParams: null, context: 32_000, arch: 'Dense' },
   pricing: null,
   features: ['32K context', '44K tokens/sec', '0.4–1.2GB memory'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-nano-0.6b',
+  huggingface: 'https://huggingface.co/zenlm/zen6-nano-mlx',
   github: null,
   aliases: [],
 }
@@ -1092,8 +1275,8 @@ export const zenNano: ZenModel = {
 export const zenEco: ZenModel = {
   id: 'zen-eco',
   name: 'Zen Eco',
-  fullName: 'Zen Eco — 4B Efficient',
-  description: 'Efficient 4B model for general-purpose tasks.',
+  fullName: 'Zen Eco — 4B Instruct',
+  description: 'Efficient 4B open-weight model for general-purpose tasks.',
   generation: 'foundation',
   tier: 'pro',
   category: 'foundation',
@@ -1102,7 +1285,7 @@ export const zenEco: ZenModel = {
   pricing: null,
   features: ['32K context', '33K tokens/sec', '2–8GB memory'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-eco-4b',
+  huggingface: 'https://huggingface.co/zenlm/zen-eco-4b-instruct',
   github: null,
   aliases: [],
 }
@@ -1110,17 +1293,17 @@ export const zenEco: ZenModel = {
 export const zen: ZenModel = {
   id: 'zen',
   name: 'Zen',
-  fullName: 'Zen — 8-32B Standard',
-  description: 'Standard model available in 8B and 32B variants.',
+  fullName: 'Zen — 8B Standard',
+  description: 'Standard open-weight foundation model (Zen 3 8B lineage).',
   generation: 'foundation',
   tier: 'pro',
   category: 'foundation',
   modalities: ['text', 'code', 'math'],
-  spec: { params: '8–32B', activeParams: null, context: 32_000, arch: 'Dense' },
+  spec: { params: '8B', activeParams: null, context: 32_000, arch: 'Dense' },
   pricing: null,
-  features: ['32K context', '28K tokens/sec', '4–64GB memory'],
+  features: ['32K context', '28K tokens/sec', '4–16GB memory'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-8b',
+  huggingface: 'https://huggingface.co/zenlm/zen3',
   github: null,
   aliases: [],
 }
@@ -1128,17 +1311,17 @@ export const zen: ZenModel = {
 export const zenPro: ZenModel = {
   id: 'zen-pro',
   name: 'Zen Pro',
-  fullName: 'Zen Pro — 32B Professional',
-  description: 'Professional-grade 32B dense model for demanding workloads.',
+  fullName: 'Zen Pro — 8B Domain Preset',
+  description: 'Shared-weight 8B dense model backing Zen domain presets (Pro, Finance, Legal, Medical, Multilingual, SQL, Translate).',
   generation: 'foundation',
   tier: 'pro max',
   category: 'foundation',
   modalities: ['text', 'code', 'math'],
-  spec: { params: '32B', activeParams: null, context: 32_000, arch: 'Dense' },
+  spec: { params: '8B', activeParams: null, context: 32_000, arch: 'Dense' },
   pricing: null,
-  features: ['32K context', '19K tokens/sec', '16–64GB memory'],
+  features: ['32K context', 'Shared 8B domain weights', 'Apache-2.0'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-pro-32b',
+  huggingface: 'https://huggingface.co/zenlm/zen-pro',
   github: null,
   aliases: [],
 }
@@ -1156,8 +1339,8 @@ export const zenMax: ZenModel = {
   pricing: null,
   features: ['131K context', '14K tokens/sec', '48–128GB memory'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-max',
-  github: 'https://github.com/zenlm/zen-max',
+  huggingface: null,
+  github: null,
   aliases: [],
 }
 
@@ -1184,37 +1367,19 @@ export const zenNext: ZenModel = {
 // ---------------------------------------------------------------------------
 
 export const zenCoder: ZenModel = {
-  id: 'zen5-coder',
+  id: 'zen-coder',
   name: 'Zen Coder',
   fullName: 'Zen Coder — Code Generation',
-  description: 'Baseline code model for generation and completions.',
+  description: 'Code specialist alias backed by Zen 7 Coder 35B-A3B.',
   generation: 'foundation',
   tier: 'pro max',
   category: 'code',
   modalities: ['text', 'code'],
-  spec: { params: '32B', activeParams: null, context: 131_000, arch: 'Dense' },
+  spec: { params: '56.82B (20.50B PLE + 36.32B core)', activeParams: '3B', context: 1_048_576, arch: 'Sparse Hybrid MoE' },
   pricing: null,
-  features: ['131K context', 'Multi-language'],
+  features: ['1M context window', 'Multi-language', 'Backed by Zen 7 Coder'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen5-coder',
-  github: null,
-  aliases: [],
-}
-
-export const zenCoderFlash: ZenModel = {
-  id: 'zen5-coder-flash',
-  name: 'Zen Coder Flash',
-  fullName: 'Zen Coder Flash — Fast Code',
-  description: 'Fast code model for inline completions and suggestions.',
-  generation: 'foundation',
-  tier: 'pro',
-  category: 'code',
-  modalities: ['text', 'code'],
-  spec: { params: '7B', activeParams: null, context: 32_000, arch: 'Dense' },
-  pricing: null,
-  features: ['32K context', 'Low latency'],
-  status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen5-coder-flash',
+  huggingface: 'https://huggingface.co/zenlm/zen7-coder-35b-a3b-nvfp4',
   github: null,
   aliases: [],
 }
@@ -1223,7 +1388,7 @@ export const zenCode: ZenModel = {
   id: 'zen-code',
   name: 'Zen Code',
   fullName: 'Zen Code — Legacy Code',
-  description: 'Legacy code model (superseded by Zen4 Coder series).',
+  description: 'Legacy code model alias (superseded by Zen 7 Coder).',
   generation: 'foundation',
   tier: 'pro',
   category: 'code',
@@ -1232,7 +1397,7 @@ export const zenCode: ZenModel = {
   pricing: null,
   features: ['32K context'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-code',
+  huggingface: null,
   github: null,
   aliases: [],
 }
@@ -1245,22 +1410,22 @@ export const zenVl: ZenModel = {
   id: 'zen-vl',
   name: 'Zen VL',
   fullName: 'Zen VL — Vision-Language',
-  description: 'Multi-modal vision-language model for image understanding.',
+  description: 'Multi-modal vision-language model for image understanding (Zen Designer 235B-A22B Instruct).',
   generation: 'foundation',
   tier: 'pro max',
   category: 'vision',
   modalities: ['text', 'vision'],
-  spec: { params: '32B', activeParams: null, context: 32_000, arch: 'Dense Multimodal' },
+  spec: { params: '235B', activeParams: '22B', context: 131_072, arch: 'MoE Vision-Language' },
   pricing: null,
-  features: ['32K context', 'Image understanding'],
+  features: ['131K context', 'Image understanding'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-vl',
+  huggingface: 'https://huggingface.co/zenlm/zen-designer-235b-a22b-instruct',
   github: null,
   aliases: [],
 }
 
 export const zenOmni: ZenModel = {
-  id: 'zen5',
+  id: 'zen-omni',
   name: 'Zen Omni',
   fullName: 'Zen Omni — Multimodal',
   description: 'Hypermodal model combining text, vision, audio, and code.',
@@ -1272,7 +1437,7 @@ export const zenOmni: ZenModel = {
   pricing: null,
   features: ['131K context', 'Multimodal'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen5',
+  huggingface: null,
   github: null,
   aliases: [],
 }
@@ -1346,19 +1511,19 @@ export const zenReranker: ZenModel = {
 export const zenAgent: ZenModel = {
   id: 'zen-agent',
   name: 'Zen Agent',
-  fullName: 'Zen Agent — Agentic AI',
-  description: 'Agent-optimized model for multi-step tool use and planning.',
+  fullName: 'Zen Agent — 4B Agentic AI',
+  description: 'Agent-optimized 4B open-weight model for multi-step tool use and planning.',
   generation: 'foundation',
   tier: 'ultra',
   category: 'agents',
   modalities: ['text', 'code', 'agents'],
-  spec: { params: '32B', activeParams: null, context: 131_000, arch: 'Dense' },
+  spec: { params: '4B', activeParams: null, context: 131_000, arch: 'Dense' },
   pricing: null,
-  features: ['Tool use', 'Multi-step planning'],
-  status: 'preview',
-  huggingface: null,
+  features: ['Tool use', 'Multi-step planning', 'Apache-2.0 open weights'],
+  status: 'available',
+  huggingface: 'https://huggingface.co/zenlm/zen-agent-4b',
   github: null,
-  aliases: [],
+  aliases: ['zen-agent-4b'],
 }
 
 // ---------------------------------------------------------------------------
@@ -1423,11 +1588,11 @@ export const zenFoley: ZenModel = {
   spec: { params: 'MOSS-v2', activeParams: null, context: 0, arch: 'Diffusion' },
   pricing: null,
   features: ['MOSS-SoundEffect v2 base', 'Apache 2.0 license', '48kHz audio generation'],
-  status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-foley',
-  github: 'https://github.com/zenlm/zen-foley',
+  status: 'preview',
+  huggingface: null,
+  github: null,
   model_class: 'open',
-  weights_access: 'public',
+  weights_access: 'private',
   license: 'Apache-2.0',
   access_policy: 'public',
   counterpart: 'oto-1',
@@ -1602,9 +1767,9 @@ export const uta: ZenModel = {
 
 /** All Zen models — the canonical list (locked Zen 1–8 taxonomy). */
 export const allModels: ZenModel[] = [
-  // Zen4 flagship
-  zen4,
-  // Permanent safety, image, audio, TTS specialists (legacy HF slugs preserved)
+  // Archival generations (Zen 1–4 live Apache-2.0 open weights)
+  zen1, zen2, zen3, zen4,
+  // Permanent safety, image, audio, TTS specialists
   zen3Guard,
   zen3Image, zen3ImageFast, zen3ImageSsd,
   zen3Asr,
@@ -1613,11 +1778,11 @@ export const allModels: ZenModel[] = [
   satori1,
   // Zen8 adaptive intelligence (Private Research — no public weights, HIP-1491)
   zen8,
-  // Zen7 flagship (Sparse Hybrid MoE)
-  zen7,
-  // Zen6 flagship (27B Dense)
-  zen6,
-  // Zen5 (35B-A3B pending weights; Zen 5 Nano 9B live)
+  // Zen7 flagship, Mini (True Ternary PTQ1_0 GGUF only), Coder, Cyber
+  zen7, zen7Mini, zen7Coder, zen7Cyber,
+  // Zen6 flagship (27B Dense), Nano (small dense), Mini (True Ternary PTQ1_0 GGUF only)
+  zen6, zen6Nano, zen6Mini,
+  // Zen5 (Archival / Historical — superseded in production by Zen 6 & Zen 7)
   zen5,
   // Efficient & domain preset models
   zenEco, zen, zenPro,

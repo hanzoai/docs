@@ -4,7 +4,7 @@
  * There should be one — and preferably only one — obvious place to define these.
  */
 
-export type ModelGeneration = 'zen3' | 'zen4' | 'zen5' | 'zen6' | 'zen7' | 'zen8' | 'satori' | 'foundation'
+export type ModelGeneration = 'zen1' | 'zen2' | 'zen3' | 'zen4' | 'zen5' | 'zen6' | 'zen7' | 'zen8' | 'satori' | 'foundation'
 
 export type ModelTier =
   | 'pro'
@@ -81,7 +81,7 @@ export interface ModelSpec {
 }
 
 export interface ZenModel {
-  /** Model ID used in API calls (e.g., "zen4", "zen4-coder-flash") */
+  /** Model ID used in API calls (e.g., "zen7", "zen6") */
   id: string
   /** Display name (e.g., "Zen4", "Zen4 Coder Flash") */
   name: string
@@ -121,7 +121,7 @@ export interface ZenModel {
   counterpart?: string | null
   /** Technical paper / report URL (null if none) */
   paper?: string | null
-  /** Brand aliases (e.g., zen-max → zen4-max) */
+  /** Brand aliases (e.g., zen-7 → zen7) */
   aliases: string[]
 }
 
