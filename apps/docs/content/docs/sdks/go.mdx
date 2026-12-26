@@ -70,6 +70,10 @@ formats, so an existing Go client for either works against
 `https://api.hanzo.ai/v1` with a Hanzo key. This client adds the rest of `/v1`.
 </Callout>
 
+<Callout title="Zero-gRPC Pure-PQ Binary ZAP">
+All `/v1/<svc>` routes follow HIP-0119 / HIP-0128 with zero gRPC and zero sidecars. For direct binary RPC (`POST /v1/zap`, `wss://api.hanzo.ai/v1/ws`, `zap+pq://`, and `ZPT1` stateless session tickets), see the [ZAP Go bindings](/docs/zap/bindings/go).
+</Callout>
+
 ## Resources
 
 - [`github.com/hanzoai/go-sdk/v8` on pkg.go.dev](https://pkg.go.dev/github.com/hanzoai/go-sdk/v8)

@@ -148,19 +148,31 @@ Client                          Server
 
 ## Transport Requirements
 
-### TCP Transport
+### Cloud & Edge Transport Hierarchy (`/v1/zap`, `/v1/ws`, `/v1/sse`)
 
-Default ZAP transport over TCP:
+All public Hanzo Cloud and `hanzod` services expose a zero-gRPC, zero-sidecar binary ZAP transport under the canonical `/v1` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) / [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
 
-- Port: 9000 (default)
-- Connection: Persistent, bidirectional
-- Framing: Cap'n Proto standard
+1. **QUIC WebTransport (Primary full-duplex):** `https://zap.hanzo.ai/v1/zap`
+2. **Binary WebSocket (Universal duplex fallback):** `wss://api.hanzo.ai/v1/ws`
+3. **Binary HTTP/2 RPC (Unary/stream):** `POST https://api.hanzo.ai/v1/zap` with `Content-Type: application/x-zap`
+4. **SSE Compatibility Stream:** `GET https://api.hanzo.ai/v1/sse?topic=...&cursor=...`
+
+Authenticated sessions automatically mint stateless `ZPT1` AES-256-GCM session tickets (`Method.TICKET = 0x0003`) for sub-microsecond cross-pod resumption without repeating IAM verification.
+
+### Direct Pure-PQ TCP Transport (`zap+pq://`)
+
+Direct service-to-service and infrastructure ZAP connections use Pure-PQ TLS (`ML-KEM-1024` + `ML-DSA-65`) with zero gRPC:
+
+- Infrastructure HA / Kine KV CAS (`hanzoai/ha` Quasar): `:9182`
+- Cloud ZAP listener: `:9653`
+- Node / Engine ZAP listener: `:3692`
+- Connection: Persistent, bidirectional, length-prefixed binary frames
 
 Connection URL format:
 ```text
-zap://host:port
-zap+tls://host:port  # With TLS
-zap+pq://host:port   # With post-quantum TLS
+zap+pq://host:port   # Canonical Pure-PQ TLS (ML-KEM-1024 + ML-DSA-65)
+zap+tls://host:port  # Standard TLS
+zap://host:port      # Loopback development only
 ```
 
 ### Unix Socket Transport
@@ -173,14 +185,14 @@ zap+unix:///path/to/socket
 
 ### WebSocket Transport
 
-For browser clients:
+For browser and NAT-traversed clients:
 
 ```text
-zap+ws://host:port/path
-zap+wss://host:port/path  # With TLS
+wss://api.hanzo.ai/v1/ws
+zap+wss://host:port/v1/ws  # Direct TLS alias
 ```
 
-Binary WebSocket frames contain Cap'n Proto messages.
+Binary WebSocket frames carry native ZAP v2 request/response envelopes (`magic: 5a 41 50 00`).
 
 ## Security
 

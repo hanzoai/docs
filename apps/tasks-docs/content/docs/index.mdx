@@ -8,7 +8,7 @@ import { RocketIcon, BookOpenIcon, CodeIcon, ServerIcon, BrainCircuitIcon, Conta
 
 # Hanzo Tasks
 
-**Hanzo Tasks** is a durable workflow execution engine for AI agents. Fork of [Temporal.io](https://temporal.io), rebranded and integrated into the Hanzo ecosystem.
+**Hanzo Tasks** is Hanzo's native, zero-gRPC, zero-sidecar durable workflow and activity execution engine (`hanzoai/tasks`), served over canonical `/v1/tasks` HTTP and Pure-PQ binary `/v1/zap` (`Method.WF_ATTACH` / `WF_READY` / `WF_WAKE_PUSH`).
 
 ## What is Durable Execution?
 
@@ -69,34 +69,26 @@ Durable execution means your workflows **survive crashes, retries on failure, an
 ### Go
 
 ```go
-import "go.temporal.io/sdk/client"
+import hanzoai "github.com/hanzoai/go-sdk/v8"
 
-c, _ := client.Dial(client.Options{
-    HostPort: "tasks.hanzo.ai:7233",
-    Namespace: "your-org",
-})
+cfg := hanzoai.NewConfiguration()
+cfg.AddDefaultHeader("Authorization", "Bearer "+os.Getenv("HANZO_API_KEY"))
+client := hanzoai.NewAPIClient(cfg)
 
-run, _ := c.ExecuteWorkflow(ctx, client.StartWorkflowOptions{
-    ID:        "agent-task-1",
-    TaskQueue: "agents",
-}, AgentTaskWorkflow, input)
-
-var result AgentResult
-run.Get(ctx, &result)
+// Dispatch and query durable tasks over canonical /v1/tasks (zero gRPC)
 ```
 
 ### Python
 
 ```python
-from hanzo_tasks import Client, TasksConfig
+from hanzo_tasks import Tasks
 
-client = await Client.connect(TasksConfig(
-    address="tasks.hanzo.ai:7233",
-    namespace="your-org",
-))
-
-handle = await client.submit(agent_task_workflow, input, queue="agents")
-result = await handle.result()
+async with Tasks.from_env() as tasks:
+    activity = await tasks.dispatch(
+        "agent_task",
+        input={"prompt": "Summarize Q4 metrics"},
+        task_queue="agents",
+    )
 ```
 
 ## Architecture
@@ -107,16 +99,16 @@ result = await handle.result()
 │    (github.com/hanzoai/tasks)              │
 │                                            │
 │  ┌────────────┐  ┌───────────────────────┐ │
-│  │ Frontend   │  │ Matching Engine       │ │
-│  │ (gRPC)     │  │ (routes tasks to      │ │
-│  │            │  │  available workers)   │ │
+│  │ HTTP + ZAP │  │ Matching Engine       │ │
+│  │ (/v1/tasks │  │ (routes activities to │ │
+│  │  /v1/zap)  │  │  polling workers)     │ │
 │  └────────────┘  └───────────────────────┘ │
 │  ┌────────────┐  ┌───────────────────────┐ │
 │  │ History    │  │ Visibility            │ │
 │  │ Service    │  │ (search + list)       │ │
 │  └────────────┘  └───────────────────────┘ │
 │  ┌───────────────────────────────────────┐ │
-│  │ Persistence (SQLite / SQL       )     │ │
+│  │ Persistence (SQLite / Hanzo SQL)      │ │
 │  └───────────────────────────────────────┘ │
 └───────────────────────────────────────────┘
 ```
@@ -124,5 +116,5 @@ result = await handle.result()
 ## Getting Help
 
 - [GitHub Issues](https://github.com/hanzoai/tasks/issues) -- Bug reports and feature requests
-- [Temporal Documentation](https://docs.temporal.io) -- Upstream protocol documentation
+- [Hanzo Cloud API Reference](https://docs.hanzo.ai/docs/openapi) -- Canonical `/v1/tasks` specification
 - [Hanzo Discord](https://discord.gg/XthHQQj) -- Community discussions

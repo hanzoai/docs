@@ -309,10 +309,10 @@ trust_level = "trusted"
 [otel]
 log_user_prompt = false
 environment = "dev"
-exporter = "none"                # none | otlp-http | otlp-grpc
+exporter = "none"                # none | otlp-http | zap
 
 # [otel.exporter."otlp-http"]
-# endpoint = "https://otel.example.com/v1/logs"
+# endpoint = "https://api.hanzo.ai/v1/o11y/logs"
 # protocol = "binary"           # binary | json
 # [otel.exporter."otlp-http".headers]
 # "x-otlp-api-key" = "${OTLP_TOKEN}"

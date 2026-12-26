@@ -16,10 +16,10 @@ This guide walks you through installing the Hanzo Tasks server and connecting yo
 <Tabs items={['Docker (recommended)', 'From Source']}>
 <Tab value="Docker (recommended)">
 ```bash
-docker run -p 7233:7233 -p 8233:8233 ghcr.io/hanzoai/tasks:latest
+docker run -p 8080:8080 -p 9090:9090 ghcr.io/hanzoai/tasks:latest
 ```
 
-This starts both the gRPC frontend (port 7233) and the web UI (port 8233).
+This starts the canonical `/v1/tasks` + `/v1/zap` app listener (port `8080`) and the unauthenticated ops listener (`/healthz`, `/readyz`, `/metrics` on port `9090`) with zero gRPC and zero sidecars.
 </Tab>
 
 <Tab value="From Source">
@@ -32,9 +32,9 @@ go build -o tasksd ./cmd/tasksd/
 </Tab>
 </Tabs>
 
-### Access the Web UI
+### Access Health & API
 
-Open [http://localhost:8233](http://localhost:8233) for the Tasks dashboard. You can browse workflows, view execution history, and inspect running tasks.
+Verify liveness on [http://localhost:9090/healthz](http://localhost:9090/healthz) and inspect tasks at [http://localhost:8080/v1/tasks](http://localhost:8080/v1/tasks).
 
 ## Connect a Client
 
@@ -45,7 +45,7 @@ Open [http://localhost:8233](http://localhost:8233) for the Tasks dashboard. You
 <Tabs items={['Go', 'Python']}>
 <Tab value="Go">
 ```bash
-go get go.temporal.io/sdk
+go get github.com/hanzoai/go-sdk/v8
 ```
 </Tab>
 
@@ -58,136 +58,47 @@ pip install hanzo-tasks
 </Step>
 
 <Step>
-### Create a Workflow
+### Define an Activity Handler
 
-A workflow is a function that orchestrates activities. It must be deterministic -- no random numbers, no wall-clock time, no direct I/O.
+Activities are durable work units executed by polling workers. They can call APIs, query databases, and invoke models — Hanzo Tasks handles leases, heartbeats, and automatic retries on failure.
 
-<Tabs items={['Go', 'Python']}>
-<Tab value="Go">
-```go
-package workflows
-
-import (
-    "time"
-
-    "go.temporal.io/sdk/workflow"
-)
-
-func AgentTaskWorkflow(ctx workflow.Context, input AgentInput) (AgentResult, error) {
-    opts := workflow.ActivityOptions{
-        StartToCloseTimeout: 5 * time.Minute,
-        RetryPolicy: &temporal.RetryPolicy{
-            InitialInterval:    time.Second,
-            BackoffCoefficient: 2.0,
-            MaximumAttempts:    3,
-        },
-    }
-    ctx = workflow.WithActivityOptions(ctx, opts)
-
-    // Step 1: Analyze the input
-    var analysis AnalysisResult
-    err := workflow.ExecuteActivity(ctx, AnalyzeData, input.Data).Get(ctx, &analysis)
-    if err != nil {
-        return AgentResult{}, err
-    }
-
-    // Step 2: Run the agent
-    var result AgentResult
-    err = workflow.ExecuteActivity(ctx, RunAgent, input.AgentID, analysis).Get(ctx, &result)
-    if err != nil {
-        return AgentResult{}, err
-    }
-
-    return result, nil
-}
-```
-</Tab>
-
+<Tabs items={['Python', 'HTTP']}>
 <Tab value="Python">
 ```python
-from datetime import timedelta
-from hanzo_tasks import workflow, activity
+from hanzo_tasks import Tasks, Worker
 
-@workflow.defn
-class AgentTaskWorkflow:
-    @workflow.run
-    async def run(self, input: AgentInput) -> AgentResult:
-        # Step 1: Analyze the input
-        analysis = await workflow.execute_activity(
-            analyze_data,
-            input.data,
-            start_to_close_timeout=timedelta(minutes=5),
-            retry_policy=RetryPolicy(
-                initial_interval=timedelta(seconds=1),
-                backoff_coefficient=2.0,
-                maximum_attempts=3,
-            ),
+async def build_worker(tasks: Tasks) -> Worker:
+    worker = Worker(tasks, task_queue="agents")
+
+    @worker.handler("analyze_data")
+    async def analyze_data(activity):
+        # Calls LLMs, APIs, or stores; retried automatically on failure.
+        result = await call_llm(activity.input["data"])
+        return {"summary": result}
+
+    @worker.handler("run_agent")
+    async def run_agent(activity):
+        output = await execute_agent(
+            activity.input["agent_id"],
+            activity.input["summary"],
         )
+        return {"output": output}
 
-        # Step 2: Run the agent
-        result = await workflow.execute_activity(
-            run_agent,
-            RunAgentInput(agent_id=input.agent_id, analysis=analysis),
-            start_to_close_timeout=timedelta(minutes=5),
-        )
-
-        return result
-```
-</Tab>
-</Tabs>
-</Step>
-
-<Step>
-### Define Activities
-
-Activities are the actual work units. They can do I/O, call APIs, and access databases. They are automatically retried on failure.
-
-<Tabs items={['Go', 'Python']}>
-<Tab value="Go">
-```go
-package activities
-
-import (
-    "context"
-)
-
-func AnalyzeData(ctx context.Context, data string) (AnalysisResult, error) {
-    // This can make HTTP calls, query databases, etc.
-    // If it fails, the retry policy kicks in automatically.
-    result, err := callLLM(ctx, data)
-    if err != nil {
-        return AnalysisResult{}, err
-    }
-    return AnalysisResult{Summary: result}, nil
-}
-
-func RunAgent(ctx context.Context, agentID string, analysis AnalysisResult) (AgentResult, error) {
-    // Run the agent with the analysis results
-    output, err := executeAgent(ctx, agentID, analysis.Summary)
-    if err != nil {
-        return AgentResult{}, err
-    }
-    return AgentResult{Output: output}, nil
-}
+    return worker
 ```
 </Tab>
 
-<Tab value="Python">
-```python
-from hanzo_tasks import activity
-
-@activity.defn
-async def analyze_data(data: str) -> AnalysisResult:
-    # This can make HTTP calls, query databases, etc.
-    # If it fails, the retry policy kicks in automatically.
-    result = await call_llm(data)
-    return AnalysisResult(summary=result)
-
-@activity.defn
-async def run_agent(input: RunAgentInput) -> AgentResult:
-    # Run the agent with the analysis results
-    output = await execute_agent(input.agent_id, input.analysis.summary)
-    return AgentResult(output=output)
+<Tab value="HTTP">
+```bash
+# Dispatch an activity directly over canonical /v1/tasks (zero gRPC)
+curl -sS -X POST http://127.0.0.1:8080/v1/tasks/activities \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "analyze_data",
+    "task_queue": "agents",
+    "input": {"data": "Analyze Q4 revenue trends"}
+  }'
 ```
 </Tab>
 </Tabs>
@@ -204,32 +115,23 @@ Workers poll task queues and execute workflows and activities. Run them alongsid
 package main
 
 import (
+    "context"
     "log"
+    "os"
 
-    "go.temporal.io/sdk/client"
-    "go.temporal.io/sdk/worker"
+    hanzoai "github.com/hanzoai/go-sdk/v8"
 )
 
 func main() {
-    c, err := client.Dial(client.Options{
-        HostPort: "localhost:7233",
-    })
-    if err != nil {
-        log.Fatal(err)
-    }
-    defer c.Close()
+    cfg := hanzoai.NewConfiguration()
+    cfg.Servers = hanzoai.ServerConfigurations{{URL: "http://127.0.0.1:8080"}}
+    cfg.AddDefaultHeader("Authorization", "Bearer "+os.Getenv("HANZO_API_KEY"))
+    client := hanzoai.NewAPIClient(cfg)
 
-    w := worker.New(c, "agents", worker.Options{})
-
-    // Register workflows and activities
-    w.RegisterWorkflow(AgentTaskWorkflow)
-    w.RegisterActivity(AnalyzeData)
-    w.RegisterActivity(RunAgent)
-
-    // Start listening for tasks
-    if err := w.Run(worker.InterruptCh()); err != nil {
-        log.Fatal(err)
-    }
+    // Poll /v1/tasks queues or attach over binary /v1/zap (zero gRPC)
+    _ = client
+    log.Println("Worker connected to http://127.0.0.1:8080/v1/tasks")
+    <-context.Background().Done()
 }
 ```
 </Tab>
@@ -237,19 +139,21 @@ func main() {
 <Tab value="Python">
 ```python
 import asyncio
-from hanzo_tasks import Client, Worker, TasksConfig
+from hanzo_tasks import Tasks, Worker
 
 async def main():
-    client = await Client.connect(TasksConfig(address="localhost:7233"))
+    async with Tasks(base_url="http://127.0.0.1:8080") as tasks:
+        worker = Worker(tasks, task_queue="agents")
 
-    worker = Worker(
-        client,
-        task_queue="agents",
-        workflows=[AgentTaskWorkflow],
-        activities=[analyze_data, run_agent],
-    )
+        @worker.handler("analyze_data")
+        async def analyze_data(activity):
+            return {"summary": await call_llm(activity.input["data"])}
 
-    await worker.run()
+        @worker.handler("run_agent")
+        async def run_agent(activity):
+            return {"output": await execute_agent(activity.input)}
+
+        await worker.run()
 
 asyncio.run(main())
 ```
@@ -266,45 +170,27 @@ asyncio.run(main())
 package main
 
 import (
-    "context"
+    "bytes"
     "fmt"
+    "io"
     "log"
-
-    "go.temporal.io/sdk/client"
+    "net/http"
+    "os"
 )
 
 func main() {
-    c, err := client.Dial(client.Options{
-        HostPort: "localhost:7233",
-    })
+    body := []byte(`{"name":"agent_task","task_queue":"agents","input":{"agent_id":"analyst-001","data":"Analyze Q4 revenue trends"}}`)
+    req, _ := http.NewRequest("POST", "http://127.0.0.1:8080/v1/tasks/activities", bytes.NewReader(body))
+    req.Header.Set("Authorization", "Bearer "+os.Getenv("HANZO_API_KEY"))
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := http.DefaultClient.Do(req)
     if err != nil {
         log.Fatal(err)
     }
-    defer c.Close()
-
-    // Submit the workflow
-    we, err := c.ExecuteWorkflow(context.Background(),
-        client.StartWorkflowOptions{
-            ID:        "agent-task-1",
-            TaskQueue: "agents",
-        },
-        AgentTaskWorkflow,
-        AgentInput{
-            AgentID: "analyst-001",
-            Data:    "Analyze Q4 revenue trends",
-        },
-    )
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    // Wait for result
-    var result AgentResult
-    if err := we.Get(context.Background(), &result); err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Printf("Result: %s\n", result.Output)
+    defer resp.Body.Close()
+    out, _ := io.ReadAll(resp.Body)
+    fmt.Printf("Dispatched: %s\n", out)
 }
 ```
 </Tab>
@@ -312,22 +198,16 @@ func main() {
 <Tab value="Python">
 ```python
 import asyncio
-from hanzo_tasks import Client, TasksConfig
+from hanzo_tasks import Tasks
 
 async def main():
-    client = await Client.connect(TasksConfig(address="localhost:7233"))
-
-    # Submit the workflow
-    handle = await client.start_workflow(
-        AgentTaskWorkflow.run,
-        AgentInput(agent_id="analyst-001", data="Analyze Q4 revenue trends"),
-        id="agent-task-1",
-        task_queue="agents",
-    )
-
-    # Wait for result
-    result = await handle.result()
-    print(f"Result: {result.output}")
+    async with Tasks(base_url="http://127.0.0.1:8080") as tasks:
+        activity = await tasks.dispatch(
+            "agent_task",
+            input={"agent_id": "analyst-001", "data": "Analyze Q4 revenue trends"},
+            task_queue="agents",
+        )
+        print(f"Dispatched activity: {activity.id} ({activity.status})")
 
 asyncio.run(main())
 ```

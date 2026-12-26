@@ -86,6 +86,17 @@ request body and decodes no response. A generated client cannot invent a shape
 nobody wrote down. Reach for `hanzoai` for the rest of `/v1`, which the OpenAI
 client does not describe at all.
 
+## Native Binary ZAP (`hanzoai.zap` & `hanzo-zap`)
+
+For zero-gRPC, Pure-PQ binary ZAP transport (`/v1/zap`, `/v1/ws`, `/v1/sse`, and direct `zap+pq://`), install the optional `zap` extra (`pip install "hanzoai[zap]"`):
+
+```python
+import hanzoai
+
+with hanzoai.zap_http_client("api.hanzo.ai:3692") as http:
+    resp = http.get("https://api.hanzo.ai/v1/models")
+```
+
 ## The other distributions
 
 The `hanzo` command is the native [CLI](/docs/cli), installed with

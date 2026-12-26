@@ -185,6 +185,17 @@ Hanzo's core AI models and agents maintain dedicated open-source repositories wi
 | **[Gen](/docs/coding)** | Agentic CLI harness & tool calling | [`hanzoai/gen`](https://github.com/hanzoai/gen) | [Python](https://github.com/hanzoai/gen/tree/main/examples/python) · [TypeScript](https://github.com/hanzoai/gen/tree/main/examples/typescript) · [Go](https://github.com/hanzoai/gen/tree/main/examples/go) · [Rust](https://github.com/hanzoai/gen/tree/main/examples/rust) |
 | **[Dev](/docs/dev)** | Autonomous software engineer | [`hanzoai/dev`](https://github.com/hanzoai/dev) | Terminal, CLI, and cloud execution |
 
+## Native Binary ZAP Transport (`/v1/zap`, `/v1/ws`, `/v1/sse`, `zap+pq://`)
+
+All Hanzo services speak the canonical `/v1/<svc>` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) — never `/api/*`, zero gRPC, zero sidecars) alongside 100% Pure-PQ native binary [ZAP](/docs/zap) ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+
+| Transport | Canonical Endpoint / Scheme | Notes |
+|---|---|---|
+| **QUIC WebTransport / HTTP/2 ZAP** | `https://zap.hanzo.ai/v1/zap` · `POST https://api.hanzo.ai/v1/zap` | `Content-Type: application/x-zap`, zero JSON on wire, automatic `ZPT1` stateless session tickets |
+| **Binary WebSocket Duplex** | `wss://api.hanzo.ai/v1/ws` | Universal duplex fallback for browsers, Desktop, and CLI |
+| **HTTP/2 SSE Stream** | `GET https://api.hanzo.ai/v1/sse?topic=...` | Cursor-resumable event streams & external SSE compatibility |
+| **Direct Pure-PQ Binary ZAP** | `zap+pq://<host>:<port>` | FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` direct node/service transport |
+
 ## Where to go next
 
 - **[Quickstart](/docs/quickstart)** — install, log in, and run the call above.

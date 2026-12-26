@@ -19,13 +19,15 @@ Per [HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platfor
 | Canonical Term | Authoritative Role |
 |---|---|
 | **Lux Consensus** | Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`) |
-| **Hanzo HA** | Infrastructure coordination (`hanzoai/ha` / embedded in `hanzod`: membership, placement, writer leases, monotonic fencing epochs) |
-| **Kine** | Kubernetes etcd-compatible adapter (`hanzoai/kine`, Quasar+ZAP) |
+| **Hanzo HA** | Infrastructure coordination (`hanzoai/ha` / embedded in `hanzod`: membership, placement, self-verified writer leases, monotonic fencing epochs over Pure-PQ ZAP — [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)) |
+| **Kine** | Kubernetes API storage adapter (`hanzoai/kine`, backed by Pure-PQ binary ZAP KV CAS on `:9182` — zero etcd `:2379`, zero gRPC) |
+| **S3 & Archive** | Object storage (`hanzoai/s3`) with an 8 TB append-only cold archive tier (`s3-archive`) mirrored by a standalone single-container `filer.sync` over Pure-PQ ZAP (zero sidecars) |
 | **Universe** | Declarative desired state (`charts/app`, `inventory/services.yaml`, `releases/lockfile.yaml`, and composable `profiles/`: `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`) |
 | **Operator** | Workload lifecycle reconciliation, promotion, and repair (`hanzoai/operator` / Hanzo CD) |
 | **Ingress** | Unified L4/L7 networking plane (`hanzoai/ingress`, retiring and absorbing standalone `hanzo-ha-proxy`) |
 | **Gateway** | Stateless API trust boundary (`hanzoai/gateway`: identity verification, policy, rate limits) |
-| **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy capability plugins including IAM, KMS, Commerce, DNS, and Skills) |
+| **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy capability plugins under `/v1/<svc>` + native binary `/v1/zap`, `/v1/ws`, `/v1/sse` — zero gRPC, zero sidecars) |
+| **Hanzo Network L1** | Sovereign EVM settlement chain (chain ID `36963`) anchoring `ML-DSA-65` Proof-of-AI compute receipts and slashing records via durable ZAP outboxes ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)) |
 
 Every capability is grouped into exactly one of **nine domains**. [The reference](/docs/openapi) counts them and lists them all:
 

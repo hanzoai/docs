@@ -19,7 +19,7 @@ Hanzo Cloud is **one contract** served through three cleanly separated serving t
 
 How Cloud is *packaged* has evolved across two steps: HIP-0106 collapsed the former per-service fleet into a unified binary, and the shipped runtime mounts subsystems either in-process (e.g., IAM, KMS, Commerce, DNS, Skills) or as lazy isolated child processes started on first request (`cmd/cloud/main.go`).
 
-What the consensus-backed plugin platform ([HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform)) adds is coordinated **placement** through **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms, with **Kine** retained as the Kubernetes etcd adapter): nodes **specialize** by running a dynamic subset of plugins while the coordination authority owns writer leases and monotonic fencing epochs. **Universe** defines desired state and **Operator** reconciles lifecycle.
+What the consensus-backed plugin platform ([HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platform) & [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)) adds is coordinated **placement** through **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms over Pure-PQ native binary ZAP — zero etcd, zero gRPC, zero sidecars — with **Kine** serving Kubernetes API storage directly over ZAP KV CAS): nodes **specialize** by running a dynamic subset of plugins while the coordination authority owns self-verified writer leases and monotonic fencing epochs. **Universe** defines desired state and **Operator** reconciles lifecycle.
 
 The design rests on one principle: **consensus orders decisions, not bytes.**
 
@@ -53,7 +53,7 @@ The platform splits into two planes that are deliberately kept separate.
 The consequence is the important part:
 
 <Callout type="info">
-**Consensus sits off the data path.** If the control-plane quorum is lost, placement and failover freeze — but serving does not stop. Every current writer keeps its lease and keeps writing; readers keep reading. Losing quorum degrades **failover**, not availability. This is the Chubby / etcd shape applied to the Hanzo runtime.
+**Consensus sits off the data path.** If the control-plane quorum is lost, placement and failover freeze — failing closed with zero split-brain while current verified writers honor bounded TTLs and readers keep serving. Losing quorum degrades **failover**, not read availability. This is the Chubby / Quasar lease shape applied to the Hanzo runtime over Pure-PQ native binary ZAP (zero etcd, zero gRPC).
 </Callout>
 
 ## Scaling to N nodes
@@ -99,6 +99,7 @@ The plugin platform is defined across a set of Hanzo Improvement Proposals. Stat
 | HIP | Title | Status |
 |-----|-------|--------|
 | HIP-0125 | Consensus-Backed Plugin-Placement Platform | Final (partial) |
+| HIP-1482 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts | Active |
 | HIP-0520 | Serving Topology — Three Tiers, Horizontally Scalable, Pinned Per Entity | Final (partial) |
 | HIP-0105 | In-Process Extension Runtime Standard | Draft |
 | HIP-0106 | Unified Hanzo Cloud Binary | Draft |

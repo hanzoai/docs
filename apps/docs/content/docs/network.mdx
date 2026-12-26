@@ -13,7 +13,7 @@ nine domains, mounted as subsystems, served behind one contract at
 `/v1/<capability>`. The same binary that answers `api.hanzo.ai` in production is
 the binary you run on your laptop with one command.
 
-`hanzo.network` is what happens when you point that binary at a coordinated cluster or chain instead of a single host. It is a network of **`hanzod` nodes** running **Lux Consensus** (Quasar algorithms) and **Hanzo HA** infrastructure coordination — paired with **Kine** (`hanzoai/kine`) for Kubernetes clusters, **Ingress** for L4/L7 networking, **Gateway** as the API trust boundary, **Universe** for desired state (via composable `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, and `reseller` profiles), and **Operator** for lifecycle reconciliation. **The network is the cloud** — not a hosted service you rent, but a substrate anyone can join and run.
+`hanzo.network` is what happens when you point that binary at a coordinated cluster or chain instead of a single host. It is a network of **`hanzod` nodes** running **Lux Consensus** (Quasar algorithms) and **Hanzo HA** infrastructure coordination over 100% Pure-PQ native binary ZAP ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts) — zero gRPC, zero etcd, zero sidecars) — paired with **Kine** (`hanzoai/kine`, Pure-PQ ZAP KV CAS) for Kubernetes clusters, **Ingress** for L4/L7 networking, **Gateway** as the API trust boundary, **S3 + 8 TB `s3-archive`** (standalone single-container `filer.sync`), **Universe** for desired state (via composable `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, and `reseller` profiles), and **Operator** for lifecycle reconciliation. **The network is the cloud** — not a hosted service you rent, but a substrate anyone can join and run.
 
 ```bash
 curl -fsSL https://hanzo.sh | sh
@@ -89,7 +89,7 @@ Public contributors qualify for **`zen8-beta`** and SI credit through a determin
 
 1. **Stage 1 (Hours 0–24) — Availability Gate:** The node sends continuous liveness heartbeats (`POST /v1/network/nodes/heartbeat`) and must sustain **`>99%` availability** (`≤ 14.4 min` total downtime in 24 h). Mid-day pop-on into an already-active cohort is rejected.
 2. **UTC `D+1` Lock:** Nodes that clear Stage 1 lock into the next UTC day's cohort snapshot (`GET /v1/network/cohort`).
-3. **Stage 2 (Hours 24–48) — Verified Task Execution:** Locked nodes lease typed, sandboxed tasks (`POST /v1/network/tasks/lease`) — never arbitrary shell execution and never sealed blind holdouts — return Ed25519-signed `hanzo-community-receipt/1` receipts (`POST /v1/network/tasks/submit`), and maintain `>99%` uptime through the window.
+3. **Stage 2 (Hours 24–48) — Verified Task Execution:** Locked nodes lease typed, sandboxed tasks (`POST /v1/network/tasks/lease`) — never arbitrary shell execution and never sealed blind holdouts — return canonical FIPS 204 `ML-DSA-65` signed `hanzo-community-receipt/1` receipts (`POST /v1/network/tasks/submit`, [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)), and maintain `>99%` uptime through the window.
 4. **Unlock & Stake-for-SI:** Completing both stages grants **`zen8-beta`** access and SI credit.
 
 <Callout type="info">
@@ -99,7 +99,7 @@ Public contributors qualify for **`zen8-beta`** and SI credit through a determin
 #### Stake-for-SI & Byzantine Slashing
 
 - **Concave `log1p` Stake-for-SI boost:** Staking `LUX`, `AI`, or `ZOO` applies a concave `log1p` multiplier capped at **`+150%`**. Stake multiplies verified work only: **`0` verified compute or `≤99%` availability yields `0` SI regardless of stake**.
-- **Byzantine penalties:** Forged receipts, norm/cosine tampering, or mid-cohort dropout forfeit epoch credit, revoke `zen8-beta`, and record a **10%–25% `SlashEvent`** in the `network_settlements` outbox (`chain_id: 36963` Hanzo L1 / `96369` Lux Mainnet), inspectable via `GET /v1/network/settlements`.
+- **Byzantine penalties:** Forged receipts, norm/cosine tampering, or mid-cohort dropout forfeit epoch credit, revoke `zen8-beta`, and record a **10%–25% `SlashEvent`** in the durable zero-drop ZAP `network_settlements` anchor outbox settling to **Hanzo Network L1 (`chain_id: 36963`)** / Lux Mainnet (`96369`), inspectable via `GET /v1/network/settlements`.
 
 ### Every Surface Supported
 
@@ -124,7 +124,7 @@ Every network coordination route exposes a 1-to-1 mapping across HTTP (`/v1/netw
 | `POST /v1/network/nodes/heartbeat` | `hanzo network nodes heartbeat` | Record continuous liveness heartbeats toward the `>99%` 24 h availability requirement |
 | `POST /v1/network/tasks/enqueue` | `hanzo network tasks enqueue` | Enqueue typed, sandboxed compute tasks (SuperAdmin) |
 | `POST /v1/network/tasks/lease` | `hanzo network tasks lease` | Lease a typed task for an active Stage 2 contributor node |
-| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit an Ed25519-signed `hanzo-community-receipt/1` receipt |
+| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit a canonical FIPS 204 `ML-DSA-65` signed `hanzo-community-receipt/1` receipt ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)) |
 
 <Tabs items={['CLI', 'HTTP', 'MCP']}>
 <Tab value="CLI">

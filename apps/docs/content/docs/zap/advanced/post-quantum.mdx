@@ -11,10 +11,10 @@ ZAP implements NIST-approved post-quantum algorithms to protect against future q
 
 Current encryption (RSA, ECDSA, ECDH) will be broken by large-scale quantum computers. "Harvest now, decrypt later" attacks mean sensitive data encrypted today could be exposed in the future.
 
-ZAP uses:
-- **ML-KEM-768** (NIST FIPS 203) for key encapsulation
-- **ML-DSA-65** (NIST FIPS 204) for digital signatures
-- **Hybrid handshake** combining X25519 + ML-KEM for transitional security
+ZAP uses **100% Pure-PQ** cryptography by default on `zap+pq://` and cluster coordination paths ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+- **ML-KEM-1024** (NIST FIPS 203, with `X25519MLKEM768` compatibility where required) for key encapsulation
+- **ML-DSA-65** (NIST FIPS 204) for identity certificates, JWT verification, and verifiable compute receipts
+- **AES-256-GCM** (`ZPT1` stateless session tickets) for sub-microsecond cross-pod resumption on `/v1/zap` and `/v1/ws`
 
 ## Key Types
 

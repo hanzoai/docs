@@ -10,13 +10,13 @@ Hanzo Tasks can be deployed as a managed service through Hanzo Cloud or self-hos
 
 ## Hanzo Cloud (Managed)
 
-The easiest way to use Hanzo Tasks is through the managed service at `tasks.hanzo.ai`. Your namespace is provisioned automatically when you create a Hanzo organization.
+The easiest way to use Hanzo Tasks is through the managed `/v1/tasks` and `/v1/zap` surface at `https://api.hanzo.ai`. Your namespace is derived automatically from your Hanzo IAM bearer token (zero gRPC, zero sidecars):
 
-```go
-c, _ := client.Dial(client.Options{
-    HostPort:  "tasks.hanzo.ai:7233",
-    Namespace: "your-org",
-})
+```python
+from hanzo_tasks import Tasks
+
+async with Tasks.from_env() as tasks:
+    activity = await tasks.dispatch("render", input={"scene": 3}, task_queue="gpu")
 ```
 
 No server management, no database configuration, no upgrades to worry about.

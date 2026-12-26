@@ -1,13 +1,13 @@
 ---
 title: ZAP Protocol
-description: Zero-Copy App Proto — High-performance Cap'n Proto RPC for AI agent communication. 10-100x faster than MCP with post-quantum security.
+description: Zero-Copy App Proto — 100% Pure-PQ native binary transport (/v1/zap, zap+pq://) replacing gRPC and sidecar meshes across Hanzo Cloud, CLI, MCP, and SDKs.
 index: true
 ---
 
 
 # ZAP Protocol
 
-**ZAP** (Zero-Copy App Proto) is a high-performance communication protocol for AI agents built on Cap'n Proto. It provides full MCP compatibility with 10-100x performance improvements, post-quantum security, and native support for 11 programming languages.
+**ZAP** (Zero-Copy App Proto) is Hanzo's 100% Pure-PQ native binary wire transport — replacing gRPC, protobuf, and sidecar proxies across Hanzo Cloud, `hanzod`, CLI, MCP, and SDKs. It delivers zero-copy binary RPC over `zap+pq://` and canonical edge endpoints (`/v1/zap`, `/v1/ws`, `/v1/sse`) with FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` security, stateless `ZPT1` session tickets, and native support across all major languages.
 
 ```bash title="Install"
 curl -fsSL https://hanzo.sh | sh && hanzo mcp launch zap
@@ -15,12 +15,12 @@ curl -fsSL https://hanzo.sh | sh && hanzo mcp launch zap
 
 ## Why ZAP?
 
-- **Zero-Copy Performance** — Cap'n Proto's zero-copy serialization eliminates parsing overhead
-- **MCP Compatible** — Full backward compatibility with Model Context Protocol servers
-- **Post-Quantum Security** — ML-KEM and ML-DSA cryptography for future-proof security
-- **Multi-Language** — Native bindings for Rust, Go, Python, JavaScript, C++, and 6 more
-- **Agent Consensus** — Built-in voting mechanism for multi-agent response aggregation
-- **W3C DID** — Native decentralized identity support
+- **Zero-Copy Binary Wire (Zero gRPC, Zero Sidecars)** — Direct little-endian binary framing with zero protobuf codegen, zero gRPC runtime overhead, and zero sidecar proxies
+- **Canonical Cloud Endpoints** — One unified surface: QUIC WebTransport & HTTP/2 `POST /v1/zap` (`application/x-zap`), binary WebSocket `/v1/ws`, and SSE compatibility `/v1/sse`
+- **100% Pure-PQ Security** — FIPS 203 `ML-KEM-1024` key encapsulation + FIPS 204 `ML-DSA-65` signatures (`zap+pq://`) with stateless `ZPT1` AES-256-GCM session tickets (`Method.TICKET = 0x0003`)
+- **MCP & GraphQL Native** — Projects `/v1/mcp` (`Method.MCP = 0x0021`) and `/v1/graphql` (`Method.GRAPHQL = 0x0020`) over the same authenticated binary session
+- **Infrastructure HA & Settlement** — Drives Quasar infrastructure HA (`hanzoai/ha`, `:9182`), Kine KV CAS, and durable zero-drop `ML-DSA-65` compute receipt settlement to Hanzo Network L1 (`36963`, [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts))
+- **Multi-Language** — Native bindings for Rust, Go, Python, TypeScript, C++, and 6 more
 
 <Cards>
   <Card
