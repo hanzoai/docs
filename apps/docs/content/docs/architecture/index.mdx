@@ -21,7 +21,7 @@ Per [HIP-0125](https://hips.hanzo.ai/hip-0125-consensus-plugin-placement-platfor
 | **Lux Consensus** | Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`) |
 | **Hanzo HA** | Infrastructure coordination (`hanzoai/ha` / embedded in `hanzod`: membership, placement, self-verified writer leases, monotonic fencing epochs over Pure-PQ ZAP — [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)) |
 | **Kine** | Kubernetes API storage adapter (`hanzoai/kine`, backed by Pure-PQ binary ZAP KV CAS on `:9182` — zero etcd `:2379`, zero gRPC) |
-| **S3 & Archive** | Object storage (`hanzoai/s3`) with an 8 TB append-only cold archive tier (`s3-archive`) mirrored by a standalone single-container `filer.sync` over Pure-PQ ZAP (zero sidecars) |
+| **S3 & Cloud Backups** | Object storage (`hanzoai/s3`) over Pure-PQ ZAP with backups run strictly as native in-process Hanzo Cloud tasks (zero sidecars) |
 | **Universe** | Declarative desired state (`charts/app`, `inventory/services.yaml`, `releases/lockfile.yaml`, and composable `profiles/`: `local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`) |
 | **Operator** | Workload lifecycle reconciliation, promotion, and repair (`hanzoai/operator` / Hanzo CD) |
 | **Ingress** | Unified L4/L7 networking plane (`hanzoai/ingress`, retiring and absorbing standalone `hanzo-ha-proxy`) |
