@@ -19,8 +19,8 @@ This document describes the internal architecture of the ZAP protocol and its ke
 |                         ZAP Client                                |
 |  +-------------+  +-------------+  +-------------+               |
 |  | RPC Layer   |  | Security    |  | Connection  |               |
-|  | (Cap'n      |  | (PQ-TLS,    |  | Manager     |               |
-|  |  Proto)     |  |  DID)       |  |             |               |
+|  | (Native ZAP |  | (Pure-PQ,   |  | Manager     |               |
+|  |  Binary)    |  |  DID)       |  |             |               |
 |  +-------------+  +-------------+  +-------------+               |
 +------------------------------------------------------------------+
                               |
@@ -42,70 +42,65 @@ This document describes the internal architecture of the ZAP protocol and its ke
 
 The primary interface for tool/resource operations:
 
-```c
-interface Zap {
+```text
+interface Zap
   # Initialize connection with capability exchange
-  init @0 (client :ClientInfo) -> (server :ServerInfo);
+  init (client ClientInfo) -> (server ServerInfo)
 
   # Tool operations
-  listTools @1 () -> (tools :ToolList);
-  callTool @2 (call :ToolCall) -> (result :ToolResult);
+  listTools () -> (tools ToolList)
+  callTool (call ToolCall) -> (result ToolResult)
 
   # Resource operations
-  listResources @3 () -> (resources :ResourceList);
-  readResource @4 (uri :Text) -> (content :ResourceContent);
-  subscribe @5 (uri :Text) -> (stream :ResourceStream);
+  listResources () -> (resources ResourceList)
+  readResource (uri Text) -> (content ResourceContent)
+  subscribe (uri Text) -> (stream ResourceStream)
 
   # Prompt operations
-  listPrompts @6 () -> (prompts :PromptList);
-  getPrompt @7 (name :Text, args :Metadata) -> (messages :List(PromptMessage));
+  listPrompts () -> (prompts PromptList)
+  getPrompt (name Text, args Metadata) -> (messages List(PromptMessage))
 
   # Logging
-  log @8 (level :LogLevel, message :Text, data :Data);
-}
+  log (level LogLevel, message Text, data Data)
 ```
 
 ### Gateway
 
 Bridges MCP and ZAP servers:
 
-```c
-interface Gateway extends(Zap) {
-  addServer @0 (name :Text, url :Text, config :ServerConfig) -> (id :Text);
-  removeServer @1 (id :Text) -> ();
-  listServers @2 () -> (servers :List(ConnectedServer));
-  serverStatus @3 (id :Text) -> (status :ServerStatus);
-}
+```text
+interface Gateway extends Zap
+  addServer (name Text, url Text, config ServerConfig) -> (id Text)
+  removeServer (id Text) -> ()
+  listServers () -> (servers List(ConnectedServer))
+  serverStatus (id Text) -> (status ServerStatus)
 ```
 
 Transport configuration:
 
-```c
-struct ServerConfig {
-  transport @0 :Transport;
-  auth @1 :Auth;
-  timeout @2 :UInt32;  # milliseconds
+```text
+struct ServerConfig
+  transport Transport
+  auth Auth
+  timeout UInt32  # milliseconds
 
-  enum Transport {
-    stdio @0;
-    http @1;
-    websocket @2;
-    zap @3;
-    unix @4;
-  }
-}
+  enum Transport
+    stdio
+    http
+    websocket
+    zap
+    unix
 ```
 
 ### Coordinator
 
 Agent discovery and registration:
 
-```c
-interface Coordinator {
-  register @0 (agent :AgentInfo) -> (id :Text, gateway :Gateway);
-  heartbeat @1 (id :Text) -> (ok :Bool);
-  discover @2 (filter :AgentFilter) -> (agents :List(AgentInfo));
-}
+```text
+interface Coordinator
+  register (agent AgentInfo) -> (id Text, gateway Gateway)
+  heartbeat (id Text) -> (ok Bool)
+  discover (filter AgentFilter) -> (agents List(AgentInfo))
 ```
 
 ## Security Architecture
@@ -137,13 +132,12 @@ Key derivation:
 
 ### Channel Security
 
-```c
-struct PQChannelMessage {
-  sequence @0 :UInt64;       # Replay protection
-  ciphertext @1 :Data;       # AEAD encrypted
-  tag @2 :Data;              # Authentication tag
-  associatedData @3 :Data;   # Plaintext metadata
-}
+```text
+struct PQChannelMessage
+  sequence UInt64        # Replay protection
+  ciphertext Data        # AEAD encrypted
+  tag Data               # Authentication tag
+  associatedData Data    # Plaintext metadata
 ```
 
 ## Consensus Architecture
@@ -178,13 +172,12 @@ Finalization:
 
 Voting-based response aggregation:
 
-```c
-struct AgentConsensusConfig {
-  threshold @0 :Float64;        # Required vote fraction
-  minResponses @1 :UInt32;      # Minimum responses
-  timeoutSecs @2 :UInt32;       # Query timeout
-  requireSignatures @3 :Bool;   # Require agent signatures
-}
+```text
+struct AgentConsensusConfig
+  threshold Float64          # Required vote fraction
+  minResponses UInt32        # Minimum responses
+  timeoutSecs UInt32         # Query timeout
+  requireSignatures Bool     # Require agent signatures
 ```
 
 Consensus flow:
@@ -197,23 +190,22 @@ Consensus flow:
 
 ### W3C DID Document
 
-```c
-struct DidDocument {
-  context @0 :List(Text);
-  id @1 :Text;
-  controller @2 :Text;
+```text
+struct DidDocument
+  context List(Text)
+  id Text
+  controller Text
 
-  verificationMethod @3 :List(VerificationMethod);
+  verificationMethod List(VerificationMethod)
 
   # Verification relationships
-  authentication @4 :List(Text);
-  assertionMethod @5 :List(Text);
-  keyAgreement @6 :List(Text);
-  capabilityInvocation @7 :List(Text);
-  capabilityDelegation @8 :List(Text);
+  authentication List(Text)
+  assertionMethod List(Text)
+  keyAgreement List(Text)
+  capabilityInvocation List(Text)
+  capabilityDelegation List(Text)
 
-  service @9 :List(Service);
-}
+  service List(Service)
 ```
 
 ### DID Methods

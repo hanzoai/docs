@@ -19,12 +19,11 @@ DIDs provide:
 
 ZAP supports three DID methods:
 
-```c
-enum DidMethod {
-  lux @0;     # Lux blockchain-anchored DID
-  key @1;     # Self-certifying DID from cryptographic key
-  web @2;     # DNS-based DID
-}
+```text
+enum DidMethod
+  lux    # Lux blockchain-anchored DID
+  key    # Self-certifying DID from cryptographic key
+  web    # DNS-based DID
 ```
 
 ### did:key
@@ -68,85 +67,79 @@ did:web:example.com
 
 ## DID Document
 
-```c
-struct DidDocument {
-  context @0 :List(Text);  # JSON-LD context
-  id @1 :Text;             # DID subject
-  controller @2 :Text;     # Optional controller DID
+```text
+struct DidDocument
+  context List(Text)         # JSON-LD context
+  id Text                    # DID subject
+  controller Text            # Optional controller DID
 
   # Verification methods (public keys)
-  verificationMethod @3 :List(VerificationMethod);
+  verificationMethod List(VerificationMethod)
 
   # Verification relationships
-  authentication @4 :List(Text);
-  assertionMethod @5 :List(Text);
-  keyAgreement @6 :List(Text);
-  capabilityInvocation @7 :List(Text);
-  capabilityDelegation @8 :List(Text);
+  authentication List(Text)
+  assertionMethod List(Text)
+  keyAgreement List(Text)
+  capabilityInvocation List(Text)
+  capabilityDelegation List(Text)
 
   # Service endpoints
-  service @9 :List(Service);
-}
+  service List(Service)
 ```
 
 ### Verification Methods
 
-```c
-struct VerificationMethod {
-  id @0 :Text;           # e.g., "did:lux:z6Mk...#keys-1"
-  type @1 :VerificationMethodType;
-  controller @2 :Text;   # Controller DID
-  publicKeyMultibase @3 :Text;  # Multibase-encoded public key
-  publicKeyJwk @4 :Data;        # JSON Web Key (optional)
-  blockchainAccountId @5 :Text; # Blockchain account ID (for Lux)
-}
+```text
+struct VerificationMethod
+  id Text                      # e.g., "did:lux:z6Mk...#keys-1"
+  type VerificationMethodType
+  controller Text              # Controller DID
+  publicKeyMultibase Text      # Multibase-encoded public key
+  publicKeyJwk Data            # JSON Web Key (optional)
+  blockchainAccountId Text     # Blockchain account ID (for Lux)
 
-enum VerificationMethodType {
-  jsonWebKey2020 @0;
-  multikey @1;
-  mlDsa65VerificationKey2024 @2;  # Post-quantum
-}
+enum VerificationMethodType
+  jsonWebKey2020
+  multikey
+  mlDsa65VerificationKey2024   # Post-quantum
 ```
 
 ### Services
 
-```c
-struct Service {
-  id @0 :Text;           # e.g., "did:lux:z6Mk...#zap-agent"
-  type @1 :ServiceType;
-  serviceEndpoint @2 :ServiceEndpoint;
-}
+```text
+struct Service
+  id Text                      # e.g., "did:lux:z6Mk...#zap-agent"
+  type ServiceType
+  serviceEndpoint ServiceEndpoint
 
-enum ServiceType {
-  zapAgent @0;           # ZAP Agent service
-  didCommMessaging @1;   # DID Communication
-  linkedDomains @2;      # Linked Domains
-  credentialRegistry @3; # Credential Registry
-}
+enum ServiceType
+  zapAgent                     # ZAP Agent service
+  didCommMessaging             # DID Communication
+  linkedDomains                # Linked Domains
+  credentialRegistry           # Credential Registry
 ```
 
 ## DID Registry
 
-```c
-interface DidRegistry {
+```text
+interface DidRegistry
   # Resolve a DID to its document
-  resolve @0 (request :DidResolveRequest) -> (response :DidResolveResponse);
+  resolve (request DidResolveRequest) -> (response DidResolveResponse)
 
   # Create/register a new DID
-  create @1 (request :DidCreateRequest) -> (response :DidCreateResponse);
+  create (request DidCreateRequest) -> (response DidCreateResponse)
 
   # Update a DID document (requires authentication)
-  update @2 (did :Text, document :DidDocument, signature :Data) -> (success :Bool, error :Text);
+  update (did Text, document DidDocument, signature Data) -> (success Bool, error Text)
 
   # Deactivate a DID (requires authentication)
-  deactivate @3 (did :Text, signature :Data) -> (success :Bool, error :Text);
+  deactivate (did Text, signature Data) -> (success Bool, error Text)
 
   # Get stake for a DID
-  getStake @4 (did :Text) -> (amount :UInt64);
+  getStake (did Text) -> (amount UInt64)
 
   # Set stake for a DID (requires authentication)
-  setStake @5 (did :Text, amount :UInt64, signature :Data) -> (success :Bool, error :Text);
-}
+  setStake (did Text, amount UInt64, signature Data) -> (success Bool, error Text)
 ```
 
 ## Usage Examples
@@ -247,13 +240,12 @@ registry.update(&did, doc, signature).await?;
 
 ZAP nodes use DIDs for identification:
 
-```c
-struct NodeIdentity {
-  did @0 :Did;
-  publicKey @1 :Data;    # ML-DSA-65 public key (1952 bytes)
-  stake @2 :UInt64;      # Staked amount (optional)
-  stakeRegistry @3 :Text; # Stake registry reference
-}
+```text
+struct NodeIdentity
+  did Did
+  publicKey Data         # ML-DSA-65 public key (1952 bytes)
+  stake UInt64           # Staked amount (optional)
+  stakeRegistry Text     # Stake registry reference
 ```
 
 ### Creating Node Identity

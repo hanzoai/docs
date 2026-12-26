@@ -17,13 +17,12 @@ When multiple AI agents process the same query, their responses may differ. Agen
 
 ## Configuration
 
-```c
-struct AgentConsensusConfig {
-  threshold @0 :Float64;           # Required vote fraction (0.0-1.0)
-  minResponses @1 :UInt32;         # Minimum responses before consensus check
-  timeoutSecs @2 :UInt32;          # Query timeout in seconds
-  requireSignatures @3 :Bool;      # Whether agent signatures are required
-}
+```text
+struct AgentConsensusConfig
+  threshold Float64          # Required vote fraction (0.0-1.0)
+  minResponses UInt32        # Minimum responses before consensus check
+  timeoutSecs UInt32         # Query timeout in seconds
+  requireSignatures Bool     # Whether agent signatures are required
 ```
 
 Example configurations:
@@ -39,86 +38,78 @@ Example configurations:
 
 ### 1. Submit Query
 
-```c
-struct AgentSubmitQueryRequest {
-  query @0 :Text;
-  config @1 :AgentConsensusConfig;
-}
+```text
+struct AgentSubmitQueryRequest
+  query Text
+  config AgentConsensusConfig
 
-struct AgentSubmitQueryResponse {
-  queryId @0 :AgentQueryId;
-}
+struct AgentSubmitQueryResponse
+  queryId AgentQueryId
 ```
 
 ### 2. Collect Responses
 
 Agents submit their responses:
 
-```c
-struct AgentSubmitResponseRequest {
-  queryId @0 :AgentQueryId;
-  agentId @1 :Text;
-  response @2 :Text;
-  signature @3 :Data;              # Optional signature
-  confidence @4 :Float32;          # Agent's confidence (0.0-1.0)
-}
+```text
+struct AgentSubmitResponseRequest
+  queryId AgentQueryId
+  agentId Text
+  response Text
+  signature Data             # Optional signature
+  confidence Float32         # Agent's confidence (0.0-1.0)
 ```
 
 ### 3. Check Consensus
 
-```c
-struct AgentTryConsensusResponse {
-  union {
-    result @0 :Text;               # Consensus reached
-    pending @1 :AgentQueryState;   # Still collecting
-    noConsensus @2 :AgentQueryState; # Min met, no consensus
-    error @3 :Text;
-  }
-}
+```text
+struct AgentTryConsensusResponse
+  union
+    result Text              # Consensus reached
+    pending AgentQueryState  # Still collecting
+    noConsensus AgentQueryState # Min met, no consensus
+    error Text
 ```
 
 ## Query State
 
-```c
-struct AgentQueryState {
-  queryId @0 :AgentQueryId;
-  query @1 :Text;                  # Original query
-  responses @2 :List(AgentResponseEntry);
-  votes @3 :List(AgentResponseVote);
-  finalized @4 :Bool;
-  result @5 :Text;                 # Final result (if finalized)
-  createdAt @6 :Timestamp;
-}
+```text
+struct AgentQueryState
+  queryId AgentQueryId
+  query Text                 # Original query
+  responses List(AgentResponseEntry)
+  votes List(AgentResponseVote)
+  finalized Bool
+  result Text                # Final result (if finalized)
+  createdAt Timestamp
 
-struct AgentResponseVote {
-  responseHash @0 :Data;           # BLAKE3 hash of response
-  voteCount @1 :UInt32;
-  voters @2 :List(Text);           # Agent IDs that voted
-}
+struct AgentResponseVote
+  responseHash Data          # BLAKE3 hash of response
+  voteCount UInt32
+  voters List(Text)          # Agent IDs that voted
 ```
 
 ## Consensus Service
 
-```c
-interface AgentConsensusService {
+```text
+interface AgentConsensusService
   # Submit a new query for consensus
-  submitQuery @0 (request :AgentSubmitQueryRequest) -> (response :AgentSubmitQueryResponse);
+  submitQuery (request AgentSubmitQueryRequest) -> (response AgentSubmitQueryResponse)
 
   # Submit an agent's response to a query
-  submitResponse @1 (request :AgentSubmitResponseRequest) -> (result :AgentSubmitResponseResult);
+  submitResponse (request AgentSubmitResponseRequest) -> (result AgentSubmitResponseResult)
 
   # Try to reach consensus on a query
-  tryConsensus @2 (request :AgentTryConsensusRequest) -> (response :AgentTryConsensusResponse);
+  tryConsensus (request AgentTryConsensusRequest) -> (response AgentTryConsensusResponse)
 
   # Get current query state
-  getQuery @3 (queryId :AgentQueryId) -> (state :AgentQueryState);
+  getQuery (queryId AgentQueryId) -> (state AgentQueryState)
 
   # Clean up expired queries
-  cleanup @4 () -> ();
+  cleanup () -> ()
 
   # Get number of active queries
-  activeQueries @5 () -> (count :UInt32);
-}
+  activeQueries () -> (count UInt32)
 ```
 
 ## Usage Examples

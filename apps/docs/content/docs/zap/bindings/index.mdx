@@ -7,14 +7,14 @@ index: true
 
 # Language Bindings
 
-ZAP provides native bindings for 11 programming languages. Each binding is built on the reference Cap'n Proto implementation for that language.
+ZAP provides native bindings for 11 programming languages — driven code-first in Go, Rust, and C++ by the [`zip`](https://zap-proto.io/zip) framework and compiled from pure `.zap` schemas for every other runtime.
 
 ## Supported Languages
 
 <Cards>
   <Card title="Rust" description="Reference implementation with full async support" href="/docs/zap/bindings/rust" />
   <Card title="Go" description="Idiomatic Go with goroutine-safe clients" href="/docs/zap/bindings/go" />
-  <Card title="Python" description="Async/await API with pycapnp" href="/docs/zap/bindings/python" />
+  <Card title="Python" description="Native async/await ZAP binary API" href="/docs/zap/bindings/python" />
   <Card title="JavaScript" description="Node.js and browser support" href="/docs/zap/bindings/javascript" />
   <Card title="C++" description="High-performance native binding" href="/docs/zap/bindings/cpp" />
   <Card title="C" description="Minimal C API for embedded" href="/docs/zap/bindings/c" />
@@ -102,17 +102,18 @@ const tools = await client.listTools();
 
 ## Schema Code Generation
 
-Generate bindings from the ZAP schema:
+Use `zip` (`zipc` + `zipgen`) to project pure `.zap` schemas directly from typed Go, Rust, or C++ code, or compile `.zap` schemas directly into language bindings:
 
 ```bash
-# Clone the schema
-git clone https://github.com/zap-proto/zap
-cd zap/schema
+# Generate zero-copy native SDKs from a .zap schema
+zipgen sdk -schema zap.zap -lang go   -pkg zap -o client.go
+zipgen sdk -schema zap.zap -lang rust -pkg zap -o lib.rs
+zipgen sdk -schema zap.zap -lang cpp  -pkg zap -o client.hpp
 
-# Generate for your language
-capnp compile -o rust zap.capnp
-capnp compile -o go zap.capnp
-capnp compile -o c++ zap.capnp
+# Or compile with zap compile
+zap compile --lang=go   --out=./gen zap.zap
+zap compile --lang=rust --out=./gen zap.zap
+zap compile --lang=cpp  --out=./gen zap.zap
 ```
 
 See language-specific pages for detailed code generation instructions.

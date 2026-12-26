@@ -17,18 +17,17 @@ Corona enables t-of-n threshold signing where:
 
 ## Protocol Parameters
 
-```c
-struct CoronaParams {
-  m @0 :UInt16 = 8;                # Matrix rows
-  n @1 :UInt16 = 7;                # Matrix columns
-  dbar @2 :UInt16 = 48;            # Commitment dimension
-  kappa @3 :UInt16 = 23;           # Challenge weight (Hamming weight)
-  phi @4 :UInt16 = 256;            # Ring dimension (2^8)
-  keySize @5 :UInt16 = 32;         # Key size in bytes (256 bits)
-  q @6 :UInt64 = 0x1000000004A01;  # 48-bit NTT-friendly prime modulus
-  xi @7 :UInt32 = 30;              # Rounding parameter
-  nu @8 :UInt32 = 29;              # Rounding parameter
-}
+```text
+struct CoronaParams
+  m UInt16 = 8                 # Matrix rows
+  n UInt16 = 7                 # Matrix columns
+  dbar UInt16 = 48             # Commitment dimension
+  kappa UInt16 = 23            # Challenge weight (Hamming weight)
+  phi UInt16 = 256             # Ring dimension (2^8)
+  keySize UInt16 = 32          # Key size in bytes (256 bits)
+  q UInt64 = 0x1000000004A01   # 48-bit NTT-friendly prime modulus
+  xi UInt32 = 30               # Rounding parameter
+  nu UInt32 = 29               # Rounding parameter
 ```
 
 ## Signing Protocol
@@ -43,14 +42,13 @@ Each party i:
 3. Computes MACs for all other parties
 4. Broadcasts D_i with MACs
 
-```c
-struct CoronaRound1Output {
-  partyId @0 :UInt32;
-  sessionId @1 :UInt64;
-  dMatrix @2 :PolyMatrix;          # M x (Dbar+1) commitment matrix D_i
-  macs @3 :List(CoronaMac);      # MACs for other participating parties
-  timestamp @4 :Timestamp;
-}
+```text
+struct CoronaRound1Output
+  partyId UInt32
+  sessionId UInt64
+  dMatrix PolyMatrix           # M x (Dbar+1) commitment matrix D_i
+  macs List(CoronaMac)         # MACs for other participating parties
+  timestamp Timestamp
 ```
 
 ### Round 2: Response
@@ -62,13 +60,12 @@ Each party i:
 4. Computes response z_i = r_i + c * s_i (where s_i is secret share)
 5. Broadcasts z_i
 
-```c
-struct CoronaRound2Output {
-  partyId @0 :UInt32;
-  sessionId @1 :UInt64;
-  zShare @2 :PolyVector;           # N-dimensional response vector z_i
-  timestamp @3 :Timestamp;
-}
+```text
+struct CoronaRound2Output
+  partyId UInt32
+  sessionId UInt64
+  zShare PolyVector            # N-dimensional response vector z_i
+  timestamp Timestamp
 ```
 
 ### Finalization
@@ -79,65 +76,56 @@ Combiner aggregates responses:
 3. Computes correction term delta
 4. Outputs signature (c, z, delta)
 
-```c
-struct CoronaSignature {
-  c @0 :Poly;                      # Challenge polynomial (sparse)
-  z @1 :PolyVector;                # Aggregated response vector
-  delta @2 :PolyVector;            # Correction term
-  signers @3 :List(UInt32);        # IDs of parties that contributed
-  sessionId @4 :UInt64;            # Signing session identifier
-}
+```text
+struct CoronaSignature
+  c Poly                       # Challenge polynomial (sparse)
+  z PolyVector                 # Aggregated response vector
+  delta PolyVector             # Correction term
+  signers List(UInt32)         # IDs of parties that contributed
+  sessionId UInt64             # Signing session identifier
 ```
 
 ## Party Interface
 
-```c
-interface CoronaParty {
+```text
+interface CoronaParty
   # Get party information
-  getInfo @0 () -> (info :CoronaPartyInfo);
+  getInfo () -> (info CoronaPartyInfo)
 
   # Execute Round 1 of signing protocol
-  signRound1 @1 (request :CoronaSignRequest) -> (output :CoronaRound1Output);
+  signRound1 (request CoronaSignRequest) -> (output CoronaRound1Output)
 
   # Execute Round 2 of signing protocol
-  signRound2 @2 (
-    request :CoronaSignRequest,
-    round1Outputs :List(CoronaRound1Output)
-  ) -> (output :CoronaRound2Output);
+  signRound2 (request CoronaSignRequest, round1Outputs List(CoronaRound1Output)) -> (output CoronaRound2Output)
 
   # Finalize signature (combiner only)
-  finalize @3 (
-    request :CoronaSignRequest,
-    round2Outputs :List(CoronaRound2Output)
-  ) -> (response :CoronaSignResponse);
+  finalize (request CoronaSignRequest, round2Outputs List(CoronaRound2Output)) -> (response CoronaSignResponse)
 
   # Verify a signature
-  verify @4 (request :CoronaVerifyRequest) -> (response :CoronaVerifyResponse);
-}
+  verify (request CoronaVerifyRequest) -> (response CoronaVerifyResponse)
 ```
 
 ## Coordinator Interface
 
-```c
-interface CoronaCoordinator {
+```text
+interface CoronaCoordinator
   # Initialize a new signing session
-  initSession @0 (message :Data, participants :List(UInt32)) -> (sessionId :UInt64);
+  initSession (message Data, participants List(UInt32)) -> (sessionId UInt64)
 
   # Collect Round 1 outputs from all parties
-  collectRound1 @1 (sessionId :UInt64) -> (outputs :List(CoronaRound1Output));
+  collectRound1 (sessionId UInt64) -> (outputs List(CoronaRound1Output))
 
   # Collect Round 2 outputs from all parties
-  collectRound2 @2 (sessionId :UInt64) -> (outputs :List(CoronaRound2Output));
+  collectRound2 (sessionId UInt64) -> (outputs List(CoronaRound2Output))
 
   # Get final signature for a session
-  getSignature @3 (sessionId :UInt64) -> (response :CoronaSignResponse);
+  getSignature (sessionId UInt64) -> (response CoronaSignResponse)
 
   # Cancel a signing session
-  cancelSession @4 (sessionId :UInt64) -> ();
+  cancelSession (sessionId UInt64) -> ()
 
   # List active sessions
-  listSessions @5 () -> (sessions :List(UInt64));
-}
+  listSessions () -> (sessions List(UInt64))
 ```
 
 ## Usage Example
@@ -198,27 +186,25 @@ valid, _ := party.Verify(ctx, signature, []byte("Message to sign"))
 
 ## Party Status
 
-```c
-enum CoronaPartyStatus {
-  idle @0;
-  signingRound1 @1;
-  signingRound2 @2;
-  combining @3;
-  busy @4;
-  offline @5;
-}
+```text
+enum CoronaPartyStatus
+  idle
+  signingRound1
+  signingRound2
+  combining
+  busy
+  offline
 ```
 
 ## Error Handling
 
 Sessions can be aborted:
 
-```c
-struct CoronaAbort {
-  sessionId @0 :UInt64;
-  reason @1 :Text;
-  partyId @2 :UInt32;
-}
+```text
+struct CoronaAbort
+  sessionId UInt64
+  reason Text
+  partyId UInt32
 ```
 
 Reasons for abort:

@@ -66,12 +66,11 @@ ZAP uses Lux for stake-based security:
 
 ### Stake Structure
 
-```c
-struct StakeEntry {
-  did @0 :Did;
-  amount @1 :UInt64;
-  timestamp @2 :Timestamp;
-}
+```text
+struct StakeEntry
+  did Did
+  amount UInt64
+  timestamp Timestamp
 ```
 
 ### Staking Operations

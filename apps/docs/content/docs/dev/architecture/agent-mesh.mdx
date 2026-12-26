@@ -366,77 +366,66 @@ pub enum AgentRole {
 
 ### 2. ZAP Transport Layer
 
-Zero-copy agent protocol over Cap'n Proto:
+Zero-copy agent protocol using pure `.zap` schemas:
 
-```c
-# agent-mesh.capnp
-
-@0xabc123def456789a;
-
+```text title="agent-mesh.zap"
 # Agent-to-Agent message
-struct AgentMessage {
-  id @0 :Text;              # Message UUID
-  from @1 :Data;            # Sender destination (16 bytes)
-  to @2 :Data;              # Recipient destination (16 bytes)
-  timestamp @3 :Int64;      # Unix timestamp
+struct AgentMessage
+  id Text               # Message UUID
+  from Data             # Sender destination (16 bytes)
+  to Data               # Recipient destination (16 bytes)
+  timestamp Int64       # Unix timestamp
 
-  payload :union {
+  union payload
     # Direct messages
-    request @4 :TaskRequest;
-    response @5 :TaskResponse;
+    request TaskRequest
+    response TaskResponse
 
     # Gossip protocol
-    gossip @6 :GossipMessage;
+    gossip GossipMessage
 
     # Consensus
-    vote @7 :ConsensusVote;
-    proposal @8 :ConsensusProposal;
+    vote ConsensusVote
+    proposal ConsensusProposal
 
     # Payment
-    payment @9 :PaymentRequest;
-    receipt @10 :PaymentReceipt;
-  }
+    payment PaymentRequest
+    receipt PaymentReceipt
 
   # Post-quantum signature (ML-DSA)
-  signature @11 :Data;
-}
+  signature Data
 
-struct TaskRequest {
-  taskId @0 :Text;
-  taskType @1 :TaskType;
-  description @2 :Text;
-  context @3 :Data;         # Compressed context
-  deadline @4 :Int64;
-  payment @5 :PaymentOffer;
+struct TaskRequest
+  taskId Text
+  taskType TaskType
+  description Text
+  context Data          # Compressed context
+  deadline Int64
+  payment PaymentOffer
 
-  enum TaskType {
-    code @0;
-    review @1;
-    test @2;
-    deploy @3;
-    design @4;
-    research @5;
-  }
-}
+  enum TaskType
+    code
+    review
+    test
+    deploy
+    design
+    research
 
-struct GossipMessage {
-  topic @0 :Text;
-  data @1 :Data;
-  ttl @2 :UInt32;           # Hops remaining
-  seen @3 :List(Data);      # Destinations that have seen this
-}
+struct GossipMessage
+  topic Text
+  data Data
+  ttl UInt32            # Hops remaining
+  seen List(Data)       # Destinations that have seen this
 
-struct ConsensusVote {
-  round @0 :UInt64;
-  proposalHash @1 :Data;
-  vote @2 :Vote;
+struct ConsensusVote
+  round UInt64
+  proposalHash Data
+  vote Vote
 
-  enum Vote {
-    yes @0;
-    no @1;
-    abstain @2;
-  }
-}
+  enum Vote
+    yes
+    no
+    abstain
 ```
 
 ### 3. Lightweight BFT Consensus
@@ -1285,7 +1274,7 @@ mod tests {
 
 ### Phase 1: Core Infrastructure (Week 1-2)
 - [ ] Port RNS identity from Lux Go to Rust (`hanzo-rns`)
-- [ ] Implement ZAP Cap'n Proto schema (`hanzo-zap`)
+- [ ] Implement pure `.zap` schema (`hanzo-zap`)
 - [ ] Post-quantum crypto primitives (`hanzo-pq-crypto`)
   - [ ] ML-KEM-768 key encapsulation
   - [ ] ML-DSA-65 signatures
