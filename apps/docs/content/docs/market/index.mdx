@@ -50,7 +50,7 @@ Every registered asset in `Market.sol` supports any combination of three native 
 
 ## On-chain views and direct RPC access
 
-Serving nodes, `hanzo.market`, and CLI clients verify catalog state and caller entitlement directly against Hanzo L1 over `/v1/chain/hanzo/rpc` with zero off-chain ledger:
+Serving nodes, `hanzo.market`, and CLI clients verify catalog state and caller entitlement directly against Hanzo L1 (`https://rpc.hanzo.network`, a local `hanzod` node at `http://127.0.0.1:9630/v1/chain/hanzo/rpc`, or the authenticated [Web3 RPC API](/docs/openapi/web3/post-web3-rpc-by-chain) at `POST https://api.hanzo.ai/v1/web3/rpc/hanzo`) with zero off-chain ledger:
 
 | View function | What it returns |
 | --- | --- |
@@ -62,12 +62,12 @@ Serving nodes, `hanzo.market`, and CLI clients verify catalog state and caller e
 ```bash
 # Query total registered assets on Hanzo L1 (chainID 36963)
 cast call "$MARKET_ADDRESS" "assetCount()(uint256)" \
-  --rpc-url https://api.hanzo.ai/v1/chain/hanzo/rpc
+  --rpc-url https://rpc.hanzo.network
 
 # Verify whether a caller holds live access before serving a .hmem bank
 cast call "$MARKET_ADDRESS" "hasAccess(uint256,address)(bool)" \
   "$ASSET_ID" "$USER_ADDRESS" \
-  --rpc-url https://api.hanzo.ai/v1/chain/hanzo/rpc
+  --rpc-url https://rpc.hanzo.network
 ```
 
 ## `$SI` governance safety controls

@@ -18,17 +18,18 @@ For wire-level ML-DSA-65 key sizes and ZAP message authentication, see [ZAP Post
 
 ## Hanzo L1 network configuration
 
-All JSON-RPC traffic uses the canonical `/v1/chain/hanzo/rpc` path:
+Connect via the public Hanzo L1 RPC endpoints, a local `hanzod` node (`http://127.0.0.1:9630/v1/chain/hanzo/rpc`), or the authenticated Cloud [Web3 RPC API](/docs/openapi/web3/post-web3-rpc-by-chain) (`POST https://api.hanzo.ai/v1/web3/rpc/hanzo`):
 
-| Network | Chain ID / Network ID | Canonical JSON-RPC endpoint | Settlement coin |
-| --- | --- | --- | --- |
-| **Mainnet** | `36963` | `https://api.hanzo.ai/v1/chain/hanzo/rpc` | `$AI` (`0`-premine, PoAI-only) |
-| **Testnet** | `36962` | `https://api-test.hanzo.ai/v1/chain/hanzo/rpc` | Testnet `$AI` |
-| **Devnet** | `36964` | `https://api-dev.hanzo.ai/v1/chain/hanzo/rpc` | Devnet `$AI` |
+| Network | Chain ID / Network ID | Public JSON-RPC endpoint | Local `hanzod` RPC | Settlement coin |
+| --- | --- | --- | --- | --- |
+| **Mainnet** | `36963` | `https://rpc.hanzo.network` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | `$AI` (`0`-premine, PoAI-only) |
+| **Testnet** | `36962` | `https://rpc.testnet.hanzo.network` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | Testnet `$AI` |
+| **Devnet** | `36964` | `https://rpc.devnet.hanzo.network` | `http://127.0.0.1:9630/v1/chain/hanzo/rpc` | Devnet `$AI` |
 
 ```bash
-# Verify Hanzo L1 chain ID over the canonical RPC path
-curl -s -X POST https://api.hanzo.ai/v1/chain/hanzo/rpc \
+# Verify Hanzo L1 chain ID via the Cloud Web3 RPC API
+curl -s -X POST https://api.hanzo.ai/v1/web3/rpc/hanzo \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
 # {"jsonrpc":"2.0","id":1,"result":"0x9063"}  (36963)

@@ -187,7 +187,7 @@ Hanzo's core AI models and agents maintain dedicated open-source repositories wi
 
 ## Native Binary ZAP Transport (`/v1/zap`, `/v1/ws`, `/v1/sse`, `zap+pq://`)
 
-All Hanzo services speak the canonical `/v1/<svc>` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) — never `/api/*`, zero gRPC, zero sidecars) alongside 100% Pure-PQ native binary [ZAP](/docs/zap) ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+All Hanzo services speak the canonical `/v1/<svc>` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) — strict `/v1/` prefix only, zero gRPC, zero sidecars) alongside 100% Pure-PQ native binary [ZAP](/docs/zap) ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
 
 | Transport | Canonical Endpoint / Scheme | Notes |
 |---|---|---|

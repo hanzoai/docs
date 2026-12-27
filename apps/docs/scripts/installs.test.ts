@@ -30,7 +30,7 @@ describe('pip install hanzoai', () => {
   // floor makes pip refuse and name the Python it needs instead.
   it.each(SOURCES)('%s pins the 8 line', (_, text) => {
     const lines = [...text.matchAll(/pip install\s+["']?hanzoai(?![-\w])([^\s"'`]*)/g)].map((m) => m[0]);
-    for (const line of lines) expect(line).toMatch(/hanzoai>=8$/);
+    for (const line of lines) expect(line).toMatch(/hanzoai(?:\[[^\]]+\])?>=8$/);
   });
 });
 

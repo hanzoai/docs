@@ -89,15 +89,15 @@ All mounted banks live inside an immutable `OverlaySnapshot` swapped atomically 
 | `POST /v1/memory/banks/unmount` | Remove a bank by `(bank_id, namespace)` and advance `overlay_rev`. |
 | `POST /v1/memory/banks/rollback` | Atomically restore a retained revision (`target_rev = 0` restores pure base model weights). |
 
-All mutating control-plane calls fail closed behind Hanzo IAM (`hanzo.id`) JWKS verification requiring SuperAdmin (`owner == "admin"`) or an allowlisted service app (`ENGINE_ADMIN_APPS`).
+All mutating control-plane calls run directly on the `hanzo-engine` serving instance (`http://127.0.0.1:1234` by default) and fail closed behind Hanzo IAM (`hanzo.id`) JWKS verification requiring SuperAdmin (`owner == "admin"`) or an allowlisted service app (`ENGINE_ADMIN_APPS`).
 
 ```bash
-# Inspect mounted banks and current overlay_rev
-curl https://api.hanzo.ai/v1/memory/banks \
+# Inspect mounted banks and current overlay_rev on a local hanzo-engine instance
+curl http://127.0.0.1:1234/v1/memory/banks \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 
 # Atomically roll back to pure base weights (overlay_rev = 0)
-curl -X POST https://api.hanzo.ai/v1/memory/banks/rollback \
+curl -X POST http://127.0.0.1:1234/v1/memory/banks/rollback \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"target_rev": 0}'
