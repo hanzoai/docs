@@ -2219,7 +2219,7 @@ For package installs, ensure network egress, a writable root FS, and a root user
           seccompProfile: "/path/to/seccomp.json",
           apparmorProfile: "bot-sandbox",
           dns: ["1.1.1.1", "8.8.8.8"],
-          extraHosts: ["internal.service:10.0.0.5"],
+          extraHosts: ["internal.service:192.0.2.5"],
           binds: ["/var/run/docker.sock:/var/run/docker.sock", "/home/user/source:/source:rw"]
         },
         browser: {
@@ -2232,8 +2232,8 @@ For package installs, ensure network egress, a writable root FS, and a root user
           headless: false,
           enableNoVnc: true,
           allowHostControl: false,
-          allowedControlUrls: ["http://10.0.0.42:18791"],
-          allowedControlHosts: ["browser.lab.local", "10.0.0.42"],
+          allowedControlUrls: ["http://192.0.2.42:18791"],
+          allowedControlHosts: ["browser.example.internal", "192.0.2.42"],
           allowedControlPorts: [18791],
           autoStart: true,
           autoStartTimeoutMs: 12000
@@ -2787,7 +2787,7 @@ Defaults:
     profiles: {
       bot: { cdpPort: 18800, color: "#FF4500" },
       work: { cdpPort: 18801, color: "#0066CC" },
-      remote: { cdpUrl: "http://10.0.0.42:9222", color: "#00AA00" }
+      remote: { cdpUrl: "http://192.0.2.42:9222", color: "#00AA00" }
     },
     color: "#FF4500",
     // Advanced:

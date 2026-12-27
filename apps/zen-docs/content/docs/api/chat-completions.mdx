@@ -17,7 +17,7 @@ POST https://api.hanzo.ai/v1/chat/completions
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | Yes | Model ID (e.g., `zen4`, `zen4-coder`, `zen3-omni`) |
+| `model` | string | Yes | Model ID (e.g., `zen4`, `zen4-coder`, `zen-omni`) |
 | `messages` | array | Yes | Array of message objects with `role` and `content` |
 | `temperature` | float | No | Sampling temperature (0-2). Default: 1.0 |
 | `top_p` | float | No | Nucleus sampling. Default: 1.0 |
@@ -98,13 +98,13 @@ for chunk in stream:
         print(chunk.choices[0].delta.content, end="")
 ```
 
-## Vision (zen3-vl, zen3-omni)
+## Vision (Zen VL / `zen-vl`, Zen Omni / `zen-omni`)
 
 Vision models accept image URLs or base64 images in the `content` array:
 
 ```python
 response = client.chat.completions.create(
-    model="zen3-vl",
+    model="zen-vl",
     messages=[{
         "role": "user",
         "content": [
@@ -152,7 +152,7 @@ All Zen models work with this endpoint (except zen3-embedding which uses `/v1/em
 | zen4-coder | 262K | Code generation |
 | zen4-coder-pro | 262K | Premium code |
 | zen4-coder-flash | 262K | Fast code |
-| zen3-omni | 202K | Multimodal |
-| zen3-vl | 131K | Vision-language |
+| zen-omni | 202K | Multimodal |
+| zen-vl | 131K | Vision-language |
 | zen3-nano | 40K | Edge |
-| zen3-guard | 40K | Content safety |
+| zen-guard | 40K | Content safety |
