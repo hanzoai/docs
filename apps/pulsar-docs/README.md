@@ -1,6 +1,6 @@
 # Pulsar Documentation
 
-Documentation site for [Pulsar](https://github.com/luxfi/pulsar) — threshold ML-DSA-65, the NIST MPTC submission package by Lux Industries.
+Documentation site for [Pulsar](https://git.hanzo.ai/luxfi/pulsar) — threshold ML-DSA-65, the NIST MPTC submission package by Lux Industries.
 
 Built with [Hanzo Docs](https://docs.hanzo.ai).
 
@@ -39,6 +39,6 @@ Content is authored from `~/work/lux/pulsar/main` (README, EasyCrypt README, Lea
 
 ## Links
 
-- [GitHub: luxfi/pulsar](https://github.com/luxfi/pulsar)
-- [Spec PDF](https://github.com/luxfi/pulsar/blob/main/spec/pulsar.pdf)
-- [luxfi/corona — R-LWE sibling](https://github.com/luxfi/corona)
+- [GitHub: luxfi/pulsar](https://git.hanzo.ai/luxfi/pulsar)
+- [Spec PDF](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/spec/pulsar.pdf)
+- [luxfi/corona — R-LWE sibling](https://git.hanzo.ai/luxfi/corona)

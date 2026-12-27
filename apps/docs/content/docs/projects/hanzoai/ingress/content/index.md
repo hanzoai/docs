@@ -7,13 +7,13 @@ description: "Hanzo Ingress, an open-source Edge Router, auto-discovers configur
 
 ![Architecture](assets/img/traefik-architecture.png)
 
-Hanzo Ingress is an [open-source](https://github.com/hanzoai/ingress) Application Proxy and the core of the Hanzo AI Platform.
+Hanzo Ingress is an [open-source](https://git.hanzo.ai/hanzoai/ingress) Application Proxy and the core of the Hanzo AI Platform.
 
 If you start with Hanzo Ingress for service discovery and routing, you can seamlessly add [API management](https://hanzo.ai), [API gateway](https://hanzo.ai), [AI gateway](https://hanzo.ai), and [API mocking](https://hanzo.ai) capabilities as needed.
 
 For a detailed comparison of all Hanzo Ingress products and their capabilities, see our [Product Features Comparison](./features/).
 
-With 3.3 billion downloads and over 55k stars on GitHub, Hanzo Ingress is used globally across hybrid cloud, multi-cloud, on prem, and bare metal environments running Kubernetes, Docker Swarm, AWS, [the list goes on](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/install-configuration/providers/overview/).
+With 3.3 billion downloads and over 55k stars on GitHub, Hanzo Ingress is used globally across hybrid cloud, multi-cloud, on prem, and bare metal environments running Kubernetes, Docker Swarm, AWS, [the list goes on](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/install-configuration/providers/overview/).
 
 Here’s how it works—Hanzo Ingress receives requests on behalf of your system, identifies which components are responsible for handling them, and routes them securely. It automatically discovers the right configuration for your services by inspecting your infrastructure to identify relevant information and which service serves which request.
 
@@ -50,7 +50,7 @@ Use the sidebar to navigate to the section that is most appropriate for your nee
 
 !!! info
 
-    Have a question? Join our [GitHub Discussions](https://github.com/hanzoai/ingress/discussions "Link to Hanzo Ingress Community Forum") to discuss, learn, and connect with the Hanzo Ingress community.
+    Have a question? Join our [GitHub Discussions](https://git.hanzo.ai/hanzoai/ingress/discussions "Link to Hanzo Ingress Community Forum") to discuss, learn, and connect with the Hanzo Ingress community.
 
     Using Hanzo Ingress in production? Consider upgrading to our API gateway ([watch demo video](https://hanzo.ai)) for better security, control, and 24/7 support.
 

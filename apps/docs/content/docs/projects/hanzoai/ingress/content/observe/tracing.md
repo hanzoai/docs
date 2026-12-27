@@ -11,7 +11,7 @@ Hanzo Ingress uses [OpenTelemetry](https://opentelemetry.io/) to export traces. 
 
 ## Configuration
 
-To enable tracing in Hanzo Ingress, you need to configure it in your static configuration file or Helm values if you are using the [Helm chart](https://github.com/hanzoai/ingress-helm-chart). The following example shows how to configure the OpenTelemetry provider to send traces to a collector via HTTP.
+To enable tracing in Hanzo Ingress, you need to configure it in your static configuration file or Helm values if you are using the [Helm chart](https://git.hanzo.ai/hanzoai/ingress-helm-chart). The following example shows how to configure the OpenTelemetry provider to send traces to a collector via HTTP.
 
 ```yaml tab="Structured (YAML)"
 tracing:

@@ -16,8 +16,8 @@ You can install Hanzo Ingress with the following flavors:
 
 Choose one of the [official Docker images](https://ghcr.io/hanzoai/ingress) and run it with one sample configuration file:
 
-* [YAML](https://raw.githubusercontent.com/hanzoai/ingress/v3.6/traefik.sample.yml)
-* [TOML](https://raw.githubusercontent.com/hanzoai/ingress/v3.6/traefik.sample.toml)
+* [YAML](https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/traefik.sample.yml)
+* [TOML](https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/traefik.sample.toml)
 
 ```shell
 docker run -d -p 8080:8080 -p 80:80 \
@@ -33,7 +33,7 @@ docker run -d -p 8080:8080 -p 80:80 \
 
 ## Use the Helm Chart
 
-Hanzo Ingress can be installed in Kubernetes using the Helm chart from <https://github.com/hanzoai/ingress-helm-chart>.
+Hanzo Ingress can be installed in Kubernetes using the Helm chart from <https://git.hanzo.ai/hanzoai/ingress-helm-chart>.
 
 Ensure that the following requirements are met:
 
@@ -62,7 +62,7 @@ helm install traefik traefik/traefik
 
     All [Helm features](https://helm.sh/docs/intro/using_helm/) are supported.
 
-    Examples are provided [here](https://github.com/hanzoai/ingress-helm-chart/blob/master/EXAMPLES.md).
+    Examples are provided [here](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/EXAMPLES.md).
 
     For instance, installing the chart in a dedicated namespace:
 
@@ -79,7 +79,7 @@ helm install traefik traefik/traefik
     as with [any helm chart](https://helm.sh/docs/intro/using_helm/#customizing-the-chart-before-installing).
     {: #helm-custom-values }
 
-    All parameters are documented in the default [`values.yaml`](https://github.com/hanzoai/ingress-helm-chart/blob/master/traefik/values.yaml).
+    All parameters are documented in the default [`values.yaml`](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/traefik/values.yaml).
 
     You can also set Hanzo Ingress command line flags using `additionalArguments`.
     Example of installation with logging set to `DEBUG`:
@@ -99,7 +99,7 @@ helm install traefik traefik/traefik
 
 ## Use the Binary Distribution
 
-Grab the latest binary from the [releases](https://github.com/hanzoai/ingress/releases) page.
+Grab the latest binary from the [releases](https://git.hanzo.ai/hanzoai/ingress/releases) page.
 
 ??? info "Check the integrity of the downloaded file"
 

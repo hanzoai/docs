@@ -15,7 +15,7 @@ Hanzo Cloud is **one contract** served through three cleanly separated serving t
 
 - **Ingress** (`hanzoai/ingress`) is the unified L4/L7 networking plane: TLS termination, service discovery, consensus-backed connection pinning, and protocol-aware failover (retiring and absorbing the transitional standalone `hanzo-ha-proxy`).
 - **Gateway** (`hanzoai/gateway`) is the independently scalable stateless API trust boundary: credential verification, identity header minting, policy, and rate limiting.
-- **Cloud** (`hanzoai/cloud`) is the application runtime hosting every capability — IAM, KMS, Commerce (`/v1/commerce`, embedded in-process), billing, MPC, observability, agents, and the rest — under a single `/v1` surface described by [hanzoai/cloud](https://github.com/hanzoai/cloud)'s `openapi.yaml`.
+- **Cloud** (`hanzoai/cloud`) is the application runtime hosting every capability — IAM, KMS, Commerce (`/v1/commerce`, embedded in-process), billing, MPC, observability, agents, and the rest — under a single `/v1` surface described by [hanzoai/cloud](https://git.hanzo.ai/hanzoai/cloud)'s `openapi.yaml`.
 
 How Cloud is *packaged* has evolved across two steps: HIP-0106 collapsed the former per-service fleet into a unified binary, and the shipped runtime mounts subsystems either in-process (e.g., IAM, KMS, Commerce, DNS, Skills) or as lazy isolated child processes started on first request (`cmd/cloud/main.go`).
 
@@ -94,7 +94,7 @@ The snippets above show the **proposed** shape of the API to illustrate the dire
 
 ## Where this is specified
 
-The plugin platform is defined across a set of Hanzo Improvement Proposals. Statuses are as of writing and may change — track them at [hips.hanzo.ai](https://hips.hanzo.ai) and [github.com/hanzoai/hips](https://github.com/hanzoai/hips).
+The plugin platform is defined across a set of Hanzo Improvement Proposals. Statuses are as of writing and may change — track them at [hips.hanzo.ai](https://hips.hanzo.ai) and [git.hanzo.ai/hanzoai/hips](https://git.hanzo.ai/hanzoai/hips).
 
 | HIP | Title | Status |
 |-----|-------|--------|

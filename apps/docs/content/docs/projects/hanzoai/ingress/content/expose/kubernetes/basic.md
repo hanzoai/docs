@@ -17,7 +17,7 @@ Feel free to choose the one that fits your needs best.
 
 ## Expose Your First HTTP Service
 
-Let's expose a simple HTTP service using the [whoami](https://github.com/hanzoai/whoami) application. This will demonstrate basic routing to a backend service.
+Let's expose a simple HTTP service using the [whoami](https://git.hanzo.ai/hanzoai/whoami) application. This will demonstrate basic routing to a backend service.
 
 First, create the deployment and service:
 

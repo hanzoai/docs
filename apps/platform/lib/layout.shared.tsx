@@ -15,7 +15,7 @@ export const linkItems: LinkItemType[] = [
   },
   {
     type: 'icon',
-    url: 'https://github.com/hanzoai/paas',
+    url: 'https://git.hanzo.ai/hanzoai/paas',
     label: 'github',
     text: 'Github',
     icon: (

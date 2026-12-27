@@ -164,7 +164,7 @@ http:
 The API and the dashboard can be configured:
 
 - In the Helm Chart: You can find the options to customize the Hanzo Ingress installation
-enabling the dashboard [here](https://github.com/hanzoai/ingress-helm-chart/blob/master/traefik/values.yaml#L155).
+enabling the dashboard [here](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/traefik/values.yaml#L155).
 - In the Hanzo Ingress Static Configuration as described below.
 
 | Field      | Description  | Default | Required |

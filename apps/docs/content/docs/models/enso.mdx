@@ -40,7 +40,7 @@ Enso 2 is also the router behind [`model: "auto"`](#the-auto-router).
 | **Enso 2** | July–December 2026 | **Current shipping system.** Proprietary adaptive routing & inference control plane (`api.hanzo.ai/v1/chat/completions`; `92.9%` GPQA Diamond, `68.4%` avg cost savings). API-served; no weights distributed. |
 | **Enso 3** | December 2026 (Research Target) | Research target for unbounded recursive self-improvement (RSI) and continual per-user/per-project editable intelligence. **Research target only; unreleased, no weights distributed, no proprietary internals disclosed.** |
 
-Across the Hanzo model stack, **Enso (1, 2, and 3)** and **[Kai (1, 2)](/docs/models/kai)** are proprietary API-served models; **[Jin 2](/docs/models/jin)** publishes open OSS wire schemas, SDKs, and white paper ([`hanzoai/jin`](https://github.com/hanzoai/jin)); and **[Zen 7](/docs/models/zen)** is open-weight ([`huggingface.co/zenlm`](https://huggingface.co/zenlm), co-developed with Zoo Labs Foundation).
+Across the Hanzo model stack, **Enso (1, 2, and 3)** and **[Kai (1, 2)](/docs/models/kai)** are proprietary API-served models; **[Jin 2](/docs/models/jin)** publishes open OSS wire schemas, SDKs, and white paper ([`hanzoai/jin`](https://git.hanzo.ai/hanzoai/jin)); and **[Zen 7](/docs/models/zen)** is open-weight ([`huggingface.co/zenlm`](https://huggingface.co/zenlm), co-developed with Zoo Labs Foundation).
 
 ## Pick a tier
 
@@ -267,8 +267,8 @@ uncalibrated `hanzo.jin.enso_advice.v1` latent advisories in shadow mode
 - **White Paper (PDF):** [papers.hanzo.ai/pdfs/enso.pdf](https://papers.hanzo.ai/pdfs/enso.pdf)
 - **Live Benchmarks:** [hanzo.ai/benchmarks#enso](https://hanzo.ai/benchmarks#enso)
 - **Research & Release Notes:** [hanzo.blog](https://hanzo.blog)
-- **Public Examples & Model Card (`hanzoai/enso`):** [github.com/hanzoai/enso](https://github.com/hanzoai/enso)
-  - Multi-language clients: [Python](https://github.com/hanzoai/enso/tree/main/examples/python), [TypeScript](https://github.com/hanzoai/enso/tree/main/examples/typescript), [Go](https://github.com/hanzoai/enso/tree/main/examples/go), [Rust](https://github.com/hanzoai/enso/tree/main/examples/rust), and [cURL](https://github.com/hanzoai/enso/tree/main/examples/curl)
-  - Modular Rust recipes: [`recipes/`](https://github.com/hanzoai/enso/tree/main/recipes) (`ModelSuitabilityRecipe`, `ConfidenceGate`)
+- **Public Examples & Model Card (`hanzoai/enso`):** [git.hanzo.ai/hanzoai/enso](https://git.hanzo.ai/hanzoai/enso)
+  - Multi-language clients: [Python](https://git.hanzo.ai/hanzoai/enso/src/branch/main/examples/python), [TypeScript](https://git.hanzo.ai/hanzoai/enso/src/branch/main/examples/typescript), [Go](https://git.hanzo.ai/hanzoai/enso/src/branch/main/examples/go), [Rust](https://git.hanzo.ai/hanzoai/enso/src/branch/main/examples/rust), and [cURL](https://git.hanzo.ai/hanzoai/enso/src/branch/main/examples/curl)
+  - Modular Rust recipes: [`recipes/`](https://git.hanzo.ai/hanzoai/enso/src/branch/main/recipes) (`ModelSuitabilityRecipe`, `ConfidenceGate`)
 - **Specification:** [HIP-0510](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router) · **Companion paper:** [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf)
 - **Related Hanzo Models:** [Kai 2](/docs/models/kai) · [Jin 2](/docs/models/jin) · [Zen](/docs/models/zen) ([`huggingface.co/zenlm`](https://huggingface.co/zenlm))

@@ -93,7 +93,7 @@ export default async function Page() {
               Get Started
             </Link>
             <a
-              href="https://github.com/hanzoai/base"
+              href="https://git.hanzo.ai/hanzoai/base"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:text-sm')}
@@ -625,7 +625,7 @@ const records = await base
               Read the Docs
             </Link>
             <a
-              href="https://github.com/hanzoai/base"
+              href="https://git.hanzo.ai/hanzoai/base"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }))}

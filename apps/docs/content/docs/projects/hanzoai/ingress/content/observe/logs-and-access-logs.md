@@ -9,7 +9,7 @@ Logs concern everything that happens to Hanzo Ingress itself (startup, configura
 
 ### Configuration Example
 
-To enable and configure logs in Hanzo Ingress, you can use the static configuration file or Helm values if you are using the [Helm chart](https://github.com/hanzoai/ingress-helm-chart).
+To enable and configure logs in Hanzo Ingress, you can use the static configuration file or Helm values if you are using the [Helm chart](https://git.hanzo.ai/hanzoai/ingress-helm-chart).
 
 ```yaml tab="Structured (YAML)"
 log:
@@ -39,7 +39,7 @@ Access logs concern everything that happens to the requests handled by Hanzo Ing
 
 ### Configuration Example
 
-To enable and configure access logs in Hanzo Ingress, you can use the static configuration file or Helm values if you are using the [Helm chart](https://github.com/hanzoai/ingress-helm-chart).
+To enable and configure access logs in Hanzo Ingress, you can use the static configuration file or Helm values if you are using the [Helm chart](https://git.hanzo.ai/hanzoai/ingress-helm-chart).
 
 The following example enables access logs in JSON format, filters them to only include specific status codes, and customizes the fields that are kept or dropped.
 

@@ -68934,7 +68934,7 @@ components:
             to repoint answered 200, changed nothing, and said nothing. The operator then
             believes a moved repository has been repointed and it has not.
 
-            Live: a sync still naming github.com/hanzoai/cloud after the repository moved
+            Live: a sync still naming git.hanzo.ai/hanzoai/cloud after the repository moved
             to hanzo-inc/cloud failed every reconcile with "Repository not found", and the
             PATCH that appeared to fix it did nothing at all. Declaring the fields is what
             lets the documented immutability actually answer.
@@ -162029,7 +162029,7 @@ paths:
                 installations:
                 - connected: true
                   grant: all
-                  htmlUrl: https://github.com/hanzoai
+                  htmlUrl: https://git.hanzo.ai/hanzoai
                   login: hanzoai
                   type: Organization
               schema:
@@ -180576,7 +180576,7 @@ tags:
 - description: 'Package flow is Hanzo Flow: build an agent workflow on a visual canvas,
     run it, and read every run.'
   name: flow
-- description: 'Package form mounts forms (github.com/hanzoai/form) at /v1/form, the
+- description: 'Package form mounts forms (git.hanzo.ai/hanzoai/form) at /v1/form, the
     way apps/iam mounts hanzoai/iam: the module owns every route and every rule of
     a form, and this package hands it what only cloud knows.'
   name: form
@@ -180730,7 +180730,7 @@ tags:
 - description: 'Package registry is your container and package registry: push images,
     pull them back, see what you store.'
   name: registry
-- description: Package reward mounts the rewards rules engine (github.com/hanzoai/reward)
+- description: Package reward mounts the rewards rules engine (git.hanzo.ai/hanzoai/reward)
     at /v1/reward, with the admin queue at /v1/admin/reward, and feeds it what really
     happened.
   name: reward

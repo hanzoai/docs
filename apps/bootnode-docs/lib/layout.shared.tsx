@@ -10,7 +10,7 @@ export const linkItems: LinkItemType[] = [
   },
   {
     type: 'icon',
-    url: 'https://github.com/hanzoai/bootnode',
+    url: 'https://git.hanzo.ai/hanzoai/bootnode',
     label: 'github',
     text: 'Github',
     icon: (

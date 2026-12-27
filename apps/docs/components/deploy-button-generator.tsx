@@ -59,7 +59,7 @@ function buildUrl({
   via: string;
   action: 'deploy' | 'ask' | 'build' | 'edit';
 }): string {
-  const cleanRepo = repoUrl.trim() || 'https://github.com/hanzoai/hanzo';
+  const cleanRepo = repoUrl.trim() || 'https://git.hanzo.ai/hanzoai/hanzo';
   const params = new URLSearchParams();
 
   if (action === 'deploy') {
@@ -87,7 +87,7 @@ function buildUrl({
  * Markdown, HTML, and URL snippets.
  */
 export function DeployButtonGenerator() {
-  const [repoUrl, setRepoUrl] = useState('https://github.com/hanzoai/next-ai-starter');
+  const [repoUrl, setRepoUrl] = useState('https://git.hanzo.ai/hanzoai/next-ai-starter');
   const [projectName, setProjectName] = useState('');
   const [rootDir, setRootDir] = useState('');
   const [env, setEnv] = useState('HANZO_API_KEY');

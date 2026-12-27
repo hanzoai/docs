@@ -16,9 +16,9 @@ This guide walks you through installing ZAP and building your first AI agent.
 
 ```bash
 # Install the native ZAP compiler and code-first zip toolchain (Go, Rust, C++)
-go install github.com/zap-proto/go/cmd/zapgen@latest
-go install github.com/zap-proto/zip/cmd/zipc@latest
-go install github.com/zap-proto/zip/cmd/zipgen@latest
+go install zap-proto.io/go/cmd/zapgen@latest
+go install zap-proto.io/zip/cmd/zipc@latest
+go install zap-proto.io/zip/cmd/zipgen@latest
 ```
 
 ## Installation
@@ -38,7 +38,7 @@ tokio = { version = "1", features = ["full"] }
 
 <Tab value="Go">
 ```bash
-go get github.com/zap-proto/go
+go get zap-proto.io/go
 ```
 </Tab>
 
@@ -104,7 +104,7 @@ import (
     "fmt"
     "log"
 
-    zap "github.com/zap-proto/go"
+    zap "zap-proto.io/go"
 )
 
 func main() {

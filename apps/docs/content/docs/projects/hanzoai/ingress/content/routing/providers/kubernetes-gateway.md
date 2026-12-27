@@ -614,7 +614,7 @@ There are three types of filters:
 
 - **Core:** Mandatory filters for every Gateway controller, such as `RequestHeaderModifier` and `RequestRedirect`.
 - **Extended:** Optional filters for Gateway controllers, such as `ResponseHeaderModifier` and `RequestMirror`.
-- **ExtensionRef:** Additional filters provided by the Gateway controller. In Hanzo Ingress, these are the [HTTP middlewares](https://github.com/hanzoai/ingress/blob/main/docs/content/middlewares/http/overview/) supported through the [Middleware CRD](../providers/kubernetes-crd.md#kind-middleware).
+- **ExtensionRef:** Additional filters provided by the Gateway controller. In Hanzo Ingress, these are the [HTTP middlewares](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/middlewares/http/overview/) supported through the [Middleware CRD](../providers/kubernetes-crd.md#kind-middleware).
 
 !!! info "ExtensionRef Filters"
 

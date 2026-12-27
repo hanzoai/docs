@@ -156,7 +156,7 @@ export default function Page() {
                 Documentation
               </a>
               <a
-                href="https://github.com/hanzoai/flow"
+                href="https://git.hanzo.ai/hanzoai/flow"
                 target="_blank"
                 rel="noreferrer noopener"
                 className={cn(
@@ -356,7 +356,7 @@ export default function Page() {
               <ArrowRightIcon className="size-5" />
             </a>
             <a
-              href="https://github.com/hanzoai/flow"
+              href="https://git.hanzo.ai/hanzoai/flow"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(
@@ -385,7 +385,7 @@ export default function Page() {
               hanzo.ai
             </a>
             <a
-              href="https://github.com/hanzoai/flow"
+              href="https://git.hanzo.ai/hanzoai/flow"
               target="_blank"
               rel="noreferrer noopener"
               className="hover:text-text transition-colors"

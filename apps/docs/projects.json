@@ -11,7 +11,7 @@
       "name": ".Github",
       "description": "Hanzo organization profile",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/.github",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/.github",
       "route": "/docs/projects/hanzoai/.github"
     },
     {
@@ -21,7 +21,7 @@
       "name": ".Profile",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/.profile",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/.profile",
       "route": "/docs/projects/hanzoai/.profile"
     },
     {
@@ -31,7 +31,7 @@
       "name": "Account",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/account",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/account",
       "route": "/docs/projects/hanzoai/account"
     },
     {
@@ -41,7 +41,7 @@
       "name": "Account Sdk",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/account-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/account-sdk",
       "route": "/docs/projects/hanzoai/account-sdk"
     },
     {
@@ -51,7 +51,7 @@
       "name": "Act",
       "description": "Hanzo act",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/act",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/act",
       "route": "/docs/projects/hanzoai/act"
     },
     {
@@ -61,7 +61,7 @@
       "name": "Actions Proto Go",
       "description": "Backup of git.hanzo.ai/hanzo/actions-proto-go (canonical on git.hanzo.ai)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/actions-proto-go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/actions-proto-go",
       "route": "/docs/projects/hanzoai/actions-proto-go"
     },
     {
@@ -71,7 +71,7 @@
       "name": "Age",
       "description": "A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/age",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/age",
       "route": "/docs/projects/hanzoai/age"
     },
     {
@@ -81,7 +81,7 @@
       "name": "Agency",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/agency",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/agency",
       "route": "/docs/projects/hanzoai/agency"
     },
     {
@@ -91,7 +91,7 @@
       "name": "Agent",
       "description": "Multi-agent SDK with OpenAI-compatible API",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/agent",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/agent",
       "route": "/docs/projects/hanzoai/agent"
     },
     {
@@ -101,7 +101,7 @@
       "name": "Ai",
       "description": "Hanzo AI — LLM control plane, RAG, and model hub. Native Go routing for 66+ models over an OpenAI-compatible /v1 API; mounts as the 'ai' subsystem inside hanzoai/cloud.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ai",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ai",
       "route": "/docs/projects/hanzoai/ai"
     },
     {
@@ -111,7 +111,7 @@
       "name": "Alis",
       "description": "Open-source Unreal Engine survival game and modular game architecture reference - plugin-based C++ core, data-driven workflows.",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/alis",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/alis",
       "route": "/docs/projects/hanzoai/alis"
     },
     {
@@ -121,7 +121,7 @@
       "name": "Aml",
       "description": "Hanzo AML — white-label AML/CFT monitoring over the luxfi/aml engine",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/aml",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/aml",
       "route": "/docs/projects/hanzoai/aml"
     },
     {
@@ -131,7 +131,7 @@
       "name": "Analytics",
       "description": "Hanzo Analytics - Privacy-focused web analytics platform",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/analytics",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/analytics",
       "route": "/docs/projects/hanzoai/analytics"
     },
     {
@@ -141,7 +141,7 @@
       "name": "Apiclient",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/apiclient",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/apiclient",
       "route": "/docs/projects/hanzoai/apiclient"
     },
     {
@@ -151,7 +151,7 @@
       "name": "Arc",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/arc",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/arc",
       "route": "/docs/projects/hanzoai/arc"
     },
     {
@@ -161,7 +161,7 @@
       "name": "Argus",
       "description": "An RTS made in Unreal Engine",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/Argus",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/Argus",
       "route": "/docs/projects/hanzoai/Argus"
     },
     {
@@ -171,7 +171,7 @@
       "name": "Attendant",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/attendant",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/attendant",
       "route": "/docs/projects/hanzoai/attendant"
     },
     {
@@ -181,7 +181,7 @@
       "name": "Authz",
       "description": "Hanzo Authz — access control library for Go: ACL, RBAC, ABAC policy enforcement",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/authz",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/authz",
       "route": "/docs/projects/hanzoai/authz"
     },
     {
@@ -191,7 +191,7 @@
       "name": "Autoprefixer",
       "description": " Parse CSS and add vendor prefixes to rules by Can I Use",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/autoprefixer",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/autoprefixer",
       "route": "/docs/projects/hanzoai/autoprefixer"
     },
     {
@@ -201,7 +201,7 @@
       "name": "Axum Test Helper",
       "description": "Easy to use axum test client",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/axum-test-helper",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/axum-test-helper",
       "route": "/docs/projects/hanzoai/axum-test-helper"
     },
     {
@@ -211,7 +211,7 @@
       "name": "Azure Sdk For Js",
       "description": "This repository is for active development of the Azure SDK for JavaScript (NodeJS & Browser). For consumers of the SDK we recommend visiting our public developer docs at https://docs.microsoft.com/javascript/azure/ or our versioned developer docs at https://azure.github.io/azure-sdk-for-js. ",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/azure-sdk-for-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/azure-sdk-for-js",
       "route": "/docs/projects/hanzoai/azure-sdk-for-js"
     },
     {
@@ -221,7 +221,7 @@
       "name": "Babel",
       "description": "🐠 Babel is a compiler for writing next generation JavaScript.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/babel",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/babel",
       "route": "/docs/projects/hanzoai/babel"
     },
     {
@@ -231,7 +231,7 @@
       "name": "Base",
       "description": "Hanzo Base — multi-tenant SQLite backend with polyglot in-process extension runtimes and age-encrypted WAL replication; the storage substrate of the Hanzo cloud.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/base",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/base",
       "route": "/docs/projects/hanzoai/base"
     },
     {
@@ -241,7 +241,7 @@
       "name": "Base Ha",
       "description": "Hanzo Base HA plugin",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/base-ha",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/base-ha",
       "route": "/docs/projects/hanzoai/base-ha"
     },
     {
@@ -251,7 +251,7 @@
       "name": "Bcrypt.Js",
       "description": "Optimized bcrypt in JavaScript with zero dependencies, with TypeScript support.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/bcrypt.js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/bcrypt.js",
       "route": "/docs/projects/hanzoai/bcrypt.js"
     },
     {
@@ -261,7 +261,7 @@
       "name": "Beego",
       "description": "Hanzo fork of beego v2 — prometheus/client_golang stripped, luxfi/metric backend (0 prom/grpc)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/beego",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/beego",
       "route": "/docs/projects/hanzoai/beego"
     },
     {
@@ -271,7 +271,7 @@
       "name": "Better Sqlite3",
       "description": "The fastest and simplest library for SQLite3 in Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/better-sqlite3",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/better-sqlite3",
       "route": "/docs/projects/hanzoai/better-sqlite3"
     },
     {
@@ -281,7 +281,7 @@
       "name": "Better Sqlite3 Multiple Ciphers",
       "description": "better-sqlite3 with multiple-cipher encryption support 🔒",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/better-sqlite3-multiple-ciphers",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/better-sqlite3-multiple-ciphers",
       "route": "/docs/projects/hanzoai/better-sqlite3-multiple-ciphers"
     },
     {
@@ -291,7 +291,7 @@
       "name": "Bomber",
       "description": "Complete Steam multiplayer game with Game Feature Plugins modding in UE5.7",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/Bomber",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/Bomber",
       "route": "/docs/projects/hanzoai/Bomber"
     },
     {
@@ -301,7 +301,7 @@
       "name": "Bot",
       "description": "Hanzo Bot — personal AI assistant across your messaging channels (WhatsApp, Telegram, Slack, Discord, Signal, iMessage, and more)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/bot",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/bot",
       "route": "/docs/projects/hanzoai/bot"
     },
     {
@@ -311,7 +311,7 @@
       "name": "Brain",
       "description": "The Hanzo Brain. Single binary brain that compounds knowledge across every channel, every agent, every runtime. SQLite + FTS5 + zero-LLM typed edges. One ~/.hanzo/brain/brain.db shared by TS, Python, Rust, and Go runtimes.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/brain",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/brain",
       "route": "/docs/projects/hanzoai/brain"
     },
     {
@@ -321,7 +321,7 @@
       "name": "Bufferutil",
       "description": "WebSocket buffer utils",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/bufferutil",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/bufferutil",
       "route": "/docs/projects/hanzoai/bufferutil"
     },
     {
@@ -331,7 +331,7 @@
       "name": "Build Demo",
       "description": "Proof that hanzo.app builds any project: a Go binary and an npm package from one hanzo.yml, no Dockerfile.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/build-demo",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/build-demo",
       "route": "/docs/projects/hanzoai/build-demo"
     },
     {
@@ -341,7 +341,7 @@
       "name": "Builder",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/builder",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/builder",
       "route": "/docs/projects/hanzoai/builder"
     },
     {
@@ -351,7 +351,7 @@
       "name": "C Sdk",
       "description": "The Hanzo API client for C.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/c-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/c-sdk",
       "route": "/docs/projects/hanzoai/c-sdk"
     },
     {
@@ -361,7 +361,7 @@
       "name": "Cal",
       "description": "cal.hanzo.ai — Cal Booker (debranded @hanzo/calendar) on native Hanzo Base /v1/calendar",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cal",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cal",
       "route": "/docs/projects/hanzoai/cal"
     },
     {
@@ -371,7 +371,7 @@
       "name": "Calendar",
       "description": "Scheduling infrastructure for absolutely everyone.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/calendar",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/calendar",
       "route": "/docs/projects/hanzoai/calendar"
     },
     {
@@ -381,7 +381,7 @@
       "name": "Cc",
       "description": "Customize Claude Code's system prompts, create custom toolsets, input pattern highlighters, themes/thinking verbs/spinners, customize input box & user message styling, support AGENTS.md, unlock private/unreleased features, and much more.  Supports both native/npm installs on all platforms.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cc",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cc",
       "route": "/docs/projects/hanzoai/cc"
     },
     {
@@ -391,7 +391,7 @@
       "name": "Cd",
       "description": "Declarative Continuous Deployment for Kubernetes",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cd",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cd",
       "route": "/docs/projects/hanzoai/cd"
     },
     {
@@ -401,7 +401,7 @@
       "name": "Cek",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cek",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cek",
       "route": "/docs/projects/hanzoai/cek"
     },
     {
@@ -411,7 +411,7 @@
       "name": "Chartjs Plugin Stacked100",
       "description": "This plugin for Chart.js that makes your bar chart to 100% stacked bar chart.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/chartjs-plugin-stacked100",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/chartjs-plugin-stacked100",
       "route": "/docs/projects/hanzoai/chartjs-plugin-stacked100"
     },
     {
@@ -421,7 +421,7 @@
       "name": "Ci",
       "description": "Reusable CI/CD: build/test/deploy any repo from its hanzo.yml on arc",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ci",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ci",
       "route": "/docs/projects/hanzoai/ci"
     },
     {
@@ -431,7 +431,7 @@
       "name": "Cli",
       "description": "The Hanzo CLI — an AI coding agent and every product of the Hanzo cloud, in one Rust binary. curl -fsSL https://hanzo.sh | sh",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cli",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cli",
       "route": "/docs/projects/hanzoai/cli"
     },
     {
@@ -441,7 +441,7 @@
       "name": "Cloud",
       "description": "Hanzo Cloud — OSS core. One Go binary. Dual-licensed Apache-2.0 OR MIT.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cloud",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cloud",
       "route": "/docs/projects/hanzoai/cloud"
     },
     {
@@ -451,7 +451,7 @@
       "name": "Code",
       "description": "Open source AI code editor — any model, full data control",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/code",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/code",
       "route": "/docs/projects/hanzoai/code"
     },
     {
@@ -461,7 +461,7 @@
       "name": "Codes",
       "description": "hanzo.codes — the coding surface of the Hanzo cloud. Static, monochrome, and readable by machines.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/codes",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/codes",
       "route": "/docs/projects/hanzoai/codes"
     },
     {
@@ -471,7 +471,7 @@
       "name": "Commerce",
       "description": "Multi-tenant commerce and billing — orders, subscriptions, invoices, plans, usage metering and a credit ledger. One Go binary. MIT OR Apache-2.0.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/commerce",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/commerce",
       "route": "/docs/projects/hanzoai/commerce"
     },
     {
@@ -481,7 +481,7 @@
       "name": "Common",
       "description": "Hanzo fork of prometheus/common — go-conntrack stripped, 0 prom/grpc",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/common",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/common",
       "route": "/docs/projects/hanzoai/common"
     },
     {
@@ -491,7 +491,7 @@
       "name": "Community",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/community",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/community",
       "route": "/docs/projects/hanzoai/community"
     },
     {
@@ -501,7 +501,7 @@
       "name": "Control",
       "description": "Hanzo Control — the controls surface for Hanzo apps and websites: appearance, language, help, and suggesting or editing the page you are viewing.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/control",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/control",
       "route": "/docs/projects/hanzoai/control"
     },
     {
@@ -511,7 +511,7 @@
       "name": "Cookie",
       "description": "HTTP server cookie parsing and serialization",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cookie",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cookie",
       "route": "/docs/projects/hanzoai/cookie"
     },
     {
@@ -521,7 +521,7 @@
       "name": "Cookie Parser",
       "description": "Parse HTTP request cookies",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cookie-parser",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cookie-parser",
       "route": "/docs/projects/hanzoai/cookie-parser"
     },
     {
@@ -531,7 +531,7 @@
       "name": "Core Js",
       "description": "Standard Library",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/core-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/core-js",
       "route": "/docs/projects/hanzoai/core-js"
     },
     {
@@ -541,7 +541,7 @@
       "name": "Core Networkmanagement",
       "description": "Networkmanager built with coreDNS and coreDHCP with web gui",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/core-networkmanagement",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/core-networkmanagement",
       "route": "/docs/projects/hanzoai/core-networkmanagement"
     },
     {
@@ -551,7 +551,7 @@
       "name": "Cpy3",
       "description": "Go bindings to the CPython-3 API",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cpy3",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cpy3",
       "route": "/docs/projects/hanzoai/cpy3"
     },
     {
@@ -561,7 +561,7 @@
       "name": "Crawl",
       "description": "Hanzo Crawl — LLM-ready web crawling for the Hanzo stack. Forked from unclecode/crawl4ai (Apache-2.0).",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/crawl",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/crawl",
       "route": "/docs/projects/hanzoai/crawl"
     },
     {
@@ -571,7 +571,7 @@
       "name": "Cross Env",
       "description": "🔀 Cross platform setting of environment scripts",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cross-env",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cross-env",
       "route": "/docs/projects/hanzoai/cross-env"
     },
     {
@@ -581,7 +581,7 @@
       "name": "Crypto",
       "description": "hanzo-crypto — post-quantum cryptography (ML-KEM, ML-DSA, HQC)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/crypto",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/crypto",
       "route": "/docs/projects/hanzoai/crypto"
     },
     {
@@ -591,7 +591,7 @@
       "name": "Csharp Sdk",
       "description": "The Hanzo API client for C#.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/csharp-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/csharp-sdk",
       "route": "/docs/projects/hanzoai/csharp-sdk"
     },
     {
@@ -601,7 +601,7 @@
       "name": "Csqlite",
       "description": "Self-contained cgo SQLite bindings for Go's database/sql, vendored in-tree",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/csqlite",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/csqlite",
       "route": "/docs/projects/hanzoai/csqlite"
     },
     {
@@ -611,7 +611,7 @@
       "name": "Dart Sdk",
       "description": "Hanzo Dart/Flutter SDKs — landing. Real code → hanzo-dart/hanzoai (platform API) and hanzo-dart/base.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/dart-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/dart-sdk",
       "route": "/docs/projects/hanzoai/dart-sdk"
     },
     {
@@ -621,7 +621,7 @@
       "name": "Dataroom",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/dataroom",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/dataroom",
       "route": "/docs/projects/hanzoai/dataroom"
     },
     {
@@ -631,7 +631,7 @@
       "name": "Datastore",
       "description": "Hanzo Datastore — open-source column-oriented OLAP database for real-time analytics; S3/S-Chain storage separation, ZAP transport, Quasar coordination.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/datastore",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/datastore",
       "route": "/docs/projects/hanzoai/datastore"
     },
     {
@@ -641,7 +641,7 @@
       "name": "Datastore Orm",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/datastore-orm",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/datastore-orm",
       "route": "/docs/projects/hanzoai/datastore-orm"
     },
     {
@@ -651,7 +651,7 @@
       "name": "Decimal",
       "description": "Exact big.Int fixed-point decimal for Go — no precision ceiling, no float",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/decimal",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/decimal",
       "route": "/docs/projects/hanzoai/decimal"
     },
     {
@@ -661,7 +661,7 @@
       "name": "Deepspec",
       "description": "DeepSpec (DSpark/DFlash/Eagle3 draft training) + Hanzo V4 pipeline — fork of deepseek-ai/DeepSpec",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/deepspec",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/deepspec",
       "route": "/docs/projects/hanzoai/deepspec"
     },
     {
@@ -671,7 +671,7 @@
       "name": "Deploy",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/deploy",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/deploy",
       "route": "/docs/projects/hanzoai/deploy"
     },
     {
@@ -681,7 +681,7 @@
       "name": "Design",
       "description": "Hanzo Design System — monochrome, dark-default tokens + components + brand assets",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/design",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/design",
       "route": "/docs/projects/hanzoai/design"
     },
     {
@@ -691,7 +691,7 @@
       "name": "Detox",
       "description": "Gray box end-to-end testing and automation framework for mobile apps",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/Detox",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/Detox",
       "route": "/docs/projects/hanzoai/Detox"
     },
     {
@@ -701,7 +701,7 @@
       "name": "Dev",
       "description": "Hanzo Dev — fast, local AI coding agent for your terminal (Rust CLI, powered by Hanzo AI; Apache-2.0).",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/dev",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/dev",
       "route": "/docs/projects/hanzoai/dev"
     },
     {
@@ -711,7 +711,7 @@
       "name": "Dns",
       "description": "Hanzo DNS — CoreDNS fork with Hanzo plugins for programmable DNS infrastructure",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/dns",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/dns",
       "route": "/docs/projects/hanzoai/dns"
     },
     {
@@ -721,7 +721,7 @@
       "name": "Docdb",
       "description": "MongoDB-compatible document database",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/docdb",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/docdb",
       "route": "/docs/projects/hanzoai/docdb"
     },
     {
@@ -731,7 +731,7 @@
       "name": "Doctype",
       "description": "DocType — metadata-driven schema primitive in pure Go (Frappe DocType core, no Python runtime)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/doctype",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/doctype",
       "route": "/docs/projects/hanzoai/doctype"
     },
     {
@@ -741,7 +741,7 @@
       "name": "DOMPurify",
       "description": "DOMPurify - a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. DOMPurify works with a secure default, but offers a lot of configurability and hooks. Demo:",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/DOMPurify",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/DOMPurify",
       "route": "/docs/projects/hanzoai/DOMPurify"
     },
     {
@@ -751,7 +751,7 @@
       "name": "Edge",
       "description": "Hanzo Edge — On-device AI inference for mobile, web, and embedded (built on Hanzo ML)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/edge",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/edge",
       "route": "/docs/projects/hanzoai/edge"
     },
     {
@@ -761,7 +761,7 @@
       "name": "Egress",
       "description": "The outbound trust boundary: callers ask for a metered upstream call, the provider credential stays in KMS and is never handed back.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/egress",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/egress",
       "route": "/docs/projects/hanzoai/egress"
     },
     {
@@ -771,7 +771,7 @@
       "name": "Elixir Sdk",
       "description": "The Hanzo API client for Elixir.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/elixir-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/elixir-sdk",
       "route": "/docs/projects/hanzoai/elixir-sdk"
     },
     {
@@ -781,7 +781,7 @@
       "name": "Elliptic",
       "description": "Fast Elliptic Curve Cryptography in plain javascript",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/elliptic",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/elliptic",
       "route": "/docs/projects/hanzoai/elliptic"
     },
     {
@@ -791,7 +791,7 @@
       "name": "Engine",
       "description": "Hanzo AI native inference engine - Rust-based LLM & embedding engine for foundational models",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/engine",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/engine",
       "route": "/docs/projects/hanzoai/engine"
     },
     {
@@ -801,7 +801,7 @@
       "name": "EpicSurvivalGame",
       "description": "Third-person Survival Game for Unreal Engine (Sample Project)",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/EpicSurvivalGame",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/EpicSurvivalGame",
       "route": "/docs/projects/hanzoai/EpicSurvivalGame"
     },
     {
@@ -811,7 +811,7 @@
       "name": "Es5 Ext",
       "description": "ECMAScript extensions (with respect to upcoming ECMAScript features)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/es5-ext",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/es5-ext",
       "route": "/docs/projects/hanzoai/es5-ext"
     },
     {
@@ -821,7 +821,7 @@
       "name": "Esbuild",
       "description": "An extremely fast bundler for the web",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/esbuild",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/esbuild",
       "route": "/docs/projects/hanzoai/esbuild"
     },
     {
@@ -831,7 +831,7 @@
       "name": "Esign",
       "description": "Hanzo eSign: send a PDF for signature, sign by link, keep a sealed copy with a certificate of completion.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/cloud",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/cloud",
       "route": "/docs/projects/hanzoai/esign"
     },
     {
@@ -841,7 +841,7 @@
       "name": "Eslint",
       "description": "Find and fix problems in your JavaScript code.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/eslint",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/eslint",
       "route": "/docs/projects/hanzoai/eslint"
     },
     {
@@ -851,7 +851,7 @@
       "name": "Eval",
       "description": "Expression evaluator (Go) forked from casbin/govaluate v1.3.0; package renamed to eval.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/eval",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/eval",
       "route": "/docs/projects/hanzoai/eval"
     },
     {
@@ -861,7 +861,7 @@
       "name": "Expr",
       "description": "Expression language and expression evaluation for Go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/expr",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/expr",
       "route": "/docs/projects/hanzoai/expr"
     },
     {
@@ -871,7 +871,7 @@
       "name": "Express",
       "description": "Fast, unopinionated, minimalist web framework for node.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/express",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/express",
       "route": "/docs/projects/hanzoai/express"
     },
     {
@@ -881,7 +881,7 @@
       "name": "Finance",
       "description": "Hanzo native financial core — one double-entry ledger on Base, unified binary, Formance ported native, Rust via FFI",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/finance",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/finance",
       "route": "/docs/projects/hanzoai/finance"
     },
     {
@@ -891,7 +891,7 @@
       "name": "Firebase Js Sdk",
       "description": "Firebase Javascript SDK",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/firebase-js-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/firebase-js-sdk",
       "route": "/docs/projects/hanzoai/firebase-js-sdk"
     },
     {
@@ -901,7 +901,7 @@
       "name": "Flags",
       "description": "Feature flags + A/B for the Hanzo platform — one native engine (cloud /v1/flags), SDKs for Go, Python, TypeScript, Rust, C FFI",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/flags",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/flags",
       "route": "/docs/projects/hanzoai/flags"
     },
     {
@@ -911,7 +911,7 @@
       "name": "Flow",
       "description": "Visual drag-and-drop AI workflow builder",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/flow",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/flow",
       "route": "/docs/projects/hanzoai/flow"
     },
     {
@@ -921,7 +921,7 @@
       "name": "Font",
       "description": "Zen — the Hanzo, Lux and Zoo typeface. Sans, Mono and Pixel, plus the Rust tools that fit a wordmark to drawn artwork.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/font",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/font",
       "route": "/docs/projects/hanzoai/font"
     },
     {
@@ -931,7 +931,7 @@
       "name": "Forum",
       "description": "Tracking fork of Discourse, kept for a future Hanzo community forum. Nothing Hanzo-specific built on it yet.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/forum",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/forum",
       "route": "/docs/projects/hanzoai/forum"
     },
     {
@@ -941,7 +941,7 @@
       "name": "Frame",
       "description": "The film at the top of the page — one full-bleed hero video primitive for every Hanzo surface.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/frame",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/frame",
       "route": "/docs/projects/hanzoai/frame"
     },
     {
@@ -951,7 +951,7 @@
       "name": "Frames",
       "description": "Write HTML. Render video. Built for agents.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/frames",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/frames",
       "route": "/docs/projects/hanzoai/frames"
     },
     {
@@ -961,7 +961,7 @@
       "name": "Framework",
       "description": "Hanzo Framework — the Go DocType engine: store, hooks, modules, permissions. Foundation for CMS/ERP/CRM/Helpdesk.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/framework",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/framework",
       "route": "/docs/projects/hanzoai/framework"
     },
     {
@@ -971,7 +971,7 @@
       "name": "Frappe",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/frappe",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/frappe",
       "route": "/docs/projects/hanzoai/frappe"
     },
     {
@@ -981,7 +981,7 @@
       "name": "Fsevents",
       "description": "Native access to MacOS FSEvents in Node.js",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/fsevents",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/fsevents",
       "route": "/docs/projects/hanzoai/fsevents"
     },
     {
@@ -991,7 +991,7 @@
       "name": "GASDocumentation",
       "description": "My understanding of Unreal Engine 5's GameplayAbilitySystem plugin with a simple multiplayer sample project.",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/GASDocumentation",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/GASDocumentation",
       "route": "/docs/projects/hanzoai/GASDocumentation"
     },
     {
@@ -1001,7 +1001,7 @@
       "name": "GASShooter",
       "description": "Advanced FPS/TPS Sample Project for Unreal Engine 4's GameplayAbilitySystem plugin",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/GASShooter",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/GASShooter",
       "route": "/docs/projects/hanzoai/GASShooter"
     },
     {
@@ -1011,7 +1011,7 @@
       "name": "Gateway",
       "description": "Hanzo Gateway — the stateless trust boundary at api.hanzo.ai: IAM identity, rate limiting, metering and CORS, then a straight forward to cloud. Routing lives in cloud, not here.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/gateway",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/gateway",
       "route": "/docs/projects/hanzoai/gateway"
     },
     {
@@ -1021,7 +1021,7 @@
       "name": "Git",
       "description": "Hanzo Git. Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/git",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/git",
       "route": "/docs/projects/hanzoai/git"
     },
     {
@@ -1031,7 +1031,7 @@
       "name": "Go",
       "description": "Recovered from a local checkout; git.hanzo.ai was unreachable",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/go",
       "route": "/docs/projects/hanzoai/go"
     },
     {
@@ -1041,7 +1041,7 @@
       "name": "Go Cosyvoice",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/go-cosyvoice",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/go-cosyvoice",
       "route": "/docs/projects/hanzoai/go-cosyvoice"
     },
     {
@@ -1051,7 +1051,7 @@
       "name": "Go Fuse",
       "description": "FUSE bindings for Go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/go-fuse",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/go-fuse",
       "route": "/docs/projects/hanzoai/go-fuse"
     },
     {
@@ -1061,7 +1061,7 @@
       "name": "Go Openai Realtime",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/go-openai-realtime",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/go-openai-realtime",
       "route": "/docs/projects/hanzoai/go-openai-realtime"
     },
     {
@@ -1071,7 +1071,7 @@
       "name": "Goa",
       "description": "Pure-Go polyglot embedding: run Go, JS/TS (goja), Python (gpython), Rust/WASM (wazero) as goroutines in one static binary. Unifies Hanzo cloud services.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/goa",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/goa",
       "route": "/docs/projects/hanzoai/goa"
     },
     {
@@ -1081,7 +1081,7 @@
       "name": "Goexif",
       "description": "EXIF decoder for Go — Hanzo fork of goexif (BSD-2-Clause). Module: github.com/hanzoai/goexif",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/goexif",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/goexif",
       "route": "/docs/projects/hanzoai/goexif"
     },
     {
@@ -1091,7 +1091,7 @@
       "name": "Govaluate",
       "description": "MIT expression evaluation for Go (fork of Knetic/govaluate)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/govaluate",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/govaluate",
       "route": "/docs/projects/hanzoai/govaluate"
     },
     {
@@ -1101,7 +1101,7 @@
       "name": "Graph",
       "description": "Graph engine for Hanzo Cloud — posting lists and DQL over zapdb, ZAP-native. Derived from Dgraph (Apache-2.0).",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/graph",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/graph",
       "route": "/docs/projects/hanzoai/graph"
     },
     {
@@ -1111,7 +1111,7 @@
       "name": "Grpc Web",
       "description": "gRPC Web implementation for Golang and TypeScript",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/grpc-web",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/grpc-web",
       "route": "/docs/projects/hanzoai/grpc-web"
     },
     {
@@ -1121,7 +1121,7 @@
       "name": "Ha",
       "description": "Single-writer election over a live membership set (HRW/Rendezvous) — Hanzo's HA coordination primitive. No coordinator, lock service, Postgres, or Redis.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ha",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ha",
       "route": "/docs/projects/hanzoai/ha"
     },
     {
@@ -1131,7 +1131,7 @@
       "name": "Handlebars.Js",
       "description": "Minimal templating on steroids.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/handlebars.js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/handlebars.js",
       "route": "/docs/projects/hanzoai/handlebars.js"
     },
     {
@@ -1141,7 +1141,7 @@
       "name": "Hanzo.Industries",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/hanzo.industries",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/hanzo.industries",
       "route": "/docs/projects/hanzoai/hanzo.industries"
     },
     {
@@ -1151,7 +1151,7 @@
       "name": "Hanzo.Network",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/hanzo.network",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/hanzo.network",
       "route": "/docs/projects/hanzoai/hanzo.network"
     },
     {
@@ -1161,7 +1161,7 @@
       "name": "Helpdesk",
       "description": "Hanzo Help Center — Frappe Helpdesk fork (Base/SQLite, IAM SSO). Second Frappe app proving one-Frappe-core → all-Frappe-apps.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/helpdesk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/helpdesk",
       "route": "/docs/projects/hanzoai/helpdesk"
     },
     {
@@ -1171,7 +1171,7 @@
       "name": "Helper",
       "description": "Hanzo helper CLI: configure Claude Code, Claude Desktop, and Codex to use Hanzo AI",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/helper",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/helper",
       "route": "/docs/projects/hanzoai/helper"
     },
     {
@@ -1181,7 +1181,7 @@
       "name": "Hips",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/hips",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/hips",
       "route": "/docs/projects/hanzoai/hips"
     },
     {
@@ -1191,7 +1191,7 @@
       "name": "Homebrew",
       "description": "Hanzo unified Homebrew tap — all hanzoai formulae (brew tap hanzoai/homebrew)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/homebrew",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/homebrew",
       "route": "/docs/projects/hanzoai/homebrew"
     },
     {
@@ -1201,7 +1201,7 @@
       "name": "Homebrew Tap",
       "description": "Homebrew formulae for Hanzo AI tools",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/homebrew-tap",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/homebrew-tap",
       "route": "/docs/projects/hanzoai/homebrew-tap"
     },
     {
@@ -1211,7 +1211,7 @@
       "name": "Hsm",
       "description": "Hanzo HSM — Cloud HSM signers (AWS, GCP, Azure, Zymbit, ML-DSA) with threshold MPC adapter",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/hsm",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/hsm",
       "route": "/docs/projects/hanzoai/hsm"
     },
     {
@@ -1221,7 +1221,7 @@
       "name": "Husky",
       "description": "Git hooks made easy 🐶 woof!",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/husky",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/husky",
       "route": "/docs/projects/hanzoai/husky"
     },
     {
@@ -1231,7 +1231,7 @@
       "name": "Iam",
       "description": "Hanzo IAM v2 — proprietary identity service on zap-proto/zip + hanzoai/orm + hanzoai/base. Clean-room, original work.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/iam",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/iam",
       "route": "/docs/projects/hanzoai/iam"
     },
     {
@@ -1241,7 +1241,7 @@
       "name": "Iam V1",
       "description": "RETIRED — superseded by the clean hanzoai/iam (zip-native + hanzoai/orm). Casdoor/Beego fork, no longer in any graph. See hanzoai/iam.",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/iam-v1",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/iam-v1",
       "route": "/docs/projects/hanzoai/iam-v1"
     },
     {
@@ -1251,7 +1251,7 @@
       "name": "Iamsdk",
       "description": "Hanzo IAM Go SDK — Go client for Hanzo IAM (forked + renamed from casdoor-go-sdk)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/iamsdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/iamsdk",
       "route": "/docs/projects/hanzoai/iamsdk"
     },
     {
@@ -1261,7 +1261,7 @@
       "name": "Id",
       "description": "Hosted login pages for Hanzo IAM - configurable per organization",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/id",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/id",
       "route": "/docs/projects/hanzoai/id"
     },
     {
@@ -1271,7 +1271,7 @@
       "name": "Idv",
       "description": "Pluggable identity verification — Jumio, Onfido, Plaid, LexisNexis, Intellicheck, IDMerit, Berbix",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/idv",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/idv",
       "route": "/docs/projects/hanzoai/idv"
     },
     {
@@ -1281,7 +1281,7 @@
       "name": "Index",
       "description": "Search index in Rust: documents in, ranked results out. Full-text, vector, and hybrid retrieval.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/index",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/index",
       "route": "/docs/projects/hanzoai/index"
     },
     {
@@ -1291,7 +1291,7 @@
       "name": "Ingress",
       "description": "Hanzo Ingress -- cloud-native, Kubernetes-native L7 reverse proxy and load balancer for Hanzo AI infrastructure (automatic TLS, dynamic config, zero-downtime reloads).",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ingress",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ingress",
       "route": "/docs/projects/hanzoai/ingress"
     },
     {
@@ -1301,7 +1301,7 @@
       "name": "Ingress Parser",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ingress-parser",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ingress-parser",
       "route": "/docs/projects/hanzoai/ingress-parser"
     },
     {
@@ -1311,7 +1311,7 @@
       "name": "Insights",
       "description": "Hanzo Insights — product analytics and feature flags.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights",
       "route": "/docs/projects/hanzoai/insights"
     },
     {
@@ -1321,7 +1321,7 @@
       "name": "Insights Go",
       "description": "Hanzo Insights Go SDK - Go client for Hanzo Insights (PostHog)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-go",
       "route": "/docs/projects/hanzoai/insights-go"
     },
     {
@@ -1331,7 +1331,7 @@
       "name": "Insights Icons",
       "description": "Product icon set for Hanzo Insights",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-icons",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-icons",
       "route": "/docs/projects/hanzoai/insights-icons"
     },
     {
@@ -1341,7 +1341,7 @@
       "name": "Insights Js",
       "description": "Hanzo Insights JS SDK — @hanzo/insights browser/node/react packages (posthog-js fork)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-js",
       "route": "/docs/projects/hanzoai/insights-js"
     },
     {
@@ -1351,7 +1351,7 @@
       "name": "Insights Node",
       "description": "Hanzo Insights Node.js SDK (deprecated — use @hanzo/insights-node from hanzoai/insights-js)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-node",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-node",
       "route": "/docs/projects/hanzoai/insights-node"
     },
     {
@@ -1361,7 +1361,7 @@
       "name": "Insights Python",
       "description": "[KILLED] Not part of the Hanzo estate. No universe reference, nothing deployed. The posthog- prefix is not used in anything.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-python",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-python",
       "route": "/docs/projects/hanzoai/insights-python"
     },
     {
@@ -1371,7 +1371,7 @@
       "name": "Insights Rs",
       "description": "Official PostHog Rust SDK",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/insights-rs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/insights-rs",
       "route": "/docs/projects/hanzoai/insights-rs"
     },
     {
@@ -1381,7 +1381,7 @@
       "name": "Java Sdk",
       "description": "Hanzo Cloud SDK for Java — the full /v1 cloud surface as a typed client (ai.hanzo:sdk). Generated from the Hanzo OpenAPI spec.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/java-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/java-sdk",
       "route": "/docs/projects/hanzoai/java-sdk"
     },
     {
@@ -1391,7 +1391,7 @@
       "name": "Jest",
       "description": "Delightful JavaScript Testing.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/jest",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/jest",
       "route": "/docs/projects/hanzoai/jest"
     },
     {
@@ -1401,7 +1401,7 @@
       "name": "Jose",
       "description": "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/jose",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/jose",
       "route": "/docs/projects/hanzoai/jose"
     },
     {
@@ -1411,7 +1411,7 @@
       "name": "Js Sdk",
       "description": "Hanzo AI SDK for TypeScript/JavaScript — agents, cloud, inference.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/js-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/js-sdk",
       "route": "/docs/projects/hanzoai/js-sdk"
     },
     {
@@ -1421,7 +1421,7 @@
       "name": "Jube Fork",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/jube-fork",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/jube-fork",
       "route": "/docs/projects/hanzoai/jube-fork"
     },
     {
@@ -1431,7 +1431,7 @@
       "name": "Jwt",
       "description": "Shared JWT sign/verify/JWKS for the Hanzo platform — one canonical Claims, RS256/ES/ML-DSA-65, imported by iam2 (mint) + cloud/gateway (validate)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/jwt",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/jwt",
       "route": "/docs/projects/hanzoai/jwt"
     },
     {
@@ -1441,7 +1441,7 @@
       "name": "Kafka",
       "description": "[RETIRED — use hanzoai/kafka] Identical HEAD 6254c7e5d to hanzoai/kafka, and its own hanzo.yml already builds ghcr.io/hanzoai/kafka. Kafka adaptor only.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/kafka",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/kafka",
       "route": "/docs/projects/hanzoai/kafka"
     },
     {
@@ -1451,7 +1451,7 @@
       "name": "Karma Style",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/karma-style",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/karma-style",
       "route": "/docs/projects/hanzoai/karma-style"
     },
     {
@@ -1461,7 +1461,7 @@
       "name": "Kms Operator",
       "description": "Kubernetes operator for KMS secret management",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/kms-operator",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/kms-operator",
       "route": "/docs/projects/hanzoai/kms-operator"
     },
     {
@@ -1471,7 +1471,7 @@
       "name": "Kms V1",
       "description": "DEPRECATED — canonical KMS is luxfi/kms (ghcr.io/luxfi/kms). Archived for history; sdk/go v1.1.1 remains resolvable.",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/kms-v1",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/kms-v1",
       "route": "/docs/projects/hanzoai/kms-v1"
     },
     {
@@ -1481,7 +1481,7 @@
       "name": "Krakend Otel",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/krakend-otel",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/krakend-otel",
       "route": "/docs/projects/hanzoai/krakend-otel"
     },
     {
@@ -1491,7 +1491,7 @@
       "name": "Kv",
       "description": "Ultra-fast key-value store with Redis API compatibility",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/kv",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/kv",
       "route": "/docs/projects/hanzoai/kv"
     },
     {
@@ -1501,7 +1501,7 @@
       "name": "Ledger",
       "description": "Hanzo Ledger — programmable double-entry ledger for fintech",
       "archived": true,
-      "repoUrl": "https://github.com/hanzoai/ledger",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ledger",
       "route": "/docs/projects/hanzoai/ledger"
     },
     {
@@ -1511,7 +1511,7 @@
       "name": "Lint Staged",
       "description": "🚫💩 — Run tasks like formatters and linters against staged git files",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/lint-staged",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/lint-staged",
       "route": "/docs/projects/hanzoai/lint-staged"
     },
     {
@@ -1521,7 +1521,7 @@
       "name": "Livekit",
       "description": "End-to-end realtime stack for connecting humans and AI",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/livekit",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/livekit",
       "route": "/docs/projects/hanzoai/livekit"
     },
     {
@@ -1531,7 +1531,7 @@
       "name": "Log",
       "description": "High-performance zero-allocation structured logging for Go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/log",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/log",
       "route": "/docs/projects/hanzoai/log"
     },
     {
@@ -1541,7 +1541,7 @@
       "name": "Lsp",
       "description": "Jailed language-server daemon: immutable per-(org,repo,commit) roots, gopls behind a seccomp jail with no network. Backs /v1/code/lsp.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/lsp",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/lsp",
       "route": "/docs/projects/hanzoai/lsp"
     },
     {
@@ -1551,7 +1551,7 @@
       "name": "Ltx",
       "description": "Hanzo fork of superfly/ltx — uses hanzoai/lz4 instead of pierrec/lz4",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ltx",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ltx",
       "route": "/docs/projects/hanzoai/ltx"
     },
     {
@@ -1561,7 +1561,7 @@
       "name": "Mail",
       "description": "Hanzo Mail. Self-hosted mail server (SMTP, IMAP, webmail, DKIM/SPF/DMARC). Fork of mjl-/mox, MIT.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/mail",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/mail",
       "route": "/docs/projects/hanzoai/mail"
     },
     {
@@ -1571,7 +1571,7 @@
       "name": "Mcp",
       "description": "Model Context Protocol server with 260+ tools for AI agents",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/mcp",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/mcp",
       "route": "/docs/projects/hanzoai/mcp"
     },
     {
@@ -1581,7 +1581,7 @@
       "name": "Metrics",
       "description": "[ARCHIVED] Superseded by hanzoai/o11y — one subsystem serves metrics, logs and traces at /v1/o11y/*",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/metrics",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/metrics",
       "route": "/docs/projects/hanzoai/metrics"
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "Migrate",
       "description": "Database migrations. CLI and Golang library.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/migrate",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/migrate",
       "route": "/docs/projects/hanzoai/migrate"
     },
     {
@@ -1601,7 +1601,7 @@
       "name": "Minutes",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/minutes",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/minutes",
       "route": "/docs/projects/hanzoai/minutes"
     },
     {
@@ -1611,7 +1611,7 @@
       "name": "Ml",
       "description": "Hanzo ML — fast multi-backend (CPU/CUDA/Metal/ROCm/Vulkan) tensor & ML framework for Rust with quantization; the compute core of the Hanzo stack.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ml",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ml",
       "route": "/docs/projects/hanzoai/ml"
     },
     {
@@ -1621,7 +1621,7 @@
       "name": "Mock",
       "description": "Hanzo datastore-native mock (fork of clickhouse-go-mock) — Datastore API for hanzoai/otel-collector tests",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/mock",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/mock",
       "route": "/docs/projects/hanzoai/mock"
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "Mod",
       "description": "The Go module proxy: answers for our module names, reads the source from the forge.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/mod",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/mod",
       "route": "/docs/projects/hanzoai/mod"
     },
     {
@@ -1641,7 +1641,7 @@
       "name": "Money",
       "description": "Exact money (Amount+Currency) for Go on big.Int decimal — fiat + 18-dec crypto, no ceiling",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/money",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/money",
       "route": "/docs/projects/hanzoai/money"
     },
     {
@@ -1651,7 +1651,7 @@
       "name": "Mongodb Memory Server",
       "description": "Manage & spin up mongodb server binaries with zero(or slight) configuration for tests.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/mongodb-memory-server",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/mongodb-memory-server",
       "route": "/docs/projects/hanzoai/mongodb-memory-server"
     },
     {
@@ -1661,7 +1661,7 @@
       "name": "Msw",
       "description": "Industry standard API mocking for JavaScript.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/msw",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/msw",
       "route": "/docs/projects/hanzoai/msw"
     },
     {
@@ -1671,7 +1671,7 @@
       "name": "Namespace",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/namespace",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/namespace",
       "route": "/docs/projects/hanzoai/namespace"
     },
     {
@@ -1681,7 +1681,7 @@
       "name": "Next.Js",
       "description": "The React Framework",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/next.js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/next.js",
       "route": "/docs/projects/hanzoai/next.js"
     },
     {
@@ -1691,7 +1691,7 @@
       "name": "Node",
       "description": "Hanzo Node — Rust AI-agent node (fork of dcSpark/Shinkai) with a Go/luxfi integration layer, post-quantum crypto, and native crypto support.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/node",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/node",
       "route": "/docs/projects/hanzoai/node"
     },
     {
@@ -1701,7 +1701,7 @@
       "name": "Node Dtrace Provider",
       "description": "Native DTrace probes for node.js apps",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/node-dtrace-provider",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/node-dtrace-provider",
       "route": "/docs/projects/hanzoai/node-dtrace-provider"
     },
     {
@@ -1711,7 +1711,7 @@
       "name": "Node Jsonwebtoken",
       "description": "JsonWebToken implementation for node.js http://self-issued.info/docs/draft-ietf-oauth-json-web-token.html",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/node-jsonwebtoken",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/node-jsonwebtoken",
       "route": "/docs/projects/hanzoai/node-jsonwebtoken"
     },
     {
@@ -1721,7 +1721,7 @@
       "name": "Node Jwks Rsa",
       "description": "A library to retrieve RSA public keys from a JWKS (JSON Web Key Set) endpoint.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/node-jwks-rsa",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/node-jwks-rsa",
       "route": "/docs/projects/hanzoai/node-jwks-rsa"
     },
     {
@@ -1731,7 +1731,7 @@
       "name": "Node Sdk",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/node-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/node-sdk",
       "route": "/docs/projects/hanzoai/node-sdk"
     },
     {
@@ -1741,7 +1741,7 @@
       "name": "Nodejs",
       "description": "Canonical Node 24 + sqlite3 base image for all Hanzo Node services",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/nodejs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/nodejs",
       "route": "/docs/projects/hanzoai/nodejs"
     },
     {
@@ -1751,7 +1751,7 @@
       "name": "Notify",
       "description": "A dead simple Go library for sending notifications to various messaging services.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/notify",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/notify",
       "route": "/docs/projects/hanzoai/notify"
     },
     {
@@ -1759,9 +1759,9 @@
       "repo": "numscript",
       "slug": "numscript",
       "name": "Numscript",
-      "description": "Hanzo fork of formancehq/numscript — Numscript DSL interpreter (module github.com/hanzoai/numscript)",
+      "description": "Hanzo fork of formancehq/numscript — Numscript DSL interpreter (module git.hanzo.ai/hanzoai/numscript)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/numscript",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/numscript",
       "route": "/docs/projects/hanzoai/numscript"
     },
     {
@@ -1771,7 +1771,7 @@
       "name": "O11y",
       "description": "Hanzo o11y — OpenTelemetry-native observability (metrics, traces, logs) for the Hanzo platform, backed by Hanzo Datastore.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/o11y",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/o11y",
       "route": "/docs/projects/hanzoai/o11y"
     },
     {
@@ -1781,7 +1781,7 @@
       "name": "O11y Foundry",
       "description": "Foundry is a centralized hub for SigNoz installation configurations and deployments: integrations for install. Select yours, configure, and run SigNoz.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/o11y-foundry",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/o11y-foundry",
       "route": "/docs/projects/hanzoai/o11y-foundry"
     },
     {
@@ -1791,7 +1791,7 @@
       "name": "Onnxgo",
       "description": "Hanzo ONNX Runtime for Go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/onnxgo",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/onnxgo",
       "route": "/docs/projects/hanzoai/onnxgo"
     },
     {
@@ -1801,7 +1801,7 @@
       "name": "Opencode Openai Codex Auth",
       "description": "Fork of numman-ali/opencode-openai-codex-auth",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/opencode-openai-codex-auth",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/opencode-openai-codex-auth",
       "route": "/docs/projects/hanzoai/opencode-openai-codex-auth"
     },
     {
@@ -1811,7 +1811,7 @@
       "name": "Openid Client",
       "description": "OAuth 2 / OpenID Connect Client API for JavaScript Runtimes",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/openid-client",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/openid-client",
       "route": "/docs/projects/hanzoai/openid-client"
     },
     {
@@ -1821,7 +1821,7 @@
       "name": "Orm",
       "description": "Generics-based ORM for Go — type-safe Model[T] with auto-registration, auto-serialization, KV cache, and multi-backend support (Hanzo SQLite, Hanzo SQL, Hanzo DocDB)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/orm",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/orm",
       "route": "/docs/projects/hanzoai/orm"
     },
     {
@@ -1831,7 +1831,7 @@
       "name": "Otel Collector",
       "description": "Hanzo O11y Otel Collector — Hanzo's OpenTelemetry Collector distro: ZAP-native + OTLP ingest into hanzoai/datastore",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/otel-collector",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/otel-collector",
       "route": "/docs/projects/hanzoai/otel-collector"
     },
     {
@@ -1841,7 +1841,7 @@
       "name": "Oxy",
       "description": "Go HTTP reverse-proxy library — hanzoai source-fork of traefik/oxy (module github.com/vulcand/oxy/v2). Framework dep of hanzoai/ingress; pinned via go.mod replace.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/oxy",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/oxy",
       "route": "/docs/projects/hanzoai/oxy"
     },
     {
@@ -1851,7 +1851,7 @@
       "name": "Paas Demo",
       "description": "Demo — proves the Hanzo native PaaS: built from git by in-cluster BuildKit, calls api.hanzo.ai/v1/chat per request.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/paas-demo",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/paas-demo",
       "route": "/docs/projects/hanzoai/paas-demo"
     },
     {
@@ -1861,7 +1861,7 @@
       "name": "Pack",
       "description": "Zero-config BuildKit gateway frontend for the Hanzo build fabric",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/pack",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/pack",
       "route": "/docs/projects/hanzoai/pack"
     },
     {
@@ -1871,7 +1871,7 @@
       "name": "Passport",
       "description": "Simple, unobtrusive authentication for Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport",
       "route": "/docs/projects/hanzoai/passport"
     },
     {
@@ -1881,7 +1881,7 @@
       "name": "Passport Apple",
       "description": "Passport strategy for Sign in with Apple",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-apple",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-apple",
       "route": "/docs/projects/hanzoai/passport-apple"
     },
     {
@@ -1891,7 +1891,7 @@
       "name": "Passport Discord",
       "description": "Passport strategy for authentication with Discord (discordapp.com)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-discord",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-discord",
       "route": "/docs/projects/hanzoai/passport-discord"
     },
     {
@@ -1901,7 +1901,7 @@
       "name": "Passport Facebook",
       "description": "Facebook authentication strategy for Passport and Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-facebook",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-facebook",
       "route": "/docs/projects/hanzoai/passport-facebook"
     },
     {
@@ -1911,7 +1911,7 @@
       "name": "Passport Github",
       "description": "GitHub authentication strategy for Passport and Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-github",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-github",
       "route": "/docs/projects/hanzoai/passport-github"
     },
     {
@@ -1921,7 +1921,7 @@
       "name": "Passport Google Oauth2",
       "description": "Google authentication strategy for Passport and Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-google-oauth2",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-google-oauth2",
       "route": "/docs/projects/hanzoai/passport-google-oauth2"
     },
     {
@@ -1931,7 +1931,7 @@
       "name": "Passport Jwt",
       "description": "Passport authentication using JSON Web Tokens",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-jwt",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-jwt",
       "route": "/docs/projects/hanzoai/passport-jwt"
     },
     {
@@ -1941,7 +1941,7 @@
       "name": "Passport Ldapauth",
       "description": "LDAP authentication strategy for Passport",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-ldapauth",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-ldapauth",
       "route": "/docs/projects/hanzoai/passport-ldapauth"
     },
     {
@@ -1951,7 +1951,7 @@
       "name": "Passport Local",
       "description": "Username and password authentication strategy for Passport and Node.js.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-local",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-local",
       "route": "/docs/projects/hanzoai/passport-local"
     },
     {
@@ -1961,7 +1961,7 @@
       "name": "Passport Saml",
       "description": "SAML 2.0 authentication with Passport",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/passport-saml",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/passport-saml",
       "route": "/docs/projects/hanzoai/passport-saml"
     },
     {
@@ -1971,7 +1971,7 @@
       "name": "Php Sdk",
       "description": "The Hanzo API client for PHP.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/php-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/php-sdk",
       "route": "/docs/projects/hanzoai/php-sdk"
     },
     {
@@ -1981,7 +1981,7 @@
       "name": "Platform",
       "description": "Hanzo Platform — unified PaaS for deploying AI applications",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/platform",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/platform",
       "route": "/docs/projects/hanzoai/platform"
     },
     {
@@ -1991,7 +1991,7 @@
       "name": "Playwright",
       "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/playwright",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/playwright",
       "route": "/docs/projects/hanzoai/playwright"
     },
     {
@@ -2001,7 +2001,7 @@
       "name": "Postcss",
       "description": "Transforming styles with JS plugins",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/postcss",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/postcss",
       "route": "/docs/projects/hanzoai/postcss"
     },
     {
@@ -2011,7 +2011,7 @@
       "name": "Posthog Python",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/posthog-python",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/posthog-python",
       "route": "/docs/projects/hanzoai/posthog-python"
     },
     {
@@ -2021,7 +2021,7 @@
       "name": "Prettier",
       "description": "Prettier is an opinionated code formatter.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/prettier",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/prettier",
       "route": "/docs/projects/hanzoai/prettier"
     },
     {
@@ -2031,7 +2031,7 @@
       "name": "Proto",
       "description": "Canonical schema definitions for the Hanzo platform (ZAP canonical, pb/ for -tags grpc legacy)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/proto",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/proto",
       "route": "/docs/projects/hanzoai/proto"
     },
     {
@@ -2041,7 +2041,7 @@
       "name": "Protobuf.Js",
       "description": "Protocol Buffers for JavaScript and TypeScript. Fast, conformant, and versatile. No protoc required.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/protobuf.js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/protobuf.js",
       "route": "/docs/projects/hanzoai/protobuf.js"
     },
     {
@@ -2051,7 +2051,7 @@
       "name": "Psrpc",
       "description": "PSRPC for Hanzo LiveKit — fork of livekit/psrpc retargeted at github.com/hanzokv/go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/psrpc",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/psrpc",
       "route": "/docs/projects/hanzoai/psrpc"
     },
     {
@@ -2061,7 +2061,7 @@
       "name": "Pubsub",
       "description": "High-performance event streaming and message queue",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/pubsub",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/pubsub",
       "route": "/docs/projects/hanzoai/pubsub"
     },
     {
@@ -2071,7 +2071,7 @@
       "name": "Pubsub Go",
       "description": "Hanzo PubSub Go SDK - Go client for Hanzo PubSub (NATS)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/pubsub-go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/pubsub-go",
       "route": "/docs/projects/hanzoai/pubsub-go"
     },
     {
@@ -2081,7 +2081,7 @@
       "name": "Puppeteer",
       "description": "JavaScript API for Chrome and Firefox",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/puppeteer",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/puppeteer",
       "route": "/docs/projects/hanzoai/puppeteer"
     },
     {
@@ -2091,7 +2091,7 @@
       "name": "Python Sdk",
       "description": "Hanzo AI SDK for Python — the complete toolkit: agents, MCP tools, memory, inference, network, cloud, IAM/KMS. Hanzo's most complete SDK.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/python-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/python-sdk",
       "route": "/docs/projects/hanzoai/python-sdk"
     },
     {
@@ -2101,7 +2101,7 @@
       "name": "Quickjs Emscripten",
       "description": "Safely execute untrusted Javascript in your Javascript, and execute synchronous code that uses async functions",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/quickjs-emscripten",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/quickjs-emscripten",
       "route": "/docs/projects/hanzoai/quickjs-emscripten"
     },
     {
@@ -2111,7 +2111,7 @@
       "name": "React",
       "description": "The library for web and native user interfaces.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/react",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/react",
       "route": "/docs/projects/hanzoai/react"
     },
     {
@@ -2121,7 +2121,7 @@
       "name": "Registry",
       "description": "Docker container registry with Hanzo IAM token authentication",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/registry",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/registry",
       "route": "/docs/projects/hanzoai/registry"
     },
     {
@@ -2131,7 +2131,7 @@
       "name": "Replicate",
       "description": "Streaming replication for SQLite.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/replicate",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/replicate",
       "route": "/docs/projects/hanzoai/replicate"
     },
     {
@@ -2141,7 +2141,7 @@
       "name": "Research",
       "description": "Hanzo Research SDK (Go) — zero-config /v1/research self-logging client: structure runs as falsifiable tests (hypothesis → verdict), byte-compatible with the Python/Rust/C++ SDKs, universal open kinds",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/research",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/research",
       "route": "/docs/projects/hanzoai/research"
     },
     {
@@ -2151,7 +2151,7 @@
       "name": "ROCm",
       "description": "Hanzo downstream of AMD ROCm (MIT), manifest pinned to rocm-7.2.0 for gfx builds",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ROCm",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ROCm",
       "route": "/docs/projects/hanzoai/ROCm"
     },
     {
@@ -2161,7 +2161,7 @@
       "name": "Rocm Rs",
       "description": "Hanzo fork of rocm-rs — cross-platform (Linux + Windows/MSVC) ROCm bindings for gfx1151: portable enum/status types, edition-2024 unsafe blocks, gated amdgcn GPU-sort kernel.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/rocm-rs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/rocm-rs",
       "route": "/docs/projects/hanzoai/rocm-rs"
     },
     {
@@ -2171,7 +2171,7 @@
       "name": "Runtime",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/runtime",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/runtime",
       "route": "/docs/projects/hanzoai/runtime"
     },
     {
@@ -2181,7 +2181,7 @@
       "name": "S3",
       "description": "Hanzo S3 — S3-compatible distributed object storage",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/s3",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/s3",
       "route": "/docs/projects/hanzoai/s3"
     },
     {
@@ -2191,7 +2191,7 @@
       "name": "S3 Cli",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/s3-cli",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/s3-cli",
       "route": "/docs/projects/hanzoai/s3-cli"
     },
     {
@@ -2201,7 +2201,7 @@
       "name": "S3 Csi",
       "description": "ZAP-native CSI driver for the Hanzo filer (hanzoai/s3). No protobuf.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/s3-csi",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/s3-csi",
       "route": "/docs/projects/hanzoai/s3-csi"
     },
     {
@@ -2211,7 +2211,7 @@
       "name": "Scarf Js",
       "description": "Installation analytics for your npm package",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/scarf-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/scarf-js",
       "route": "/docs/projects/hanzoai/scarf-js"
     },
     {
@@ -2221,7 +2221,7 @@
       "name": "Search Go",
       "description": "Go client for Hanzo Index.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/search-go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/search-go",
       "route": "/docs/projects/hanzoai/search-go"
     },
     {
@@ -2231,7 +2231,7 @@
       "name": "Sentinel",
       "description": "Hanzo Sentry — Error tracking and performance monitoring",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sentinel",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sentinel",
       "route": "/docs/projects/hanzoai/sentinel"
     },
     {
@@ -2241,7 +2241,7 @@
       "name": "Session",
       "description": "Simple session middleware for Express",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/session",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/session",
       "route": "/docs/projects/hanzoai/session"
     },
     {
@@ -2251,7 +2251,7 @@
       "name": "Shadcn",
       "description": "The shadcn-compatible React surface extracted from @hanzo/ui. Radix behaviour, Tailwind styling, standard shadcn tokens. @hanzo/ui renders on @hanzo/gui now; this is where its shadcn components went.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/shadcn",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/shadcn",
       "route": "/docs/projects/hanzoai/shadcn"
     },
     {
@@ -2261,7 +2261,7 @@
       "name": "Sharp",
       "description": "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP, AVIF and TIFF images. Uses the libvips library.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sharp",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sharp",
       "route": "/docs/projects/hanzoai/sharp"
     },
     {
@@ -2271,7 +2271,7 @@
       "name": "Sign",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sign",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sign",
       "route": "/docs/projects/hanzoai/sign"
     },
     {
@@ -2281,7 +2281,7 @@
       "name": "Social",
       "description": "📨 Hanzo Social — agentic social media scheduling 🤖",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/social",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/social",
       "route": "/docs/projects/hanzoai/social"
     },
     {
@@ -2291,7 +2291,7 @@
       "name": "Speech",
       "description": "CPU speech service: STT (faster-whisper) + TTS (kokoro) behind api.hanzo.ai /v1/audio",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/speech",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/speech",
       "route": "/docs/projects/hanzoai/speech"
     },
     {
@@ -2301,7 +2301,7 @@
       "name": "Sql",
       "description": "[RETIRED — use hanzoai/sql] Identical HEAD e80fa4c80 to hanzoai/sql; the product is Hanzo SQL, not \"postgres\". Kept for history only.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sql",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sql",
       "route": "/docs/projects/hanzoai/sql"
     },
     {
@@ -2311,7 +2311,7 @@
       "name": "Sql Meta",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sql-meta",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sql-meta",
       "route": "/docs/projects/hanzoai/sql-meta"
     },
     {
@@ -2321,7 +2321,7 @@
       "name": "Sql Vector",
       "description": "Hanzo SQL with the vector extension for AI/ML workloads",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sql-vector",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sql-vector",
       "route": "/docs/projects/hanzoai/sql-vector"
     },
     {
@@ -2331,7 +2331,7 @@
       "name": "Sqlbuilder",
       "description": null,
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sqlbuilder",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sqlbuilder",
       "route": "/docs/projects/hanzoai/sqlbuilder"
     },
     {
@@ -2341,7 +2341,7 @@
       "name": "Sqlcipher",
       "description": "Pure-Go SQLCipher 4 page format — codec, KDF, per-page HMAC. Byte-compatible with SQLCipher 4.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sqlcipher",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sqlcipher",
       "route": "/docs/projects/hanzoai/sqlcipher"
     },
     {
@@ -2351,7 +2351,7 @@
       "name": "Sqlite",
       "description": "Hanzo SQLite",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sqlite",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sqlite",
       "route": "/docs/projects/hanzoai/sqlite"
     },
     {
@@ -2361,7 +2361,7 @@
       "name": "Sqlite Vec",
       "description": "A vector search SQLite extension that runs anywhere!",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sqlite-vec",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sqlite-vec",
       "route": "/docs/projects/hanzoai/sqlite-vec"
     },
     {
@@ -2371,7 +2371,7 @@
       "name": "Sqlite3",
       "description": "Go bindings to SQLite using wasm2go",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/sqlite3",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/sqlite3",
       "route": "/docs/projects/hanzoai/sqlite3"
     },
     {
@@ -2381,7 +2381,7 @@
       "name": "Status",
       "description": "White-labelable status monitoring page",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/status",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/status",
       "route": "/docs/projects/hanzoai/status"
     },
     {
@@ -2391,7 +2391,7 @@
       "name": "Stream",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/stream",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/stream",
       "route": "/docs/projects/hanzoai/stream"
     },
     {
@@ -2401,7 +2401,7 @@
       "name": "Studio Desktop",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/studio-desktop",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/studio-desktop",
       "route": "/docs/projects/hanzoai/studio-desktop"
     },
     {
@@ -2411,7 +2411,7 @@
       "name": "Studio Docs",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/studio-docs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/studio-docs",
       "route": "/docs/projects/hanzoai/studio-docs"
     },
     {
@@ -2421,7 +2421,7 @@
       "name": "Studio Frontend",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/studio-frontend",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/studio-frontend",
       "route": "/docs/projects/hanzoai/studio-frontend"
     },
     {
@@ -2431,7 +2431,7 @@
       "name": "Svelte",
       "description": "@hanzo/svelte — the Svelte 5 backend for Hanzo UI. Extracted from @hanzo/ui so the core library stays single-stack; same components, same tokens.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/svelte",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/svelte",
       "route": "/docs/projects/hanzoai/svelte"
     },
     {
@@ -2441,7 +2441,7 @@
       "name": "Swc",
       "description": "Rust-based platform for the Web",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/swc",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/swc",
       "route": "/docs/projects/hanzoai/swc"
     },
     {
@@ -2451,7 +2451,7 @@
       "name": "Swift Sdk",
       "description": "Hanzo Swift SDK — landing. Real code → hanzo-swift/sdk (SwiftPM, generated from the Hanzo OpenAPI spec).",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/swift-sdk",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/swift-sdk",
       "route": "/docs/projects/hanzoai/swift-sdk"
     },
     {
@@ -2461,7 +2461,7 @@
       "name": "Tailwindcss",
       "description": "A utility-first CSS framework for rapid UI development.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/tailwindcss",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/tailwindcss",
       "route": "/docs/projects/hanzoai/tailwindcss"
     },
     {
@@ -2471,7 +2471,7 @@
       "name": "Tailwindcss Typography",
       "description": "Beautiful typographic defaults for HTML you don't control.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/tailwindcss-typography",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/tailwindcss-typography",
       "route": "/docs/projects/hanzoai/tailwindcss-typography"
     },
     {
@@ -2481,7 +2481,7 @@
       "name": "Telemetry",
       "description": "[ARCHIVED] Superseded by hanzoai/otel-collector — this kept upstream's module path (go.opentelemetry.io/collector), so nothing could import it without a replace directive, and none existed anywhere in the fleet.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/telemetry",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/telemetry",
       "route": "/docs/projects/hanzoai/telemetry"
     },
     {
@@ -2491,7 +2491,7 @@
       "name": "Templates Blueprints",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/templates-blueprints",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/templates-blueprints",
       "route": "/docs/projects/hanzoai/templates-blueprints"
     },
     {
@@ -2501,7 +2501,7 @@
       "name": "Themes",
       "description": "Hanzo theme presets for coding harnesses — Claude Code, Codex, hanzo dev (native theme formats)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/themes",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/themes",
       "route": "/docs/projects/hanzoai/themes"
     },
     {
@@ -2511,7 +2511,7 @@
       "name": "Trace Js",
       "description": "🪢 trace JS/TS SDKs - Instrument your LLM app and get detailed tracing/observability. Works with any LLM or framework",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/trace-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/trace-js",
       "route": "/docs/projects/hanzoai/trace-js"
     },
     {
@@ -2521,7 +2521,7 @@
       "name": "Ts Node",
       "description": "TypeScript execution and REPL for node.js",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ts-node",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ts-node",
       "route": "/docs/projects/hanzoai/ts-node"
     },
     {
@@ -2531,7 +2531,7 @@
       "name": "Turborepo",
       "description": "Build system optimized for JavaScript and TypeScript, written in Rust",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/turborepo",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/turborepo",
       "route": "/docs/projects/hanzoai/turborepo"
     },
     {
@@ -2541,7 +2541,7 @@
       "name": "Types",
       "description": "Values the Hanzo fleet shares. Standard library only.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/types",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/types",
       "route": "/docs/projects/hanzoai/types"
     },
     {
@@ -2551,7 +2551,7 @@
       "name": "TypeScript",
       "description": "TypeScript is a superset of JavaScript that compiles to clean JavaScript output.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/TypeScript",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/TypeScript",
       "route": "/docs/projects/hanzoai/TypeScript"
     },
     {
@@ -2561,7 +2561,7 @@
       "name": "Ui",
       "description": "React component library for AI applications",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/ui",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/ui",
       "route": "/docs/projects/hanzoai/ui"
     },
     {
@@ -2571,7 +2571,7 @@
       "name": "Unrs Resolver",
       "description": "Rust port of webpack/enhanced-resolve with PNP support",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/unrs-resolver",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/unrs-resolver",
       "route": "/docs/projects/hanzoai/unrs-resolver"
     },
     {
@@ -2581,7 +2581,7 @@
       "name": "Usage",
       "description": "Show usage stats for OpenAI Codex and Claude Code, without having to login.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/usage",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/usage",
       "route": "/docs/projects/hanzoai/usage"
     },
     {
@@ -2591,7 +2591,7 @@
       "name": "Utf 8 Validate",
       "description": "Check if a buffer contains valid UTF-8",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/utf-8-validate",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/utf-8-validate",
       "route": "/docs/projects/hanzoai/utf-8-validate"
     },
     {
@@ -2601,7 +2601,7 @@
       "name": "Uuid",
       "description": "Generate RFC-compliant UUIDs in JavaScript",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/uuid",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/uuid",
       "route": "/docs/projects/hanzoai/uuid"
     },
     {
@@ -2611,7 +2611,7 @@
       "name": "Vault",
       "description": "PCI-compliant card tokenization vault (CDE)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vault",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vault",
       "route": "/docs/projects/hanzoai/vault"
     },
     {
@@ -2621,7 +2621,7 @@
       "name": "Vector",
       "description": "High-performance vector database for AI embeddings",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vector",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vector",
       "route": "/docs/projects/hanzoai/vector"
     },
     {
@@ -2631,7 +2631,7 @@
       "name": "Vector Go",
       "description": "Hanzo Vector Go SDK - Go client for Hanzo Vector (Qdrant)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vector-go",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vector-go",
       "route": "/docs/projects/hanzoai/vector-go"
     },
     {
@@ -2641,7 +2641,7 @@
       "name": "Vfs",
       "description": "S3-backed virtual block filesystem with PQ encryption — unlimited write storage for stateful services",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vfs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vfs",
       "route": "/docs/projects/hanzoai/vfs"
     },
     {
@@ -2651,7 +2651,7 @@
       "name": "Video",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/video",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/video",
       "route": "/docs/projects/hanzoai/video"
     },
     {
@@ -2661,7 +2661,7 @@
       "name": "Viem",
       "description": "TypeScript Interface for Ethereum",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/viem",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/viem",
       "route": "/docs/projects/hanzoai/viem"
     },
     {
@@ -2669,9 +2669,9 @@
       "repo": "visor",
       "slug": "visor",
       "name": "Visor",
-      "description": "[DUPLICATE of hanzoai/visor] Same Go module (github.com/hanzoai/visor), 0 unique commits, 81 behind. Use hanzoai/visor.",
+      "description": "[DUPLICATE of hanzoai/visor] Same Go module (git.hanzo.ai/hanzoai/visor), 0 unique commits, 81 behind. Use hanzoai/visor.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/visor",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/visor",
       "route": "/docs/projects/hanzoai/visor"
     },
     {
@@ -2681,7 +2681,7 @@
       "name": "Vite",
       "description": "Next generation frontend tooling. It's fast!",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vite",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vite",
       "route": "/docs/projects/hanzoai/vite"
     },
     {
@@ -2691,7 +2691,7 @@
       "name": "Vitest",
       "description": "Next generation testing framework powered by Vite.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/vitest",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/vitest",
       "route": "/docs/projects/hanzoai/vitest"
     },
     {
@@ -2701,7 +2701,7 @@
       "name": "Voice",
       "description": "Mirror of git.hanzo.ai/hanzoai/voice — canonical source is the forge",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/voice",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/voice",
       "route": "/docs/projects/hanzoai/voice"
     },
     {
@@ -2711,7 +2711,7 @@
       "name": "Wagmi",
       "description": "Reactive primitives for Ethereum apps",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/wagmi",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/wagmi",
       "route": "/docs/projects/hanzoai/wagmi"
     },
     {
@@ -2721,7 +2721,7 @@
       "name": "Waitlist",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/waitlist",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/waitlist",
       "route": "/docs/projects/hanzoai/waitlist"
     },
     {
@@ -2731,7 +2731,7 @@
       "name": "Workbox",
       "description": "📦 Workbox: JavaScript libraries for Progressive Web Apps",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/workbox",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/workbox",
       "route": "/docs/projects/hanzoai/workbox"
     },
     {
@@ -2741,7 +2741,7 @@
       "name": "Xorm",
       "description": "Hanzo xorm — a simple and powerful ORM for Go (fork of xorm, BSD-3-Clause)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/xorm",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/xorm",
       "route": "/docs/projects/hanzoai/xorm"
     },
     {
@@ -2751,7 +2751,7 @@
       "name": "Xorm Adapter",
       "description": "Casbin xorm adapter — fork of hanzoid/xorm-adapter",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/xorm-adapter",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/xorm-adapter",
       "route": "/docs/projects/hanzoai/xorm-adapter"
     },
     {
@@ -2761,7 +2761,7 @@
       "name": "Yaegi",
       "description": "Yaegi is Another Elegant Go Interpreter",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/yaegi",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/yaegi",
       "route": "/docs/projects/hanzoai/yaegi"
     },
     {
@@ -2771,7 +2771,7 @@
       "name": "Yoga",
       "description": "Yoga is an embeddable layout engine targeting web standards.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/yoga",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/yoga",
       "route": "/docs/projects/hanzoai/yoga"
     },
     {
@@ -2781,7 +2781,7 @@
       "name": "Zap Es",
       "description": "Mirrored from git.hanzo.ai",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zap-es",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zap-es",
       "route": "/docs/projects/hanzoai/zap-es"
     },
     {
@@ -2791,7 +2791,7 @@
       "name": "Zen Dub",
       "description": "Zen Dub - Real-time high-quality lip-sync model",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zen-dub",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zen-dub",
       "route": "/docs/projects/hanzoai/zen-dub"
     },
     {
@@ -2799,9 +2799,9 @@
       "repo": "zip",
       "slug": "zip",
       "name": "Zip",
-      "description": "DEPRECATED — dead fork. Canonical: github.com/zap-proto/zip. Do not import.",
+      "description": "DEPRECATED — dead fork. Canonical: zap-proto.io/zip. Do not import.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zip",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zip",
       "route": "/docs/projects/hanzoai/zip"
     },
     {
@@ -2811,7 +2811,7 @@
       "name": "Zip Js",
       "description": "TypeScript SDK for hanzoai/zip-mounted handlers — goja (native) + Javy (wasm) backends. #[handler]-equivalent for TS.",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zip-js",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zip-js",
       "route": "/docs/projects/hanzoai/zip-js"
     },
     {
@@ -2821,7 +2821,7 @@
       "name": "Zip Rs",
       "description": "Rust crate for writing zip-mounted wasm handlers (HIP-0105)",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zip-rs",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zip-rs",
       "route": "/docs/projects/hanzoai/zip-rs"
     },
     {
@@ -2831,7 +2831,7 @@
       "name": "Zod",
       "description": "TypeScript-first schema validation with static type inference",
       "archived": false,
-      "repoUrl": "https://github.com/hanzoai/zod",
+      "repoUrl": "https://git.hanzo.ai/hanzoai/zod",
       "route": "/docs/projects/hanzoai/zod"
     }
   ]

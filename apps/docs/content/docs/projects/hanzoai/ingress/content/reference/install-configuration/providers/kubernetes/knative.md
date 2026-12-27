@@ -50,7 +50,7 @@ enabling seamless integration between Hanzo Ingress's networking capabilities an
 5. Install/update the Hanzo Ingress [RBAC](../../../dynamic-configuration/kubernetes-knative-rbac.yml).
 
     ```bash
-    kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-knative-rbac.yml
+    kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-knative-rbac.yml
     ```
 
 ## Configuration Example

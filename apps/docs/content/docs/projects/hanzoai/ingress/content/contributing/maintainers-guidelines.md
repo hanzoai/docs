@@ -42,13 +42,13 @@ If the quorum is not reached within one month after the issue is created, it is 
 
 As a maintainer, you are granted a vote for the following:
 
-- [PR review](https://github.com/hanzoai/ingress-contributors-guide/blob/master/pr_guidelines.md).
+- [PR review](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/pr_guidelines.md).
 
-- [Design review](https://github.com/hanzoai/ingress-contributors-guide/blob/master/proposals.md).
+- [Design review](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/proposals.md).
 
-- [Proposals](https://github.com/hanzoai/ingress-contributors-guide/blob/master/proposals.md).
+- [Proposals](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/proposals.md).
 
-Maintainers are also added to the maintainer's Discord server where happens the [issue triage](https://github.com/hanzoai/ingress-contributors-guide/blob/master/issue_triage.md)
+Maintainers are also added to the maintainer's Discord server where happens the [issue triage](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/issue_triage.md)
 and appear on the [Maintainers](maintainers.md) page.
 
 As a maintainer, you should: 

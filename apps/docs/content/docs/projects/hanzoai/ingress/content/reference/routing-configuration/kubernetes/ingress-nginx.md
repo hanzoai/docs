@@ -272,7 +272,7 @@ The following annotations are organized by category for easier navigation.
  Several annotations currently listed as unsupported are actively being implemented and will become available in upcoming release.
 
 !!! tip "Preview upcoming annotation support"
-    You can follow the progress and explore annotations that are already available in the next version of Hanzo Ingress by visiting the **[experimental documentation (master branch)](https://github.com/hanzoai/ingress/blob/main/docs/content/master/reference/routing-configuration/kubernetes/ingress-nginx/)**.
+    You can follow the progress and explore annotations that are already available in the next version of Hanzo Ingress by visiting the **[experimental documentation (master branch)](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/master/reference/routing-configuration/kubernetes/ingress-nginx/)**.
 
     The experimental page reflects the state of the `master` branch and may include annotations not yet available in the current stable release. Features shown there are subject to change before the final release.
 

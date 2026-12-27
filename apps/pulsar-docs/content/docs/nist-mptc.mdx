@@ -5,7 +5,7 @@ description: Submission cover sheet — what NIST receives, target dates, how to
 
 This page is the public face of the NIST MPTC submission. For the
 authoritative cover sheet shipped with the submission tarball, see
-[`SUBMISSION.md` in the repository](https://github.com/luxfi/pulsar/blob/main/SUBMISSION.md).
+[`SUBMISSION.md` in the repository](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/SUBMISSION.md).
 
 ## At a glance
 
@@ -18,10 +18,10 @@ authoritative cover sheet shipped with the submission tarball, see
 | Underlying primitive | FIPS 204 ML-DSA-65 |
 | Round count | 2 rounds per signature |
 | Signature output | **Byte-identical** to single-party FIPS 204 ML-DSA-65 |
-| Repository | [luxfi/pulsar](https://github.com/luxfi/pulsar) |
-| Spec PDF | [`spec/pulsar.pdf`](https://github.com/luxfi/pulsar/blob/main/spec/pulsar.pdf) (built via `scripts/build.sh`) |
+| Repository | [luxfi/pulsar](https://git.hanzo.ai/luxfi/pulsar) |
+| Spec PDF | [`spec/pulsar.pdf`](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/spec/pulsar.pdf) (built via `scripts/build.sh`) |
 | License | Apache-2.0 |
-| Patent posture | Royalty-free grant ([`docs/patents.md`](https://github.com/luxfi/pulsar/blob/main/docs/patents.md)) |
+| Patent posture | Royalty-free grant ([`docs/patents.md`](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/docs/patents.md)) |
 | Tier | **Tier 1** — Threshold ML-DSA-65 (this submission). Tier 2 — SLH-DSA single-party compat (consumes FIPS 205 directly). Tier 3 — Threshold SLH-DSA, research-only. |
 
 ## Headline claim
@@ -121,7 +121,7 @@ A NIST reviewer with limited time should read in this order:
 9. **`README.md`** — repository layout and how to reproduce.
 10. **`vectors/README.md`** — KAT format + cross-validation gates
     ([rendered here](/docs/reference/kat)).
-11. **[`BLOCKERS.md`](https://github.com/luxfi/pulsar/blob/main/BLOCKERS.md)**
+11. **[`BLOCKERS.md`](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/BLOCKERS.md)**
     — what the construction does NOT claim. Load-bearing entries:
     "Spec ↔ Go-reference protocol drift" (two-variant submission
     disclosure), "Class N1 byte-equal output" (v0.1 aggregator trust
@@ -188,7 +188,7 @@ identity persists while the secret-share custodians rotate.
 - Primary: `z@lux.network` (Lux Industries, Inc.)
 - Submission coordination: `mptc@lux.network`
 - Security disclosure: see [security policy](/docs/security)
-- Public discussion: [github.com/luxfi/pulsar/discussions](https://github.com/luxfi/pulsar/discussions)
+- Public discussion: [git.hanzo.ai/luxfi/pulsar/discussions](https://git.hanzo.ai/luxfi/pulsar/discussions)
 
 ## Reproducibility commitment
 

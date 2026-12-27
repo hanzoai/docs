@@ -10,22 +10,22 @@ The Hanzo stack is built in **Go** (control plane, Base, Commerce, VFS) and **Ru
 
 | Layer | Repository | Language | Role in the Stack |
 | --- | --- | --- | --- |
-| **Unified CLI & Daemon** | [`hanzoai/cli`](https://github.com/hanzoai/cli) | Rust | `hanzo` CLI + `hanzod` daemon (`hanzo start`, `hanzo up`, `hanzo deploy`, generated `/v1` verbs) |
-| **OSS Cloud Control Plane** | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | Go + TS | Single-binary `/v1` API gateway, AI router, console UI (`ghcr.io/hanzoai/cloud-oss:main`) |
-| **Inference Engine** | [`hanzoai/engine`](https://github.com/hanzoai/engine) | Rust | Local and cluster LLM and embedding server (`hanzo engine serve`) |
-| **Routing Core** | [`hanzoai/router`](https://github.com/hanzoai/router) | Rust | Memory-aware local-or-cloud placement; see [Route between local and cloud models](/docs/guides/local-first-routing). The hosted [Enso](/docs/models/enso) policy is API-only |
-| **Coding Agents** | [`hanzoai/dev`](https://github.com/hanzoai/dev) | TypeScript | Hanzo Dev: coding agents across desktop, web and cloud. The terminal agent ships in the `hanzo` CLI |
-| **Managed Agent Runtime** | [`hanzoai/gen`](https://github.com/hanzoai/gen) | Go + Rust | Stateful `/v1/agent` execution loops, durable runs, A2A handoffs, and tool dispatch |
-| **HIP-0300 MCP Server** | [`hanzoai/mcp`](https://github.com/hanzoai/mcp) | TS / Rust | Canonical 19-tool Model Context Protocol server (`@hanzo/mcp`) |
-| **MicroVM & Substrate** | [`hanzoai/vm`](https://github.com/hanzoai/vm) · [`hanzoai/visor`](https://github.com/hanzoai/visor) | Rust + Go | Hardware-isolated microVMs, warm local `k3s` VM host, and `/v1/sandbox` fleet scheduler |
-| **Virtual Filesystem** | [`hanzoai/vfs`](https://github.com/hanzoai/vfs) | Go | S3-backed virtual block filesystem for stateful services and agent sandboxes |
-| **Compute Node** | [`hanzoai/node`](https://github.com/hanzoai/node) | Rust | Sovereign node daemon joining local/cluster GPUs to Hanzo Network |
-| **Web Framework & OSS Edition** | [`hanzoai/web`](https://github.com/hanzoai/web) | TS / React 19 | Top-level `@hanzo/web` framework, SDK, and standalone Open Source Edition with local private **Zen 7** AI (free for life) |
-| **Desktop Framework & OSS Edition** | [`hanzoai/desktop`](https://github.com/hanzoai/desktop) | Rust / Tauri v2 / React 19 | Top-level `@hanzo/desktop-sdk` framework, crates, and standalone Open Source Edition with local private **Zen 7** AI (`desktop-v1` retired) |
-| **Mobile Framework & OSS Edition** | [`hanzoai/mobile`](https://github.com/hanzoai/mobile) | React Native / Expo | Top-level `@hanzo/mobile` iOS/Android framework, SDK, and Open Source Edition targeting local `hanzod` + **Zen 7** |
-| **Workspace App Standard** | [`hanzoai/app`](https://github.com/hanzoai/app) | TS / `@hanzo/gui` | Shared `@hanzo/app` shell & first-party modules across Web, Desktop, and Mobile |
-| **Identity & Secrets** | [`hanzoai/iam`](https://github.com/hanzoai/iam) · [`hanzoai/kms`](https://github.com/hanzoai/kms) | Go | OIDC/SAML/Web3 identity (`hanzo.ai`) and envelope-encrypted secret vaults |
-| **Realtime Data & Billing** | [`hanzoai/base`](https://github.com/hanzoai/base) · [`hanzoai/commerce`](https://github.com/hanzoai/commerce) | Go | Realtime SQL/GraphQL/Auth backend and usage metering, subscriptions & x402 ledger |
+| **Unified CLI & Daemon** | [`hanzoai/cli`](https://git.hanzo.ai/hanzoai/cli) | Rust | `hanzo` CLI + `hanzod` daemon (`hanzo start`, `hanzo up`, `hanzo deploy`, generated `/v1` verbs) |
+| **OSS Cloud Control Plane** | [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) | Go + TS | Single-binary `/v1` API gateway, AI router, console UI (`ghcr.io/hanzoai/cloud-oss:main`) |
+| **Inference Engine** | [`hanzoai/engine`](https://git.hanzo.ai/hanzoai/engine) | Rust | Local and cluster LLM and embedding server (`hanzo engine serve`) |
+| **Routing Core** | [`hanzoai/router`](https://git.hanzo.ai/hanzoai/router) | Rust | Memory-aware local-or-cloud placement; see [Route between local and cloud models](/docs/guides/local-first-routing). The hosted [Enso](/docs/models/enso) policy is API-only |
+| **Coding Agents** | [`hanzoai/dev`](https://git.hanzo.ai/hanzoai/dev) | TypeScript | Hanzo Dev: coding agents across desktop, web and cloud. The terminal agent ships in the `hanzo` CLI |
+| **Managed Agent Runtime** | [`hanzoai/gen`](https://git.hanzo.ai/hanzoai/gen) | Go + Rust | Stateful `/v1/agent` execution loops, durable runs, A2A handoffs, and tool dispatch |
+| **HIP-0300 MCP Server** | [`hanzoai/mcp`](https://git.hanzo.ai/hanzoai/mcp) | TS / Rust | Canonical 19-tool Model Context Protocol server (`@hanzo/mcp`) |
+| **MicroVM & Substrate** | [`hanzoai/vm`](https://git.hanzo.ai/hanzoai/vm) · [`hanzoai/visor`](https://git.hanzo.ai/hanzoai/visor) | Rust + Go | Hardware-isolated microVMs, warm local `k3s` VM host, and `/v1/sandbox` fleet scheduler |
+| **Virtual Filesystem** | [`hanzoai/vfs`](https://git.hanzo.ai/hanzoai/vfs) | Go | S3-backed virtual block filesystem for stateful services and agent sandboxes |
+| **Compute Node** | [`hanzoai/node`](https://git.hanzo.ai/hanzoai/node) | Rust | Sovereign node daemon joining local/cluster GPUs to Hanzo Network |
+| **Web Framework & OSS Edition** | [`hanzoai/web`](https://git.hanzo.ai/hanzoai/web) | TS / React 19 | Top-level `@hanzo/web` framework, SDK, and standalone Open Source Edition with local private **Zen 7** AI (free for life) |
+| **Desktop Framework & OSS Edition** | [`hanzoai/desktop`](https://git.hanzo.ai/hanzoai/desktop) | Rust / Tauri v2 / React 19 | Top-level `@hanzo/desktop-sdk` framework, crates, and standalone Open Source Edition with local private **Zen 7** AI (`desktop-v1` retired) |
+| **Mobile Framework & OSS Edition** | [`hanzoai/mobile`](https://git.hanzo.ai/hanzoai/mobile) | React Native / Expo | Top-level `@hanzo/mobile` iOS/Android framework, SDK, and Open Source Edition targeting local `hanzod` + **Zen 7** |
+| **Workspace App Standard** | [`hanzoai/app`](https://git.hanzo.ai/hanzoai/app) | TS / `@hanzo/gui` | Shared `@hanzo/app` shell & first-party modules across Web, Desktop, and Mobile |
+| **Identity & Secrets** | [`hanzoai/iam`](https://git.hanzo.ai/hanzoai/iam) · [`hanzoai/kms`](https://git.hanzo.ai/hanzoai/kms) | Go | OIDC/SAML/Web3 identity (`hanzo.ai`) and envelope-encrypted secret vaults |
+| **Realtime Data & Billing** | [`hanzoai/base`](https://git.hanzo.ai/hanzoai/base) · [`hanzoai/commerce`](https://git.hanzo.ai/hanzoai/commerce) | Go | Realtime SQL/GraphQL/Auth backend and usage metering, subscriptions & x402 ledger |
 
 > **Open Source (`hanzoai/*`) vs Private Commercial (`hanzo-inc/*`):** Everything in `hanzoai/*` runs locally everywhere with zero SaaS or cloud account required, defaulting to local private **Zen 7** via `hanzod` (`http://127.0.0.1:3690`) and `hanzo engine` (`http://127.0.0.1:1234`). Commercial SaaS, hosted billing/console, and the signed-out `hanzo.ai` marketing site live privately in `hanzo-inc/*`.
 
@@ -89,7 +89,7 @@ hanzo dev "add integration test for /v1/kv bucket TTL expiration and run make te
 
 ## Progressive Repository Index (`hanzoskills.com` & `forge.hanzo.ai`)
 
-Working with an AI agent across multiple repositories? Point it at [hanzoskills.com/CLAUDE.md](https://hanzoskills.com/CLAUDE.md) so it can navigate the public repositories on [forge.hanzo.ai](https://forge.hanzo.ai) and [github.com/hanzoai](https://github.com/hanzoai) through 3-tier progressive disclosure.
+Working with an AI agent across multiple repositories? Point it at [hanzoskills.com/CLAUDE.md](https://hanzoskills.com/CLAUDE.md) so it can navigate the public repositories on [forge.hanzo.ai](https://forge.hanzo.ai) and [git.hanzo.ai/hanzoai](https://git.hanzo.ai/hanzoai) through 3-tier progressive disclosure.
 
 ## Next Steps
 

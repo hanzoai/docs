@@ -31,10 +31,10 @@ the Hanzo Ingress engineering team developed a [Custom Resource Definition](http
 
     ```bash
     # Install Hanzo Ingress Resource Definitions:
-    kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
+    kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
     
     # Install RBAC for Hanzo Ingress:
-    kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
+    kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
     ```
 
 ## Resource Configuration
@@ -58,7 +58,7 @@ For this reason, users can run multiple instances of Hanzo Ingress at the same t
 
 When using a single instance of Hanzo Ingress with Let's Encrypt, you should encounter no issues. However, this could be a single point of failure.
 Unfortunately, it is not possible to run multiple instances of Hanzo Ingress 2.0 with Let's Encrypt enabled, because there is no way to ensure that the correct instance of Hanzo Ingress will receive the challenge request and subsequent responses.
-Early versions (v1.x) of Hanzo Ingress used a [KV store](https://github.com/hanzoai/ingress/blob/main/docs/content/v1.7/configuration/acme/#storage) to attempt to achieve this, but due to sub-optimal performance that feature was dropped in 2.0.
+Early versions (v1.x) of Hanzo Ingress used a [KV store](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/v1.7/configuration/acme/#storage) to attempt to achieve this, but due to sub-optimal performance that feature was dropped in 2.0.
 
 If you need Let's Encrypt with HA in a Kubernetes environment, we recommend using [Hanzo](https://hanzo.ai), which includes distributed Let's Encrypt as a supported feature.
 

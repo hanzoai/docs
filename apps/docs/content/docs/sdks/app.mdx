@@ -17,7 +17,7 @@ work in; Calendar, which keeps its events in the browser, is the exception
 re-implement them.
 
 - **npm:** [`@hanzo/app`](https://www.npmjs.com/package/@hanzo/app), 0.2.50
-- **Source:** [`hanzoai/app`](https://github.com/hanzoai/app), directory `pkg/app`; its `LLM.md` is the full contract
+- **Source:** [`hanzoai/app`](https://git.hanzo.ai/hanzoai/app), directory `pkg/app`; its `LLM.md` is the full contract
 - **License:** Apache-2.0 OR MIT
 - **Runs on:** React 19.2.8 or later, in a browser or a desktop webview
 
@@ -219,7 +219,7 @@ ones a host mounts:
   mounts; the package has no sign-in flow, tokens or passwords of its own.
 - **No native mobile app.** A narrow window gets a phone layout in the browser.
   There is no React Native or Expo build of this package, and
-  [hanzoai/mobile](https://github.com/hanzoai/mobile), a separate Expo app,
+  [hanzoai/mobile](https://git.hanzo.ai/hanzoai/mobile), a separate Expo app,
   does not use it.
 - **No public desktop build.** The desktop app that draws `App` in its window
   has no public builds yet. See [Desktop](/docs/apps/desktop).
@@ -236,7 +236,7 @@ ones a host mounts:
 - **Tabs needs `@hanzo/tabs` 0.1.8 or later.** It is an optional peer. `App`
   loads Tabs lazily, but a bundler resolves the import at build time, so a host
   installs it either way. npm serves 0.1.7; source lives in
-  [hanzoai/tabs](https://github.com/hanzoai/tabs) on GitHub.
+  [hanzoai/tabs](https://git.hanzo.ai/hanzoai/tabs) on GitHub.
 - **No extension point.** A host cannot add its own app to the rail or load a
   third-party one at run time. HIP-0528 describes a mod contract for that
   (manifest, registry, loader); it is a draft, and none of it ships in
@@ -244,7 +244,7 @@ ones a host mounts:
 
 ## Related
 
-- [`hanzoai/app`](https://github.com/hanzoai/app): the source, `pkg/app`
+- [`hanzoai/app`](https://git.hanzo.ai/hanzoai/app): the source, `pkg/app`
 - [`@hanzo/app` on npm](https://www.npmjs.com/package/@hanzo/app)
 - [@hanzo/mod](/docs/sdks/mod): platform profiles, theme mods and fonts, used by the Settings panel
 - [@hanzo/iam](/docs/sdks/iam): the session every app reads

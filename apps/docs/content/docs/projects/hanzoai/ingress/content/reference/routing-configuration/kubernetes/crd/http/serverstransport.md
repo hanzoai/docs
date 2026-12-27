@@ -5,7 +5,7 @@ description: "The Kubernetes ServersTransport allows configuring the connection 
 
 A `ServersTransport` allows you to configure the connection between Hanzo Ingress and the HTTP servers in Kubernetes.
 
-Before creating `ServersTransport` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `ServersTransport` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `ServersTransport` kind and other CRD resources.
 

@@ -27,7 +27,7 @@ restricted strictly to an independent caller-supplied allowlist.
 | Generation | Timeline | Scope & Distribution |
 |---|---|---|
 | **Jin 1** | 2023–2025 | Early visual-latent predictive architecture prototypes. **Archived privately**; historical speculative drafts were never shipped as a verified checkpoint. |
-| **Jin 2** | December 2026 | **Current deployed & audited latent dynamics layer.** Publishes open MIT-licensed JSON Schemas (`hanzo.jin.*.v1` and `hanzo.sekai.plan.v1`), zero-dependency Python/TypeScript/Go/Rust SDKs & examples, Model Card, sanitized Open Science receipts, and technical white paper in [`hanzoai/jin`](https://github.com/hanzoai/jin). Training code, native runtime internals, and fitted weights remain proprietary. |
+| **Jin 2** | December 2026 | **Current deployed & audited latent dynamics layer.** Publishes open MIT-licensed JSON Schemas (`hanzo.jin.*.v1` and `hanzo.sekai.plan.v1`), zero-dependency Python/TypeScript/Go/Rust SDKs & examples, Model Card, sanitized Open Science receipts, and technical white paper in [`hanzoai/jin`](https://git.hanzo.ai/hanzoai/jin). Training code, native runtime internals, and fitted weights remain proprietary. |
 
 ## Role in the Hanzo model stack
 
@@ -53,7 +53,7 @@ Observed State ──▶ Jin 2 (predictive latent state & bounded one-step dynam
 ## Public wire schemas (`hanzo.jin.*.v1`)
 
 All public schemas follow JSON Schema Draft 2020-12 and are published under the
-MIT license in [`hanzoai/jin/schemas`](https://github.com/hanzoai/jin/tree/main/schemas):
+MIT license in [`hanzoai/jin/schemas`](https://git.hanzo.ai/hanzoai/jin/src/branch/main/schemas):
 
 | Schema | Purpose | Key safety invariant |
 |---|---|---|
@@ -66,12 +66,12 @@ MIT license in [`hanzoai/jin/schemas`](https://github.com/hanzoai/jin/tree/main/
 
 ## Quickstart with the OSS SDK
 
-Clone [`hanzoai/jin`](https://github.com/hanzoai/jin) to validate wire payloads
+Clone [`hanzoai/jin`](https://git.hanzo.ai/hanzoai/jin) to validate wire payloads
 offline (no API key required) or run live examples against
 `https://api.hanzo.ai`:
 
 ```bash
-git clone https://github.com/hanzoai/jin.git
+git clone https://git.hanzo.ai/hanzoai/jin.git
 cd jin
 
 # Validate wire contracts offline (Python >= 3.9, zero dependencies)
@@ -89,7 +89,7 @@ examples live alongside Python in `hanzoai/jin/examples/`.
 
 All receipts below carry the `[measured]` epistemic tag in the
 [Jin 2 White Paper](https://papers.hanzo.ai/pdfs/jin.pdf) and are published in
-sanitized JSON form in [`hanzoai/jin/receipts`](https://github.com/hanzoai/jin/tree/main/receipts):
+sanitized JSON form in [`hanzoai/jin/receipts`](https://git.hanzo.ai/hanzoai/jin/src/branch/main/receipts):
 
 | Evaluation | Measured Result |
 |---|---|
@@ -111,6 +111,6 @@ white paper.
 
 - **White Paper (PDF):** [papers.hanzo.ai/pdfs/jin.pdf](https://papers.hanzo.ai/pdfs/jin.pdf)
 - **Live Benchmarks:** [hanzo.ai/benchmarks#jin2](https://hanzo.ai/benchmarks#jin2)
-- **OSS SDK, Schemas & Model Card (`hanzoai/jin`):** [github.com/hanzoai/jin](https://github.com/hanzoai/jin)
+- **OSS SDK, Schemas & Model Card (`hanzoai/jin`):** [git.hanzo.ai/hanzoai/jin](https://git.hanzo.ai/hanzoai/jin)
 - **Research & Release Notes:** [hanzo.blog](https://hanzo.blog)
 - **Related Hanzo Models:** [Enso 2](/docs/models/enso) · [Kai 2](/docs/models/kai) · [Zen](/docs/models/zen) ([`huggingface.co/zenlm`](https://huggingface.co/zenlm))

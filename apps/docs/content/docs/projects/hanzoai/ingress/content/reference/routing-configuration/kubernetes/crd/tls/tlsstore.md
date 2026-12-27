@@ -7,7 +7,7 @@ In Hanzo Ingress, certificates are grouped together in certificates stores.
 
 `TLSStore` is the CRD implementation of a [TLS Store](../../../http/tls/tls-certificates.md#certificates-stores).
 
-Before creating `TLSStore` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `TLSStore` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 !!! Tip "Default TLS Store"
     Hanzo Ingress currently only uses the TLS Store named "default". This default `TLSStore` should be in a namespace discoverable by Hanzo Ingress. Since it is used by default on `IngressRoute` and `IngressRouteTCP` objects, there never is a need to actually reference it. This means that you cannot have two stores that are named default in different Kubernetes namespaces. As a consequence, with respect to TLS stores, the only change that makes sense (and only if needed) is to configure the default `TLSStore`.

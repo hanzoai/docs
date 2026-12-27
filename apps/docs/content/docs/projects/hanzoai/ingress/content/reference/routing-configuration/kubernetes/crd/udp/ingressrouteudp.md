@@ -5,7 +5,7 @@ description: "Understand the routing configuration for the Kubernetes IngressRou
 
 `IngressRouteUDP` is the CRD implementation of a [UDP router](../../../udp/routing/rules-priority.md).
 
-Before creating `IngressRouteUDP` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `IngressRouteUDP` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `IngressRouteUDP` kind and other CRD resources.
 

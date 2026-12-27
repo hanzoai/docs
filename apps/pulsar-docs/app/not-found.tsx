@@ -26,7 +26,7 @@ export default function NotFound() {
           Documentation
         </Link>
         <a
-          href="https://github.com/luxfi/pulsar"
+          href="https://git.hanzo.ai/luxfi/pulsar"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-fd-border bg-fd-background px-4 py-2 text-sm font-medium hover:bg-fd-muted transition"

@@ -15,9 +15,9 @@ description: Ultra-fast key-value store with Redis API compatibility
 </p>
 
 <p align="center">
-  <a href="https://github.com/hanzoai/kv/actions"><img src="https://github.com/hanzoai/kv/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/hanzoai/kv/releases"><img src="https://img.shields.io/github/v/release/hanzoai/kv" alt="Release" /></a>
-  <a href="https://github.com/hanzoai/kv/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hanzoai/kv" alt="License" /></a>
+  <a href="https://git.hanzo.ai/hanzoai/kv/actions"><img src="https://git.hanzo.ai/hanzoai/kv/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://git.hanzo.ai/hanzoai/kv/releases"><img src="https://img.shields.io/github/v/release/hanzoai/kv" alt="Release" /></a>
+  <a href="https://git.hanzo.ai/hanzoai/kv/src/branch/main/LICENSE"><img src="https://img.shields.io/github/license/hanzoai/kv" alt="License" /></a>
 </p>
 
 ---
@@ -33,7 +33,7 @@ description: Ultra-fast key-value store with Redis API compatibility
 - **Streams** -- append-only log data structure for event sourcing
 - **Cluster mode** -- horizontal scaling with automatic sharding
 - **Modules** -- extensible plugin system for custom data structures
-- **ZAP native** -- built-in [ZAP binary protocol](https://github.com/luxfi/zap) on port 9653 (17x faster than JSON-RPC)
+- **ZAP native** -- built-in [ZAP binary protocol](https://git.hanzo.ai/luxfi/zap) on port 9653 (17x faster than JSON-RPC)
 - **Multi-arch** -- linux/amd64 and linux/arm64
 
 ## Quick Start
@@ -93,7 +93,7 @@ kv-server --port 6379 --maxmemory 256mb --appendonly yes
 
 ## ZAP Binary Protocol
 
-Hanzo KV can speak [ZAP](https://github.com/luxfi/zap) natively on port **9653**
+Hanzo KV can speak [ZAP](https://git.hanzo.ai/luxfi/zap) natively on port **9653**
 via the module in `modules/zap` — no sidecar needed. ZAP is a zero-copy binary
 protocol that's 17x faster than JSON-RPC with 11x less memory usage.
 
@@ -160,4 +160,4 @@ Copyright (c) 2024-2026 Hanzo AI Inc. All rights reserved.
 
 ## Links
 
-- [Source](https://github.com/hanzoai/kv)
+- [Source](https://git.hanzo.ai/hanzoai/kv)

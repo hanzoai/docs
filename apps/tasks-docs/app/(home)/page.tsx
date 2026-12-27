@@ -75,7 +75,7 @@ export default function Page() {
               Get Started
             </Link>
             <a
-              href="https://github.com/hanzoai/tasks"
+              href="https://git.hanzo.ai/hanzoai/tasks"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:text-sm')}
@@ -252,7 +252,7 @@ export default function Page() {
           <pre className="bg-black/20 rounded-lg p-4 text-xs overflow-x-auto font-mono leading-relaxed">
 {`┌───────────────────────────────────────────┐
 │          Hanzo Tasks Server                │
-│    (github.com/hanzoai/tasks)              │
+│    (git.hanzo.ai/hanzoai/tasks)              │
 │                                            │
 │  ┌────────────┐  ┌───────────────────────┐ │
 │  │ Frontend   │  │ Matching Engine       │ │
@@ -313,7 +313,7 @@ export default function Page() {
               Read the Docs
             </Link>
             <a
-              href="https://github.com/hanzoai/tasks"
+              href="https://git.hanzo.ai/hanzoai/tasks"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }))}

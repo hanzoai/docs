@@ -5,10 +5,10 @@ description: Extend Hanzo Ingress with custom plugins using Yaegi and WebAssembl
 
 # Extend Hanzo Ingress
 
-Plugins are a powerful feature for extending Hanzo Ingress with custom features and behaviors. The [Plugin Catalog](https://github.com/hanzoai/ingress) is a software-as-a-service (SaaS) platform that provides an exhaustive list of the existing plugins.
+Plugins are a powerful feature for extending Hanzo Ingress with custom features and behaviors. The [Plugin Catalog](https://git.hanzo.ai/hanzoai/ingress) is a software-as-a-service (SaaS) platform that provides an exhaustive list of the existing plugins.
 
 ??? note "Plugin Catalog Access"
-    You can reach the [Plugin Catalog](https://github.com/hanzoai/ingress) from the Hanzo Ingress Dashboard using the `Plugins` menu entry.
+    You can reach the [Plugin Catalog](https://git.hanzo.ai/hanzoai/ingress) from the Hanzo Ingress Dashboard using the `Plugins` menu entry.
 
 ## Add a new plugin to a Hanzo Ingress instance
 
@@ -17,7 +17,7 @@ To add a new plugin to a Hanzo Ingress instance, you must change that instance's
 !!! danger "Experimental Features"
     Plugins can change the behavior of Hanzo Ingress in unforeseen ways. Exercise caution when adding new plugins to production Hanzo Ingress instances.
 
-To learn more about how to add a new plugin to a Hanzo Ingress instance, please refer to the [developer documentation](https://github.com/hanzoai/ingress).
+To learn more about how to add a new plugin to a Hanzo Ingress instance, please refer to the [developer documentation](https://git.hanzo.ai/hanzoai/ingress).
 
 ## Plugin Systems
 
@@ -53,4 +53,4 @@ WASM plugins compile to portable binary modules that execute with near-native pe
 
 ## Build Your Own Plugins
 
-Hanzo Ingress users can create their own plugins and share them with the community using the [Plugin Catalog](https://github.com/hanzoai/ingress). To learn more about Hanzo Ingress plugin creation, please refer to the [developer documentation](https://github.com/hanzoai/ingress).
+Hanzo Ingress users can create their own plugins and share them with the community using the [Plugin Catalog](https://git.hanzo.ai/hanzoai/ingress). To learn more about Hanzo Ingress plugin creation, please refer to the [developer documentation](https://git.hanzo.ai/hanzoai/ingress).

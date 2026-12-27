@@ -95,7 +95,7 @@ export function Pane() {
 
 ## 2. In-Process TypeScript Plugins (Mods)
 
-While an App Mod provides a full UI surface, an **In-Process Plugin** augments the AI runtime with custom tools and logic without spinning up separate containers ([HIP-0105](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0105-in-process-extension-runtime-standard.md) & [HIP-0106](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0106-hanzo-plugin-contract.md)).
+While an App Mod provides a full UI surface, an **In-Process Plugin** augments the AI runtime with custom tools and logic without spinning up separate containers ([HIP-0105](https://git.hanzo.ai/hanzoai/hips/src/branch/main/HIPs/hip-0105-in-process-extension-runtime-standard.md) & [HIP-0106](https://git.hanzo.ai/hanzoai/hips/src/branch/main/HIPs/hip-0106-hanzo-plugin-contract.md)).
 
 Plugins compile on the fly via `POST /v1/tools/plugins/build` and execute inside an isolated JavaScript/WASM runtime:
 
@@ -161,7 +161,7 @@ In the chat composer or Dev TUI, invoke skills directly with `/skills` or `@skil
 
 ## 4. The Unified Tool Plane & MCP Integration
 
-All tools across Hanzo are unified under a single, action-routed registry at `GET /v1/tools` ([HIP-1213](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1213-tools-the-tool-plane.md)).
+All tools across Hanzo are unified under a single, action-routed registry at `GET /v1/tools` ([HIP-1213](https://git.hanzo.ai/hanzoai/hips/src/branch/main/HIPs/hip-1213-tools-the-tool-plane.md)).
 
 ```
 Unified Tool Plane (/v1/tools)
@@ -196,7 +196,7 @@ Depending on what you have built, listing is straightforward:
 1. **MCP Servers**:
    - Any server published to `registry.modelcontextprotocol.io` with `streamable-http` transport is automatically ingested into Hanzo's marketplace shelf.
 2. **Native Integrations & Channels**:
-   - Submit a pull request to [`github.com/hanzoai/app`](https://github.com/hanzoai/app) adding your integration descriptor to `lib/integrations.ts`.
+   - Submit a pull request to [`git.hanzo.ai/hanzoai/app`](https://git.hanzo.ai/hanzoai/app) adding your integration descriptor to `lib/integrations.ts`.
 3. **Full Cloud Applications**:
    - Add a `hanzo.yaml` manifest to your repository:
      ```yaml

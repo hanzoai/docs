@@ -5,7 +5,7 @@ description: Install the Go reference, run a single-party FIPS 204 sign, then ru
 
 The reference implementation lives in `ref/go/pkg/pulsar/`. A single Go module
 serves as both the production library and the NIST MPTC submission artifact;
-the module path is `github.com/luxfi/pulsar`.
+the module path is `git.hanzo.ai/luxfi/pulsar`.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ can keep moving without the proof-tool dependencies.
 ## Clone and build
 
 ```bash
-git clone https://github.com/luxfi/pulsar
+git clone https://git.hanzo.ai/luxfi/pulsar
 cd pulsar
 ./scripts/build.sh
 ```
@@ -86,7 +86,7 @@ func main() {
 The signature `sig` is wire-identical to what `cloudflare/circl`'s
 `mldsa65.Sign` produces from the same seed and message. The byte-equality
 guard test
-[`TestN1_ByteEquality_*`](https://github.com/luxfi/pulsar/blob/main/ref/go/pkg/pulsar/n1_byte_equality_test.go)
+[`TestN1_ByteEquality_*`](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/ref/go/pkg/pulsar/n1_byte_equality_test.go)
 pins this property at HEAD.
 
 ## Threshold ceremony — 3-of-5

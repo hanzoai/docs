@@ -72,7 +72,7 @@ export default function Page() {
               Get Started
             </Link>
             <a
-              href="https://github.com/hanzoai/dns"
+              href="https://git.hanzo.ai/hanzoai/dns"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:text-sm')}
@@ -259,7 +259,7 @@ spec:
               Read the Docs
             </Link>
             <a
-              href="https://github.com/hanzoai/dns"
+              href="https://git.hanzo.ai/hanzoai/dns"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(buttonVariants({ variant: 'secondary' }))}

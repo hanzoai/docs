@@ -6,7 +6,7 @@ author: "Zen LM Team"
 tags: ["Research", "Safety", "GT-QLoRA", "MoE", "zen4-ultra"]
 ---
 
-[ZEN4-ULTRA TRAINER](https://github.com/zenlm/zen4-ultra-trainer) [ZEN4-ULTRA WEIGHTS](https://huggingface.co/zenlm/zen4-ultra) [ZEN4-ULTRA GGUF](https://huggingface.co/zenlm/zen4-ultra-gguf)
+[ZEN4-ULTRA TRAINER](https://git.hanzo.ai/zenlm/zen4-ultra-trainer) [ZEN4-ULTRA WEIGHTS](https://huggingface.co/zenlm/zen4-ultra) [ZEN4-ULTRA GGUF](https://huggingface.co/zenlm/zen4-ultra-gguf)
 
 Standard representation engineering for safety constraint removal works on dense models. It fails on Mixture-of-Experts. This post explains why, and how Gate-Targeted QLoRA (GT-QLoRA) — the technique we developed for Zen4 Ultra — addresses the fundamental architectural mismatch.
 
@@ -189,7 +189,7 @@ In the Zen serving stack: GT-QLoRA produces the safety research weights. BitDelt
 
 ## Current Status
 
-The training code is complete and available at [github.com/zenlm/zen4-ultra-trainer](https://github.com/zenlm/zen4-ultra-trainer). Key files:
+The training code is complete and available at [git.hanzo.ai/zenlm/zen4-ultra-trainer](https://git.hanzo.ai/zenlm/zen4-ultra-trainer). Key files:
 
 - `train_zen4_ultra.py`: Full GT-QLoRA training loop with DPO objective
 - `dataset/contrast_dataset.py`: Contrast dataset construction utilities

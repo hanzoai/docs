@@ -333,7 +333,7 @@ export default function Page() {
               <ArrowRightIcon className="size-5" />
             </a>
             <a
-              href="https://github.com/hanzoai"
+              href="https://git.hanzo.ai/hanzoai"
               target="_blank"
               rel="noreferrer noopener"
               className={cn(

@@ -493,13 +493,13 @@ PEP 684 OWN_GIL sub-interpreters for parallelism.
 Debian `python3.13-dev`). Free-threading variant requires a `python3.13t`
 build with `--disable-gil`; detected at runtime via `Py_GIL_DISABLED`.
 A local 3.13t build script lives at
-[`hanzoai/cpy3/scripts/build-python313t.sh`](https://github.com/hanzoai/cpy3/blob/main/scripts/build-python313t.sh).
+[`hanzoai/cpy3/scripts/build-python313t.sh`](https://git.hanzo.ai/hanzoai/cpy3/src/branch/main/scripts/build-python313t.sh).
 Both modes were measured (see "Free-threading" subsection below).
 
 **Library choice**: neither DataDog/go-python3 nor go-python/cpy3
 compile against Python 3.12+ out of the box (both reference the
 removed `PyFloat_ClearFreeList` / `PyDict_ClearFreeList` C APIs).
-The Hanzo fork [`github.com/hanzoai/cpy3`](https://github.com/hanzoai/cpy3)
+The Hanzo fork [`git.hanzo.ai/hanzoai/cpy3`](https://git.hanzo.ai/hanzoai/cpy3)
 polyfills those, adds a `SubInterpreter` wrapper, `IsGILDisabled()`
 detection, and a `LoadSource`+`CallJSONFunctionByName` JSON hot-path
 helper — the canonical home for any other Hanzo Go service that wants

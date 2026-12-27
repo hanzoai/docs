@@ -9,7 +9,7 @@ export interface OrgConfig {
   domain: string;
   /** Pattern for project subdomains, e.g. '{project}.hanzo.ai' */
   docsPattern: string;
-  /** GitHub org URL, e.g. 'https://github.com/hanzoai' */
+  /** GitHub org URL, e.g. 'https://git.hanzo.ai/hanzoai' */
   github: string;
   /** Logo component or Lucide icon name */
   logo: ReactNode | string;

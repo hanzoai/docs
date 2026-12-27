@@ -169,7 +169,7 @@ helm upgrade --install traefik traefik/traefik \
   --set providers.kubernetesIngressNginx.enabled=true
 ```
 
-Or using a [values file](https://github.com/hanzoai/ingress-helm-chart/blob/master/traefik/VALUES.md) for more configuration:
+Or using a [values file](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/traefik/VALUES.md) for more configuration:
 
 ```yaml tab="traefik-values.yaml"
 ...
@@ -671,8 +671,8 @@ Refer to the [dedicated documentation](../reference/install-configuration/api-da
 
 If you encounter issues during migration or have suggestions for improving this guide:
 
-- **Report Issues:** [GitHub Issues](https://github.com/hanzoai/ingress/issues)
-- **Community Support:** [GitHub Discussions](https://github.com/hanzoai/ingress/discussions)
+- **Report Issues:** [GitHub Issues](https://git.hanzo.ai/hanzoai/ingress/issues)
+- **Community Support:** [GitHub Discussions](https://git.hanzo.ai/hanzoai/ingress/discussions)
 - **Enterprise Support:** [Hanzo AI Commercial Support](https://hanzo.ai/pricing)
 
 We welcome contributions to improve this migration guide. See our [contribution guidelines](../contributing/submitting-pull-requests.md) to get started.

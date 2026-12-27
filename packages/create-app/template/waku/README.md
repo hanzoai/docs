@@ -1,4 +1,4 @@
-This is a Waku application generated with [Create Hanzo Docs](https://github.com/hanzoai/docs).
+This is a Waku application generated with [Create Hanzo Docs](https://git.hanzo.ai/hanzoai/docs).
 
 Run development server:
 

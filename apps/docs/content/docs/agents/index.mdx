@@ -367,7 +367,7 @@ Kai costs \$0.021 per million input tokens, and output is free. Run the frozen
 harness against it:
 
 ```bash
-git clone --depth 1 https://github.com/hanzoai/benchmarks && cd benchmarks/decision
+git clone --depth 1 https://git.hanzo.ai/hanzoai/benchmarks && cd benchmarks/decision
 export HANZO_API_KEY=sk-...
 python3 harness/run_kai.py --limit 3 --suites jev.ag_news,jev.emotion,jev.banking77_full,app.support_triage,app.email_spam,app.phishing,app.guardrails_jailbreak,app.moderation_toxicity,app.rag_relevance,app.model_routing_domain,typed_decisions --out $PWD/kai.json.gz
 uv run --with numpy python harness/merge.py --kai $PWD/kai.json.gz --out $PWD/out

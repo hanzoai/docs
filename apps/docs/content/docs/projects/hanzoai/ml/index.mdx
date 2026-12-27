@@ -8,7 +8,7 @@ description: Hanzo ML — fast multi-backend (CPU/CUDA/Metal/ROCm/Vulkan) tensor
 # Hanzo ML
 [![crates.io](https://img.shields.io/crates/v/hanzo-ml.svg?style=flat-square&color=black)](https://crates.io/crates/hanzo-ml)
 [![docs.rs](https://img.shields.io/docsrs/hanzo-ml?style=flat-square&color=black)](https://docs.rs/hanzo-ml)
-[![license](https://img.shields.io/badge/license-MIT%2FApache--2.0-black?style=flat-square)](https://github.com/hanzoai/ml)
+[![license](https://img.shields.io/badge/license-MIT%2FApache--2.0-black?style=flat-square)](https://git.hanzo.ai/hanzoai/ml)
 
 **Fast, multi-backend tensor & ML for Rust — CPU · CUDA · Metal · ROCm · Vulkan, with quantization built in.**
 
@@ -29,7 +29,7 @@ every backend, from a browser tab to a datacenter GPU.
 
 ## Get started
 
-Make sure that you have [`hanzo-ml`](https://github.com/hanzoai/ml/tree/main/hanzo-ml) correctly installed as described in the [installation guide](https://github.com/hanzoai/ml/blob/main/hanzo-ml-book/src/guide/installation.md).
+Make sure that you have [`hanzo-ml`](https://git.hanzo.ai/hanzoai/ml/src/branch/main/hanzo-ml) correctly installed as described in the [installation guide](https://git.hanzo.ai/hanzoai/ml/src/branch/main/hanzo-ml-book/src/guide/installation.md).
 
 Let's see how to run a simple matrix multiplication.
 Write the following to your `myapp/src/main.rs` file:
@@ -62,7 +62,7 @@ For more advanced examples, please have a look at the following section.
 
 ## Check out our examples
 
-Browser (WASM) examples — build and run locally from [`hanzo-ml-wasm-examples`](https://github.com/hanzoai/ml/tree/main/hanzo-ml-wasm-examples):
+Browser (WASM) examples — build and run locally from [`hanzo-ml-wasm-examples`](https://git.hanzo.ai/hanzoai/ml/src/branch/main/hanzo-ml-wasm-examples):
 - **yolo**: pose estimation and object recognition.
 - **whisper**: speech recognition.
 - **llama2.c**: text generation.
@@ -105,27 +105,27 @@ We also provide some command line based examples using state of the art models:
   the LLaMA model using the same quantization techniques as
   [llama.cpp](https://github.com/ggerganov/llama.cpp).
 
-<img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/quantized/assets/aoc.gif" width="600" />
+<img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/quantized/assets/aoc.gif" width="600" />
   
 - [Stable Diffusion](./hanzo-ml-examples/examples/stable-diffusion/): text to
   image generative model, support for the 1.5, 2.1, SDXL 1.0 and Turbo versions.
 
-<img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/stable-diffusion/assets/stable-diffusion-xl.jpg" width="200" />
+<img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/stable-diffusion/assets/stable-diffusion-xl.jpg" width="200" />
 
 - [Wuerstchen](./hanzo-ml-examples/examples/wuerstchen/): another text to
   image generative model.
 
-<img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/wuerstchen/assets/cat.jpg" width="200" />
+<img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/wuerstchen/assets/cat.jpg" width="200" />
 
 - [yolo-v3](./hanzo-ml-examples/examples/yolo-v3/) and
   [yolo-v8](./hanzo-ml-examples/examples/yolo-v8/): object detection and pose
   estimation models.
 
-<img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/yolo-v8/assets/bike.od.jpg" width="200" /><img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/yolo-v8/assets/bike.pose.jpg" width="200" />
+<img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/yolo-v8/assets/bike.od.jpg" width="200" /><img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/yolo-v8/assets/bike.pose.jpg" width="200" />
 - [segment-anything](./hanzo-ml-examples/examples/segment-anything/): image
   segmentation model with prompt.
 
-<img src="https://github.com/hanzoai/ml/raw/main/hanzo-ml-examples/examples/segment-anything/assets/sam_merged.jpg" width="200" />
+<img src="https://git.hanzo.ai/hanzoai/ml/raw/main/hanzo-ml-examples/examples/segment-anything/assets/sam_merged.jpg" width="200" />
 
 - [SegFormer](./hanzo-ml-examples/examples/segformer/): transformer based semantic segmentation model.
 - [Whisper](./hanzo-ml-examples/examples/whisper/): speech recognition model.
@@ -163,7 +163,7 @@ you have cuDNN installed, use `--features cudnn` for even more speedups.
 
 There are also some wasm examples for whisper and
 [llama2.c](https://github.com/karpathy/llama2.c). Build and run them locally with
-`trunk` from [`hanzo-ml-wasm-examples`](https://github.com/hanzoai/ml/tree/main/hanzo-ml-wasm-examples)
+`trunk` from [`hanzo-ml-wasm-examples`](https://git.hanzo.ai/hanzoai/ml/src/branch/main/hanzo-ml-wasm-examples)
 (whisper, llama2.c, T5, Phi-1.5 / Phi-2, Segment Anything Model).
 
 For LLaMA2, run the following command to retrieve the weight files and start a
@@ -182,18 +182,18 @@ And then head over to
 ## Useful External Resources
 - [`hanzo-ml-tutorial`](https://github.com/ToluClassics/hanzo-ml-tutorial): A
   very detailed tutorial showing how to convert a PyTorch model to ML.
-- [`hanzo-ml-lora`](https://github.com/hanzoai/hanzo-ml-lora): Efficient and
+- [`hanzo-ml-lora`](https://git.hanzo.ai/hanzoai/hanzo-ml-lora): Efficient and
   ergonomic LoRA implementation for ML. `hanzo-ml-lora` has      
   out-of-the-box LoRA support for many models from ML, which can be found
-  [here](https://github.com/hanzoai/hanzo-ml-lora/tree/master/hanzo-ml-lora-transformers/examples).
+  [here](https://git.hanzo.ai/hanzoai/hanzo-ml-lora/src/branch/master/hanzo-ml-lora-transformers/examples).
 - [`optimisers`](https://github.com/KGrewal1/optimisers): A collection of optimisers
   including SGD with momentum, AdaGrad, AdaDelta, AdaMax, NAdam, RAdam, and RMSprop.
-- [`hanzo-ml-vllm`](https://github.com/hanzoai/hanzo-ml-vllm): Efficient platform for inference and
+- [`hanzo-ml-vllm`](https://git.hanzo.ai/hanzoai/hanzo-ml-vllm): Efficient platform for inference and
   serving local LLMs, with a built-in `/v1` HTTP inference server.
 - [`hanzo-ml-ext`](https://github.com/mokeyish/hanzo-ml-ext): An extension library to ML that provides PyTorch functions not currently available in ML.
 - [`hanzo-ml-coursera-ml`](https://github.com/vishpat/hanzo-ml-coursera-ml): Implementation of ML algorithms from Coursera's [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction) course.
 - [`kalosm`](https://github.com/floneum/floneum/tree/master/interfaces/kalosm): A multi-modal meta-framework in Rust for interfacing with local pre-trained models with support for controlled generation, custom samplers, in-memory vector databases, audio transcription, and more.
-- [`hanzo-ml-sampling`](https://github.com/hanzoai/hanzo-ml-sampling): Sampling techniques for ML.
+- [`hanzo-ml-sampling`](https://git.hanzo.ai/hanzoai/hanzo-ml-sampling): Sampling techniques for ML.
 - [`gpt-from-scratch-rs`](https://github.com/jeroenvlek/gpt-from-scratch-rs): A port of Andrej Karpathy's _Let's build GPT_ tutorial on YouTube showcasing the ML API on a toy problem.
 - [`hanzo-ml-einops`](https://github.com/tomsanbear/hanzo-ml-einops): A pure rust implementation of the python [einops](https://github.com/arogozhnikov/einops) library.
 - [`atoma-infer`](https://github.com/atoma-network/atoma-infer): A Rust library for fast inference at scale, leveraging FlashAttention2 for efficient attention computation, PagedAttention for efficient KV-cache memory management, and multi-GPU support. It exposes a `/v1` HTTP inference API.
@@ -209,7 +209,7 @@ If you have an addition to this list, please submit a pull request.
 
 - Simple syntax, looks and feels like PyTorch.
     - Model training.
-    - Embed user-defined ops/kernels, such as [flash-attention v2](https://github.com/hanzoai/ml/blob/89ba005962495f2bfbda286e185e9c3c7f5300a3/hanzo-flash-attn/src/lib.rs#L152).
+    - Embed user-defined ops/kernels, such as [flash-attention v2](https://git.hanzo.ai/hanzoai/ml/src/branch/89ba005962495f2bfbda286e185e9c3c7f5300a3/hanzo-flash-attn/src/lib.rs#L152).
 - Backends.
     - Optimized CPU backend with optional MKL support for x86 and Accelerate for macs.
     - CUDA backend for efficiently running on GPUs, multiple GPU distribution via NCCL.
@@ -371,7 +371,7 @@ This is likely because you're not permissioned for the LLaMA-v2 model. To fix
 this, you have to register on the huggingface-hub, accept the [LLaMA-v2 model
 conditions](https://huggingface.co/meta-llama/Llama-2-7b-hf), and set up your
 authentication token. See issue
-[#350](https://github.com/hanzoai/ml/issues/350) for more details.
+[#350](https://git.hanzo.ai/hanzoai/ml/issues/350) for more details.
 
 #### Missing cute/cutlass headers when compiling flash-attn
 
@@ -439,8 +439,8 @@ If you encounter an error like this one `called `Result::unwrap()` on an `Err` v
 
 Open source · every language · on-chain settlement. [hanzo.ai](https://hanzo.ai) · [docs.hanzo.ai](https://docs.hanzo.ai)
 
-**SDKs in every language** — [Python](https://github.com/hanzoai/python-sdk) (flagship) · [TypeScript](https://github.com/hanzo-js/sdk) · [Go](https://github.com/hanzo-go/sdk) · [Rust](https://crates.io/crates/hanzo-client) · [C++](https://github.com/hanzo-cpp/sdk) · [Swift](https://github.com/hanzo-swift/sdk) · [Kotlin](https://github.com/hanzo-kt/sdk) · [umbrella](https://github.com/hanzoai/sdk)
+**SDKs in every language** — [Python](https://git.hanzo.ai/hanzoai/python-sdk) (flagship) · [TypeScript](https://github.com/hanzo-js/sdk) · [Go](https://github.com/hanzo-go/sdk) · [Rust](https://crates.io/crates/hanzo-client) · [C++](https://github.com/hanzo-cpp/sdk) · [Swift](https://github.com/hanzo-swift/sdk) · [Kotlin](https://github.com/hanzo-kt/sdk) · [umbrella](https://git.hanzo.ai/hanzoai/sdk)
 
 ## Links
 
-- [Source](https://github.com/hanzoai/ml)
+- [Source](https://git.hanzo.ai/hanzoai/ml)

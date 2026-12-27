@@ -8,7 +8,7 @@ description: Run the Hanzo Chat web client (@hanzo/chat) against a local or host
 There are two ways to self-host a browser chat interface in the Hanzo open-source stack, depending on whether you want a single offline binary or a multi-user workspace:
 
 1. **Single-binary offline chat (`hanzoai/engine`)** — Zero Node.js, zero database, zero OIDC setup. `hanzo-engine` serves open-weight models and an embedded web UI at `/ui` from one Rust binary.
-2. **Full web workspace (`hanzoai/chat` / `@hanzo/chat`)** — The Vite + React single-page application that powers [hanzo.chat](https://hanzo.chat), connected to either `https://api.hanzo.ai` or your own self-hosted [`hanzoai/cloud`](https://github.com/hanzoai/cloud) + [`hanzoai/iam`](https://github.com/hanzoai/iam) stack.
+2. **Full web workspace (`hanzoai/chat` / `@hanzo/chat`)** — The Vite + React single-page application that powers [hanzo.chat](https://hanzo.chat), connected to either `https://api.hanzo.ai` or your own self-hosted [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) + [`hanzoai/iam`](https://git.hanzo.ai/hanzoai/iam) stack.
 
 For the full multi-repo architecture and air-gapped staging steps, see **[Self-Hosting & Air-Gapped](/docs/self-hosting)**.
 
@@ -20,7 +20,7 @@ If your goal is to run open-weight models locally or on an air-gapped machine an
 
 ```bash
 # Install hanzo-engine (auto-detects Metal on macOS, CUDA or CPU on Linux; requires Rust 1.88+)
-curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/hanzoai/engine/main/install.sh | sh
+curl --proto '=https' --tlsv1.2 -sSf https://git.hanzo.ai/hanzoai/engine/raw/branch/main/install.sh | sh
 
 # Start a model with the built-in web UI
 hanzo-engine serve --host 127.0.0.1 -p 1234 -m zenlm/zen-nano-0.6b --no-advertise
@@ -38,14 +38,14 @@ On an air-gapped machine, pass a local weights directory (`-m ./weights/zen-nano
 
 ## Option 2: Full web workspace (`hanzoai/chat`)
 
-[`hanzoai/chat`](https://github.com/hanzoai/chat) (`@hanzo/chat`) is a pure client-side Vite + React application built on `@hanzo/ui`, `@hanzo/ai`, and `@hanzo/iam`. It requires **no MongoDB, Meilisearch, or Node.js backend** of its own — all state, conversations (`/v1/agents/chat/conversations`), models (`/v1/models`), and completions (`/v1/chat/completions`) live behind the `/v1` API origin you point it at.
+[`hanzoai/chat`](https://git.hanzo.ai/hanzoai/chat) (`@hanzo/chat`) is a pure client-side Vite + React application built on `@hanzo/ui`, `@hanzo/ai`, and `@hanzo/iam`. It requires **no MongoDB, Meilisearch, or Node.js backend** of its own — all state, conversations (`/v1/agents/chat/conversations`), models (`/v1/models`), and completions (`/v1/chat/completions`) live behind the `/v1` API origin you point it at.
 
 ### Local development & verification
 
 Requires Node.js `22`+ and `pnpm`:
 
 ```bash
-git clone https://github.com/hanzoai/chat
+git clone https://git.hanzo.ai/hanzoai/chat
 cd chat
 CI=true pnpm install --no-frozen-lockfile
 
@@ -57,7 +57,7 @@ pnpm test
 pnpm dev
 ```
 
-By default, `pnpm dev` proxies `/v1` requests to `https://api.hanzo.ai`. To point the client at a local [`hanzoai/cloud`](https://github.com/hanzoai/cloud) and [`hanzoai/iam`](https://github.com/hanzoai/iam) stack instead:
+By default, `pnpm dev` proxies `/v1` requests to `https://api.hanzo.ai`. To point the client at a local [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) and [`hanzoai/iam`](https://git.hanzo.ai/hanzoai/iam) stack instead:
 
 ```bash
 VITE_HANZO_API=http://127.0.0.1:8080 \
@@ -80,7 +80,7 @@ VITE_HANZO_IAM=https://id.yourdomain.com \
 pnpm build
 ```
 
-Serve `dist/` from [`oci.hanzo.ai/hanzoai/spa`](https://github.com/hanzoai/chat), `hanzoai/ingress`, Caddy, or Nginx:
+Serve `dist/` from [`oci.hanzo.ai/hanzoai/spa`](https://git.hanzo.ai/hanzoai/chat), `hanzoai/ingress`, Caddy, or Nginx:
 
 ```nginx
 server {

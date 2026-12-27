@@ -27,7 +27,7 @@ const PIN_FILE = path.join(APP_ROOT, 'openapi-specs/hips.pin');
 const OUT = path.join(APP_ROOT, 'openapi-specs/hips.json');
 const SIBLING = path.resolve(APP_ROOT, '../../../hips/HIPs');
 const RAW = (pin: string, file: string) =>
-  `https://raw.githubusercontent.com/hanzoai/hips/${pin}/HIPs/${file}`;
+  `https://git.hanzo.ai/hanzoai/hips/raw/branch/${pin}/HIPs/${file}`;
 
 /** One `##` section of a HIP, with the `###` prose beneath it left intact. */
 export interface Section {

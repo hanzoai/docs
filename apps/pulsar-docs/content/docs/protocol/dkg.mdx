@@ -7,7 +7,7 @@ Pulsar distributes key generation via a Pedersen DKG over the M-LWE module
 ring $R_q^k$, with the Feldman-style verifiable secret sharing replaced by
 the module-shaped Pedersen commitment scheme. The construction inherits
 its soundness argument from the Ring-LWE version that ships in
-[`luxfi/corona`](https://github.com/luxfi/corona), ported to the module
+[`luxfi/corona`](https://git.hanzo.ai/luxfi/corona), ported to the module
 shape with constant overhead per coefficient slot.
 
 ## Why Pedersen, not trusted-dealer
@@ -39,7 +39,7 @@ the commitment.
 Party $i$ emits to each other party $j$ the share $f_i(j)$ via an
 encrypted, authenticated point-to-point channel. The encryption uses an
 ML-KEM-768 wrapper bound to the recipient's long-term identity key
-(CR-6 closure, see [postmortem references in BLOCKERS.md](https://github.com/luxfi/pulsar/blob/main/BLOCKERS.md)).
+(CR-6 closure, see [postmortem references in BLOCKERS.md](https://git.hanzo.ai/luxfi/pulsar/src/branch/main/BLOCKERS.md)).
 
 ### Verification
 

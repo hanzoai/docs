@@ -34,7 +34,7 @@ export const zen4: ZenModel = {
   features: ['202K context window', 'Flagship intelligence', '100+ languages'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4',
-  github: 'https://github.com/zenlm/zen4',
+  github: 'https://git.hanzo.ai/zenlm/zen4',
   aliases: [],
 }
 
@@ -57,7 +57,7 @@ export const zen4Pro: ZenModel = {
   features: ['131K context window', 'MoE architecture'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-pro',
-  github: 'https://github.com/zenlm/zen4-pro',
+  github: 'https://git.hanzo.ai/zenlm/zen4-pro',
   aliases: [],
 }
 
@@ -126,7 +126,7 @@ export const zen4Mini: ZenModel = {
   features: ['128K context window', 'Ultra-fast inference', 'Free tier'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-mini',
-  github: 'https://github.com/zenlm/zen4-mini',
+  github: 'https://git.hanzo.ai/zenlm/zen4-mini',
   aliases: [],
 }
 
@@ -149,7 +149,7 @@ export const zen4Ultra: ZenModel = {
   features: ['262K context window', 'Deep reasoning', 'Chain-of-thought'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-ultra',
-  github: 'https://github.com/zenlm/zen4-ultra',
+  github: 'https://git.hanzo.ai/zenlm/zen4-ultra',
   aliases: [],
 }
 
@@ -195,7 +195,7 @@ export const zen4Coder: ZenModel = {
   features: ['163K context window', 'All major languages'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-coder',
-  github: 'https://github.com/zenlm/zen4-coder',
+  github: 'https://git.hanzo.ai/zenlm/zen4-coder',
   aliases: [],
 }
 
@@ -218,7 +218,7 @@ export const zen4CoderFlash: ZenModel = {
   features: ['262K context window', 'Fast inference'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-coder-flash',
-  github: 'https://github.com/zenlm/zen4-coder-flash',
+  github: 'https://git.hanzo.ai/zenlm/zen4-coder-flash',
   aliases: [],
 }
 
@@ -241,7 +241,7 @@ export const zen4CoderPro: ZenModel = {
   features: ['131K context window', 'BF16 full precision'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen4-coder-pro',
-  github: 'https://github.com/zenlm/zen4-coder-pro',
+  github: 'https://git.hanzo.ai/zenlm/zen4-coder-pro',
   aliases: [],
 }
 
@@ -1157,7 +1157,7 @@ export const zenMax: ZenModel = {
   features: ['131K context', '14K tokens/sec', '48–128GB memory'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen-max',
-  github: 'https://github.com/zenlm/zen-max',
+  github: 'https://git.hanzo.ai/zenlm/zen-max',
   aliases: [],
 }
 
@@ -1379,7 +1379,7 @@ export const zenDirector: ZenModel = {
   features: ['Wan2.2 5B base', 'Apache 2.0 license', 'Temporal video generation'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen-director',
-  github: 'https://github.com/zenlm/zen-director',
+  github: 'https://git.hanzo.ai/zenlm/zen-director',
   model_class: 'open',
   weights_access: 'public',
   license: 'Apache-2.0',
@@ -1402,7 +1402,7 @@ export const zen3D: ZenModel = {
   features: ['TRELLIS base', 'MIT license', 'Watertight mesh generation'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen-3d',
-  github: 'https://github.com/zenlm/zen-3d',
+  github: 'https://git.hanzo.ai/zenlm/zen-3d',
   model_class: 'open',
   weights_access: 'public',
   license: 'MIT',
@@ -1425,7 +1425,7 @@ export const zenFoley: ZenModel = {
   features: ['MOSS-SoundEffect v2 base', 'Apache 2.0 license', '48kHz audio generation'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen-foley',
-  github: 'https://github.com/zenlm/zen-foley',
+  github: 'https://git.hanzo.ai/zenlm/zen-foley',
   model_class: 'open',
   weights_access: 'public',
   license: 'Apache-2.0',
@@ -1448,7 +1448,7 @@ export const zenMusician: ZenModel = {
   features: ['YuE stage 1 / ACE-Step 1.5 base', 'Apache-2.0 / MIT license', 'Full-track arrangement'],
   status: 'available',
   huggingface: 'https://huggingface.co/zenlm/zen-musician',
-  github: 'https://github.com/zenlm/zen-musician',
+  github: 'https://git.hanzo.ai/zenlm/zen-musician',
   model_class: 'open',
   weights_access: 'public',
   license: 'Apache-2.0',

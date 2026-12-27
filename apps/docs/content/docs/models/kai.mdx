@@ -25,7 +25,7 @@ embedded in-process via the native C ABI inside `hanzod` and `hanzo-engine`.
 
 > **Proprietary Weights · Open Client SDK:** Kai 1 and Kai 2 are proprietary
 > Hanzo models (weights are not published). Public client SDKs, wire schemas,
-> and production recipes live in [`hanzoai/kai`](https://github.com/hanzoai/kai).
+> and production recipes live in [`hanzoai/kai`](https://git.hanzo.ai/hanzoai/kai).
 
 ## What is new in Kai 2
 
@@ -77,7 +77,7 @@ retrieval shortlister for high-cardinality option sets:
 - **Independent questions per call.** Multiple questions in one request share
   the encoded `state` without conditioning one answer on another.
 
-Kai runs in pure Rust on [hanzo-ml](https://github.com/hanzoai/ml) across CPU
+Kai runs in pure Rust on [hanzo-ml](https://git.hanzo.ai/hanzoai/ml) across CPU
 and accelerator backends; `https://api.hanzo.ai/v1/decisions` serves it on CPU.
 Full encoder architecture and academic bibliography are documented in the
 [Kai 1](https://papers.hanzo.ai/pdfs/kai.pdf) and
@@ -217,7 +217,7 @@ scenes** and escalating every uncounted-harm scene to human review:
 
 Live benchmark views and methodology live at
 [hanzo.ai/benchmarks#kai](https://hanzo.ai/benchmarks#kai), backed by the
-harness in [`hanzoai/benchmarks`](https://github.com/hanzoai/benchmarks/tree/2c74e2d61addc885e847358975fb866b03cf17dc/decision).
+harness in [`hanzoai/benchmarks`](https://git.hanzo.ai/hanzoai/benchmarks/src/branch/2c74e2d61addc885e847358975fb866b03cf17dc/decision).
 
 ## Status
 
@@ -315,6 +315,6 @@ to [Zen](/docs/models/zen) or [Enso 2](/docs/models/enso).
 - **Kai 2 White Paper (PDF):** [papers.hanzo.ai/pdfs/kai2.pdf](https://papers.hanzo.ai/pdfs/kai2.pdf) · **Kai 1 Paper:** [papers.hanzo.ai/pdfs/kai.pdf](https://papers.hanzo.ai/pdfs/kai.pdf)
 - **Live Benchmarks:** [hanzo.ai/benchmarks#kai](https://hanzo.ai/benchmarks#kai)
 - **Research & Release Notes:** [hanzo.blog](https://hanzo.blog)
-- **Public SDK, Model Cards & Recipes (`hanzoai/kai`):** [github.com/hanzoai/kai](https://github.com/hanzoai/kai)
+- **Public SDK, Model Cards & Recipes (`hanzoai/kai`):** [git.hanzo.ai/hanzoai/kai](https://git.hanzo.ai/hanzoai/kai)
 - **Specification:** [HIP-1332](https://hips.hanzo.ai/docs/hip-1332-kai-the-decision-model)
 - **Related Hanzo Models:** [Enso 2](/docs/models/enso) · [Jin 2](/docs/models/jin) · [Zen](/docs/models/zen) ([`huggingface.co/zenlm`](https://huggingface.co/zenlm))

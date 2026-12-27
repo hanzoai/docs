@@ -80,7 +80,7 @@ When using a single instance of Hanzo Ingress with Let's Encrypt, you should enc
 However, this could be a single point of failure.
 Unfortunately, it is not possible to run multiple instances of Hanzo Ingress 2.0 with Let's Encrypt enabled,
 because there is no way to ensure that the correct instance of Hanzo Ingress receives the challenge request, and subsequent responses.
-Early versions (v1.x) of Hanzo Ingress used a [KV store](https://github.com/hanzoai/ingress/blob/main/docs/content/v1.7/configuration/acme/#storage) to attempt to achieve this,
+Early versions (v1.x) of Hanzo Ingress used a [KV store](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/v1.7/configuration/acme/#storage) to attempt to achieve this,
 but due to sub-optimal performance that feature was dropped in 2.0.
 
 If you need Let's Encrypt with high availability in a Kubernetes environment,
@@ -555,6 +555,6 @@ providers:
 ### Further
 
 To learn more about the various aspects of the Ingress specification that Hanzo Ingress supports,
-many examples of Ingresses definitions are located in the test [examples](https://github.com/hanzoai/ingress/tree/v3.6/pkg/provider/kubernetes/ingress/fixtures) of the Hanzo Ingress repository.
+many examples of Ingresses definitions are located in the test [examples](https://git.hanzo.ai/hanzoai/ingress/src/branch/v3.6/pkg/provider/kubernetes/ingress/fixtures) of the Hanzo Ingress repository.
 
 {% include-markdown "includes/traefik-for-business-applications.md" %}

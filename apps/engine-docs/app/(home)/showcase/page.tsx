@@ -107,7 +107,7 @@ export default function ShowcasePage() {
 
       <p className="text-center text-fd-muted-foreground text-sm">
         Looking for more? Check out{' '}
-        <a href="https://github.com/hanzoai/bot" target="_blank" rel="noopener noreferrer" className="text-[#00e5cc] no-underline hover:underline">
+        <a href="https://git.hanzo.ai/hanzoai/bot" target="_blank" rel="noopener noreferrer" className="text-[#00e5cc] no-underline hover:underline">
           even more examples in our docs
         </a>{' '}→
       </p>

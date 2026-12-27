@@ -19,7 +19,7 @@ const PIN_FILE = path.join(APP_ROOT, 'openapi-specs/cli.pin');
 const OUT = path.join(APP_ROOT, 'openapi-specs/cli-commands.json');
 const SIBLING = path.resolve(APP_ROOT, '../../../cli/src/commands/product/generated.rs');
 const RAW = (pin: string) =>
-  `https://raw.githubusercontent.com/hanzoai/cli/${pin}/src/commands/product/generated.rs`;
+  `https://git.hanzo.ai/hanzoai/cli/raw/branch/${pin}/src/commands/product/generated.rs`;
 
 export interface CliCommand {
   /** `GET /v1/tools` — the join key onto the OpenAPI document. */

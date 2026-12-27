@@ -53,7 +53,7 @@ This mechanism helps you stay informed about updates and provides Hanzo AI with 
 
 The collected IP addresses are also used for marketing purposes, specifically to detect companies running Hanzo Ingress and offer them adapted support contracts, enterprise features, and tailored services.
 
-If you want to explore the implementation, you can read the version check source code: [version.go](https://github.com/hanzoai/ingress/blob/master/pkg/version/version.go)
+If you want to explore the implementation, you can read the version check source code: [version.go](https://git.hanzo.ai/hanzoai/ingress/src/branch/master/pkg/version/version.go)
 
 ## Anonymous Usage Data (`sendAnonymousUsage`) – Opt‑in
 
@@ -64,7 +64,7 @@ These statistics include:
 - a hash of the configuration,
 - an anonymized version of the static configuration (all sensitive fields removed: tokens, passwords, URLs, IP addresses, domains, emails, etc.).
 
-This feature comes from this [public proposal](https://github.com/hanzoai/ingress/issues/2369).
+This feature comes from this [public proposal](https://git.hanzo.ai/hanzoai/ingress/issues/2369).
 
 This information helps Hanzo AI understand how Hanzo Ingress is used in general and prioritize features and provider support accordingly. Dynamic configuration (routers and services) is never collected.
 
@@ -136,6 +136,6 @@ providers:
 ### The Code for Anonymous Usage Collection
 
 If you want to explore the implementation, you can read the collector source code:
-[collector.go](https://github.com/hanzoai/ingress/blob/master/pkg/collector/collector.go)
+[collector.go](https://git.hanzo.ai/hanzoai/ingress/src/branch/master/pkg/collector/collector.go)
 
 Hanzo Ingress anonymizes all configuration fields by default, except those explicitly marked with `export=true`.
