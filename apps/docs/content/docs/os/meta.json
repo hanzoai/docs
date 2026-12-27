@@ -1,13 +1,14 @@
 {
   "title": "Hanzo OS",
-  "description": "One intelligence-native OS across Ubuntu, DGX OS, Native NixOS, Arch, macOS/Windows Harness, and Cloud.",
+  "description": "Declarative Hanzo OS & runtime (HIP-1414) across bare-metal servers, GPU fleets, existing Linux overlays, macOS/Windows harnesses, and web workspaces.",
   "icon": "Monitor",
   "defaultOpen": false,
   "pages": [
     "index",
     "install",
+    "cli",
     "desktop-and-themes",
-    "apps-store-and-licensing",
-    "hardware-and-recovery"
+    "hardware-and-recovery",
+    "apps-store-and-licensing"
   ]
 }

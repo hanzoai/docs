@@ -94,6 +94,7 @@
 /self-hosting      /docs/self-hosting     301
 /os                /docs/os               301
 /os/install        /docs/os/install       301
+/os/cli            /docs/os/cli           301
 /os/desktop-and-themes /docs/os/desktop-and-themes 301
 /os/apps-store-and-licensing /docs/os/apps-store-and-licensing 301
 /os/hardware-and-recovery /docs/os/hardware-and-recovery 301

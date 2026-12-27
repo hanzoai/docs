@@ -1,0 +1,197 @@
+---
+title: hanzo-os CLI Reference
+description: Complete command reference for the hanzo-os CLI — status, switch, install, rollback, theme, open, and apps.
+---
+
+# `hanzo-os` CLI Reference
+
+The **`hanzo-os`** CLI is the unified control surface for Hanzo OS across native bare-metal systems, headless GPU servers, existing Linux host overlays, and macOS (`modules/darwin/`). It inspects host health, switches declarative profiles, runs installations and atomic rollbacks, manages HIP-0504 monochrome themes, and launches applications from the canonical 99-app registry.
+
+```text
+Usage: hanzo-os <command> [args]
+
+Commands:
+  status                    Show host, profile, workspace, theme, VM/VFS, and daemon health
+  switch <profile>          Switch active declarative Hanzo OS system or overlay profile
+  install [options]         Run bare-metal or non-destructive Linux host overlay installer
+  rollback                  Roll back to the previous verified generation or overlay snapshot
+  theme <subcommand>        Manage monochrome desktop theme (obsidian, vantablack, light)
+  open <app-id>             Open a Hanzo app via IAM/entitlement-aware local-first launcher
+  apps                      List all apps in the canonical 99-app registry
+```
+
+---
+
+## `hanzo-os status`
+
+Displays a single-screen diagnostic summary of the current Hanzo OS host, active profile, workspace isolation mode (`personal` vs `business`), active theme, file-descriptor limit, VM/VFS runtime, and local daemon health (`hanzod` on `127.0.0.1:3690` and `hanzo-appd` on `127.0.0.1:3695`).
+
+```bash
+hanzo-os status
+```
+
+Example output:
+
+```text
+=== Hanzo OS Status ===
+Host:       evo (x86_64)
+Profile:    hanzo-os-evo (workspace=personal)
+Theme:      obsidian
+FD Limit:   2097152
+VM/VFS:     hanzo-vm / hanzoai/vfs
+hanzod:     online (http://127.0.0.1:3690)
+hanzo-appd: online (mode=local, model=zen7)
+```
+
+---
+
+## `hanzo-os switch`
+
+Evaluates and activates a declarative Hanzo OS profile atomically, creating a new boot or overlay generation so every transition remains reversible.
+
+```bash
+# Native bare-metal & server profiles
+sudo hanzo-os switch hanzo-os
+sudo hanzo-os switch hanzo-os-aarch64
+sudo hanzo-os switch hanzo-os-headless
+sudo hanzo-os switch hanzo-os-evo
+sudo hanzo-os switch hanzo-os-van
+
+# Existing Linux host overlay profiles
+hanzo-os switch hanzo-linux
+hanzo-os switch hanzo-linux-rocm
+hanzo-os switch hanzo-linux-cuda
+hanzo-os switch hanzo-linux-aarch64
+hanzo-os switch hanzo-dgx
+
+# SI @ Home hardware profiles
+sudo hanzo-os switch hanzo-bc250
+sudo hanzo-os switch hanzo-rog-ally-x
+sudo hanzo-os switch hanzo-gaming-pc
+
+# macOS declarative runtime (modules/darwin/)
+hanzo-os switch darwin
+```
+
+Switching never leaves a machine half-configured: if evaluation or activation fails, the active generation remains untouched.
+
+---
+
+## `hanzo-os install`
+
+Dispatches to the appropriate Hanzo OS installation workflow for the target host:
+
+```bash
+# Preview a non-destructive Linux host overlay before making changes
+hanzo-os install --dry-run --host-overlay
+
+# Apply the non-destructive Linux host overlay with a specific profile
+hanzo-os install --host-overlay --profile hanzo-dgx
+
+# Install native bare-metal Hanzo OS onto target storage (from live ISO)
+sudo hanzo-os install --native --profile hanzo-os-headless
+```
+
+Under the hood, `hanzo-os install` wraps `./installers/native/install.sh` (for bare-metal/ISO targets) and `./installers/linux/install.sh` (for non-destructive existing Linux host overlays).
+
+---
+
+## `hanzo-os rollback`
+
+Reverts the machine to the immediately preceding verified Hanzo OS generation:
+
+- On **native bare-metal & server installations**, activates the previous immutable system generation (equivalent to selecting the prior Hanzo OS entry at boot).
+- On **existing Linux host overlays**, restores the previous user environment generation and host drop-in snapshot (matching `./installers/linux/rollback.sh --host-overlay`).
+
+```bash
+# Roll back a native Hanzo OS system generation
+sudo hanzo-os rollback
+
+# Roll back a non-destructive Linux host overlay
+hanzo-os rollback --host-overlay
+```
+
+---
+
+## `hanzo-os theme`
+
+Manages the system-wide monochrome [HIP-0504](https://hips.hanzo.ai) theme across Hyprland window borders, Quickshell bar and launcher surfaces, terminal palettes, and first-party Hanzo apps — atomically, with no session restart.
+
+```bash
+# Print the active theme name
+hanzo-os theme current
+
+# List available themes (obsidian, vantablack, light)
+hanzo-os theme list
+
+# Set an explicit theme
+hanzo-os theme set obsidian
+hanzo-os theme set vantablack
+hanzo-os theme set light
+
+# Cycle Obsidian -> Vantablack -> Light (also bound to Super + T)
+hanzo-os theme cycle
+```
+
+---
+
+## `hanzo-os open`
+
+Launches any application in the canonical 99-app registry through the local-first, IAM and entitlement-aware launcher:
+
+```bash
+hanzo-os open chat
+hanzo-os open dev
+hanzo-os open studio
+hanzo-os open console
+```
+
+When a local `.zip` bundle is installed and entitled, `hanzo-os open` serves it locally through `hanzod` (`127.0.0.1`) with zero Electron duplication; otherwise it opens the authenticated surface or reports the exact entitlement requirement (`HTTP 402`).
+
+---
+
+## `hanzo-os apps`
+
+Prints a tab-separated table of all applications in the canonical 99-app registry (`${XDG_CONFIG_HOME:-$HOME/.config}/hanzo/apps-registry.json` or the pinned system registry):
+
+```bash
+hanzo-os apps
+```
+
+Columns output in order:
+
+```text
+<number>  <id>  <tier>  <status>  <suite>  <name>
+```
+
+Pipe to `grep` or `awk` to filter by tier (`free` / `pro`), suite, or launch status:
+
+```bash
+hanzo-os apps | grep -i studio
+```
+
+---
+
+## Companion Runtime Commands
+
+`hanzo-os` composes cleanly with `hanzod` and the main [Hanzo CLI](/docs/cli):
+
+```bash
+# Inspect hanzod health, loaded local models, and hardware backend
+hanzod status
+hanzod doctor
+
+# Authenticate with Hanzo IAM and inspect signed offline entitlement leases
+hanzo auth login
+hanzod status --entitlements
+
+# Audit host KVM/FD/OOM/sysctl hygiene on existing Linux overlays
+./installers/linux/apply-host-overlay.sh --check
+```
+
+## Related Documentation
+
+- [Welcome to Hanzo OS](/docs/os)
+- [Installing Hanzo OS](/docs/os/install)
+- [Hanzo CLI Reference](/docs/cli)
+- [`hanzod` Runtime Daemon](/docs/hanzod)

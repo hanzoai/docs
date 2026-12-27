@@ -1,217 +1,211 @@
 ---
 title: Installing Hanzo OS
-description: Install Hanzo OS non-destructively on Ubuntu or DGX OS alongside GNOME, boot Native NixOS x86_64/ARM64 ISO, use Distrobox, or run on Arch, Windows WSL2, macOS, and Cloud.
+description: Install Hanzo OS on bare metal and servers via bootable ISO or native installer, apply the non-destructive Linux host overlay, or configure macOS, Windows, and web workspaces.
 ---
 
 # Installing Hanzo OS
 
-Choose the foundation that matches your machine. Every installation path delivers the free, open-source Hanzo OS core (`MIT` / `Apache-2.0`) with zero telemetry and no mandatory cloud sign-in. Commercial 99-App bundles unlock separately after purchasing via [hanzo.ai/pay](https://hanzo.ai/pay) and authenticating with Hanzo IAM.
+Choose the installation path that matches your machine. Every path installs the free, open-source Hanzo OS core (`MIT OR Apache-2.0`) with zero telemetry, zero Docker daemon requirement, and no mandatory cloud sign-in.
 
-## Choosing Your Foundation
+## Choosing Your Installation Path
 
-| Starting Point | Recommended Path | Disk Wipe Required? | Reversible? |
+| Target Machine | Recommended Path | Disk Wipe Required? | Reversible? |
 | :--- | :--- | :--- | :--- |
-| **Ubuntu 24.04+ or NVIDIA DGX OS** | Alongside-GNOME installer (`installers/ubuntu/install.sh`) | No | Yes (`rollback.sh` & `uninstall.sh`) |
-| **Clean machine, appliance, or VM** | Native NixOS ISO / Flake (`github:hanzoai/os`) | Optional (ISO) / No (existing NixOS) | Yes (atomic boot generations) |
-| **Arch Linux / Omarchy** | Non-destructive Nix + Home Manager + `hanzod` overlay | No | Yes (config backup restore) |
-| **Windows 11** | Windows MSIX Desktop Harness + WSL2 Ubuntu backend | No | Yes (standard uninstall) |
-| **macOS (Apple Silicon / Intel)** | macOS Desktop Harness + optional `nix-darwin` | No | Yes (standard uninstall) |
-| **Any browser / thin client** | Cloud Workspace at [hanzo.app](https://hanzo.app) | No | Instant (zero local install) |
+| **Clean bare-metal workstation, server, or GPU node** | Bootable ISO (`./installers/iso/build-iso.sh`) + `./installers/native/install.sh` | Yes (fresh install) | Yes (atomic boot generations + `hanzo-os rollback`) |
+| **Existing Linux desktop, server, or NVIDIA DGX host** | Non-destructive host overlay (`./installers/linux/install.sh --host-overlay`) | No | Yes (`rollback.sh --host-overlay` & `uninstall.sh --host-overlay`) |
+| **SI @ Home compute appliance / dual-boot rig** | Dedicated profile (`hanzo-bc250`, `hanzo-rog-ally-x`, `hanzo-gaming-pc`) | Optional (dual-boot supported) | Yes (atomic boot generations) |
+| **macOS (Apple Silicon / Intel)** | Declarative `modules/darwin/` runtime + macOS Desktop Harness | No | Yes (native WindowServer untouched) |
+| **Windows 11 or any browser** | Web workspace at [hanzo.app](https://hanzo.app) + Windows Desktop Harness | No | Instant / standard uninstall |
 
----
-
-## 1. Ubuntu & NVIDIA DGX OS (Recommended — Keep Everything)
-
-If you already run Ubuntu Desktop, Ubuntu Server, or **NVIDIA DGX OS** (including DGX Spark / GB10 workstations), install Hanzo OS **alongside GNOME** without touching your kernel, APT repositories, OEM utilities, or CUDA driver stack.
-
-### Install
+Clone the official Hanzo OS repository to run any installer or profile builder:
 
 ```bash
-git clone https://git.hanzo.ai/hanzoai/os.git
+git clone https://factory.hanzo.ai/hanzoai/os.git
+# Public mirror: git clone https://github.com/hanzoai/os.git
 cd os
-./installers/ubuntu/install.sh
-```
-
-What `installers/ubuntu/install.sh` does:
-
-1. Records a pre-install configuration snapshot so every change can be reversed cleanly.
-2. Verifies existing GPU drivers and CUDA installations (and strictly skips modifying `nvidia-driver-*`, DKMS modules, OEM kernels, or `/usr/local/cuda-*`).
-3. Installs the deterministic Nix package manager, Home Manager profile (`github:hanzoai/os#hanzo`), Hyprland, Quickshell, and the `hanzod` Rust daemon.
-4. Registers a **Hanzo OS** Wayland session entry alongside **Ubuntu / GNOME** in your display manager (`GDM3` or `SDDM`).
-
-### Switching Sessions
-
-Log out (or reboot), select your user at the GDM3 / SDDM login screen, click the session gear icon, and pick **Hanzo OS**. You can switch back to **GNOME** at any login without altering files or breaking APT packages.
-
-### Headless Ubuntu / DGX Server Install
-
-On SSH-only GPU nodes or servers that do not run a desktop compositor, install in headless mode:
-
-```bash
-./installers/ubuntu/install.sh --headless
-```
-
-### Rollback & Full Uninstall
-
-To revert to the previous Hanzo OS snapshot while keeping the session installed:
-
-```bash
-./installers/ubuntu/rollback.sh
-```
-
-To remove Hanzo OS completely and restore your pre-install GNOME desktop state (leaving GNOME, APT packages, home files, and NVIDIA CUDA completely intact):
-
-```bash
-./installers/ubuntu/uninstall.sh
 ```
 
 ---
 
-## 2. Native NixOS (Declarative Flake & x86_64 / ARM64 ISO)
+## 1. Native Bare-Metal & Server Install
 
-For dedicated workstations, appliances, and reproducible fleets, Hanzo OS provides a first-class NixOS flake (`github:hanzoai/os`) targeting both `x86_64-linux` and `aarch64-linux`.
+For dedicated workstations, headless compute servers, GPU fleet nodes, and reproducible appliances, Hanzo OS builds bootable `x86_64` and `aarch64` installer ISOs and installs declaratively onto bare metal.
 
-### Validate in QEMU Before Bare Metal
-
-You can build and boot a disposable Hanzo OS QEMU virtual machine directly from the flake before touching real hardware:
+### Build a Bootable ISO (`x86_64` or `aarch64`)
 
 ```bash
-# x86_64-linux VM
-nix build github:hanzoai/os#nixosConfigurations.hanzo-os.config.system.build.vm
-./result/bin/run-hanzo-os-vm
+# Build x86_64 bootable Hanzo OS ISO
+./installers/iso/build-iso.sh x86_64
 
-# aarch64-linux (ARM64) VM
-nix build github:hanzoai/os#nixosConfigurations.hanzo-os-aarch64.config.system.build.vm
-./result/bin/run-hanzo-os-vm
+# Build ARM64 (aarch64) bootable Hanzo OS ISO
+./installers/iso/build-iso.sh aarch64
 ```
 
-### Switch an Existing NixOS Host
+Write the generated `.iso` image to USB media with `dd` or Ventoy and boot the target system in UEFI mode. You can also pre-validate a VM image before flashing bare metal:
 
 ```bash
-# x86_64 workstation or server
-sudo nixos-rebuild switch --flake github:hanzoai/os#hanzo-os
-
-# ARM64 / aarch64 host
-sudo nixos-rebuild switch --flake github:hanzoai/os#hanzo-os-aarch64
+./tests/verify-os.sh --vm
 ```
 
-### Building a Bootable x86_64 or ARM64 ISO
+### Run the Bare-Metal Installer
+
+From the booted Hanzo OS live ISO (or recovery environment), run the native installer and select your target profile:
 
 ```bash
-# Build installer ISO image from the hanzoai/os flake
-git clone https://git.hanzo.ai/hanzoai/os.git && cd os
-nix build .#nixosConfigurations.hanzo-os.config.system.build.isoImage
+# Interactive or profile-targeted bare-metal installation
+./installers/native/install.sh --profile hanzo-os
 ```
 
-Write the resulting `.iso` under `result/iso/` to a USB drive with `dd` or Ventoy, boot your target machine, partition disk storage, and run `nixos-install --flake github:hanzoai/os#hanzo-os`.
+### Native Workstation, Server & GPU Node Profiles
 
-### Atomic Rollback on NixOS
+| Profile | Architecture | Surface & Workload |
+| :--- | :--- | :--- |
+| `hanzo-os` | `x86_64` | Full declarative Hanzo OS desktop (`Hyprland + Quickshell`), `hanzod`, `hanzo-vm`, `hanzoai/vfs`, `hanzo-engine`, `hanzo` CLI, and 99-app registry |
+| `hanzo-os-aarch64` | `aarch64` | Full declarative Hanzo OS desktop & runtime for ARM64 workstations and boards |
+| `hanzo-os-headless` | `x86_64` / `aarch64` | Zero-compositor server profile running `hanzod`, `hanzo-kube`, `hanzo-vm`, `hanzoai/vfs`, `hanzo.grid`, and MCP/ZAP over SSH |
+| `hanzo-os-evo` | `x86_64` | Production AMD Strix Halo (`gfx1151`, 128 GiB unified RAM) GPU node: ROCm + Vulkan, dual-NVMe `/data` preservation, `hanzo-kube` server, Quasar voter, `hanzod`, and 99 apps |
+| `hanzo-os-van` | `x86_64` | Headless dual-Xeon compute & Quasar consensus witness server (`hanzo-kube` server, `hanzod`, zero GUI) |
 
-Every `nixos-rebuild switch` creates an immutable generation. If a configuration change ever misbehaves, select the previous generation in the bootloader menu or run:
+Switch profiles or apply declarative updates on a running native Hanzo OS machine with `hanzo-os`:
 
 ```bash
-sudo nixos-rebuild switch --rollback
+# Switch to a server or GPU node profile
+sudo hanzo-os switch hanzo-os-headless
+sudo hanzo-os switch hanzo-os-evo
+sudo hanzo-os switch hanzo-os-van
+
+# Roll back atomically to the previous verified generation
+sudo hanzo-os rollback
+```
+
+### `SI @ Home` Appliance & Dual-Boot Install
+
+Turn a dedicated compute board, handheld, or dual-boot gaming PC into a private local AI server (`127.0.0.1:36900`) and leaderless Hanzo Mainnet AI Coin node (`hanzo.siAtHome`):
+
+```bash
+# Provision your runtime wallet address outside the immutable system store
+sudo install -d -m 0750 /var/lib/hanzo
+printf '%s\n' '<your-wallet-address>' | sudo install -m 0400 /dev/stdin /var/lib/hanzo/wallet-address
+
+# Switch directly to a supported SI @ Home hardware profile
+sudo hanzo-os switch hanzo-bc250      # AMD BC-250 Oberon RDNA 2 (16 GB unified GDDR6)
+# or: sudo hanzo-os switch hanzo-rog-ally-x | hanzo-gaming-pc
+```
+
+See [Fleet, GPU Profiles, SI @ Home & Recovery](/docs/os/hardware-and-recovery) for full hardware profiles, outbound-only networking invariants, and console/hardware honesty notes.
+
+---
+
+## 2. Existing Linux Host Overlay (Non-Destructive)
+
+Already running a working Linux desktop, headless server, or **NVIDIA DGX** workstation? Apply Hanzo OS as a **non-destructive host overlay**. The overlay registers a side-by-side **Hanzo** Wayland session in your display manager (`GDM`/`SDDM`) and installs idempotent KVM, file-descriptor, OOM, `sysctl`, NVMe udev, and `build.slice` production drop-ins — **without touching your existing kernel, system package manager, desktop session, NVIDIA/CUDA/ROCm drivers, or running inference workloads**.
+
+### Preview Safely, Then Apply
+
+```bash
+# 1. Dry-run preview: inspects the host and prints every planned user & host change
+./installers/linux/install.sh --dry-run --host-overlay
+
+# 2. Apply the non-destructive user + host overlay
+./installers/linux/install.sh --host-overlay
+```
+
+Select a hardware-tuned overlay profile with `--profile <name>` (auto-detected when omitted):
+
+| Overlay Profile | Architecture | Accelerator / Target |
+| :--- | :--- | :--- |
+| `hanzo-linux` | `x86_64` | General Linux desktop or workstation (Wayland overlay + `hanzod` + host hygiene) |
+| `hanzo-linux-rocm` | `x86_64` | AMD Radeon / Ryzen AI / Strix Halo (`gfx1151`) ROCm + Mesa RADV Vulkan hosts |
+| `hanzo-linux-cuda` | `x86_64` | NVIDIA GeForce / RTX / Workstation hosts (preserves host driver & `/usr/local/cuda*`) |
+| `hanzo-linux-aarch64` | `aarch64` | ARM64 Linux desktops, edge hosts, and compute servers |
+| `hanzo-dgx` | `x86_64` / `aarch64` | NVIDIA DGX / DGX Spark (GB10) systems — preserves OEM kernel, CUDA, NCCL, and active GPU jobs |
+
+For headless SSH-only Linux servers, append `--headless` to skip display-manager session registration while still installing `hanzod`, the `hanzo` / `hanzo-os` CLIs, and production host drop-ins. On Realtek 10GbE NICs, pass `--r8127-stability` for stall-free interactive SSH/SSE traffic during heavy model transfers.
+
+### Audit Host Hygiene (Read-Only)
+
+Run a read-only production hygiene verification at any time — checking `LimitNOFILE=2097152`, `earlyoom`/`systemd-oomd` protection, `sysctl` (`vm.max_map_count`, `fs.file-max`, `fs.inotify.max_user_watches`, TCP keepalives), NVMe udev rules, and `build.slice` isolation:
+
+```bash
+./installers/linux/apply-host-overlay.sh --check
+```
+
+### Rollback & Full Clean Uninstall
+
+```bash
+# Roll back the last overlay generation and host drop-in snapshot
+./installers/linux/rollback.sh --host-overlay
+
+# Remove the Hanzo OS session, user profile, and host drop-ins cleanly
+./installers/linux/uninstall.sh --host-overlay
 ```
 
 ---
 
-## 3. Distrobox Ubuntu Compatibility on NixOS
+## 3. Desktop & Cross-Platform Harness
 
-When running Native NixOS, some enterprise tools, precompiled vendor SDKs, or legacy `.deb` packages expect standard Ubuntu FHS paths (`/lib`, `/usr/bin`, `apt`). Hanzo OS integrates rootless **Distrobox** so those tools run transparently alongside native Nix packages:
+### macOS (`modules/darwin/`)
 
-```bash
-# Create an Ubuntu 24.04 compatibility container with GPU pass-through
-distrobox create --name ubuntu-compat --image ubuntu:24.04 --nvidia
-
-# Enter the container and install standard .deb / APT software
-distrobox enter ubuntu-compat
-sudo apt update && sudo apt install -y <package>
-
-# Export any CLI or GUI app directly into the Quickshell launcher
-distrobox-export --app <desktop-app-name>
-distrobox-export --bin /usr/bin/<cli-binary> --export-path ~/.local/bin
-```
-
-Exported applications appear natively inside your Hyprland workspace and Quickshell launcher without duplicating system libraries on the NixOS host.
-
----
-
-## 4. Arch Linux & Omarchy Migration
-
-If you currently run Arch Linux or an Omarchy setup, you do not need to wipe your system or abandon Pacman/AUR. Layer Hanzo OS non-destructively using Nix + Home Manager + `hanzod`:
+On Apple Silicon and Intel Macs, Hanzo OS ships a declarative `modules/darwin/` runtime profile alongside the native **Hanzo Desktop Harness**. It installs `hanzo-os`, `hanzo-theme`, `hanzo-desktop-open`, the 99-app registry bridge, and a `launchd` user agent (`ai.hanzo.hanzod`) on `127.0.0.1:3690` with Apple Metal local inference — while strictly preserving the native macOS WindowServer and Aqua UI.
 
 ```bash
-# 1. Install the Hanzo CLI and hanzod runtime
+# Install the Hanzo CLI & local hanzod runtime
 curl -fsSL https://hanzo.sh | sh
 
-# 2. Apply the declarative Hanzo OS user environment (preserves Pacman/AUR & kernel)
-nix run home-manager -- switch --flake github:hanzoai/os#hanzo
-
-# 3. Enable the user-level hanzod service
-systemctl --user enable --now hanzod
+# Apply the declarative macOS runtime profile (modules/darwin/)
+hanzo-os switch darwin
 ```
 
-Before applying Home Manager, back up your existing `~/.config/hypr` directory so you can merge custom monitor rules or keybindings cleanly.
+Download the signed macOS `.dmg` at [hanzo.ai/download](https://hanzo.ai/download) or see [Hanzo Desktop](/docs/apps/desktop).
+
+### Windows & Web (`hanzo.app`)
+
+- **Web Workspace (Zero Install):** Open **[hanzo.app](https://hanzo.app)** in any modern browser for the [HIP-1414](https://hips.hanzo.ai/docs/hip-1414-hanzo-os-runtime) first-party WebGPU/WASM application shell with synchronized Hanzo IAM workspaces.
+- **Windows 11 Desktop Harness:** Install the native Windows Desktop Harness from [hanzo.ai/download](https://hanzo.ai/download). For full local `hanzod`, `hanzo-vm`, and Linux developer tooling on Windows, pair the Harness with a headless Linux overlay inside WSL2:
+  ```bash
+  curl -fsSL https://hanzo.sh | sh
+  git clone https://factory.hanzo.ai/hanzoai/os.git && cd os
+  ./installers/linux/install.sh --headless --host-overlay
+  ```
 
 ---
 
-## 5. Windows (WSL2 + MSIX Desktop Harness)
+## 4. Sovereign Post-Quantum Distroless Images
 
-On Windows 11, Hanzo OS combines the native Windows **Desktop Harness** (MSIX / installer from [hanzo.ai/download](https://hanzo.ai/download)) with a WSL2 Ubuntu Linux backend that runs `hanzod`, Nix, local MCP tools, and WSL2 GPU CUDA pass-through:
+Hanzo OS publishes reproducible, multi-arch (`x86_64` and `aarch64`) distroless OCI base images with **zero legacy base distributions** and **OpenSSL 3.5+ native NIST PQC** (`X25519MLKEM768`, `ML-KEM`, `ML-DSA`, `SLH-DSA`):
 
-1. Enable WSL2 with Ubuntu 24.04 from an elevated PowerShell prompt:
-   ```powershell
-   wsl --install -d Ubuntu-24.04
-   ```
-2. Install the **Hanzo Desktop Harness** from [hanzo.ai/download](https://hanzo.ai/download).
-3. Inside your WSL2 Ubuntu terminal, install the Hanzo CLI and `hanzod` runtime in headless mode:
-   ```bash
-   curl -fsSL https://hanzo.sh | sh
-   git clone https://git.hanzo.ai/hanzoai/os.git && cd os
-   ./installers/ubuntu/install.sh --headless
-   ```
-4. Launch the Windows Desktop Harness — it automatically pairs with your WSL2 `hanzod` instance over loopback.
+| Image Reference | Contents | Intended Workloads |
+| :--- | :--- | :--- |
+| `oci.hanzo.ai/hanzoai/os:static` | Zero shell, zero libc, CA certs, tzdata, nonroot (`65532`) | Static Go and Rust binaries |
+| `oci.hanzo.ai/hanzoai/os:cc` | `:static` + `glibc`, `libgcc_s`, `libstdc++`, `zlib`, OpenSSL 3.5+ PQ | CGO, C++, and dynamic Rust services |
+| `oci.hanzo.ai/hanzoai/os:base` | `:cc` + `tini`, `busybox`, `curl`, and `openssl` PQ CLI | Diagnostics, init supervision, and scriptable entrypoints |
 
----
-
-## 6. macOS (Desktop Harness + `nix-darwin`)
-
-On Apple Silicon and Intel Macs, Hanzo OS pairs the native **macOS Desktop Harness** (with Apple Metal acceleration for local Zen models) and optional `nix-darwin` declarative configuration:
+Build and verify the distroless image set locally from `hanzoai/os`:
 
 ```bash
-# 1. Install the Hanzo CLI & local hanzod runtime
-curl -fsSL https://hanzo.sh | sh
-
-# 2. Optional: manage macOS defaults, shells, and developer stacks declaratively
-darwin-rebuild switch --flake github:hanzoai/os#darwin
+./tests/distroless_test.sh
 ```
 
-Download the native macOS Desktop `.dmg` at [hanzo.ai/download](https://hanzo.ai/download). For Gatekeeper signing details and building Desktop from open-source code, see [Hanzo Desktop](/docs/apps/desktop).
-
 ---
 
-## 7. Cloud Workspaces (`hanzo.app`)
+## Post-Install Verification
 
-Need zero local installation? Open **[hanzo.app](https://hanzo.app)** in any modern browser for an immediate WebGPU/WASM workspace synchronized with your Hanzo IAM account. You can start a session in the browser and hand it off seamlessly to a local `hanzod` workstation whenever you return to your desk.
-
----
-
-## Post-Install Verification & Optional Commercial Unlock
-
-Verify that `hanzod` and your local hardware backend are healthy:
+Verify host profile, runtime daemons, and hardware acceleration immediately after installation:
 
 ```bash
-hanzod status
+hanzo-os status
 hanzod doctor
 ```
 
-The open-source Hanzo OS core, Hyprland + Quickshell desktop, local Zen inference, Hanzo Chat, and CLI work immediately with **no sign-in required**.
-
-If you have purchased the **$99 Founders Edition 99-App Suite** or a **Hanzo Cloud Plan** at [hanzo.ai/pay](https://hanzo.ai/pay), sign in via Hanzo IAM to fetch your signed entitlement lease and unlock commercial apps locally:
+To unlock commercial 99-App Suite bundles (purchased at [hanzo.ai/pay](https://hanzo.ai/pay)) or bind a Business workspace, sign in with Hanzo IAM:
 
 ```bash
 hanzo auth login
 hanzod status --entitlements
 ```
 
-See [99-App Store, Licensing & Entitlement Gating](/docs/os/apps-store-and-licensing) for details on how entitlements and offline leases work.
+## Next Steps
+
+- [`hanzo-os` CLI Reference](/docs/os/cli)
+- [Desktop, Harness & Themes](/docs/os/desktop-and-themes)
+- [Fleet, GPU Profiles, SI @ Home & Recovery](/docs/os/hardware-and-recovery)

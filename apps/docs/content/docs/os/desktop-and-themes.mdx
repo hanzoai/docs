@@ -1,85 +1,120 @@
 ---
-title: Desktop, Hyprland, Quickshell & Themes
-description: Keyboard-first Wayland workflow with Hyprland, native Qt/QML Quickshell with zero Electron bloat, Obsidian/Vantablack/Light themes, and AI crash diagnosis.
+title: Desktop, Harness & Themes
+description: Hyprland and Quickshell Wayland session, macOS and Windows/Web cross-platform harness, Personal vs Business workspace isolation, canonical shortcuts, and HIP-0504 monochrome themes.
 ---
 
-# Desktop, Hyprland, Quickshell & Themes
+# Desktop, Cross-Platform Harness & Themes
 
-Hanzo OS is built for engineers, researchers, and builders who live on the keyboard. Rather than wrapping a desktop shell inside Chromium or running duplicate Node background daemons, Hanzo OS pairs **Hyprland** (Wayland tiling) with **Quickshell** (native Qt/QML) and a single Rust daemon (`hanzod`).
+Hanzo OS provides one consistent keyboard-first workspace experience across native Linux Wayland, macOS, Windows, and the web — without wrapping system chrome in Chromium or running duplicate background daemons.
 
-## Zero-Bloat Desktop Architecture
+## Zero-Bloat Wayland Architecture
 
-| Layer | Technology | Why It Matters |
+On native Hanzo OS desktops and existing Linux host overlays, the graphical session pairs **Hyprland** with **Quickshell** and the single Rust **`hanzod`** daemon:
+
+| Layer | Component | Design Invariant |
 | :--- | :--- | :--- |
-| **Compositor** | **Hyprland** (Wayland) | GPU-accelerated dynamic tiling, per-monitor HiDPI scaling, direct DRM KMS scanout, zero X11 legacy. |
-| **Shell Chrome** | **Quickshell** (Qt / QML) | Native compiled top bar, launcher, OSD, notifications, and AI agent overlay — **zero Electron processes** and **zero duplicate Node daemon**. |
-| **System Daemon** | **`hanzod`** (Rust) | Single process serving local inference, `.zip` web apps, MCP/ZAP IPC, system telemetry to Quickshell, and signed entitlement checks. |
-| **Configuration** | **Nix + Home Manager** | Version-controlled themes, keymaps, terminal profiles, and shell layouts reproducible across every workstation. |
+| **Wayland Compositor** | **Hyprland** | GPU-accelerated dynamic tiling, per-monitor HiDPI scaling, direct DRM KMS scanout, zero X11 overhead. Registers cleanly as a **Hanzo** Wayland session in `GDM`/`SDDM` alongside any existing desktop on overlay installs. |
+| **Native Shell Chrome** | **Quickshell** (Qt / QML) | Compiled native top bar, 99-app launcher, OSD, notifications, shortcuts help overlay, and AI Agent overlay — **zero Electron wrapper** and **zero duplicate Node daemon**. |
+| **System Runtime** | **`hanzod`** (Rust) | Single process (`127.0.0.1:3690`) supervising `hanzo-engine`, local `.zip` web apps (`hanzo-appd` on `127.0.0.1:3695`), 19 canonical [MCP tools](/docs/mcp), [ZAP RPC](/docs/zap), and signed entitlement leases. |
+| **Declarative Config** | **Hanzo OS Profiles** | Reproducible themes, keymaps, terminal palettes, and shell layouts managed atomically via `hanzo-os switch` and `hanzo-os rollback`. |
 
-## Keyboard-First Workflow & Canonical Shortcuts
+---
 
-Hanzo OS keeps your hands on the home row. All window management, workspace switching, theme toggling, and AI agent commands use predictable `Super` (Meta / Command) chords:
+## Cross-Platform Harness (Linux, macOS, Windows & Web)
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Super + Space` | Open Quickshell launcher & AI Agent Overlay |
-| `Super + Return` | Open GPU-accelerated terminal in active tile |
-| `Super + 1` … `Super + 9` | Switch instantly to workspaces `1`–`9` |
-| `Super + Shift + 1` … `9` | Move focused window to workspaces `1`–`9` |
-| `Super + H / J / K / L` | Move focus left, down, up, or right |
-| `Super + Shift + H / J / K / L` | Move or swap focused tile across the layout |
-| `Super + F` | Toggle fullscreen on focused window |
-| `Super + V` | Toggle floating mode on focused window |
-| `Super + Q` | Close focused window |
-| `Super + Shift + S` | Region screenshot to clipboard (Wayland native) |
-| `Super + Shift + T` | Cycle theme: **Obsidian** → **Vantablack** → **Light** |
-| `Super + Shift + D` | Open AI Crash & Systemd Diagnosis overlay |
-| `Super + Escape` | Lock session cleanly via native Wayland locker |
+Per [HIP-1414](https://hips.hanzo.ai/docs/hip-1414-hanzo-os-runtime), every platform implements the same application, identity, file, model, and workflow contracts while respecting native host boundaries:
 
-> Workspaces default to a clean split layout (`1` Code/Terminal, `2` Browser/Apps, `3` Agents/Chat, `4` Monitoring/Logs), and can be customized declaratively in `home/home.nix`.
+| Platform | Runtime & UI Shell | Host Preservation Guarantee |
+| :--- | :--- | :--- |
+| **Linux (Native & Overlay)** | `Hyprland + Quickshell` Wayland session + `hanzod` + `hanzo-vm` (`/dev/kvm`) | On overlay hosts, existing display manager, desktop sessions, kernel, and GPU drivers remain untouched |
+| **macOS (`modules/darwin/`)** | Declarative `modules/darwin/` package set + `ai.hanzo.hanzod` `launchd` agent (`127.0.0.1:3690`) + native macOS Desktop Harness + Apple Metal local inference | Strictly preserves native macOS WindowServer & Aqua UI — never replaces macOS window management |
+| **Windows 11** | Native Windows Desktop Harness + optional headless Linux overlay in WSL2 for local `hanzod` and `hanzo-engine` | Native Windows GPU and host apps remain untouched; Harness pairs with local `hanzod` over loopback |
+| **Web ([hanzo.app](https://hanzo.app))** | Browser-first Hanzo app shell, WebAssembly modules, WebGPU, AudioWorklet, and OPFS/IndexedDB storage | First-party apps open directly in the browser without requiring a mandatory guest VM; capability detection fails truthfully when hardware features are absent |
+
+---
+
+## Personal vs Business Workspace Isolation
+
+**Personal OS** and **Business OS** are strictly isolated workspace profiles of the same Hanzo OS shell and `hanzod` runtime ([HIP-1414](https://hips.hanzo.ai/docs/hip-1414-hanzo-os-runtime)) — never separate operating system installations:
+
+- **Distinct IAM Scopes:** Personal workspaces operate under your individual IAM scope; Business workspaces enforce organization membership, RBAC roles, Hanzo KMS secrets, retention, and compliance policies.
+- **Clean State Invalidation on Switch:** Switching between a Personal and Business workspace immediately invalidates previous scoped client state and re-resolves all permissions.
+- **Zero Implicit Merging:** No agent, tool, or background sync may merge personal and business memory, files, secrets, billing, or automations by default.
+- **Explicit Cross-Workspace Consent:** Moving an artifact, file, or prompt context across workspace boundaries requires explicit user authorization.
+
+Inspect your active workspace profile at any time with `hanzo-os status`.
+
+---
+
+## Canonical Keyboard Shortcuts
+
+All window management, workspace switching, launcher, theme cycling, and AI agent controls share one canonical shortcut map (`desktop/shortcuts/shortcuts.json`) rendered identically by Hyprland and the Quickshell help overlay (`Super + Slash`):
+
+| Category | Shortcut | Action |
+| :--- | :--- | :--- |
+| **Core & Launcher** | `Super + Return` | Open Hanzo terminal |
+| | `Super + Space` | Toggle 99-app launcher |
+| | `Super + A` | Toggle Hanzo AI & Agent overlay |
+| | `Super + Slash` | Toggle keyboard shortcuts help overlay |
+| | `Super + T` | Cycle monochrome theme (`Obsidian` → `Vantablack` → `Light`) |
+| | `Super + B` | Open browser ([hanzo.app](https://hanzo.app)) |
+| **Window Management** | `Super + H / J / K / L` | Move focus left / down / up / right |
+| | `Super + Shift + H / J / K / L` | Move active window |
+| | `Super + Ctrl + H / J / K / L` | Resize active window |
+| | `Super + F` / `Super + V` | Toggle fullscreen / floating mode |
+| | `Super + P` / `Super + S` | Toggle pseudo-tiling / split orientation |
+| | `Super + Q` | Close active window |
+| **Workspaces** | `Super + 1..9`, `Super + 0` | Switch to workspace `1`–`10` |
+| | `Super + Shift + 1..9` | Move active window to workspace `1`–`9` |
+| | `Super + Tab` / `Super + Grave` | Previous workspace / toggle scratchpad |
+| **Capture & Session** | `Super + Shift + S` / `Print` | Capture region / full screen to clipboard |
+| | `Super + Escape` | Lock Wayland session |
+| | `Super + Shift + R` / `Super + Shift + E` | Reload Hyprland + Quickshell / exit Wayland session |
+
+---
 
 ## Monochrome Theme System (HIP-0504)
 
-Hanzo OS enforces a calm, distraction-free monochrome visual grammar across Hyprland window borders, Quickshell bar and launcher surfaces, terminal palettes, and first-party Hanzo apps. Three first-class themes ship out of the box:
+Hanzo OS enforces a calm, distraction-free monochrome visual grammar across Hyprland borders, Quickshell surfaces, terminal palettes, and first-party Hanzo apps. Three built-in themes ship out of the box:
 
-- **Obsidian** *(Default)* — Low-glare graphite dark surfaces with high-legibility foreground contrast designed for multi-hour engineering sessions.
-- **Vantablack** — True zero-luminance black (`#000000`) canvas for OLED displays with razor-sharp hairline dividers and zero ambient bloom.
+- **Obsidian** *(Default)* — Low-glare graphite dark surfaces with high-legibility foreground contrast for long engineering sessions.
+- **Vantablack** — True zero-luminance black (`#000000`) canvas built for OLED displays with razor-sharp hairline dividers.
 - **Light** — High-contrast daylight paper monochrome engineered for bright offices and outdoor work.
 
-Switch themes instantaneously with `Super + Shift + T` or from the terminal:
+Press `Super + T` or switch from any terminal with [`hanzo-os theme`](/docs/os/cli#hanzo-os-theme):
 
 ```bash
-hanzo os theme set obsidian
-hanzo os theme set vantablack
-hanzo os theme set light
+hanzo-os theme set obsidian
+hanzo-os theme set vantablack
+hanzo-os theme set light
 ```
 
-Theme switches update Quickshell, Hyprland borders, terminal profiles, and running Hanzo apps atomically with no session restart.
+Theme switches apply atomically across Quickshell, Hyprland, terminals, and running Hanzo apps without restarting your session.
+
+---
 
 ## AI Agent Overlay & Crash Diagnosis
 
-The Quickshell AI overlay (`Super + Space` or `Super + Shift + D`) talks directly to your local `hanzod` runtime over a local Unix socket. It operates **100% locally by default** when a local model is configured, with optional Enso cloud burst routing when authorized.
+The Quickshell AI overlay (`Super + A`) communicates directly with your local `hanzod` daemon over loopback / local IPC. It runs **100% locally by default** when a local model is loaded via `hanzo-engine`, with optional cloud burst routing only when explicitly authorized.
 
-### System-Level Crash Diagnosis
-
-When a systemd unit, container, Wayland portal, or GPU job fails, Hanzo OS lets an agent inspect the evidence and propose an exact, auditable fix:
+When a systemd unit, microVM, Wayland portal, or GPU job fails, run interactive diagnosis from any terminal or TTY:
 
 ```bash
-# Run interactive AI diagnosis from any terminal or TTY
 hanzod doctor --diagnose-last-crash
 ```
 
-How crash diagnosis works safely:
+How safe crash diagnosis works:
 
-1. **Read-only evidence collection**: Reads recent `journalctl --user` / system error slices, Hyprland crash logs, and `nvidia-smi` / DRM status without mutating anything.
-2. **Root-cause synthesis**: Identifies misconfigured unit files, port collisions, stale lockfiles, or broken Home Manager symlinks.
-3. **Human-in-the-loop approval**: Displays the exact diff or rollback command (`rollback.sh` / `nixos-rebuild switch --rollback`) and waits for explicit confirmation before executing any privileged or state-changing step.
+1. **Read-only evidence collection:** Inspects recent `journalctl` error slices, compositor logs, and GPU/DRM state without mutating the system.
+2. **Root-cause synthesis:** Pinpoints unit failures, port collisions, driver mismatches, or broken configuration symlinks.
+3. **Human-in-the-loop approval:** Presents the exact diff or recovery command (`hanzo-os rollback` or `./installers/linux/rollback.sh --host-overlay`) and waits for explicit confirmation before executing any privileged or state-changing step.
 
 ## Zero Telemetry by Default
 
-Hanzo OS collects **zero background OS telemetry**, sends no crash dumps off your machine, and requires no online account to run the desktop, terminal, local models, or standard open-source Linux applications. Connected services (Hanzo IAM login, encrypted cloud drives, or hosted Enso models) activate strictly on explicit opt-in.
+Hanzo OS collects **zero background OS telemetry**, uploads no crash dumps, and requires no online account to run the desktop, terminal, local inference, or open-source applications. Connected cloud services activate strictly on explicit opt-in.
 
 ## Next Steps
 
+- [`hanzo-os` CLI Reference](/docs/os/cli)
+- [Fleet, GPU Profiles, SI @ Home & Recovery](/docs/os/hardware-and-recovery)
 - [99-App Store, Licensing & Entitlement Gating](/docs/os/apps-store-and-licensing)
-- [Hardware Support, GPU Preservation & Rollback](/docs/os/hardware-and-recovery)
