@@ -12,7 +12,7 @@ const MODELS = [
     hf: 'zenlm/zen-nano-0.6b',
     ollama: 'ollama run hf.co/zenlm/zen-nano-0.6b',
     lmstudio: 'zenlm/zen-nano-0.6b',
-    gguf: 'https://huggingface.co/zenlm/zen-nano-0.6b',
+    gguf: 'https://huggingface.co/zenlm/zen6-nano-mlx',
   },
   {
     id: 'zen-eco',
@@ -22,7 +22,7 @@ const MODELS = [
     hf: 'zenlm/zen-eco-4b',
     ollama: 'ollama run hf.co/zenlm/zen-eco-4b',
     lmstudio: 'zenlm/zen-eco-4b',
-    gguf: 'https://huggingface.co/zenlm/zen-eco-4b',
+    gguf: 'https://huggingface.co/zenlm/zen-eco-4b-instruct',
   },
   {
     id: 'zen',
@@ -32,7 +32,7 @@ const MODELS = [
     hf: 'zenlm/zen-8b',
     ollama: 'ollama run hf.co/zenlm/zen-8b',
     lmstudio: 'zenlm/zen-8b',
-    gguf: 'https://huggingface.co/zenlm/zen-8b',
+    gguf: 'https://huggingface.co/zenlm/zen3',
   },
   {
     id: 'zen-pro',
@@ -42,7 +42,7 @@ const MODELS = [
     hf: 'zenlm/zen-pro-32b',
     ollama: 'ollama run hf.co/zenlm/zen-pro-32b',
     lmstudio: 'zenlm/zen-pro-32b',
-    gguf: 'https://huggingface.co/zenlm/zen-pro-32b',
+    gguf: 'https://huggingface.co/zenlm/zen-pro',
   },
   {
     id: 'zen5-coder',
@@ -52,7 +52,7 @@ const MODELS = [
     hf: 'zenlm/zen5-coder',
     ollama: 'ollama run hf.co/zenlm/zen5-coder',
     lmstudio: 'zenlm/zen5-coder',
-    gguf: 'https://huggingface.co/zenlm/zen5-coder',
+    gguf: 'https://huggingface.co/zenlm/zen5-coder-gguf',
   },
   {
     id: 'zen-max',
@@ -62,7 +62,7 @@ const MODELS = [
     hf: 'zenlm/zen-max',
     ollama: 'ollama run hf.co/zenlm/zen-max',
     lmstudio: 'zenlm/zen-max',
-    gguf: 'https://huggingface.co/zenlm/zen-max',
+    gguf: 'https://huggingface.co/zenlm/zen7-35b-a3b',
   },
 ];
 

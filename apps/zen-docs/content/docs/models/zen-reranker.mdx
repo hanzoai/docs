@@ -18,7 +18,7 @@ A 568M dense cross-encoder model that reranks search results for improved releva
 | **Architecture** | Dense Cross-Encoder |
 | **Context Window** | 8K tokens |
 | **Status** | Available |
-| **HuggingFace** | [zenlm/zen-reranker](https://huggingface.co/zenlm/zen-reranker) |
+| **HuggingFace** | [zenlm/zen-reranker-4B](https://huggingface.co/zenlm/zen-reranker-4B) |
 
 ## Capabilities
 
@@ -41,8 +41,8 @@ pip install transformers torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
 
-tokenizer = AutoTokenizer.from_pretrained("zenlm/zen-reranker")
-model = AutoModelForSequenceClassification.from_pretrained("zenlm/zen-reranker")
+tokenizer = AutoTokenizer.from_pretrained("zenlm/zen-reranker-4B")
+model = AutoModelForSequenceClassification.from_pretrained("zenlm/zen-reranker-4B")
 
 query = "What is retrieval augmented generation?"
 documents = [

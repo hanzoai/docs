@@ -1481,7 +1481,7 @@ export const zenEmbedding: ZenModel = {
   pricing: null,
   features: ['3072 dimensions', 'Cosine similarity'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-embedding',
+  huggingface: 'https://huggingface.co/zenlm/zen-embedding-8B',
   github: null,
   aliases: [],
 }
@@ -1499,7 +1499,7 @@ export const zenReranker: ZenModel = {
   pricing: null,
   features: ['Cross-encoder', 'Search reranking'],
   status: 'available',
-  huggingface: 'https://huggingface.co/zenlm/zen-reranker',
+  huggingface: 'https://huggingface.co/zenlm/zen-reranker-4B',
   github: null,
   aliases: [],
 }

@@ -19,7 +19,7 @@ The foundation embedding model for search and retrieval. Produces 1024-dimension
 | **Context Window** | 8K tokens |
 | **Tier** | pro |
 | **Status** | Available |
-| **HuggingFace** | [zenlm/zen-embedding](https://huggingface.co/zenlm/zen-embedding) |
+| **HuggingFace** | [zenlm/zen-embedding-8B](https://huggingface.co/zenlm/zen-embedding-8B) |
 
 ## Capabilities
 
@@ -62,8 +62,8 @@ for embedding in response.data:
 from transformers import AutoModel, AutoTokenizer
 import torch
 
-tokenizer = AutoTokenizer.from_pretrained("zenlm/zen-embedding")
-model = AutoModel.from_pretrained("zenlm/zen-embedding")
+tokenizer = AutoTokenizer.from_pretrained("zenlm/zen-embedding-8B")
+model = AutoModel.from_pretrained("zenlm/zen-embedding-8B")
 
 inputs = tokenizer("Zen LM is a family of frontier AI models",
                    return_tensors="pt", truncation=True)
@@ -101,7 +101,7 @@ print(f"Embedding shape: {embeddings.shape}")  # [1, 1024]
 
 ## Resources
 
-- [HuggingFace](https://huggingface.co/zenlm/zen-embedding)
+- [HuggingFace](https://huggingface.co/zenlm/zen-embedding-8B)
 - [Technical Report](https://git.hanzo.ai/zenlm/zen/src/branch/main/paper/zen-technical-report.pdf)
 
 ## See Also

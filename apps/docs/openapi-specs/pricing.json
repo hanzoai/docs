@@ -50,7 +50,7 @@
       "fullName": "Zen Embedding",
       "links": {
         "github": "https://git.hanzo.ai/zenlm/zen-embedding",
-        "huggingface": "https://huggingface.co/zenlm/zen-embedding"
+        "huggingface": "https://huggingface.co/zenlm/zen-embedding-8B"
       },
       "name": "zen-embedding",
       "owned_by": "zenlm",
