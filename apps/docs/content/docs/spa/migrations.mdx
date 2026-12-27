@@ -63,7 +63,7 @@ Most Next.js web consoles, dashboards, and marketing sites do not need a persist
 
 ### 1. Move backend handlers to `/v1/<svc>`
 
-- Any server-side Next.js route handler or server action that talks to databases, secrets, or AI models belongs in your backend service (or [`hanzoai/cloud`](https://github.com/hanzoai/cloud) plugin) under `/v1/<svc>` ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard)).
+- Any server-side Next.js route handler or server action that talks to databases, secrets, or AI models belongs in your backend service (or [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) plugin) under `/v1/<svc>` ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions), [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard)).
 - Replace NextAuth / Auth.js server routes with [`@hanzo/iam`](https://hips.hanzo.ai/hip-0111-iam-authentication-standard) browser OIDC PKCE (`hanzo.id` `/v1/iam/oauth/*`), or enable `SPA_PROTECT=iam` on `spa serve` for fail-closed site-wide protection.
 
 ### 2. Replace Next.js runtime primitives with standard SPA primitives
@@ -92,7 +92,7 @@ Webpack projects typically carry hundreds of lines of loader and plugin configur
 
 ## Migrating from Tailwind CSS to `@hanzo/gui` + `@hanzo/ui` + `Zen Mono`
 
-Hanzo standardizes on [`@hanzo/gui`](https://github.com/hanzoai/gui) + [`@hanzo/ui`](https://github.com/hanzoai/ui) + `@hanzo/design` CSS custom property tokens + **`Zen Mono`** ([HIP-0504](https://hips.hanzo.ai/hip-0504-unified-design-system)) so components share one cross-platform implementation across web, desktop, and mobile without PostCSS or Tailwind utility daemons.
+Hanzo standardizes on [`@hanzo/gui`](https://git.hanzo.ai/hanzoai/gui) + [`@hanzo/ui`](https://git.hanzo.ai/hanzoai/ui) + `@hanzo/design` CSS custom property tokens + **`Zen Mono`** ([HIP-0504](https://hips.hanzo.ai/hip-0504-unified-design-system)) so components share one cross-platform implementation across web, desktop, and mobile without PostCSS or Tailwind utility daemons.
 
 ### 1. Remove Tailwind & PostCSS toolchain
 

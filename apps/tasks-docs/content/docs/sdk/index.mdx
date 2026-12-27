@@ -12,15 +12,16 @@ Hanzo Tasks provides multiple ways to interact with the workflow engine.
 
 | SDK | Install | Status |
 |-----|---------|--------|
-| **Go** | `go get go.temporal.io/sdk` | Stable (Temporal SDK compatible) |
-| **Python** | `pip install hanzo-tasks` | Stable |
+| **Python** | `pip install hanzo-tasks` | Stable (native `/v1/tasks` HTTP, zero gRPC) |
+| **TypeScript** | `npm i hanzoai` | Stable (`/v1/tasks` + binary `/v1/zap` worker wakeups) |
+| **Go** | `go get github.com/hanzoai/go-sdk/v8` | Stable (canonical `/v1/tasks` client) |
 
-The Go SDK uses the upstream Temporal SDK directly. The Python SDK is a Hanzo-maintained wrapper with ergonomic improvements.
+All Hanzo Tasks SDKs speak canonical `/v1/tasks` HTTP and Pure-PQ binary `/v1/zap` (`Method.WF_ATTACH`, `Method.WF_READY`, `Method.WF_WAKE_PUSH`). There is zero gRPC, zero protobuf, and zero `:7233` endpoint.
 
-## REST API
+## Canonical REST API (`/v1/tasks`)
 
-For language-agnostic integrations, the Tasks server exposes a REST API on port 8233 alongside the web UI. Use it from any language that can make HTTP requests.
+Every task queue, activity dispatch, worker poll, heartbeat, and completion is served under `https://api.hanzo.ai/v1/tasks` (or `http://127.0.0.1:8080/v1/tasks` locally) per HIP-0119 and HIP-0128.
 
-## gRPC API
+## Native Binary ZAP (`/v1/zap`)
 
-The primary API is gRPC on port 7233. All SDKs communicate over gRPC. For direct gRPC access, use the Temporal protobuf definitions.
+High-throughput workers attach over the shared Pure-PQ binary ZAP transport (`/v1/zap` or `/v1/ws` with `ZPT1` stateless session tickets) using `Method.WF_ATTACH` (`0x0300`), `Method.WF_READY` (`0x0301`), and instant push wakeups via `Method.WF_WAKE_PUSH` (`0x0302`).

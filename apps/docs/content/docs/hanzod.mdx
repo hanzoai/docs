@@ -11,7 +11,9 @@ import { Steps, Step } from '@hanzo/docs-base-ui/components/steps'
 # Hanzo Node (`hanzod`) & Device Linking
 
 **`hanzod`** is the per-machine Hanzo daemon (`127.0.0.1:3690` daemon API,
-`:9630` sovereign L1 RPC, `:9631` P2P). Leave `hanzod` running in the
+`:3692` Pure-PQ native binary ZAP with `ZPT1` stateless session tickets, `:9182`
+Quasar HA / Kine ZAP KV CAS per [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts),
+`:9630` sovereign L1 RPC, `:9631` P2P — zero gRPC, zero sidecars). Leave `hanzod` running in the
 background and your machine automatically links to your Hanzo org:
 
 - **Automatic device linking** — registers your CPU, GPUs, and VRAM in your org

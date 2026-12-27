@@ -10,7 +10,7 @@ This document specifies the ZAP wire protocol, including message encoding, RPC s
 
 ## Wire Format
 
-ZAP uses Cap'n Proto's standard wire format for all messages.
+ZAP uses a native zero-copy little-endian binary wire format for all messages.
 
 ### Message Structure
 
@@ -39,49 +39,43 @@ ZAP uses Cap'n Proto's standard wire format for all messages.
 
 ### RPC Message Format
 
-RPC messages wrap Cap'n Proto method calls:
+RPC messages wrap native ZAP method calls:
 
-```c
-struct Message {
-  union {
-    unimplemented @0 :Void;
-    abort @1 :Exception;
-    call @2 :Call;
-    return @3 :Return;
-    finish @4 :Finish;
-    resolve @5 :Resolve;
-    release @6 :Release;
-    disembargo @7 :Disembargo;
-    bootstrap @8 :Bootstrap;
-  }
-}
+```text
+struct Message
+  union
+    unimplemented Void
+    abort Exception
+    call Call
+    return Return
+    finish Finish
+    resolve Resolve
+    release Release
+    disembargo Disembargo
+    bootstrap Bootstrap
 
-struct Call {
-  questionId @0 :UInt32;
-  target @1 :MessageTarget;
-  interfaceId @2 :UInt64;
-  methodId @3 :UInt16;
-  params @4 :Payload;
-  sendResultsTo :union {
-    caller @5 :Void;
-    yourself @6 :Void;
-    thirdParty @7 :RecipientId;
-  }
-  allowThirdPartyTailCall @8 :Bool = false;
-}
+struct Call
+  questionId UInt32
+  target MessageTarget
+  interfaceId UInt64
+  methodId UInt16
+  params Payload
+  union sendResultsTo
+    caller Void
+    yourself Void
+    thirdParty RecipientId
+  allowThirdPartyTailCall Bool = false
 
-struct Return {
-  answerId @0 :UInt32;
-  releaseParamCaps @1 :Bool = true;
-  union {
-    results @2 :Payload;
-    exception @3 :Exception;
-    canceled @4 :Void;
-    resultsSentElsewhere @5 :Void;
-    takeFromOtherQuestion @6 :UInt32;
-    acceptFromThirdParty @7 :ThirdPartyCapId;
-  }
-}
+struct Return
+  answerId UInt32
+  releaseParamCaps Bool = true
+  union
+    results Payload
+    exception Exception
+    canceled Void
+    resultsSentElsewhere Void
+    takeFromOtherQuestion UInt32
+    acceptFromThirdParty ThirdPartyCapId
 ```
 
 ## RPC Semantics
@@ -127,7 +121,7 @@ Client                          Server
 
 ### Pipelining
 
-Cap'n Proto supports promise pipelining:
+ZAP supports promise pipelining natively:
 
 ```text
 Client                          Server
@@ -148,19 +142,31 @@ Client                          Server
 
 ## Transport Requirements
 
-### TCP Transport
+### Cloud & Edge Transport Hierarchy (`/v1/zap`, `/v1/ws`, `/v1/sse`)
 
-Default ZAP transport over TCP:
+All public Hanzo Cloud and `hanzod` services expose a zero-sidecar binary ZAP transport under the canonical `/v1` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) / [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
 
-- Port: 9000 (default)
-- Connection: Persistent, bidirectional
-- Framing: Cap'n Proto standard
+1. **QUIC WebTransport (Primary full-duplex):** `https://zap.hanzo.ai/v1/zap`
+2. **Binary WebSocket (Universal duplex fallback):** `wss://api.hanzo.ai/v1/ws`
+3. **Binary HTTP/2 RPC (Unary/stream):** `POST https://api.hanzo.ai/v1/zap` with `Content-Type: application/x-zap`
+4. **SSE Compatibility Stream:** `GET https://api.hanzo.ai/v1/sse?topic=...&cursor=...`
+
+Authenticated sessions automatically mint stateless `ZPT1` AES-256-GCM session tickets (`Method.TICKET = 0x0003`) for sub-microsecond cross-pod resumption without repeating IAM verification.
+
+### Direct Pure-PQ TCP Transport (`zap+pq://`)
+
+Direct service-to-service and infrastructure ZAP connections use Pure-PQ TLS (`ML-KEM-1024` + `ML-DSA-65`):
+
+- Infrastructure HA / Kine KV CAS (`hanzoai/ha` Quasar): `:9182`
+- Cloud ZAP listener: `:9653`
+- Node / Engine ZAP listener: `:3692`
+- Connection: Persistent, bidirectional, length-prefixed binary frames
 
 Connection URL format:
 ```text
-zap://host:port
-zap+tls://host:port  # With TLS
-zap+pq://host:port   # With post-quantum TLS
+zap+pq://host:port   # Canonical Pure-PQ TLS (ML-KEM-1024 + ML-DSA-65)
+zap+tls://host:port  # Standard TLS
+zap://host:port      # Loopback development only
 ```
 
 ### Unix Socket Transport
@@ -173,14 +179,14 @@ zap+unix:///path/to/socket
 
 ### WebSocket Transport
 
-For browser clients:
+For browser and NAT-traversed clients:
 
 ```text
-zap+ws://host:port/path
-zap+wss://host:port/path  # With TLS
+wss://api.hanzo.ai/v1/ws
+zap+wss://host:port/v1/ws  # Direct TLS alias
 ```
 
-Binary WebSocket frames contain Cap'n Proto messages.
+Binary WebSocket frames carry native ZAP v2 request/response envelopes (`magic: 5a 41 50 00`).
 
 ## Security
 
@@ -217,13 +223,12 @@ Client                          Server
 
 After handshake, all RPC messages are encrypted:
 
-```c
-struct PQChannelMessage {
-  sequence @0 :UInt64;       # Replay protection
-  ciphertext @1 :Data;       # AEAD encrypted
-  tag @2 :Data;              # Authentication tag
-  associatedData @3 :Data;   # Plaintext metadata
-}
+```text
+struct PQChannelMessage
+  sequence UInt64        # Replay protection
+  ciphertext Data        # AEAD encrypted
+  tag Data               # Authentication tag
+  associatedData Data    # Plaintext metadata
 ```
 
 Encryption: ChaCha20-Poly1305 or AES-256-GCM
@@ -232,20 +237,18 @@ Encryption: ChaCha20-Poly1305 or AES-256-GCM
 
 ### Exception Types
 
-```c
-struct Exception {
-  reason @0 :Text;
-  obsoleteIsCallersFault @1 :Bool;
-  obsoleteDurability @2 :UInt16;
-  type @3 :Type;
+```text
+struct Exception
+  reason Text
+  obsoleteIsCallersFault Bool
+  obsoleteDurability UInt16
+  type Type
 
-  enum Type {
-    failed @0;
-    overloaded @1;
-    disconnected @2;
-    unimplemented @3;
-  }
-}
+  enum Type
+    failed
+    overloaded
+    disconnected
+    unimplemented
 ```
 
 ### Error Propagation
@@ -259,7 +262,7 @@ struct Exception {
 
 ### Backpressure
 
-Cap'n Proto RPC has built-in flow control:
+ZAP RPC has built-in flow control:
 
 - Each Call has a `questionId`
 - Server can only have N outstanding questions
@@ -269,11 +272,10 @@ Cap'n Proto RPC has built-in flow control:
 
 For large data, use streaming interfaces:
 
-```c
-interface ResourceStream {
-  next @0 () -> (content :ResourceContent, done :Bool);
-  cancel @1 () -> ();
-}
+```text
+interface ResourceStream
+  next () -> (content ResourceContent, done Bool)
+  cancel () -> ()
 ```
 
 Client pulls data with `next()` calls, controlling rate.
@@ -284,30 +286,27 @@ Client pulls data with `next()` calls, controlling rate.
 
 Exchanged during init:
 
-```c
-struct ClientInfo {
-  name @0 :Text;
-  version @1 :Text;
-}
+```text
+struct ClientInfo
+  name Text
+  version Text
 
-struct ServerInfo {
-  name @0 :Text;
-  version @1 :Text;
-  capabilities @2 :Capabilities;
-}
+struct ServerInfo
+  name Text
+  version Text
+  capabilities Capabilities
 ```
 
 ### Capability Negotiation
 
 Server declares supported features:
 
-```c
-struct Capabilities {
-  tools @0 :Bool;
-  resources @1 :Bool;
-  prompts @2 :Bool;
-  logging @3 :Bool;
-}
+```text
+struct Capabilities
+  tools Bool
+  resources Bool
+  prompts Bool
+  logging Bool
 ```
 
 Clients should check capabilities before calling methods.
@@ -333,13 +332,12 @@ MCP Server (stdio)          Gateway              ZAP Client
 
 JSON data embedded as `Data` fields:
 
-```c
-struct ToolCall {
-  id @0 :Text;
-  name @1 :Text;
-  args @2 :Data;  # JSON bytes
-  metadata @3 :Metadata;
-}
+```text
+struct ToolCall
+  id Text
+  name Text
+  args Data      # JSON bytes
+  metadata Metadata
 ```
 
 Parse JSON on application level, not wire level.

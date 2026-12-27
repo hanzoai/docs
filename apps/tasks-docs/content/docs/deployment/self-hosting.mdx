@@ -26,8 +26,8 @@ For development and testing, use the all-in-one image with embedded SQLite:
 ```bash
 docker run -d \
   --name tasks \
-  -p 7233:7233 \
-  -p 8233:8233 \
+  -p 8080:8080 \
+  -p 9090:9090 \
   -v tasks-data:/var/lib/tasks \
   ghcr.io/hanzoai/tasks:latest
 ```
@@ -43,8 +43,8 @@ services:
     image: ghcr.io/hanzoai/tasks:latest
     platform: linux/amd64
     ports:
-      - "7233:7233"
-      - "8233:8233"
+      - "8080:8080"
+      - "9090:9090"
     environment:
       - DB=postgres12
       - DB_PORT=5432
@@ -102,10 +102,10 @@ spec:
         - name: tasks
           image: ghcr.io/hanzoai/tasks:latest
           ports:
-            - containerPort: 7233
-              name: grpc
-            - containerPort: 8233
+            - containerPort: 8080
               name: http
+            - containerPort: 9090
+              name: ops
           env:
             - name: DB
               value: postgres12
@@ -129,13 +129,15 @@ spec:
               cpu: "2"
               memory: 4Gi
           livenessProbe:
-            tcpSocket:
-              port: 7233
-            initialDelaySeconds: 30
+            httpGet:
+              path: /healthz
+              port: ops
+            initialDelaySeconds: 10
           readinessProbe:
-            tcpSocket:
-              port: 7233
-            initialDelaySeconds: 15
+            httpGet:
+              path: /readyz
+              port: ops
+            initialDelaySeconds: 5
 ```
 
 ```yaml
@@ -149,12 +151,12 @@ spec:
   selector:
     app: tasks
   ports:
-    - name: grpc
-      port: 7233
-      targetPort: 7233
     - name: http
-      port: 8233
-      targetPort: 8233
+      port: 8080
+      targetPort: 8080
+    - name: ops
+      port: 9090
+      targetPort: 9090
 ```
 
 Deploy:
@@ -209,14 +211,12 @@ auth:
     audience: tasks.hanzo.ai
 ```
 
-2. Clients include their JWT in the connection:
+2. Clients include their Hanzo IAM JWT as `Authorization: Bearer <token>` against `/v1/tasks` or `/v1/zap`:
 
-```go
-c, _ := client.Dial(client.Options{
-    HostPort:  "tasks.your-domain.com:7233",
-    Namespace: "your-org",
-    Credentials: client.NewAPIKeyStaticCredentials("your-api-key"),
-})
+```python
+from hanzo_tasks import Tasks
+
+tasks = Tasks(base_url="https://api.hanzo.ai", token="your-iam-bearer-token")
 ```
 
 ## SQLite vs SQL

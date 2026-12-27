@@ -1,5 +1,5 @@
 This is a Next.js application generated with
-[Create Hanzo Docs](https://github.com/hanzoai/docs).
+[Create Hanzo Docs](https://git.hanzo.ai/hanzoai/docs).
 
 Run development server:
 

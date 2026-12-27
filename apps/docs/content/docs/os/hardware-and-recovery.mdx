@@ -71,7 +71,7 @@ Every Hanzo OS foundation includes a deterministic, tested recovery path.
 - **Instant session fallback (zero commands):** Log out (or press `Ctrl + Alt + F2` if a compositor hangs, run `loginctl terminate-user $USER`), return to GDM3/SDDM, and choose **Ubuntu (GNOME)** from the session menu.
 - **Snapshot rollback (keep Hanzo OS, revert last config update):**
   ```bash
-  cd ~/os # or your clone of github.com/hanzoai/os
+  cd ~/os # or your clone of git.hanzo.ai/hanzoai/os
   ./installers/ubuntu/rollback.sh
   ```
 - **Complete clean uninstall (restore pre-install Ubuntu/DGX state):**

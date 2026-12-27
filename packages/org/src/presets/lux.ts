@@ -5,7 +5,7 @@ export const lux = defineOrg({
   slug: 'lux',
   domain: 'lux.network',
   docsPattern: '{project}.lux.network',
-  github: 'https://github.com/luxfi',
+  github: 'https://git.hanzo.ai/luxfi',
   logo: 'L',
   brand: {
     primary: '45 93% 47%',

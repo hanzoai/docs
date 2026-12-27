@@ -9,7 +9,7 @@ description: 'Hanzo API Gateway - The HTTP Coraza in Hanzo API Gateway provides 
 The [Coraza WAF](https://coraza.io/) middleware in Hanzo API Gateway provides web application firewall capabilities.
 
 The native middleware in Hub API Gateway provides at least 23 times more performance compared to the
-WASM-based [Coraza plugin](https://github.com/hanzoai/ingress) available with the open-source Hanzo Ingress.
+WASM-based [Coraza plugin](https://git.hanzo.ai/hanzoai/ingress) available with the open-source Hanzo Ingress.
 
 To learn how to write rules, please visit [Coraza documentation](https://coraza.io/docs/tutorials/introduction/ "Link to Coraza introduction tutorial") and
 [OWASP CRS documentation](https://coreruleset.org/docs/ "Link to the OWAP CRS project documentation").

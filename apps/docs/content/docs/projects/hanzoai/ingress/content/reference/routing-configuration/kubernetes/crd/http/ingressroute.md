@@ -5,7 +5,7 @@ description: "An IngressRoute is a Hanzo Ingress CRD is in charge of connecting 
 
 `IngressRoute` is the CRD implementation of a [HTTP router](../../../http/routing/rules-and-priority.md).
 
-Before creating `IngressRoute` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `IngressRoute` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `IngressRoute` kind and other CRD resources.
 

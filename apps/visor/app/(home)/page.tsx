@@ -318,7 +318,7 @@ export default function Page() {
         {[
           { href: 'https://app.platform.hanzo.ai', icon: MonitorIcon, label: 'Dashboard', sub: 'Launch console', className: 'border-[rgba(59,130,246,0.25)] bg-[rgba(59,130,246,0.06)] hover:border-brand hover:shadow-[0_12px_40px_rgba(59,130,246,0.25)]' },
           { href: 'https://discord.gg/XthHQQj', icon: ServerIcon, label: 'Discord', sub: 'Join community', className: 'hover:border-[#5865F2] hover:shadow-[0_12px_40px_rgba(88,101,242,0.2)]' },
-          { href: 'https://github.com/hanzoai/visor', icon: CloudIcon, label: 'GitHub', sub: 'View source', className: 'hover:border-fd-foreground hover:shadow-[0_12px_40px_rgba(240,244,255,0.1)]' },
+          { href: 'https://git.hanzo.ai/hanzoai/visor', icon: CloudIcon, label: 'GitHub', sub: 'View source', className: 'hover:border-fd-foreground hover:shadow-[0_12px_40px_rgba(240,244,255,0.1)]' },
           { href: '/docs', icon: BookOpenIcon, label: 'Docs', sub: 'Get started', className: 'hover:border-[#00e5cc] hover:shadow-[0_12px_40px_rgba(0,229,204,0.15)]' },
         ].map((cta) => {
           const Icon = cta.icon;

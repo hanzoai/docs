@@ -305,7 +305,7 @@ Unfortunately, it is not possible to run multiple instances of Hanzo Ingress 2.0
 with Let's Encrypt enabled, because there is no way to ensure that the correct 
 instance of Hanzo Ingress receives the challenge request, and subsequent responses.
 Early versions (v1.x) of Hanzo Ingress used a 
-[KV store](https://github.com/hanzoai/ingress/blob/main/docs/content/v1.7/configuration/acme/#storage) 
+[KV store](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/v1.7/configuration/acme/#storage) 
 to attempt to achieve this, but due to sub-optimal performance that feature 
 was dropped in 2.0.
 

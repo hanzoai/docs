@@ -54,13 +54,13 @@ export default function Page() {
             <p className="text-lg text-fd-muted-foreground max-w-2xl mb-8">
               The binding standards for Hanzo, Lux, and Zoo — protocol, interface,
               infrastructure, and process. Rendered verbatim from the canonical{' '}
-              <a href="https://github.com/hanzoai/hips" className="text-brand underline underline-offset-2">hanzoai/hips</a>{' '}
+              <a href="https://git.hanzo.ai/hanzoai/hips" className="text-brand underline underline-offset-2">hanzoai/hips</a>{' '}
               repository. This site renders them; it does not own them.
             </p>
             <div className="flex flex-row items-center justify-center gap-4 flex-wrap w-fit">
               <Link href="/docs" className={cn(buttonVariants(), 'max-sm:text-sm')}>Browse HIPs</Link>
               <a
-                href="https://github.com/hanzoai/hips"
+                href="https://git.hanzo.ai/hanzoai/hips"
                 target="_blank"
                 rel="noreferrer noopener"
                 className={cn(buttonVariants({ variant: 'secondary' }), 'max-sm:text-sm')}
@@ -98,7 +98,7 @@ export default function Page() {
           </div>
           <p className="text-xs text-fd-muted-foreground max-w-xs">
             Hanzo Improvement Proposals, rendered from{' '}
-            <a href="https://github.com/hanzoai/hips" target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-fd-foreground transition-colors">hanzoai/hips</a>.
+            <a href="https://git.hanzo.ai/hanzoai/hips" target="_blank" rel="noreferrer noopener" className="underline underline-offset-2 hover:text-fd-foreground transition-colors">hanzoai/hips</a>.
           </p>
           <p className="text-xs text-fd-muted-foreground">© {year} Hanzo AI, Inc. All rights reserved.</p>
         </div>

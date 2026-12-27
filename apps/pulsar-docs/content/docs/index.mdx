@@ -30,7 +30,7 @@ against `cloudflare/circl` is wired into the per-push gate at
 | Signature output | **Byte-identical** to single-party FIPS 204 ML-DSA-65 |
 | Underlying ring | $R_q = \mathbb{Z}_q[X] / (X^{256} + 1)$, $q = 8\,380\,417$ |
 | Hash family | SHAKE-256 / cSHAKE-256 / KMAC-256 / TupleHash-256 |
-| Repository | [luxfi/pulsar](https://github.com/luxfi/pulsar) |
+| Repository | [luxfi/pulsar](https://git.hanzo.ai/luxfi/pulsar) |
 | License | Apache-2.0 |
 | Submission tag | `submission-2026-11-16` (cut from `main` at NIST deadline) |
 
@@ -42,7 +42,7 @@ threshold variants now (IR 8214C, January 2026; first call package deadline
 expected 2026-Nov-16).
 
 Pulsar's 2-round threshold protocol skeleton is the same one Lux ships in
-production for Ring-LWE in [`luxfi/corona`](https://github.com/luxfi/corona),
+production for Ring-LWE in [`luxfi/corona`](https://git.hanzo.ai/luxfi/corona),
 retargeted to ML-DSA's polynomial-vector-over-$R_q^k$ algebra. The
 per-party-aggregated signature (under the v0.3 algebraic aggregator) is
 bit-identical to a single-party FIPS 204 ML-DSA signature on the same message
@@ -64,7 +64,7 @@ Two aggregator variants ship in the same module:
 A fresh clone runs the full per-push submission gate in under 60 seconds.
 
 ```bash
-git clone https://github.com/luxfi/pulsar
+git clone https://git.hanzo.ai/luxfi/pulsar
 cd pulsar
 ./scripts/build.sh                  # Go ref + spec PDF
 ./scripts/test.sh                   # Go unit + DD-007 linter + KAT replay + N1 interop
@@ -111,8 +111,8 @@ $10^9$-sample dudect runs live in the cron-scheduled `scripts/nightly.sh`.
 
 | Repository | Lattice basis | Role |
 | --- | --- | --- |
-| [luxfi/pulsar](https://github.com/luxfi/pulsar) | Module-LWE ($R_q^k$) | This NIST MPTC submission package. |
-| [luxfi/corona](https://github.com/luxfi/corona) | Ring-LWE ($R_q$) | Production R-LWE threshold ML-DSA library — same 2-round skeleton, different lattice. |
+| [luxfi/pulsar](https://git.hanzo.ai/luxfi/pulsar) | Module-LWE ($R_q^k$) | This NIST MPTC submission package. |
+| [luxfi/corona](https://git.hanzo.ai/luxfi/corona) | Ring-LWE ($R_q$) | Production R-LWE threshold ML-DSA library — same 2-round skeleton, different lattice. |
 
 Pulsar and Corona are independent libraries with no shared types. A downstream
 consumer may combine the two as a **Double Lattice** PQ pair so a break in one

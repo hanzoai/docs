@@ -34,7 +34,7 @@ npm i -g hanzo
 
 This installs `hanzo`. The local engine is a separate binary. The first
 `hanzo engine serve` downloads it from the latest
-[`hanzoai/engine` release](https://github.com/hanzoai/engine/releases) that has a
+[`hanzoai/engine` release](https://git.hanzo.ai/hanzoai/engine/releases) that has a
 build for your platform. The launcher checks a SHA-256 only when the release
 publishes a `.sha256` file, and engine releases do not, so this download is not
 checksum-checked.
@@ -149,7 +149,7 @@ opens a firewall port, so these three steps undo it.
 These are not part of this guide, either because the code has not shipped or because this guide was not written from its source:
 
 - **Hanzo Desktop.** Its installers are published on the
-  [`hanzoai/desktop` releases](https://github.com/hanzoai/desktop/releases), but
+  [`hanzoai/desktop` releases](https://git.hanzo.ai/hanzoai/desktop/releases), but
   the app is built from a separate repository whose source this guide was not
   written from, so it does not cover Desktop or a private mode in it.
 - **An agent or a daily brief on top of the local model.** `hanzo bot` talks to
@@ -157,7 +157,7 @@ These are not part of this guide, either because the code has not shipped or bec
   CLI, so it is not a step anyone can follow yet.
 - **Asking before a request goes to the cloud** ("hybrid" mode), and a deployment
   policy for teams. The contract for those is still being written in
-  [hanzoai/hips#33](https://github.com/hanzoai/hips/issues/33).
+  [hanzoai/hips#33](https://git.hanzo.ai/hanzoai/hips/issues/33).
 - **The browser chat page at `/ui`.** The engine that npm installs does not serve
   it (it returns 404). Only an engine built from source does.
 - **Checking that the engine binary is genuine.** Nothing checks it today. The
@@ -173,8 +173,8 @@ These are not part of this guide, either because the code has not shipped or bec
 
 All of it ran on 2026-11-29 on a fresh home directory on Linux x86-64 (4 CPU
 cores, 16 GB RAM, no GPU), with `hanzo` built from
-[`hanzoai/cli`](https://github.com/hanzoai/cli) at `030a332` (v8.5.1496) and the
-engine built from [`hanzoai/engine`](https://github.com/hanzoai/engine) at
+[`hanzoai/cli`](https://git.hanzo.ai/hanzoai/cli) at `030a332` (v8.5.1496) and the
+engine built from [`hanzoai/engine`](https://git.hanzo.ai/hanzoai/engine) at
 `dbac7a6`. The npm install was simulated by placing that engine under its
 release name `hanzoai` next to the adapter script that `npm/install.js` writes,
 byte for byte.

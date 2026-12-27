@@ -5,7 +5,7 @@ description: "An IngressRouteTCP is a Hanzo Ingress CRD is in charge of connecti
 
 `IngressRouteTCP` is the CRD implementation of a [TCP router](../../../tcp/routing/rules-and-priority.md).
 
-Before creating `IngressRouteTCP` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `IngressRouteTCP` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `IngressRouteTCP` kind and other CRD resources.
 

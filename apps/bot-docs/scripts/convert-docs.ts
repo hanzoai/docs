@@ -53,7 +53,7 @@ const SKIP_FILES = new Set([
  */
 const INVITES: [RegExp, string][] = [
   [/\b(?:channels\.)?discord\.(?:gg|com\/invite)\/(?:clawd|hanzo|bot)\b/g, 'discord.gg/XthHQQj'],
-  [/\]\(\.\.\/\.\.\/(LICENSE|NOTICE|LICENSES\/MIT\.txt)\)/g, '](https://github.com/hanzoai/bot/blob/main/$1)'],
+  [/\]\(\.\.\/\.\.\/(LICENSE|NOTICE|LICENSES\/MIT\.txt)\)/g, '](https://git.hanzo.ai/hanzoai/bot/src/branch/main/$1)'],
 ];
 
 const ALIAS_LINKS: Record<string, string> = {

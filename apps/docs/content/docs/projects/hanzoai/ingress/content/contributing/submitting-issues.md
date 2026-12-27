@@ -9,7 +9,7 @@ Help Us Help You!
 {: .subtitle }
 
 Issues are perfect for requesting a feature/enhancement or reporting a suspected bug.
-We use the [GitHub issue tracker](https://github.com/hanzoai/ingress/issues) to keep track of issues in Hanzo Ingress.
+We use the [GitHub issue tracker](https://git.hanzo.ai/hanzoai/ingress/issues) to keep track of issues in Hanzo Ingress.
 
 The process of sorting and checking the issues is a daunting task, and requires a lot of work.
 To help maintainers (and other community members) quickly and effortlessly understand what you need,
@@ -19,8 +19,8 @@ be sure to follow the guidelines below.
 
     The issue tracker is not a general support forum, but a place to report bugs and asks for new features.
 
-    For end-user related support questions, try using the [GitHub Discussions](https://github.com/hanzoai/ingress/discussions)
-   [![Join the chat at https://github.com/hanzoai/ingress/discussions](https://img.shields.io/badge/style-register-green.svg?style=social&label=Hanzo%20Ingress%20Discussions)](https://github.com/hanzoai/ingress/discussions)
+    For end-user related support questions, try using the [GitHub Discussions](https://git.hanzo.ai/hanzoai/ingress/discussions)
+   [![Join the chat at https://git.hanzo.ai/hanzoai/ingress/discussions](https://img.shields.io/badge/style-register-green.svg?style=social&label=Hanzo%20Ingress%20Discussions)](https://git.hanzo.ai/hanzoai/ingress/discussions)
 
 ## Issue Title
 
@@ -36,7 +36,7 @@ Examples:
 Hanzo Ingress is an open source project and aims to be the best edge router possible.
 
 Remember when asking for new features that these must be useful to the majority (and not only useful in edge case scenarios, or hack-like setups).
-Follow the [issue template](https://github.com/hanzoai/ingress/blob/master/.github/ISSUE_TEMPLATE/feature-request.yml) as much as possible.
+Follow the [issue template](https://git.hanzo.ai/hanzoai/ingress/src/branch/master/.github/ISSUE_TEMPLATE/feature-request.yml) as much as possible.
 
 Do your best to explain what you're looking for, and why it would improve Hanzo Ingress for everyone.
 Be detailed and share the use-case(s) to allow us to see the value of your feature request as quickly as possible.
@@ -48,7 +48,7 @@ It can take a lot of work to make sure a PR can integrate with our existing code
 
 ## Issues or Possible Bug Reports
 
-Follow the [issue template](https://github.com/hanzoai/ingress/blob/master/.github/ISSUE_TEMPLATE/bug_report.yml) as much as possible.
+Follow the [issue template](https://git.hanzo.ai/hanzoai/ingress/src/branch/master/.github/ISSUE_TEMPLATE/bug_report.yml) as much as possible.
 
 Explain the conditions in which you encountered the issue; what is your context?
 Share any logs you may have, and make sure to share the steps it takes to reproduce your issue or bug.

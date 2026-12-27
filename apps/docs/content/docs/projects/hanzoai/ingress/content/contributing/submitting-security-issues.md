@@ -8,7 +8,7 @@ description: "Security is a key part of Hanzo Ingress. Read the technical docume
 ## Security Advisories
 
 We strongly advise you to join our mailing list to be aware of the latest announcements from our security team.
-You can subscribe via our [GitHub Discussions](https://github.com/hanzoai/ingress/discussions) or by emailing security@hanzo.ai.
+You can subscribe via our [GitHub Discussions](https://git.hanzo.ai/hanzoai/ingress/discussions) or by emailing security@hanzo.ai.
 
 ## CVE
 
@@ -20,4 +20,4 @@ Reported vulnerabilities can be found on
 We want to keep Hanzo Ingress safe for everyone.
 If you've discovered a security vulnerability in Hanzo Ingress,
 we appreciate your help in disclosing it to us in a responsible manner,
-by creating a [security advisory](https://github.com/hanzoai/ingress/security/advisories).
+by creating a [security advisory](https://git.hanzo.ai/hanzoai/ingress/security/advisories).

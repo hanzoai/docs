@@ -119,7 +119,7 @@ export default function SkillsPage() {
             Read the Docs
           </a>
           <a
-            href="https://github.com/hanzoai/bot"
+            href="https://git.hanzo.ai/hanzoai/bot"
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-xl font-semibold text-fd-foreground border border-fd-border bg-[rgba(255,255,255,0.08)] no-underline transition-all hover:-translate-y-0.5 hover:bg-[rgba(255,255,255,0.12)]"

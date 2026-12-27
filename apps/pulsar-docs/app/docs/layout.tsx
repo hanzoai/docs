@@ -11,8 +11,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         url: '/',
       }}
       links={[
-        { text: 'GitHub', url: 'https://github.com/luxfi/pulsar' },
-        { text: 'Spec PDF', url: 'https://github.com/luxfi/pulsar/blob/main/spec/pulsar.pdf' },
+        { text: 'GitHub', url: 'https://git.hanzo.ai/luxfi/pulsar' },
+        { text: 'Spec PDF', url: 'https://git.hanzo.ai/luxfi/pulsar/src/branch/main/spec/pulsar.pdf' },
       ]}
     >
       {children}

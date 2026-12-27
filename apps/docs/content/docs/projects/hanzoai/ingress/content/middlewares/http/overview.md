@@ -125,6 +125,6 @@ http:
 
 ## Community Middlewares
 
-Please take a look at the community-contributed plugins in the [plugin catalog](https://github.com/hanzoai/ingress).
+Please take a look at the community-contributed plugins in the [plugin catalog](https://git.hanzo.ai/hanzoai/ingress).
 
 {% include-markdown "includes/traefik-for-business-applications.md" %}

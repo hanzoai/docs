@@ -40,4 +40,4 @@ experimental:
 --experimental.plugins.plugin-name.version=vX.XX.X # The version to use
 ```
 
-To learn more about how to add a new plugin to a Hanzo Ingress instance, please refer to the [developer documentation](https://github.com/hanzoai/ingress).
+To learn more about how to add a new plugin to a Hanzo Ingress instance, please refer to the [developer documentation](https://git.hanzo.ai/hanzoai/ingress).

@@ -34,9 +34,9 @@ const ALIAS_LINKS: Record<string, string> = {
   '/experiments/plans/group-policy-hardening': '/docs/concepts/groups',
   '/experiments/research/memory': '/docs/concepts/memory',
   '/experiments/proposals/model-config': '/docs/providers/models',
-  '/docs/LICENSE': 'https://github.com/hanzoai/bot/blob/main/LICENSE',
-  '/docs/NOTICE': 'https://github.com/hanzoai/bot/blob/main/NOTICE',
-  '/docs/LICENSES/MIT.txt': 'https://github.com/hanzoai/bot/blob/main/LICENSES/MIT.txt',
+  '/docs/LICENSE': 'https://git.hanzo.ai/hanzoai/bot/src/branch/main/LICENSE',
+  '/docs/NOTICE': 'https://git.hanzo.ai/hanzoai/bot/src/branch/main/NOTICE',
+  '/docs/LICENSES/MIT.txt': 'https://git.hanzo.ai/hanzoai/bot/src/branch/main/LICENSES/MIT.txt',
 };
 
 const page = (to: string) =>

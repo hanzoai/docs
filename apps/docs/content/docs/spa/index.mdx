@@ -4,7 +4,7 @@ description: Single-binary Go frontend compiler, shared CAS dependency-graph cac
 icon: Layers
 ---
 
-**Hanzo SPA** ([`hanzoai/spa`](https://github.com/hanzoai/spa), governed by [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery)) is a single `CGO_ENABLED=0` static Go binary that compiles, hot-reloads, and serves modern React, TypeScript, MDX, and `@hanzo/gui` + `@hanzo/ui` web applications with zero Node.js runtime server and zero private infrastructure dependencies.
+**Hanzo SPA** ([`hanzoai/spa`](https://git.hanzo.ai/hanzoai/spa), governed by [HIP-0115](https://hips.hanzo.ai/hip-0115-hanzo-frontend-delivery)) is a single `CGO_ENABLED=0` static Go binary that compiles, hot-reloads, and serves modern React, TypeScript, MDX, and `@hanzo/gui` + `@hanzo/ui` web applications with zero Node.js runtime server and zero private infrastructure dependencies.
 
 Use `spa` directly or through [`hanzoai/cli`](/docs/cli) (`hanzo build` and `hanzo dev --serve`). Both expose the identical compiler pipeline and output contract.
 
@@ -24,7 +24,7 @@ Install `spa` from public source or through the Hanzo CLI — no private registr
 go install github.com/hanzoai/spa@latest
 
 # Option 2: Clone and compile a local static binary
-git clone https://github.com/hanzoai/spa
+git clone https://git.hanzo.ai/hanzoai/spa
 cd spa && CGO_ENABLED=0 go build -o spa .
 
 # Option 3: Use via Hanzo CLI (delegates to hanzoai/spa)

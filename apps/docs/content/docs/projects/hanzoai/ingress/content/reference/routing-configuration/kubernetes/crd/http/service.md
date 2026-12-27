@@ -10,7 +10,7 @@ There is no dedicated CRD, a `Service` is part of:
 - [`IngressRoute`](./ingressroute.md)
 - [`IngressService`](./ingressservice.md)
 
-Note that, before creating `IngressRoute` or `IngressService` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Note that, before creating `IngressRoute` or `IngressService` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the CRD resources.
 

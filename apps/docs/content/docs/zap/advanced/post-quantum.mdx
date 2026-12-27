@@ -11,10 +11,10 @@ ZAP implements NIST-approved post-quantum algorithms to protect against future q
 
 Current encryption (RSA, ECDSA, ECDH) will be broken by large-scale quantum computers. "Harvest now, decrypt later" attacks mean sensitive data encrypted today could be exposed in the future.
 
-ZAP uses:
-- **ML-KEM-768** (NIST FIPS 203) for key encapsulation
-- **ML-DSA-65** (NIST FIPS 204) for digital signatures
-- **Hybrid handshake** combining X25519 + ML-KEM for transitional security
+ZAP uses **100% Pure-PQ** cryptography by default on `zap+pq://` and cluster coordination paths ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+- **ML-KEM-1024** (NIST FIPS 203, with `X25519MLKEM768` compatibility where required) for key encapsulation
+- **ML-DSA-65** (NIST FIPS 204) for identity certificates, JWT verification, and verifiable compute receipts
+- **AES-256-GCM** (`ZPT1` stateless session tickets) for sub-microsecond cross-pod resumption on `/v1/zap` and `/v1/ws`
 
 ## Key Types
 
@@ -22,32 +22,28 @@ ZAP uses:
 
 Key encapsulation mechanism for secure key exchange:
 
-```c
-struct MLKEMPublicKey {
+```text
+struct MLKEMPublicKey
   # ML-KEM-768 public key (1184 bytes)
-  data @0 :Data;
-}
+  data Data
 
-struct MLKEMCiphertext {
+struct MLKEMCiphertext
   # ML-KEM-768 ciphertext (1088 bytes)
-  data @0 :Data;
-}
+  data Data
 ```
 
 ### ML-DSA (Dilithium)
 
 Digital signature scheme for authentication:
 
-```c
-struct MLDSAPublicKey {
+```text
+struct MLDSAPublicKey
   # ML-DSA-65 public key (1952 bytes)
-  data @0 :Data;
-}
+  data Data
 
-struct MLDSASignature {
+struct MLDSASignature
   # ML-DSA-65 detached signature (3293 bytes)
-  data @0 :Data;
-}
+  data Data
 ```
 
 ## Hybrid Handshake
@@ -84,50 +80,48 @@ Client                                     Server
 
 ### Init Message
 
-```c
-struct PQHandshakeInit {
+```text
+struct PQHandshakeInit
   # Client's X25519 ephemeral public key (32 bytes)
-  x25519PublicKey @0 :Data;
+  x25519PublicKey Data
 
   # Client's ML-KEM-768 public key for key encapsulation
-  mlkemPublicKey @1 :MLKEMPublicKey;
+  mlkemPublicKey MLKEMPublicKey
 
   # Optional: Client's ML-DSA identity public key for authentication
-  identityKey @2 :MLDSAPublicKey;
+  identityKey MLDSAPublicKey
 
   # Optional: signature over (x25519PublicKey || mlkemPublicKey)
-  identitySignature @3 :MLDSASignature;
+  identitySignature MLDSASignature
 
   # Random nonce to prevent replay attacks
-  nonce @4 :Data;
+  nonce Data
 
   # Protocol version
-  version @5 :UInt16;
-}
+  version UInt16
 ```
 
 ### Response Message
 
-```c
-struct PQHandshakeResponse {
+```text
+struct PQHandshakeResponse
   # Server's X25519 ephemeral public key (32 bytes)
-  x25519PublicKey @0 :Data;
+  x25519PublicKey Data
 
   # ML-KEM ciphertext containing encapsulated shared secret
-  mlkemCiphertext @1 :MLKEMCiphertext;
+  mlkemCiphertext MLKEMCiphertext
 
   # Optional: Server's ML-DSA identity public key
-  identityKey @2 :MLDSAPublicKey;
+  identityKey MLDSAPublicKey
 
   # Optional: signature over (clientNonce || x25519PublicKey || mlkemCiphertext)
-  identitySignature @3 :MLDSASignature;
+  identitySignature MLDSASignature
 
   # Echo client nonce to bind response to request
-  clientNonce @4 :Data;
+  clientNonce Data
 
   # Server nonce for session binding
-  serverNonce @5 :Data;
-}
+  serverNonce Data
 ```
 
 ## Key Derivation
@@ -151,40 +145,38 @@ This ensures security even if one algorithm is broken.
 
 After handshake, all messages are encrypted:
 
-```c
-struct PQChannelMessage {
+```text
+struct PQChannelMessage
   # Sequence number for replay protection
-  sequence @0 :UInt64;
+  sequence UInt64
 
   # AEAD-encrypted payload (ChaCha20-Poly1305 or AES-256-GCM)
-  ciphertext @1 :Data;
+  ciphertext Data
 
   # AEAD authentication tag
-  tag @2 :Data;
+  tag Data
 
   # Associated data (plaintext, authenticated but not encrypted)
-  associatedData @3 :Data;
-}
+  associatedData Data
 ```
 
 ## Key Rotation
 
 For long-lived sessions, keys can be rotated:
 
-```c
-struct PQKeyRotation {
+```text
+struct PQKeyRotation
   # New ML-KEM public key for next epoch
-  newMlkemPublicKey @0 :MLKEMPublicKey;
+  newMlkemPublicKey MLKEMPublicKey
 
   # ML-KEM ciphertext for the new key
-  mlkemCiphertext @1 :MLKEMCiphertext;
+  mlkemCiphertext MLKEMCiphertext
 
   # Signature over (epoch || newMlkemPublicKey) with identity key
-  signature @2 :MLDSASignature;
+  signature MLDSASignature
 
   # Epoch number (monotonically increasing)
-  epoch @3 :UInt64;
-}
+  epoch UInt64
 ```
 
 ## Usage Examples
@@ -205,7 +197,7 @@ let client = connect_pq("zap+pq://localhost:9000", identity).await?;
 ### Go
 
 ```go
-import "github.com/zap-proto/go/pq"
+import "zap-proto.io/go/pq"
 
 // Generate identity
 identity, _ := pq.GenerateIdentity()

@@ -111,7 +111,7 @@ TRAEFIK_ENTRYPOINTS_WEB_ADDRESS=":80" TRAEFIK_ENTRYPOINTS_WEBSECURE_ADDRESS=":44
 
 When deploying Hanzo Ingress using Helm in a Kubernetes cluster, the install configuration is defined in a `values.yaml` file. 
 
-You can find the official Hanzo Ingress Helm chart on [GitHub](https://github.com/hanzoai/ingress-helm-chart/blob/master/traefik/VALUES.md)
+You can find the official Hanzo Ingress Helm chart on [GitHub](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/traefik/VALUES.md)
 
 ### Configuration Example
 

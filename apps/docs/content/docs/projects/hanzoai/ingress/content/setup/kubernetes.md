@@ -181,7 +181,7 @@ gateway:
 logs:
   general:
     level: INFO
-  # This enables access logs, outputting them to Hanzo Ingress's standard output by default. The [Access Logs Documentation](https://github.com/hanzoai/ingress/blob/main/docs/content/observability/access-logs/) covers formatting, filtering, and output options.
+  # This enables access logs, outputting them to Hanzo Ingress's standard output by default. The [Access Logs Documentation](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/observability/access-logs/) covers formatting, filtering, and output options.
   access:
     enabled: true
 
@@ -217,7 +217,7 @@ Now that Hanzo Ingress is deployed, you can access its dashboard at [https://das
 
 ## Deploy a Demo Application
 
-To test the setup, deploy the [whoami](https://github.com/hanzoai/whoami) application in the Kubernetes cluster. Create a file named `whoami.yaml` and paste the following:
+To test the setup, deploy the [whoami](https://git.hanzo.ai/hanzoai/whoami) application in the Kubernetes cluster. Create a file named `whoami.yaml` and paste the following:
 
 ```yaml
 apiVersion: apps/v1

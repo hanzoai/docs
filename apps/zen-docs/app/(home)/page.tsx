@@ -292,7 +292,7 @@ print(r.choices[0].message.content)`}</code></pre>
             <FooterColumn title="Build" links={[
               { text: 'API reference', href: '/docs/api' },
               { text: 'Get API key', href: 'https://platform.hanzo.ai', external: true },
-              { text: 'Python SDK', href: 'https://github.com/hanzoai/python-sdk', external: true },
+              { text: 'Python SDK', href: 'https://git.hanzo.ai/hanzoai/python-sdk', external: true },
               { text: 'Pricing', href: '/docs/api/pricing' },
             ]} />
             <FooterColumn title="Research" links={[

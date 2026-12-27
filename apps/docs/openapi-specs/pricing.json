@@ -49,7 +49,7 @@
       ],
       "fullName": "Zen Embedding",
       "links": {
-        "github": "https://github.com/zenlm/zen-embedding",
+        "github": "https://git.hanzo.ai/zenlm/zen-embedding",
         "huggingface": "https://huggingface.co/zenlm/zen-embedding"
       },
       "name": "zen-embedding",
@@ -73,7 +73,7 @@
       ],
       "fullName": "Zen Guard — Content Safety",
       "links": {
-        "github": "https://github.com/zenlm/zen-guard",
+        "github": "https://git.hanzo.ai/zenlm/zen-guard",
         "huggingface": "https://huggingface.co/zenlm/zen-guard"
       },
       "name": "zen-guard",
@@ -97,7 +97,7 @@
       ],
       "fullName": "Zen VL — Vision-Language",
       "links": {
-        "github": "https://github.com/zenlm/zen-vl"
+        "github": "https://git.hanzo.ai/zenlm/zen-vl"
       },
       "name": "zen-vl",
       "owned_by": "zenlm",
@@ -124,7 +124,7 @@
       ],
       "fullName": "Zen5 (Default)",
       "links": {
-        "github": "https://github.com/zenlm/zen5"
+        "github": "https://git.hanzo.ai/zenlm/zen5"
       },
       "name": "zen5",
       "owned_by": "zenlm",
@@ -257,7 +257,7 @@
       ],
       "fullName": "Enso",
       "links": {
-        "github": "https://github.com/hanzoai/enso"
+        "github": "https://git.hanzo.ai/hanzoai/enso"
       },
       "name": "enso",
       "owned_by": "hanzo",
@@ -280,7 +280,7 @@
       ],
       "fullName": "Enso Flash",
       "links": {
-        "github": "https://github.com/hanzoai/enso"
+        "github": "https://git.hanzo.ai/hanzoai/enso"
       },
       "name": "enso-flash",
       "owned_by": "hanzo",
@@ -303,7 +303,7 @@
       ],
       "fullName": "Enso Ultra",
       "links": {
-        "github": "https://github.com/hanzoai/enso"
+        "github": "https://git.hanzo.ai/hanzoai/enso"
       },
       "name": "enso-ultra",
       "owned_by": "hanzo",
@@ -328,7 +328,7 @@
       ],
       "fullName": "Kai",
       "links": {
-        "github": "https://github.com/hanzoai/kai"
+        "github": "https://git.hanzo.ai/hanzoai/kai"
       },
       "name": "kai",
       "owned_by": "hanzo",
@@ -358,7 +358,7 @@
       ],
       "fullName": "Kai",
       "links": {
-        "github": "https://github.com/hanzoai/kai"
+        "github": "https://git.hanzo.ai/hanzoai/kai"
       },
       "name": "hanzo/kai",
       "owned_by": "hanzo",

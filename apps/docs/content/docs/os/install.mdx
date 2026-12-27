@@ -27,7 +27,7 @@ If you already run Ubuntu Desktop, Ubuntu Server, or **NVIDIA DGX OS** (includin
 ### Install
 
 ```bash
-git clone https://github.com/hanzoai/os.git
+git clone https://git.hanzo.ai/hanzoai/os.git
 cd os
 ./installers/ubuntu/install.sh
 ```
@@ -99,7 +99,7 @@ sudo nixos-rebuild switch --flake github:hanzoai/os#hanzo-os-aarch64
 
 ```bash
 # Build installer ISO image from the hanzoai/os flake
-git clone https://github.com/hanzoai/os.git && cd os
+git clone https://git.hanzo.ai/hanzoai/os.git && cd os
 nix build .#nixosConfigurations.hanzo-os.config.system.build.isoImage
 ```
 
@@ -167,7 +167,7 @@ On Windows 11, Hanzo OS combines the native Windows **Desktop Harness** (MSIX / 
 3. Inside your WSL2 Ubuntu terminal, install the Hanzo CLI and `hanzod` runtime in headless mode:
    ```bash
    curl -fsSL https://hanzo.sh | sh
-   git clone https://github.com/hanzoai/os.git && cd os
+   git clone https://git.hanzo.ai/hanzoai/os.git && cd os
    ./installers/ubuntu/install.sh --headless
    ```
 4. Launch the Windows Desktop Harness — it automatically pairs with your WSL2 `hanzod` instance over loopback.

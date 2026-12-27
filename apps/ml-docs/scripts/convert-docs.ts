@@ -40,10 +40,10 @@ const REBRAND: [RegExp, string][] = [
   [/openclaw\.ai/g, 'hanzo.bot'],
   [/docs\.openclaw\.ai/g, 'hanzo.bot/docs'],
   // GitHub refs
-  [/github\.com\/openclaw\/openclaw/g, 'github.com/hanzoai/bot'],
-  [/github\.com\/bot\/bot/g, 'github.com/hanzoai/bot'],
-  [/github\.com\/bot\/nix-bot/g, 'github.com/hanzoai/nix-bot'],
-  [/github\.com\/bot\/bot-ansible/g, 'github.com/hanzoai/bot-ansible'],
+  [/github\.com\/openclaw\/openclaw/g, 'git.hanzo.ai/hanzoai/bot'],
+  [/github\.com\/bot\/bot/g, 'git.hanzo.ai/hanzoai/bot'],
+  [/github\.com\/bot\/nix-bot/g, 'git.hanzo.ai/hanzoai/nix-bot'],
+  [/github\.com\/bot\/bot-ansible/g, 'git.hanzo.ai/hanzoai/bot-ansible'],
   // Discord
   [/channels\.discord\.gg\/bot/g, 'discord.gg/XthHQQj'],
   [/discord\.gg\/hanzo\b/g, 'discord.gg/XthHQQj'],

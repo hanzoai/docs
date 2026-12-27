@@ -20,70 +20,35 @@ A worker is a **long-running process** that polls a task queue for work items (w
 
 ## Running a Worker
 
-<Tabs items={['Go', 'Python']}>
-<Tab value="Go">
-```go
-package main
-
-import (
-    "log"
-
-    "go.temporal.io/sdk/client"
-    "go.temporal.io/sdk/worker"
-)
-
-func main() {
-    // Connect to Tasks server
-    c, err := client.Dial(client.Options{
-        HostPort: "localhost:7233",
-    })
-    if err != nil {
-        log.Fatal(err)
-    }
-    defer c.Close()
-
-    // Create worker on the "agents" task queue
-    w := worker.New(c, "agents", worker.Options{
-        MaxConcurrentActivityExecutionSize:     10,
-        MaxConcurrentWorkflowTaskExecutionSize: 5,
-    })
-
-    // Register what this worker can execute
-    w.RegisterWorkflow(AgentTaskWorkflow)
-    w.RegisterWorkflow(ParallelAgentWorkflow)
-    w.RegisterActivity(AnalyzeData)
-    w.RegisterActivity(RunAgent)
-    w.RegisterActivity(CallLLM)
-
-    // Block and process tasks until interrupted
-    if err := w.Run(worker.InterruptCh()); err != nil {
-        log.Fatal(err)
-    }
-}
-```
-</Tab>
-
+<Tabs items={['Python', 'HTTP / ZAP']}>
 <Tab value="Python">
 ```python
 import asyncio
-from hanzo_tasks import Client, Worker, TasksConfig
+from hanzo_tasks import Tasks, Worker
 
 async def main():
-    client = await Client.connect(TasksConfig(address="localhost:7233"))
+    async with Tasks(base_url="http://127.0.0.1:8080") as tasks:
+        worker = Worker(tasks, task_queue="agents")
 
-    worker = Worker(
-        client,
-        task_queue="agents",
-        workflows=[AgentTaskWorkflow, ParallelAgentWorkflow],
-        activities=[analyze_data, run_agent, call_llm],
-        max_concurrent_activities=10,
-        max_concurrent_workflow_tasks=5,
-    )
+        @worker.handler("analyze_data")
+        async def analyze_data(activity):
+            return {"summary": await call_llm(activity.input["data"])}
 
-    # Block and process tasks until interrupted
-    await worker.run()
+        # Polls /v1/tasks (or attaches via binary /v1/zap with zero gRPC)
+        await worker.run()
 
 asyncio.run(main())
+```
+</Tab>
+
+<Tab value="HTTP / ZAP">
+```bash
+# Workers poll /v1/tasks/queues/{queue}/poll with an IAM bearer token
+# or attach over Pure-PQ binary /v1/zap (Method.WF_ATTACH 0x0300 / WF_WAKE_PUSH 0x0302)
+curl -sS -X POST http://127.0.0.1:8080/v1/tasks/queues/agents/poll \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"worker_id":"worker-1"}'
 ```
 </Tab>
 </Tabs>

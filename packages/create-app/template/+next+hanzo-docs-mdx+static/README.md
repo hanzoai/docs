@@ -1,5 +1,5 @@
 This is a Next.js application generated with
-[Create Hanzo Docs](https://github.com/hanzoai/docs).
+[Create Hanzo Docs](https://git.hanzo.ai/hanzoai/docs).
 
 It is a Next.js app with [Static Export](https://nextjs.org/docs/app/guides/static-exports) configured.
 

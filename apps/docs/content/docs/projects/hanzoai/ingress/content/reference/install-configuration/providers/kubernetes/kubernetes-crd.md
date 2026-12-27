@@ -20,10 +20,10 @@ When you install Hanzo Ingress without using the Helm Chart, or when you are upg
 
 ```bash
 # Install Hanzo Ingress Resource Definitions:
-kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
+kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
 
 # Install RBAC for Hanzo Ingress:
-kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
+kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
 ```
 
 ## Configuration Example

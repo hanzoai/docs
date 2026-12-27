@@ -18,9 +18,9 @@ A self-hosted install has two parts you run, and one tool you use to fetch model
 
 | Piece | What it does | Source | How you run it here | Address |
 |---|---|---|---|---|
-| **Hanzo Cloud** | The API server: `/v1` routes, health checks, the OpenAPI spec, and an MCP endpoint for agents | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | Docker image `ghcr.io/hanzoai/cloud-oss:main`, started with the repo's `deploy/compose.yml` | `127.0.0.1:8080` |
-| **Hanzo Engine** | Runs open models on your CPU or GPU behind an OpenAI-compatible API | [`hanzoai/engine`](https://github.com/hanzoai/engine) | Built from source into one binary, `hanzo-engine` | `127.0.0.1:1234` |
-| **Hanzo CLI** | Downloads models (`hanzo pull`) | [`hanzoai/cli`](https://github.com/hanzoai/cli) | `npm i -g hanzo` | none (client only) |
+| **Hanzo Cloud** | The API server: `/v1` routes, health checks, the OpenAPI spec, and an MCP endpoint for agents | [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) | Docker image `ghcr.io/hanzoai/cloud-oss:main`, started with the repo's `deploy/compose.yml` | `127.0.0.1:8080` |
+| **Hanzo Engine** | Runs open models on your CPU or GPU behind an OpenAI-compatible API | [`hanzoai/engine`](https://git.hanzo.ai/hanzoai/engine) | Built from source into one binary, `hanzo-engine` | `127.0.0.1:1234` |
+| **Hanzo CLI** | Downloads models (`hanzo pull`) | [`hanzoai/cli`](https://git.hanzo.ai/hanzoai/cli) | `npm i -g hanzo` | none (client only) |
 
 ```text
 your app, curl, or an OpenAI SDK
@@ -74,7 +74,7 @@ should know these before you start:
 ### 1. Get the compose file
 
 ```bash
-git clone --depth 1 https://github.com/hanzoai/cloud
+git clone --depth 1 https://git.hanzo.ai/hanzoai/cloud
 cd cloud
 ```
 
@@ -234,7 +234,7 @@ service that keeps the log is not in the open image yet.
 ### 1. Build the engine
 
 ```bash
-git clone --depth 1 https://github.com/hanzoai/engine
+git clone --depth 1 https://git.hanzo.ai/hanzoai/engine
 cd engine
 cargo build --locked --release -p hanzo-cli
 ```
@@ -414,9 +414,9 @@ GitHub sign-in and empty Cargo and Hugging Face caches. The source builds of
 
 - **Discord:** [discord.gg/XthHQQj](https://discord.gg/XthHQQj) reaches the
   engineers who build Cloud and the engine.
-- **GitHub issues:** [`hanzoai/cloud`](https://github.com/hanzoai/cloud/issues),
-  [`hanzoai/engine`](https://github.com/hanzoai/engine/issues), or
-  [`hanzoai/docs`](https://github.com/hanzoai/docs/issues) when this page is wrong.
+- **GitHub issues:** [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud/issues),
+  [`hanzoai/engine`](https://git.hanzo.ai/hanzoai/engine/issues), or
+  [`hanzoai/docs`](https://git.hanzo.ai/hanzoai/docs/issues) when this page is wrong.
 - **Deployment help:** [enterprise@hanzo.ai](mailto:enterprise@hanzo.ai).
 
 For everything else in the open-source stack, see the [Self-Hosting & Air-Gapped

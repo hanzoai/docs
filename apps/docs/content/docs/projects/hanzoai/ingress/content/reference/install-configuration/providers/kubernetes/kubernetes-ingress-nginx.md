@@ -29,7 +29,7 @@ ensure that you add/update the [RBAC](https://kubernetes.io/docs/reference/acces
 
 ```bash
 # Install RBAC for Hanzo Ingress Ingress NGINX provider:
-kubectl apply -f https://raw.githubusercontent.com/hanzoai/ingress/v3.6/docs/content/reference/dynamic-configuration/kubernetes-ingress-nginx-rbac.yml
+kubectl apply -f https://git.hanzo.ai/hanzoai/ingress/raw/branch/v3.6/docs/content/reference/dynamic-configuration/kubernetes-ingress-nginx-rbac.yml
 ```
 
 ## Ingress Discovery

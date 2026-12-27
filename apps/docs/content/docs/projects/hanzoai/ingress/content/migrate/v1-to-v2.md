@@ -11,11 +11,11 @@ How to Migrate from Hanzo Ingress v1 to Hanzo Ingress v2.
 The version 2 of Hanzo Ingress introduced a number of breaking changes,
 which require one to update their configuration when they migrate from v1 to v2.
 
-For more information about the changes in Hanzo Ingress v2, please refer to the [v2 documentation](https://github.com/hanzoai/ingress/blob/main/docs/content/v2.11/migration/v1-to-v2/).
+For more information about the changes in Hanzo Ingress v2, please refer to the [v2 documentation](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/v2.11/migration/v1-to-v2/).
 
 !!! info "Migration Helper"
 
-    We created a tool to help during the migration: [traefik-migration-tool](https://github.com/hanzoai/ingress-migration-tool)
+    We created a tool to help during the migration: [traefik-migration-tool](https://git.hanzo.ai/hanzoai/ingress-migration-tool)
 
     This tool allows to:
 

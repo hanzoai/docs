@@ -5,7 +5,7 @@ description : 'Understand the service routing configuration for the Kubernetes S
 
 `ServersTransportTCP` is the CRD implementation of [ServersTransportTCP](../../../tcp/serverstransport.md).
 
-Before creating `ServersTransportTCP` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `ServersTransportTCP` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `ServersTransportTCP` kind and other CRD resources.
 

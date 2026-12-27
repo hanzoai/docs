@@ -1,26 +1,68 @@
 ---
 title: Schema Language
-description: Cap'n Proto schema reference for ZAP
+description: Pure .zap schema reference and code-first generation with zip (Go, Rust, C++)
 index: true
 ---
 
 # Schema Language
 
-ZAP uses Cap'n Proto schemas to define messages and interfaces. This page covers the schema language basics and ZAP-specific patterns.
+ZAP uses pure `.zap` schemas to define zero-copy binary structs and RPC interfaces. Most services never write `.zap` files by hand — the code-first **`zip` framework** (`zap-proto.io/zip`) derives `.zap` schemas and byte-identical zero-copy codecs automatically from typed **Go**, **Rust** (`#[zip::ops]`), and **C++** (`zipgen` / libclang) code.
+
+## Code-First with `zip` (Go · Rust · C++)
+
+Write typed structs and operations once in your native language and project the `.zap` schema, zero-copy codecs, OpenAPI, MCP, and CLI automatically:
+
+```go title="Go (zip)"
+type AddIn struct {
+    Text string `json:"text" validate:"required"`
+}
+type Note struct {
+    ID   int64  `json:"id"`
+    Text string `json:"text"`
+}
+
+app := zip.New(zip.Config{AppName: "notes"})
+app.Post("/v1/notes", store.Add)
+
+// Project pure .zap schema with exact aligned wire offsets
+schema := zip.ZAPSchema("notes", app).String()
+```
+
+```rust title="Rust (#[zip::ops])"
+#[derive(zip::Wire, serde::Deserialize)]
+pub struct ChainAlias { pub alias: String }
+
+#[derive(zip::Wire, serde::Serialize)]
+pub struct ChainID { pub blockchain_id: String }
+
+#[zip::ops(app = "info", title = "Node info", version = "1.0.0")]
+impl Info {
+    #[get("/chain/id")]
+    async fn chain_id(&self, arg: &ChainAlias) -> Result<ChainID, zip::Error> {
+        Ok(ChainID { blockchain_id: self.resolve(&arg.alias)? })
+    }
+}
+```
+
+```bash title="Project .zap and generate Go / Rust / C++ codecs"
+# Export manifest from Go, Rust, or C++ and project pure .zap
+zipc -out gen -package info manifest.json
+
+# Generate native zero-copy SDKs and single-header C++23 runtime
+zipgen sdk -schema gen/info.zap -lang go   -pkg info -o client.go
+zipgen sdk -schema gen/info.zap -lang rust -pkg info -o lib.rs
+zipgen sdk -schema gen/info.zap -lang cpp  -pkg info -o client.hpp
+zipgen zap -lang cpp -ns app::zap -o zap.hpp
+```
 
 ## Schema Basics
 
 ### File Structure
 
-Every Cap'n Proto schema file starts with a unique ID:
+Pure `.zap` files use clean, whitespace-significant (or brace-delimited) declarations with a package header:
 
-```c
-@0xb2a3f4c5d6e7f8a9;  # Unique file ID
-
-# Annotations for code generation
-using Go = import "/go.capnp";
-$Go.package("zap");
-$Go.import("github.com/zap-proto/go");
+```text title="zap.zap"
+package zap
 ```
 
 ### Primitive Types
@@ -28,276 +70,247 @@ $Go.import("github.com/zap-proto/go");
 | Type | Description | Size |
 |------|-------------|------|
 | `Void` | Empty type | 0 bits |
-| `Bool` | Boolean | 1 bit |
-| `Int8/16/32/64` | Signed integers | 8-64 bits |
-| `UInt8/16/32/64` | Unsigned integers | 8-64 bits |
-| `Float32/64` | IEEE 754 floats | 32/64 bits |
-| `Text` | UTF-8 string | pointer |
-| `Data` | Raw bytes | pointer |
+| `Bool` / `bool` | Boolean | 1 bit / 1 byte |
+| `Int8/16/32/64` (`i8..i64`) | Signed integers | 8–64 bits |
+| `UInt8/16/32/64` (`u8..u64`) | Unsigned integers | 8–64 bits |
+| `Float32/64` (`f32/f64`) | IEEE 754 floats | 32–64 bits |
+| `Text` / `text` | UTF-8 string | relative pointer |
+| `Data` / `bytes` | Raw bytes | relative pointer |
 
 ### Structs
 
-Structs define composite data types:
+Structs define composite zero-copy data types with aligned little-endian layouts:
 
-```c
-struct Timestamp {
-  seconds @0 :Int64;
-  nanos @1 :UInt32;
-}
+```text
+struct Timestamp
+  seconds Int64
+  nanos UInt32
 
-struct Metadata {
-  entries @0 :List(Entry);
+struct Metadata
+  entries List(Entry)
 
-  struct Entry {
-    key @0 :Text;
-    value @1 :Text;
-  }
-}
+  struct Entry
+    key Text
+    value Text
 ```
 
-Field numbers (`@0`, `@1`, etc.) define wire format order and enable schema evolution.
+Field declaration order (or explicit byte offsets like `seconds i64 @0` emitted by `zipc`) fixes the wire layout and enables backwards-compatible schema evolution.
 
 ### Enums
 
 Enumerations for fixed value sets:
 
-```c
-enum LogLevel {
-  debug @0;
-  info @1;
-  warn @2;
-  error @3;
-}
+```text
+enum LogLevel
+  debug
+  info
+  warn
+  error
 
-enum Transport {
-  stdio @0;
-  http @1;
-  websocket @2;
-  zap @3;
-  unix @4;
-}
+enum Transport
+  stdio
+  http
+  websocket
+  zap
+  unix
 ```
 
 ### Unions
 
 Tagged unions for variant types:
 
-```c
-struct ResourceContent {
-  uri @0 :Text;
-  mimeType @1 :Text;
-  content :union {
-    text @2 :Text;
-    blob @3 :Data;
-  }
-}
+```text
+struct ResourceContent
+  uri Text
+  mimeType Text
+  union content
+    text Text
+    blob Data
 ```
 
 ### Lists
 
 Homogeneous collections:
 
-```c
-struct ToolList {
-  tools @0 :List(Tool);
-}
+```text
+struct ToolList
+  tools List(Tool)
 
-struct PromptMessage {
-  role @0 :Role;
-  content @1 :Content;
+struct PromptMessage
+  role Role
+  content Content
 
-  enum Role {
-    user @0;
-    assistant @1;
-    system @2;
-  }
-}
+  enum Role
+    user
+    assistant
+    system
 ```
 
 ## ZAP Core Types
 
 ### Tool Definitions
 
-```c
-struct Tool {
-  name @0 :Text;
-  description @1 :Text;
-  schema @2 :Data;  # JSON Schema as bytes
-  annotations @3 :Metadata;
-}
+```text
+struct Tool
+  name Text
+  description Text
+  schema Data         # JSON Schema as bytes
+  annotations Metadata
 
-struct ToolCall {
-  id @0 :Text;
-  name @1 :Text;
-  args @2 :Data;  # JSON arguments as bytes
-  metadata @3 :Metadata;
-}
+struct ToolCall
+  id Text
+  name Text
+  args Data           # JSON arguments as bytes
+  metadata Metadata
 
-struct ToolResult {
-  id @0 :Text;
-  content @1 :Data;  # Result content as bytes
-  error @2 :Text;
-  metadata @3 :Metadata;
-}
+struct ToolResult
+  id Text
+  content Data        # Result content as bytes
+  error Text
+  metadata Metadata
 ```
 
 ### Resource Definitions
 
-```c
-struct Resource {
-  uri @0 :Text;
-  name @1 :Text;
-  description @2 :Text;
-  mimeType @3 :Text;
-  annotations @4 :Metadata;
-}
+```text
+struct Resource
+  uri Text
+  name Text
+  description Text
+  mimeType Text
+  annotations Metadata
 
-struct ResourceContent {
-  uri @0 :Text;
-  mimeType @1 :Text;
-  content :union {
-    text @2 :Text;
-    blob @3 :Data;
-  }
-}
+struct ResourceContent
+  uri Text
+  mimeType Text
+  union content
+    text Text
+    blob Data
 ```
 
 ### Prompt Definitions
 
-```c
-struct Prompt {
-  name @0 :Text;
-  description @1 :Text;
-  arguments @2 :List(Argument);
+```text
+struct Prompt
+  name Text
+  description Text
+  arguments List(Argument)
 
-  struct Argument {
-    name @0 :Text;
-    description @1 :Text;
-    required @2 :Bool;
-  }
-}
+  struct Argument
+    name Text
+    description Text
+    required Bool
 
-struct PromptMessage {
-  role @0 :Role;
-  content @1 :Content;
+struct PromptMessage
+  role Role
+  content Content
 
-  enum Role {
-    user @0;
-    assistant @1;
-    system @2;
-  }
+  enum Role
+    user
+    assistant
+    system
 
-  struct Content {
-    union {
-      text @0 :Text;
-      image @1 :ImageContent;
-      resource @2 :ResourceContent;
-    }
-  }
-}
+  struct Content
+    union
+      text Text
+      image ImageContent
+      resource ResourceContent
 ```
 
 ## Interfaces
 
 ### Defining Interfaces
 
-Interfaces define RPC methods:
+Interfaces define zero-copy RPC methods:
 
-```c
-interface Zap {
-  init @0 (client :ClientInfo) -> (server :ServerInfo);
-  listTools @1 () -> (tools :ToolList);
-  callTool @2 (call :ToolCall) -> (result :ToolResult);
-  listResources @3 () -> (resources :ResourceList);
-  readResource @4 (uri :Text) -> (content :ResourceContent);
-  subscribe @5 (uri :Text) -> (stream :ResourceStream);
-  listPrompts @6 () -> (prompts :PromptList);
-  getPrompt @7 (name :Text, args :Metadata) -> (messages :List(PromptMessage));
-  log @8 (level :LogLevel, message :Text, data :Data);
-}
+```text
+interface Zap
+  init (client ClientInfo) -> (server ServerInfo)
+  listTools () -> (tools ToolList)
+  callTool (call ToolCall) -> (result ToolResult)
+  listResources () -> (resources ResourceList)
+  readResource (uri Text) -> (content ResourceContent)
+  subscribe (uri Text) -> (stream ResourceStream)
+  listPrompts () -> (prompts PromptList)
+  getPrompt (name Text, args Metadata) -> (messages List(PromptMessage))
+  log (level LogLevel, message Text, data Data)
 ```
 
 ### Interface Inheritance
 
 Interfaces can extend others:
 
-```c
-interface Gateway extends(Zap) {
-  addServer @0 (name :Text, url :Text, config :ServerConfig) -> (id :Text);
-  removeServer @1 (id :Text) -> ();
-  listServers @2 () -> (servers :List(ConnectedServer));
-  serverStatus @3 (id :Text) -> (status :ServerStatus);
-}
+```text
+interface Gateway extends Zap
+  addServer (name Text, url Text, config ServerConfig) -> (id Text)
+  removeServer (id Text) -> ()
+  listServers () -> (servers List(ConnectedServer))
+  serverStatus (id Text) -> (status ServerStatus)
 ```
 
 ### Streaming Interfaces
 
-Return capability objects for streaming:
+Return capability objects or declare `stream` results:
 
-```c
-interface ResourceStream {
-  next @0 () -> (content :ResourceContent, done :Bool);
-  cancel @1 () -> ();
-}
+```text
+interface ResourceStream
+  next () -> (content ResourceContent, done Bool)
+  cancel () -> ()
 ```
 
 ## Schema Evolution
 
-Cap'n Proto schemas support forward/backward compatible evolution:
+Pure `.zap` schemas support forward and backward compatible evolution:
 
 ### Adding Fields
 
-Add new fields with higher ordinals:
+Append new fields at the end of a struct:
 
-```c
-struct Tool {
-  name @0 :Text;
-  description @1 :Text;
-  schema @2 :Data;
-  annotations @3 :Metadata;
-  version @4 :Text;  # New field - old readers ignore
-}
+```text
+struct Tool
+  name Text
+  description Text
+  schema Data
+  annotations Metadata
+  version Text  # New field — older readers ignore trailing bytes
 ```
 
 ### Default Values
 
 Provide defaults for new fields:
 
-```c
-struct ServerConfig {
-  transport @0 :Transport;
-  auth @1 :Auth;
-  timeout @2 :UInt32 = 30000;  # Default 30 seconds
-}
+```text
+struct ServerConfig
+  transport Transport
+  auth Auth
+  timeout UInt32 = 30000  # Default 30 seconds
 ```
 
 ### Deprecation
 
-Mark fields as deprecated (still readable):
+Mark fields as deprecated (still readable on the wire):
 
-```c
-struct OldStruct {
-  oldField @0 :Text $deprecated;  # Annotation
-  newField @1 :Text;
-}
+```text
+struct OldStruct
+  oldField Text $deprecated
+  newField Text
 ```
 
 ## Code Generation
 
-Generate code for your language:
+Compile any `.zap` schema into zero-copy accessors and typed RPC bindings:
 
 ```bash
-# Rust
-capnp compile -o rust zap.capnp
+# Compile .zap schemas directly with zap compile / zipgen
+zap compile --lang=go   --out=./gen zap.zap
+zap compile --lang=rust --out=./gen zap.zap
+zap compile --lang=cpp  --out=./gen zap.zap
+zap compile --lang=py   --out=./gen zap.zap
 
-# Go
-capnp compile -o go zap.capnp
-
-# C++
-capnp compile -o c++ zap.capnp
-
-# Python (pycapnp)
-capnp compile -o pycapnp zap.capnp
+# Or generate typed SDKs from zip-projected schemas
+zipgen sdk -schema zap.zap -lang go   -pkg zap -o client.go
+zipgen sdk -schema zap.zap -lang rust -pkg zap -o lib.rs
+zipgen sdk -schema zap.zap -lang cpp  -pkg zap -o client.hpp
 ```
 
 See [Language Bindings](/docs/zap/bindings) for language-specific details.
@@ -305,13 +318,14 @@ See [Language Bindings](/docs/zap/bindings) for language-specific details.
 ## Complete Schema Reference
 
 The complete ZAP schema is available at:
-- [GitHub: zap.capnp](https://github.com/zap-proto/zap/blob/main/schema/zap.capnp)
+- [zap-proto.io/docs/protocol](https://zap-proto.io/docs/protocol)
+- [zap-proto.io/docs/zip](https://zap-proto.io/docs/zip)
 
 Key sections:
-- Core types (Timestamp, Metadata)
+- Core types (`Timestamp`, `Metadata`)
 - Tool/Resource/Prompt definitions
-- Zap/Gateway/Coordinator interfaces
-- Post-quantum cryptography types
+- `Zap`/`Gateway`/`Coordinator` interfaces
+- Post-quantum cryptography types (`ML-KEM-1024`, `ML-DSA-65`)
 - Corona consensus types
 - Agent consensus types
 - W3C DID types

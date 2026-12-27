@@ -33,16 +33,16 @@ Hanzo provides three complementary tools for software engineering:
 
 | Tool | Role | Runtime | Repository |
 |---|---|---|---|
-| **[Hanzo Dev](/docs/dev)** | Standalone OSS coding app (web + Tauri desktop) & autonomous agent | Terminal, Desktop, Web, Cloud, Slack | [`hanzoai/dev`](https://github.com/hanzoai/dev) |
-| **[Hanzo Gen](/docs/coding)** | Universal harness for any coding agent | CLI (`hanzo --claude`, `hanzo --codex`) | [`hanzoai/gen`](https://github.com/hanzoai/gen) |
-| **[Hanzo CLI](/docs/quickstart#6-run-hanzo-locally-canonical-cli-lifecycle)** | Canonical local runtime (`start`/`stop`) & workload (`up`/`down`/`ps`) CLI | Terminal (`hanzo`) | [`hanzoai/cli`](https://github.com/hanzoai/cli) |
-| **[Hanzo Kata](/docs/coding#kata)** | Closed-loop test repair & CI/CD triage | CI/CD, pre-push, autonomous loop | [`hanzoai/kata`](https://github.com/hanzoai/kata) |
+| **[Hanzo Dev](/docs/dev)** | Standalone OSS coding app (web + Tauri desktop) & autonomous agent | Terminal, Desktop, Web, Cloud, Slack | [`hanzoai/dev`](https://git.hanzo.ai/hanzoai/dev) |
+| **[Hanzo Gen](/docs/coding)** | Universal harness for any coding agent | CLI (`hanzo --claude`, `hanzo --codex`) | [`hanzoai/gen`](https://git.hanzo.ai/hanzoai/gen) |
+| **[Hanzo CLI](/docs/quickstart#6-run-hanzo-locally-canonical-cli-lifecycle)** | Canonical local runtime (`start`/`stop`) & workload (`up`/`down`/`ps`) CLI | Terminal (`hanzo`) | [`hanzoai/cli`](https://git.hanzo.ai/hanzoai/cli) |
+| **[Hanzo Kata](/docs/coding#kata)** | Closed-loop test repair & CI/CD triage | CI/CD, pre-push, autonomous loop | [`hanzoai/kata`](https://git.hanzo.ai/hanzoai/kata) |
 
 ---
 
 ## Hanzo Kata: Closed-Loop Test Repair & CI/CD Triage
 
-**[Kata](https://github.com/hanzoai/kata)** is an autonomous agent loop engineered specifically for continuous test repair and CI/CD triage. Rather than generating unconstrained prose, Kata uses **[Kai](/docs/decisions)** typed decisions to evaluate failure logs and **[Enso](/docs/models/enso)** routing to synthesize AST fixes that pass test suites.
+**[Kata](https://git.hanzo.ai/hanzoai/kata)** is an autonomous agent loop engineered specifically for continuous test repair and CI/CD triage. Rather than generating unconstrained prose, Kata uses **[Kai](/docs/decisions)** typed decisions to evaluate failure logs and **[Enso](/docs/models/enso)** routing to synthesize AST fixes that pass test suites.
 
 ```bash
 # Run tests and let Kata triage and repair failures
@@ -62,21 +62,21 @@ kata run --suite tests/unit
 Every Hanzo agent and client is open source with runnable examples in all tier-one languages:
 
 ### Hanzo Kata (`hanzoai/kata`)
-- **[GitHub Repository](https://github.com/hanzoai/kata)**
-- [Python Autonomous Loop (`examples/python/kata_loop.py`)](https://github.com/hanzoai/kata/tree/main/examples/python)
-- [TypeScript Autonomous Loop (`examples/typescript/kata_loop.ts`)](https://github.com/hanzoai/kata/tree/main/examples/typescript)
-- [Go Client (`examples/go/main.go`)](https://github.com/hanzoai/kata/tree/main/examples/go)
-- [Rust Client (`examples/rust/src/main.rs`)](https://github.com/hanzoai/kata/tree/main/examples/rust)
-- [Modular Rust Recipes Crate (`kata-recipes`)](https://github.com/hanzoai/kata/tree/main/recipes)
+- **[GitHub Repository](https://git.hanzo.ai/hanzoai/kata)**
+- [Python Autonomous Loop (`examples/python/kata_loop.py`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/examples/python)
+- [TypeScript Autonomous Loop (`examples/typescript/kata_loop.ts`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/examples/typescript)
+- [Go Client (`examples/go/main.go`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/examples/go)
+- [Rust Client (`examples/rust/src/main.rs`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/examples/rust)
+- [Modular Rust Recipes Crate (`kata-recipes`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/recipes)
 
 ### Hanzo Gen (`hanzoai/gen`)
-- **[GitHub Repository](https://github.com/hanzoai/gen)**
-- [Python Assistant & Tool Dispatch (`examples/python/gen_tool_calling.py`)](https://github.com/hanzoai/gen/tree/main/examples/python)
-- [TypeScript Client (`examples/typescript/client.ts`)](https://github.com/hanzoai/gen/tree/main/examples/typescript)
-- [Go Client (`examples/go/main.go`)](https://github.com/hanzoai/gen/tree/main/examples/go)
-- [Rust Client (`examples/rust/src/main.rs`)](https://github.com/hanzoai/gen/tree/main/examples/rust)
+- **[GitHub Repository](https://git.hanzo.ai/hanzoai/gen)**
+- [Python Assistant & Tool Dispatch (`examples/python/gen_tool_calling.py`)](https://git.hanzo.ai/hanzoai/gen/src/branch/main/examples/python)
+- [TypeScript Client (`examples/typescript/client.ts`)](https://git.hanzo.ai/hanzoai/gen/src/branch/main/examples/typescript)
+- [Go Client (`examples/go/main.go`)](https://git.hanzo.ai/hanzoai/gen/src/branch/main/examples/go)
+- [Rust Client (`examples/rust/src/main.rs`)](https://git.hanzo.ai/hanzoai/gen/src/branch/main/examples/rust)
 
 ### Hanzo Dev (`hanzoai/dev`)
-- **[GitHub Repository](https://github.com/hanzoai/dev)**
+- **[GitHub Repository](https://git.hanzo.ai/hanzoai/dev)**
 - [Terminal Installation (`curl -fsSL https://hanzo.sh | sh`)](https://hanzo.sh)
 - [npm Package (`hanzo`)](https://www.npmjs.com/package/hanzo)

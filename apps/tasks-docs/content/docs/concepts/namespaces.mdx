@@ -21,19 +21,17 @@ When you connect to Hanzo Tasks through the Hanzo Gateway, your org is automatic
 
 ## Using Namespaces
 
-```go
-// Connect to a specific namespace
-c, err := client.Dial(client.Options{
-    HostPort:  "tasks.hanzo.ai:7233",
-    Namespace: "your-org",
-})
-```
+When calling `https://api.hanzo.ai/v1/tasks` or `/v1/zap`, your organization namespace is derived directly from your Hanzo IAM bearer token (`owner` claim) — no gRPC port `:7233` is needed:
 
 ```python
-client = await Client.connect(TasksConfig(
-    address="tasks.hanzo.ai:7233",
+from hanzo_tasks import Tasks
+
+async with Tasks(
+    base_url="https://api.hanzo.ai",
     namespace="your-org",
-))
+    token="your-iam-token",
+) as tasks:
+    page = await tasks.list()
 ```
 
 ## Default Namespace

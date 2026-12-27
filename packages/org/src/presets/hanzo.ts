@@ -5,7 +5,7 @@ export const hanzo = defineOrg({
   slug: 'hanzo',
   domain: 'hanzo.ai',
   docsPattern: '{project}.hanzo.ai',
-  github: 'https://github.com/hanzoai',
+  github: 'https://git.hanzo.ai/hanzoai',
   logo: 'H',
   brand: {
     primary: '262 83% 58%',
@@ -90,7 +90,7 @@ export const hanzo = defineOrg({
       icon: 'code',
       category: 'SDKs',
       external: true,
-      url: 'https://github.com/hanzoai/python-sdk',
+      url: 'https://git.hanzo.ai/hanzoai/python-sdk',
     },
   ],
 });

@@ -8,12 +8,12 @@ description: "Looking to contribute to Hanzo Ingress? This guide will show you t
 This guide is for contributors who already have a pull request to submit.
 If you are looking for information on setting up your developer environment
 and creating code to contribute to Hanzo Ingress or related projects,
-see the [development guide](https://github.com/hanzoai/ingress/blob/main/docs/content/contributing/building-testing/).
+see the [development guide](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/contributing/building-testing/).
 
 Looking for a way to contribute to Hanzo Ingress?
-Check out this list of [Priority Issues](https://github.com/hanzoai/ingress/labels/contributor%2Fwanted),
-the [Good First Issue](https://github.com/hanzoai/ingress/labels/contributor%2Fgood-first-issue) list,
-or the list of [confirmed bugs](https://github.com/hanzoai/ingress/labels/kind%2Fbug%2Fconfirmed) waiting to be remedied.
+Check out this list of [Priority Issues](https://git.hanzo.ai/hanzoai/ingress/labels/contributor%2Fwanted),
+the [Good First Issue](https://git.hanzo.ai/hanzoai/ingress/labels/contributor%2Fgood-first-issue) list,
+or the list of [confirmed bugs](https://git.hanzo.ai/hanzoai/ingress/labels/kind%2Fbug%2Fconfirmed) waiting to be remedied.
 
 ## How We Prioritize
 
@@ -30,7 +30,7 @@ PRs that take more time to address include:
 * Enhancements or Features without the `contributor/wanted` tag.
 
 If you have an idea for an enhancement or feature that you would like to build,
-[create an issue](https://github.com/hanzoai/ingress/issues/new/choose) for it first
+[create an issue](https://git.hanzo.ai/hanzoai/ingress/issues/new/choose) for it first
 and tell us you are interested in writing the PR.
 If an issue already exists, definitely comment on it to tell us you are interested in creating a PR.
 
@@ -39,14 +39,14 @@ This will allow us to communicate directly and let you know if it is something w
 It also allows us to make sure you have all the information you need during the design phase
 so that it can be reviewed and merged quickly.
 
-Read more about the [Triage process](https://github.com/hanzoai/ingress-contributors-guide/blob/master/issue_triage.md) in the docs.
+Read more about the [Triage process](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/issue_triage.md) in the docs.
 
 ## The Pull Request Submit Process
 
 Merging a PR requires the following steps to be completed before it is merged automatically.
 
 * Make sure your pull request adheres to our best practices. These include:
-    * [Following project conventions](https://github.com/hanzoai/ingress/blob/master/docs/content/contributing/maintainers-guidelines.md); including using the PR Template.
+    * [Following project conventions](https://git.hanzo.ai/hanzoai/ingress/src/branch/master/docs/content/contributing/maintainers-guidelines.md); including using the PR Template.
     * Make small pull requests.
     * Solve only one problem at a time.
     * Comment thoroughly.
@@ -61,7 +61,7 @@ Merging a PR requires the following steps to be completed before it is merged au
 
 ## Pull Request Review Cycle
 
-Learn about our [Triage Process](https://github.com/hanzoai/ingress-contributors-guide/blob/master/issue_triage.md),
+Learn about our [Triage Process](https://git.hanzo.ai/hanzoai/ingress-contributors-guide/src/branch/master/issue_triage.md),
 in short, it looks like this:
 
 * We triage every new PR or comment before entering it into the review process.
@@ -99,11 +99,11 @@ Your PR will not be reviewed until these are green on the CI.
 
 ## The Testing and Merge Workflow
 
-Pull Requests are managed by the bot [Myrmica Lobicornis](https://github.com/hanzoai/ingress).
+Pull Requests are managed by the bot [Myrmica Lobicornis](https://git.hanzo.ai/hanzoai/ingress).
 This bot is responsible for verifying GitHub Checks (CI, Tests, etc), mergability, and minimum reviews.
 In addition, it rebases or merges with the base PR branch if needed.
 It performs several other housekeeping items
-and you can read more about those on the [README](https://github.com/hanzoai/ingress) for Lobicornis.
+and you can read more about those on the [README](https://git.hanzo.ai/hanzoai/ingress) for Lobicornis.
 
 The maintainer giving the final LGTM must add the `status/3-needs-merge` label to trigger the merge bot.
 

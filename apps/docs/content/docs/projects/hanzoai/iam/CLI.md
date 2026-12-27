@@ -15,7 +15,7 @@ the cluster.
 
 ```bash
 # From source (Go 1.26+)
-git clone https://github.com/hanzoai/iam ~/work/hanzo/iam
+git clone https://git.hanzo.ai/hanzoai/iam ~/work/hanzo/iam
 cd ~/work/hanzo/iam
 go install ./cmd/iam
 ```

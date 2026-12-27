@@ -98,6 +98,24 @@ const balance = await new BillingApi(config).getBillingBalance()
 Method names come from the operation, so the [reference](/docs/openapi) is the
 index: each operation page prints the call for this client next to the raw HTTP.
 
+## Native Binary ZAP (`hanzoai` `zap` namespace)
+
+`hanzoai` includes a zero-JSON, zero-gRPC binary ZAP client (`zap.HanzoZapClient`) targeting `/v1/zap` (QUIC WebTransport and HTTP/2 `application/x-zap`), `/v1/ws` (binary WebSocket), and `/v1/sse` with automatic `ZPT1` stateless session tickets:
+
+```typescript
+import { zap } from 'hanzoai'
+
+const client = new zap.HanzoZapClient({
+  apiBase: 'https://api.hanzo.ai',
+  getToken: () => process.env.HANZO_API_KEY!,
+})
+
+await client.connect()
+const pong = await client.ping()
+const mcp = await client.mcp('tools/list')
+client.close()
+```
+
 ## `@hanzo/sdk` — one client per service
 
 For a backend that talks to a few named services rather than to the API at

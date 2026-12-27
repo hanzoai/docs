@@ -142,7 +142,7 @@ Below is the list of the currently supported providers in Hanzo Ingress.
 !!! info "More Providers"
 
     The current version of Hanzo Ingress does not yet support every provider that Hanzo Ingress v2.11 did.
-    See the [previous version (v2.11)](https://github.com/hanzoai/ingress/blob/main/docs/content/v2.11/) for more information.
+    See the [previous version (v2.11)](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/v2.11/) for more information.
 
 ### Configuration Reload Frequency
 

@@ -146,7 +146,7 @@ See the dedicated section in [routing](../../../../routing/providers/kubernetes-
 To learn more about the various aspects of the Ingress specification that
 Hanzo Ingress supports,
 many examples of Ingresses definitions are located in the test
-[examples](https://github.com/hanzoai/ingress/tree/v3.1/pkg/provider/kubernetes/ingress/fixtures)
+[examples](https://git.hanzo.ai/hanzoai/ingress/src/branch/v3.1/pkg/provider/kubernetes/ingress/fixtures)
 of the Hanzo Ingress repository.
 
 {% include-markdown "includes/traefik-for-business-applications.md" %}

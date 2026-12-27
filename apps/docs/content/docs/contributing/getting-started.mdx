@@ -4,7 +4,7 @@ description: Step-by-step guide for builders, founders, and open-source enthusia
 icon: Compass
 ---
 
-Everything in Hanzo's core stack is **open source under [`github.com/hanzoai`](https://github.com/hanzoai)**. Whether you are launching a company, automating marketing and operations, building custom AI apps, or contributing pull requests for bounties, you can run the entire AI Operating System locally on your machine and work through every step alongside your AI agents.
+Everything in Hanzo's core stack is **open source under [`git.hanzo.ai/hanzoai`](https://git.hanzo.ai/hanzoai)**. Whether you are launching a company, automating marketing and operations, building custom AI apps, or contributing pull requests for bounties, you can run the entire AI Operating System locally on your machine and work through every step alongside your AI agents.
 
 <Callout type="tip" title="Work through this guide with your AI agent">
   Every page on `docs.hanzo.ai` is built for both humans and agents:
@@ -40,11 +40,11 @@ hanzo stop                  # gracefully stop the local runtime and reclaim reso
 
 ### Fast Loopback Mode (Zero Kubernetes Required)
 
-To run the single static Cloud binary ([`hanzoai/cloud`](https://github.com/hanzoai/cloud)) and local open-weight model inference ([`hanzoai/engine`](https://github.com/hanzoai/engine)) directly on localhost:
+To run the single static Cloud binary ([`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud)) and local open-weight model inference ([`hanzoai/engine`](https://git.hanzo.ai/hanzoai/engine)) directly on localhost:
 
 ```bash
 # Terminal 1 — OSS Cloud core + loopback plugins (HTTP :8080, /healthz, /v1/base, /v1/mcp, /v1/openapi.json)
-git clone https://github.com/hanzoai/cloud.git && cd cloud
+git clone https://git.hanzo.ai/hanzoai/cloud.git && cd cloud
 make boot
 
 # Terminal 2 — Local open-weight LLM on 127.0.0.1:1234 (engine fetched by the first `hanzo engine serve` after `npm i -g hanzo`)
@@ -62,7 +62,7 @@ curl -sS -X POST http://127.0.0.1:8080/v1/mcp \
 
 *(Stop the loopback Cloud server anytime with `make dev-stop`.)*
 
-See [Self-Hosting & Air-Gapped](/docs/self-hosting) to add local OIDC identity ([`hanzoai/iam`](https://github.com/hanzoai/iam)) or deploy offline.
+See [Self-Hosting & Air-Gapped](/docs/self-hosting) to add local OIDC identity ([`hanzoai/iam`](https://git.hanzo.ai/hanzoai/iam)) or deploy offline.
 
 ---
 
@@ -72,15 +72,15 @@ Connect your local Cloud (`:8080`) and Engine (`:1234`) to the full open-source 
 
 ### Hanzo Desktop & Hanzo Dev Desktop
 - **Install prebuilt desktop apps** (macOS, Windows, Linux): **[hanzo.ai/download](https://hanzo.ai/download)** — see [Desktop](/docs/apps/desktop) to point **Settings → Environments & Machines → Cloud API Endpoint** at `http://127.0.0.1:8080`.
-- **Build standalone Hanzo Dev Desktop from source** ([`hanzoai/dev`](https://github.com/hanzoai/dev)):
+- **Build standalone Hanzo Dev Desktop from source** ([`hanzoai/dev`](https://git.hanzo.ai/hanzoai/dev)):
   ```bash
-  git clone https://github.com/hanzoai/dev.git && cd dev
+  git clone https://git.hanzo.ai/hanzoai/dev.git && cd dev
   pnpm install
   pnpm run build:desktop
   ```
 
 ### Hanzo Mobile (iOS & Android)
-Install the signed Android APK directly, deploy over USB with ADB or Xcode, or sideload from Linux — see **[Mobile](/docs/apps/mobile)** and [`hanzoai/mobile`](https://github.com/hanzoai/mobile).
+Install the signed Android APK directly, deploy over USB with ADB or Xcode, or sideload from Linux — see **[Mobile](/docs/apps/mobile)** and [`hanzoai/mobile`](https://git.hanzo.ai/hanzoai/mobile).
 
 ### Hanzo Bot (24/7 Autonomous Agents Across Your Channels)
 Run always-on agents connected to Slack, Discord, Telegram, WhatsApp, and iMessage — backed by your local Engine and Cloud:
@@ -90,17 +90,17 @@ npm install -g @hanzo/bot
 hanzo-bot onboard --install-daemon
 ```
 
-Source: [`hanzoai/bot`](https://github.com/hanzoai/bot).
+Source: [`hanzoai/bot`](https://git.hanzo.ai/hanzoai/bot).
 
 ### Hanzo Chat & Hanzo Team
 ```bash
 # Multi-model AI chat web app wired to your local engine
-git clone https://github.com/hanzoai/chat.git && cd chat
+git clone https://git.hanzo.ai/hanzoai/chat.git && cd chat
 pnpm install
 VITE_HANZO_API=http://127.0.0.1:1234 pnpm dev
 
 # Shared workspace for humans, bots, and agents
-git clone https://github.com/hanzoai/team.git && cd team
+git clone https://git.hanzo.ai/hanzoai/team.git && cd team
 pnpm install && pnpm dev
 ```
 
@@ -130,28 +130,28 @@ Load `~/.hanzo/browser-extension` in Chrome/Brave/Arc/Edge via `chrome://extensi
 You can stand up every core system an average business needs to launch, develop its brand, attract customers, close deals, and collect revenue — all open source and operable by your AI agents. Start by configuring your org & KMS secrets in **[Run Your Org](/docs/run-your-org)**, then roll out the modules you need:
 
 ### Make Money: Commerce, Subscriptions, Storefronts & Contracts
-- **Orders, subscriptions, invoices, metered usage & credit ledger:** [`hanzoai/commerce`](https://github.com/hanzoai/commerce) + [`hanzoai/billing`](https://github.com/hanzoai/billing)
-- **Connect existing e-commerce stores (catalog, inventory, promos, storefront pixels):** [`hanzoai/shopify`](https://github.com/hanzoai/shopify) · [`hanzoai/woocommerce`](https://github.com/hanzoai/woocommerce)
+- **Orders, subscriptions, invoices, metered usage & credit ledger:** [`hanzoai/commerce`](https://git.hanzo.ai/hanzoai/commerce) + [`hanzoai/billing`](https://git.hanzo.ai/hanzoai/billing)
+- **Connect existing e-commerce stores (catalog, inventory, promos, storefront pixels):** [`hanzoai/shopify`](https://git.hanzo.ai/hanzoai/shopify) · [`hanzoai/woocommerce`](https://git.hanzo.ai/hanzoai/woocommerce)
 
 ### Develop Your Brand & Creative Assets
-- **Visual AI node & creative studio (posters, product imagery, brand kits, slides):** [`hanzoai/studio`](https://github.com/hanzoai/studio)
-- **Brand marks, design tokens & cross-platform UI components:** [`hanzoai/logo`](https://github.com/hanzoai/logo) · [`hanzoai/ui`](https://github.com/hanzoai/ui) · [`hanzoai/gui`](https://github.com/hanzoai/gui)
+- **Visual AI node & creative studio (posters, product imagery, brand kits, slides):** [`hanzoai/studio`](https://git.hanzo.ai/hanzoai/studio)
+- **Brand marks, design tokens & cross-platform UI components:** [`hanzoai/logo`](https://git.hanzo.ai/hanzoai/logo) · [`hanzoai/ui`](https://git.hanzo.ai/hanzoai/ui) · [`hanzoai/gui`](https://git.hanzo.ai/hanzoai/gui)
 
 ### Market, Advertise & Publish Across Social Channels
-- **Multi-channel social scheduling & auto-publishing:** [`hanzoai/post`](https://github.com/hanzoai/post)
+- **Multi-channel social scheduling & auto-publishing:** [`hanzoai/post`](https://git.hanzo.ai/hanzoai/post)
 - **Agent-driven SEO, conversion optimization, copywriting & ad campaigns:** Load the growth category on demand at [`hanzoskills.com/categories/growth-product.md`](https://hanzoskills.com/categories/growth-product.md) (`marketing-strategy`, `ai-seo`, `programmatic-seo`, `page-cro`, `cold-email`, `ad-creative`) and let `hanzo dev` or `hanzo-bot` draft, schedule, and test campaigns.
 
 ### Operate Your Company: Team, Scheduling, Mail, Workflows & Observability
-- **Team collaboration & customer booking:** [`hanzoai/team`](https://github.com/hanzoai/team) · [`hanzoai/cal`](https://github.com/hanzoai/cal) (native scheduling on `/v1/base`)
-- **Self-hosted business email (SMTP, IMAP, webmail, DKIM/SPF/DMARC):** [`hanzoai/mail`](https://github.com/hanzoai/mail)
-- **Visual agent workflows & 24/7 ops bots:** [`hanzoai/flow`](https://github.com/hanzoai/flow) · [`hanzoai/bot`](https://github.com/hanzoai/bot)
-- **Metrics, traces, logs & identity/secrets:** [`hanzoai/o11y`](https://github.com/hanzoai/o11y) · [`hanzoai/iam`](https://github.com/hanzoai/iam) · [`hanzoai/kms`](https://github.com/hanzoai/kms)
+- **Team collaboration & customer booking:** [`hanzoai/team`](https://git.hanzo.ai/hanzoai/team) · [`hanzoai/cal`](https://git.hanzo.ai/hanzoai/cal) (native scheduling on `/v1/base`)
+- **Self-hosted business email (SMTP, IMAP, webmail, DKIM/SPF/DMARC):** [`hanzoai/mail`](https://git.hanzo.ai/hanzoai/mail)
+- **Visual agent workflows & 24/7 ops bots:** [`hanzoai/flow`](https://git.hanzo.ai/hanzoai/flow) · [`hanzoai/bot`](https://git.hanzo.ai/hanzoai/bot)
+- **Metrics, traces, logs & identity/secrets:** [`hanzoai/o11y`](https://git.hanzo.ai/hanzoai/o11y) · [`hanzoai/iam`](https://git.hanzo.ai/hanzoai/iam) · [`hanzoai/kms`](https://git.hanzo.ai/hanzoai/kms)
 
 ---
 
 ## 4. Build Your First Custom App Into the `@hanzo/app` Siderail
 
-Every Hanzo app is a **100% static client-side App Mod (`@hanzo/mod`)** that mounts directly into the [`@hanzo/app`](https://github.com/hanzoai/app) host shell — inheriting the left siderail, authenticated IAM session, model picker, keyboard shortcuts, and `/v1` platform APIs with zero backend boilerplate.
+Every Hanzo app is a **100% static client-side App Mod (`@hanzo/mod`)** that mounts directly into the [`@hanzo/app`](https://git.hanzo.ai/hanzoai/app) host shell — inheriting the left siderail, authenticated IAM session, model picker, keyboard shortcuts, and `/v1` platform APIs with zero backend boilerplate.
 
 ### Step 1: Export a `Mod` Descriptor
 
@@ -250,7 +250,7 @@ kata run --suite tests/unit                            # closed-loop test repair
 ```
 
 ### Pull Request Checklist
-1. Branch cleanly from `main` in `github.com/hanzoai/<repo>` and keep PRs small and focused.
+1. Branch cleanly from `main` in `git.hanzo.ai/hanzoai/<repo>` and keep PRs small and focused.
 2. Run the repo's full tests & linters (`go test -race ./...`, `cargo test --locked && cargo clippy --all-targets -- -D warnings`, `pnpm test`, or `pytest`) and paste the output into your PR description.
 3. Fix any unclear setup steps in `README.md`, `Makefile`, or `hanzoai/docs` as you go.
 4. Link your issue (`Closes #<number>`) so reviews and rewards track automatically.
@@ -264,7 +264,7 @@ kata run --suite tests/unit                            # closed-loop test repair
 
 ## 7. Top 50 Public Open-Source Repositories (Clone by Track)
 
-Every repository below is public under [`github.com/hanzoai`](https://github.com/hanzoai):
+Every repository below is public under [`git.hanzo.ai/hanzoai`](https://git.hanzo.ai/hanzoai):
 
 ### Track A — Runtime, CLI & Agent Harness (8 Repos)
 `cli` · `gen` · `node` · `vm` · `visor` · `vfs` · `zap` · `kata`
@@ -272,7 +272,7 @@ Every repository below is public under [`github.com/hanzoai`](https://github.com
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
 for r in cli gen node vm visor vfs zap kata; do
-  git clone "https://github.com/hanzoai/$r.git"
+  git clone "https://git.hanzo.ai/hanzoai/$r.git"
 done
 ```
 
@@ -282,7 +282,7 @@ done
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
 for r in cloud base iam kms commerce ai s3 datastore sql kv tasks index; do
-  git clone "https://github.com/hanzoai/$r.git"
+  git clone "https://git.hanzo.ai/hanzoai/$r.git"
 done
 ```
 
@@ -292,7 +292,7 @@ done
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
 for r in engine ml mcp bot agent flow studio cyber; do
-  git clone "https://github.com/hanzoai/$r.git"
+  git clone "https://git.hanzo.ai/hanzoai/$r.git"
 done
 ```
 
@@ -302,7 +302,7 @@ done
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
 for r in dev desktop mobile chat app gui ui extension browser ide; do
-  git clone "https://github.com/hanzoai/$r.git"
+  git clone "https://git.hanzo.ai/hanzoai/$r.git"
 done
 ```
 
@@ -312,6 +312,6 @@ done
 ```bash
 mkdir -p ~/hanzo-oss && cd ~/hanzo-oss
 for r in team billing cal mail post o11y python-sdk js-sdk docs skills; do
-  git clone "https://github.com/hanzoai/$r.git"
+  git clone "https://git.hanzo.ai/hanzoai/$r.git"
 done
 ```

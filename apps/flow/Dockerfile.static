@@ -12,7 +12,7 @@
 # becomes the content source and this re-serve shim retires.
 #
 # Build (BuildKit, on-cluster — no GHA):
-#   --opt=context=https://github.com/hanzoai/docs.git#main
+#   --opt=context=https://git.hanzo.ai/hanzoai/docs.git#main
 #   --opt=filename=apps/flow/Dockerfile.static
 #   --output=type=image,name=ghcr.io/hanzoai/flow-site:<tag>,push=true
 

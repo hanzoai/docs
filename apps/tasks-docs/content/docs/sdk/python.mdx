@@ -27,17 +27,13 @@ uv add hanzo-tasks
 ### Client
 
 ```python
-from hanzo_tasks import Client, TasksConfig
+from hanzo_tasks import Tasks
 
-# Connect to local server
-client = await Client.connect(TasksConfig(address="localhost:7233"))
+# Connect to local server (/v1/tasks, zero gRPC)
+tasks = Tasks(base_url="http://127.0.0.1:8080")
 
-# Connect to Hanzo Cloud
-client = await Client.connect(TasksConfig(
-    address="tasks.hanzo.ai:7233",
-    namespace="your-org",
-    api_key="your-api-key",
-))
+# Connect to Hanzo Cloud (reads HANZO_API_KEY / HANZO_TASKS_URL)
+tasks = Tasks.from_env()
 ```
 
 ### Defining Workflows
@@ -123,37 +119,29 @@ async def ship_order(input: OrderInput) -> ShippingResult:
 ### Running a Worker
 
 ```python
-from hanzo_tasks import Client, Worker, TasksConfig
+from hanzo_tasks import Tasks, Worker
 
 async def main():
-    client = await Client.connect(TasksConfig(address="localhost:7233"))
+    async with Tasks(base_url="http://127.0.0.1:8080") as tasks:
+        worker = Worker(tasks, task_queue="orders")
 
-    worker = Worker(
-        client,
-        task_queue="orders",
-        workflows=[ProcessOrderWorkflow],
-        activities=[validate_order, process_payment, ship_order],
-    )
+        @worker.handler("process_order")
+        async def handle_order(activity):
+            return {"status": "shipped", "order_id": activity.input["order_id"]}
 
-    await worker.run()
+        await worker.run()
 ```
 
-### Starting a Workflow
+### Starting a Task
 
 ```python
-async def submit_order(order: OrderInput):
-    client = await Client.connect(TasksConfig(address="localhost:7233"))
-
-    handle = await client.start_workflow(
-        ProcessOrderWorkflow.run,
-        order,
-        id=f"order-{order.order_id}",
-        task_queue="orders",
-    )
-
-    # Wait for result (blocking)
-    result = await handle.result()
-    return result
+async def submit_order(order: dict):
+    async with Tasks(base_url="http://127.0.0.1:8080") as tasks:
+        return await tasks.dispatch(
+            "process_order",
+            input=order,
+            task_queue="orders",
+        )
 ```
 
 ### Signals and Queries

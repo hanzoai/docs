@@ -21,7 +21,7 @@ you are not sure which Hanzo to install, install this one.
    **Continue without login** to run on a local model with no account.
 
 No terminal, no `curl`, `npm` or `brew`. Every build and its checksums are on
-[GitHub](https://github.com/hanzoai/desktop/releases/latest).
+[GitHub](https://git.hanzo.ai/hanzoai/desktop/releases/latest).
 
 Nothing to install at all: the same app runs in your browser at
 [hanzo.app](https://hanzo.app).
@@ -58,7 +58,7 @@ Hanzo Desktop ships with a built-in **Node** manager so you can turn any Mac, Wi
 
 ## Local Cloud & Custom API Endpoint
 
-To point Hanzo Desktop at a local Cloud stack (`hanzo up` or `make boot` in [`hanzoai/cloud`](https://github.com/hanzoai/cloud) on `http://127.0.0.1:8080`), Devnet (`https://api-dev.hanzo.ai`), or any custom endpoint:
+To point Hanzo Desktop at a local Cloud stack (`hanzo up` or `make boot` in [`hanzoai/cloud`](https://git.hanzo.ai/hanzoai/cloud) on `http://127.0.0.1:8080`), Devnet (`https://api-dev.hanzo.ai`), or any custom endpoint:
 
 1. Open **Settings → Environments & Machines → Cloud API Endpoint** (or **Settings → Advanced → Local services**).
 2. Select **`Local Cloud`** (`http://127.0.0.1:8080`), click **Test** to verify `/v1/health`, and click **Apply & Reload** (or launch from the terminal with `HANZO_CLOUD_API=http://127.0.0.1:8080 hanzo-desktop`).
@@ -70,10 +70,10 @@ Every client surface ships as a standalone open-source top-level framework and S
 - **Hanzo Desktop** ([`hanzoai/desktop`](https://forge.hanzo.ai/hanzoai/desktop)) — Top-level Tauri v2 + React 19 + Rust desktop framework, `@hanzo/desktop-sdk`, and Open Source Edition (legacy `desktop-v1` is retired).
 - **Hanzo Web** ([`hanzoai/web`](https://forge.hanzo.ai/hanzoai/web)) — Top-level `@hanzo/web` framework, SDK, and zero-Next/zero-Vite standalone Open Source Edition.
 - **Hanzo Mobile** ([`hanzoai/mobile`](https://forge.hanzo.ai/hanzoai/mobile)) — Top-level Expo/React Native iOS & Android framework, SDK, and Open Source Edition targeting local `hanzod` + Zen 7.
-- **Hanzo Dev Desktop** ([`hanzoai/dev`](https://github.com/hanzoai/dev)) — Standalone open-source coding workspace and Tauri desktop app:
+- **Hanzo Dev Desktop** ([`hanzoai/dev`](https://git.hanzo.ai/hanzoai/dev)) — Standalone open-source coding workspace and Tauri desktop app:
 
 ```bash
-git clone https://github.com/hanzoai/dev.git && cd dev
+git clone https://git.hanzo.ai/hanzoai/dev.git && cd dev
 pnpm install
 pnpm run build:desktop
 ```
@@ -107,7 +107,7 @@ under **Settings → Developer → Edit Config** and restart.
 To share one Chrome page with ChatGPT, run `hanzo-mcp share` through a private
 Secure MCP Tunnel on the computer running the Hanzo browser extension. The
 command requires you to select the browser, tab, and exact page URL.
-[Native browser sharing setup](https://github.com/hanzoai/mcp#share-a-browser-page-through-a-private-mcp-tunnel)
+[Native browser sharing setup](https://git.hanzo.ai/hanzoai/mcp#share-a-browser-page-through-a-private-mcp-tunnel)
 
 ## Related
 

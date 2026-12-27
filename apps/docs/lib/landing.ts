@@ -130,7 +130,7 @@ export const quickstart = {
     ['npm', 'bash', 'npm i -g hanzo'],
     ['Script', 'bash', 'curl -fsSL hanzo.sh | sh'],
     ['Homebrew', 'bash', 'brew install hanzoai/tap/hanzo'],
-    ['From source', 'bash', 'git clone https://github.com/hanzoai/cli && cd cli && cargo install --path .'],
+    ['From source', 'bash', 'git clone https://git.hanzo.ai/hanzoai/cli && cd cli && cargo install --path .'],
   ] as const,
   use: [
     ['CLI', 'bash', `hanzo auth login\n\nhanzo "explain quantum computing"\nhanzo models list\nhanzo projects deploy my-app`],

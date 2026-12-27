@@ -101,7 +101,7 @@ export const luxBrand: BrandConfig = {
   description: 'Standards and improvement proposals for the Lux Network',
 
   baseUrl: 'https://lps.lux.network',
-  githubRepo: 'https://github.com/luxfi/lps',
+  githubRepo: 'https://git.hanzo.ai/luxfi/lps',
   forumUrl: 'https://forum.lux.network',
   docsUrl: 'https://docs.lux.network',
 
@@ -160,7 +160,7 @@ export const hanzoBrand: BrandConfig = {
   description: 'Standards and protocols for Hanzo AI infrastructure',
 
   baseUrl: 'https://hips.hanzo.ai',
-  githubRepo: 'https://github.com/hanzoai/hips',
+  githubRepo: 'https://git.hanzo.ai/hanzoai/hips',
   forumUrl: 'https://forum.hanzo.ai',
   docsUrl: 'https://hanzoai.github.io/docs',
 

@@ -20,7 +20,7 @@ All architectures operate under sovereign enterprise controls: edge inference at
 - **Architecture**: Edge-mounted camera feeds process shelf frames into discrete bounding boxes via Kai-M. Kai evaluates inventory state distributions into discrete restock priority classes with zero output tokens and sub-90ms latency.
 - **📄 White Paper / Specification**: [HIP-1332: Kai Decision Model Specification](https://hips.hanzo.ai/docs/hip-1332-kai-the-decision-model)
 - **📰 Research Blog Post**: [Kai: One Intelligence. Every Modality. Every Decision.](https://hanzo.blog/blog/2026-10-16-kai-unified-multimodal/)
-- **💻 Open Source Recipe**: [`recipes/src/retail.rs` (`ShelfInventoryRecipe`)](https://github.com/hanzoai/kai/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/retail.rs` (`ShelfInventoryRecipe`)](https://git.hanzo.ai/hanzoai/kai/src/branch/main/recipes)
 
 ```rust
 use recipes::retail::ShelfInventoryRecipe;
@@ -42,7 +42,7 @@ if decision.is_restock_required() {
 - **Architecture**: Forklift and gantry camera vision streams detect pallet structural defects. Kai outputs calibrated disposition probabilities (Accept, Inspect, Repalletize, Quarantine) under site safety rules.
 - **📄 White Paper / Specification**: [HIP-1334: Unified Research & Edge Sensor Runtime](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime)
 - **📰 Research Blog Post**: [Kai 1: Decisions, Not Completions](https://hanzo.blog/blog/2026-10-07-introducing-kai/)
-- **💻 Open Source Recipe**: [`recipes/src/industrial.rs` (`PalletTriageRecipe`)](https://github.com/hanzoai/kai/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/industrial.rs` (`PalletTriageRecipe`)](https://git.hanzo.ai/hanzoai/kai/src/branch/main/recipes)
 
 ---
 
@@ -53,7 +53,7 @@ if decision.is_restock_required() {
 - **Economic Value**: **$12.5M–$200M value recovery** ($0.25–$1.00 improvement per returned unit)
 - **Architecture**: High-resolution image diffs compare returned merchandise against pristine golden SKU catalogs. Visual embeddings generate anomaly vectors; Kai scores disposition confidence with zero hallucinations.
 - **📄 White Paper / Specification**: [HIP-0039: Multimodal Anomaly Embeddings in Zen 6](https://hips.hanzo.ai/docs/hip-0039-zen-model-architecture)
-- **💻 Open Source Recipe**: [`recipes/src/retail.rs` (`ReturnsFraudRecipe`)](https://github.com/hanzoai/kai/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/retail.rs` (`ReturnsFraudRecipe`)](https://git.hanzo.ai/hanzoai/kai/src/branch/main/recipes)
 
 ---
 
@@ -65,7 +65,7 @@ if decision.is_restock_required() {
 - **Architecture**: Microsecond time-series feature extraction over temperature fluctuation harmonics and vibration signatures. Flags impending compressor freeze-ups hours before temperature excursions breach safe boundaries.
 - **📄 White Paper / Specification**: [HIP-1145: Telemetry Anomaly Experiment Record](https://hips.hanzo.ai/docs/hip-1145-research-experiment-record)
 - **📰 Research Blog Post**: [What Is a Decision Model? State Transitions, Not Generation](https://hanzo.blog/blog/2026-09-30-what-is-a-decision-model/)
-- **💻 Open Source Recipe**: [`recipes/src/industrial.rs` (`EquipmentReadinessRecipe`)](https://github.com/hanzoai/kai/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/industrial.rs` (`EquipmentReadinessRecipe`)](https://git.hanzo.ai/hanzoai/kai/src/branch/main/recipes)
 
 ---
 
@@ -77,7 +77,7 @@ if decision.is_restock_required() {
 - **Architecture**: High-parameter Zen MoE models process unstructured market trends, competitor circulars, and weather forecasts. Kai provides discrete price-elasticity bounding to prevent unprofitable markdown cascades.
 - **📄 White Paper / Specification**: [HIP-0039: Zen Foundation Architecture](https://hips.hanzo.ai/docs/hip-0039-zen-model-architecture)
 - **📰 Research Blog Post**: [Top Pain Points for Investment & Commerce Firms](https://hanzo.blog/blog/2026-09-21-ai-pain-points-investment-firms/)
-- **💻 Open Source Recipe**: [`recipes/src/merchant.rs` (`AssortmentOptimizationRecipe`)](https://github.com/hanzoai/zen/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/merchant.rs` (`AssortmentOptimizationRecipe`)](https://git.hanzo.ai/hanzoai/zen/src/branch/main/recipes)
 
 ---
 
@@ -89,7 +89,7 @@ if decision.is_restock_required() {
 - **Architecture**: Zen dense models extract complex multi-page tabular itemizations and contractual rebate stipulations. Kata executes closed-loop reconciliation checks against ERP databases, generating audited variance reports.
 - **📄 White Paper / Specification**: [HIP-0043: LLM Inference Engine Standard](https://hips.hanzo.ai/docs/hip-0043-llm-inference-engine-standard)
 - **📰 Research Blog Post**: [Zen: 1T+ Parameter MoE Architecture](https://hanzo.blog/blog/2026-04-06-zen-model-architecture/)
-- **💻 Open Source Recipe**: [`recipes/src/finance.rs` (`InvoiceReconciliationRecipe`)](https://github.com/hanzoai/zen/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/finance.rs` (`InvoiceReconciliationRecipe`)](https://git.hanzo.ai/hanzoai/zen/src/branch/main/recipes)
 
 ---
 
@@ -101,7 +101,7 @@ if decision.is_restock_required() {
 - **Architecture**: Zen parses unstructured product descriptions and specification sheets. Kai outputs discrete categorical classifications into unified GS1/GDSN taxonomies with verified source citations.
 - **📄 White Paper / Specification**: [HIP-1332: Discrete Categorical Alignment](https://hips.hanzo.ai/docs/hip-1332-kai-the-decision-model)
 - **📰 Research Blog Post**: [The Router is the Registry](https://hanzo.blog/blog/2026-07-27-the-router-is-the-registry/)
-- **💻 Open Source Recipe**: [`recipes/src/catalog.rs` (`TaxonomyConsistencyRecipe`)](https://github.com/hanzoai/zen/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/catalog.rs` (`TaxonomyConsistencyRecipe`)](https://git.hanzo.ai/hanzoai/zen/src/branch/main/recipes)
 
 ---
 
@@ -113,7 +113,7 @@ if decision.is_restock_required() {
 - **Architecture**: Handheld terminal client powered by Gen with embedded local knowledge graph (Hanzo Brain). Translates queries into 40+ native languages and verifies step compliance via Kai guardrails.
 - **📄 White Paper / Specification**: [HIP-1334: Sub-second Multilingual Grounding](https://hips.hanzo.ai/docs/hip-1334-research-unified-runtime)
 - **📰 Research Blog Post**: [Hanzo Brain: Local-First Knowledge Graph](https://hanzo.blog/blog/2026-05-12-hanzo-brain/)
-- **💻 Open Source Code**: [`examples/associate_copilot.py`](https://github.com/hanzoai/gen)
+- **💻 Open Source Code**: [`examples/associate_copilot.py`](https://git.hanzo.ai/hanzoai/gen)
 
 ---
 
@@ -125,7 +125,7 @@ if decision.is_restock_required() {
 - **Architecture**: Hooks into GitHub Actions and GitLab CI. On test failure, Kata extracts traces, Kai triages the regression, Enso routes AST diff generation to optimal models, and candidate patches are verified in isolated microVMs before opening pull requests.
 - **📄 White Paper / Specification**: [HIP-0510: Closed-Loop Agentic Verification](https://hips.hanzo.ai/docs/hip-0510-enso-learned-router)
 - **📰 Research Blog Post**: [Closed-Loop Autonomous Test Repair: From Stack Trace to Green PR](https://hanzo.blog/blog/2026-10-16-closed-loop-agentic-repair/)
-- **💻 Open Source Recipe**: [`recipes/src/repair.rs` (`AutomatedTestRepairLoop`)](https://github.com/hanzoai/kata/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/repair.rs` (`AutomatedTestRepairLoop`)](https://git.hanzo.ai/hanzoai/kata/src/branch/main/recipes)
 
 ---
 
@@ -137,4 +137,4 @@ if decision.is_restock_required() {
 - **Architecture**: Microsecond learned utility router (`utility = quality - λ·cost - μ·latency`) evaluates prompt features on CPU in 12 µs. Routes high-volume structured queries to open weights and reserves frontier models for complex multi-step reasoning.
 - **📄 White Paper / Specification**: [Hanzo Router: Learned Bilinear Utility Routing](https://papers.hanzo.ai/hanzo-router/)
 - **📰 Research Blog Post**: [Route every prompt — and cut AI costs by up to 90%](https://hanzo.blog/blog/2026-07-07-hanzo-router-cut-ai-costs/)
-- **💻 Open Source Recipe**: [`recipes/src/routing.rs` (`CostLatencyOptimizer`)](https://github.com/hanzoai/enso/tree/main/recipes)
+- **💻 Open Source Recipe**: [`recipes/src/routing.rs` (`CostLatencyOptimizer`)](https://git.hanzo.ai/hanzoai/enso/src/branch/main/recipes)

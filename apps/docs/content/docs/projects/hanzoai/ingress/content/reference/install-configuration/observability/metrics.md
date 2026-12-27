@@ -56,7 +56,7 @@ metrics:
 !!! tip "Helm Chart Configuration"
 
     Hanzo Ingress can be configured to provide metrics in the OpenTelemetry format using the Helm Chart values.
-    To know more about the Helm Chart options, refer to the [Helm Chart](https://github.com/hanzoai/ingress-helm-chart/blob/master/traefik/VALUES.md) (Find options `metrics.otlp`).
+    To know more about the Helm Chart options, refer to the [Helm Chart](https://git.hanzo.ai/hanzoai/ingress-helm-chart/src/branch/master/traefik/VALUES.md) (Find options `metrics.otlp`).
 
 ### Configuration Options
 

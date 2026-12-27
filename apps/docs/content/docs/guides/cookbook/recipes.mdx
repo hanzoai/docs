@@ -9,7 +9,7 @@ icon: Code
 Unlike standalone prompts, recipes execute as typed programs over evidence against the Kai decision runtime (`POST /v1/decisions` or in-process via `libkai`). Every recipe outputs calibrated probabilities with zero token generation cost and sub-90ms p50 latency.
 
 All recipes are open source and maintained in the Hanzo Decision repository:
-- **Source Code Repository**: [`github.com/hanzoai/decision/tree/main/recipes`](https://github.com/hanzoai/decision/tree/main/recipes)
+- **Source Code Repository**: [`git.hanzo.ai/hanzoai/decision/tree/main/recipes`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes)
 - **Rust Crate**: `hanzo-decision-recipes` (`recipes/`)
 
 ---
@@ -54,7 +54,7 @@ Decision recipes structure decisions into deterministic, calibrated evaluations 
 ## Available Recipe Modules
 
 ### 1. Retail & Supply Chain (`recipes::retail`)
-*Source: [`recipes/src/retail.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/retail.rs)*
+*Source: [`recipes/src/retail.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/retail.rs)*
 
 High-throughput inventory triage, returns fraud verification, and automated pricing safety ceiling checks.
 
@@ -75,7 +75,7 @@ if decision.is_blocked() {
 ```
 
 ### 2. Industrial Fleets & Readiness (`recipes::industrial`)
-*Source: [`recipes/src/industrial.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/industrial.rs)*
+*Source: [`recipes/src/industrial.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/industrial.rs)*
 
 Multi-criteria powertrain trade studies (Battery Electric vs Hybrid vs Clean Diesel) and equipment telematics readiness evaluation.
 
@@ -94,7 +94,7 @@ println!("Release readiness: {:?}, P(failure_within_24h): {:.4}", report.status,
 ```
 
 ### 3. Confidence Gating & Model Routing (`recipes::routing`)
-*Source: [`recipes/src/routing.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/routing.rs)*
+*Source: [`recipes/src/routing.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/routing.rs)*
 
 Classifies query complexity and routes queries dynamically. If Kai's confidence margin clears threshold $\tau$, the sub-90ms decision stands; otherwise, it escalates to a deep reasoning model like Zen.
 
@@ -111,7 +111,7 @@ match route {
 ```
 
 ### 4. Generative LLM & Streaming SSE (`recipes::zen`)
-*Source: [`recipes/src/zen.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/zen.rs)*
+*Source: [`recipes/src/zen.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/zen.rs)*
 
 OpenAI-compatible request builder and Server-Sent Events (SSE) accumulator extracting streaming reasoning thoughts (`reasoning_content`) and final responses.
 
@@ -136,7 +136,7 @@ println!("\nFinal Response: {}", acc.final_content());
 ```
 
 ### 5. Autonomous Coding & CI Gating (`recipes::kata`)
-*Source: [`recipes/src/kata.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/kata.rs)*
+*Source: [`recipes/src/kata.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/kata.rs)*
 
 Self-healing test-and-repair state machine that parses compiler error diagnostics, tests candidate patches, and gates automated commit vs human review.
 
@@ -154,7 +154,7 @@ if patch.gate.passes() {
 ```
 
 ### 6. Conversational Agent & MCP Dispatch (`recipes::gen`)
-*Source: [`recipes/src/gen.rs`](https://github.com/hanzoai/decision/tree/main/recipes/src/gen.rs)*
+*Source: [`recipes/src/gen.rs`](https://git.hanzo.ai/hanzoai/decision/src/branch/main/recipes/src/gen.rs)*
 
 Stateful multi-turn conversational agent harness managing turn history, tool execution callbacks, and Model Context Protocol (MCP) tool dispatch.
 
@@ -202,4 +202,4 @@ console.log(decision.answers[0].probabilities)
 - [Cookbook: Triage with Kai, Reply with Zen](/docs/guides/cookbook/triage)
 - [Cookbook: Gate an Agent's Command](/docs/guides/cookbook/gate)
 - [Cookbook: Drive an Agent Loop](/docs/guides/cookbook/loop)
-- [Hanzo Decision Source Code](https://github.com/hanzoai/decision)
+- [Hanzo Decision Source Code](https://git.hanzo.ai/hanzoai/decision)

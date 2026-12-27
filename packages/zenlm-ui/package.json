@@ -16,7 +16,7 @@
   "homepage": "https://zenlm.org",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hanzoai/docs",
+    "url": "https://git.hanzo.ai/hanzoai/docs",
     "directory": "packages/zenlm-ui"
   },
   "type": "module",

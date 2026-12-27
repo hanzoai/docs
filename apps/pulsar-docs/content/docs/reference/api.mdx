@@ -1,10 +1,10 @@
 ---
 title: Go API reference
-description: Exported types and functions in github.com/luxfi/pulsar/ref/go/pkg/pulsar.
+description: Exported types and functions in git.hanzo.ai/luxfi/pulsar/ref/go/pkg/pulsar.
 ---
 
 The reference implementation is a single flat package at
-`github.com/luxfi/pulsar/ref/go/pkg/pulsar`. This page covers the
+`git.hanzo.ai/luxfi/pulsar/ref/go/pkg/pulsar`. This page covers the
 load-bearing exports. Full godoc:
 [`pkg.go.dev/github.com/luxfi/pulsar/ref/go/pkg/pulsar`](https://pkg.go.dev/github.com/luxfi/pulsar/ref/go/pkg/pulsar).
 
@@ -21,7 +21,7 @@ All cryptographic operations route through:
 - `reshare`     — proactive resharing with beacon-randomized quorum
 - `fmt`         — wire encoding / KAT format
 
-All logging — including for any error path — uses `github.com/luxfi/log`.
+All logging — including for any error path — uses `git.hanzo.ai/luxfi/log`.
 The standard library's `log` package is **forbidden** in this module:
 a secret-correlated value reaching stdout is a side channel even at debug
 level (HIP-0077 red review F8). Enforced by a CI lint, not just convention

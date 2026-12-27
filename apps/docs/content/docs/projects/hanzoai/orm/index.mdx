@@ -5,7 +5,7 @@ description: Database-agnostic, generics-based ORM for Go — type-safe Model[T]
 
 # Hanzo ORM
 
-[`hanzoai/orm`](https://github.com/hanzoai/orm) is Hanzo's canonical generics-based Object-Relational Mapping (ORM) and state engine for Go. Governed by [**HIP-0144: Where State Lives**](https://hips.hanzo.ai/hip-0144-where-state-lives), it provides a single unified `Model[T]` abstraction that is **completely agnostic of the underlying SQL engine**.
+[`hanzoai/orm`](https://git.hanzo.ai/hanzoai/orm) is Hanzo's canonical generics-based Object-Relational Mapping (ORM) and state engine for Go. Governed by [**HIP-0144: Where State Lives**](https://hips.hanzo.ai/hip-0144-where-state-lives), it provides a single unified `Model[T]` abstraction that is **completely agnostic of the underlying SQL engine**.
 
 ```go
 import "github.com/hanzoai/orm"
@@ -18,7 +18,7 @@ import "github.com/hanzoai/orm"
 Hanzo enforces a clean separation between development simplicity and production rank:
 
 1. **Fast Embedded Local Dev (Rank 1)**: By default, `orm.OpenSQLite` boots an embedded, pure-Go SQLite instance with hardware-accelerated SQLCipher 4 encryption or in-memory tables. There are zero external container dependencies—developers run `hanzo up` and immediately have a fully functional relational data layer.
-2. **Clustered Production Backends (Rank 2 & 3)**: In production clusters, `orm.OpenZap` connects natively over the Zero-Copy Application Protocol (ZAP) to external SQL engines ([`hanzoai/sql`](https://github.com/hanzoai/sql) speaking the PostgreSQL wire protocol), columnar OLAP engines ([`hanzoai/datastore`](https://github.com/hanzoai/datastore)), and in-memory caches ([`hanzoai/kv`](https://github.com/hanzoai/kv)).
+2. **Clustered Production Backends (Rank 2 & 3)**: In production clusters, `orm.OpenZap` connects natively over the Zero-Copy Application Protocol (ZAP) to external SQL engines ([`hanzoai/sql`](https://git.hanzo.ai/hanzoai/sql) speaking the PostgreSQL wire protocol), columnar OLAP engines ([`hanzoai/datastore`](https://git.hanzo.ai/hanzoai/datastore)), and in-memory caches ([`hanzoai/kv`](https://git.hanzo.ai/hanzoai/kv)).
 3. **Identical Application Logic**: Service code remains 100% identical regardless of whether it is running against an embedded SQLite file or a clustered PostgreSQL database.
 
 ```

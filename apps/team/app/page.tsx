@@ -123,7 +123,7 @@ export default function Page() {
             <a href="#features" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
               Features
             </a>
-            <a href="https://github.com/hanzoai/team" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
+            <a href="https://git.hanzo.ai/hanzoai/team" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}>
               GitHub
             </a>
             <a href="https://app.hanzo.team" className={cn(buttonVariants({ size: 'sm' }))}>
@@ -160,7 +160,7 @@ export default function Page() {
                 <ArrowRightIcon className="size-5" />
               </a>
               <a
-                href="https://github.com/hanzoai/team"
+                href="https://git.hanzo.ai/hanzoai/team"
                 target="_blank"
                 rel="noreferrer noopener"
                 className={cn(buttonVariants({ variant: 'secondary', size: 'lg' }))}
@@ -320,7 +320,7 @@ export default function Page() {
                 <ArrowRightIcon className="size-5" />
               </a>
               <a
-                href="https://github.com/hanzoai/team"
+                href="https://git.hanzo.ai/hanzoai/team"
                 target="_blank"
                 rel="noreferrer noopener"
                 className={cn(buttonVariants({ variant: 'secondary', size: 'lg' }))}
@@ -344,7 +344,7 @@ export default function Page() {
             <a href="https://app.hanzo.team" className="hover:text-white transition-colors">
               App
             </a>
-            <a href="https://github.com/hanzoai/team" className="hover:text-white transition-colors">
+            <a href="https://git.hanzo.ai/hanzoai/team" className="hover:text-white transition-colors">
               GitHub
             </a>
           </div>

@@ -227,7 +227,7 @@ export function Corner() {
                   icon={<ExternalLink size={14} color="$color10" />}
                   label="Report a docs issue"
                   external
-                  onSelect={() => go('https://github.com/hanzoai/docs/issues/new')}
+                  onSelect={() => go('https://git.hanzo.ai/hanzoai/docs/issues/new')}
                 />
                 <HelpRow
                   icon={<ExternalLink size={14} color="$color10" />}

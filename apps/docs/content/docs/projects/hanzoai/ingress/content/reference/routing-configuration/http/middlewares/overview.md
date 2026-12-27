@@ -47,6 +47,6 @@ Middlewares that use the same protocol can be combined into chains to fit every 
 
 ## Community Middlewares
 
-Please take a look at the community-contributed plugins in the [plugin catalog](https://github.com/hanzoai/ingress).
+Please take a look at the community-contributed plugins in the [plugin catalog](https://git.hanzo.ai/hanzoai/ingress).
 
 {% include-markdown "includes/traefik-for-business-applications.md" %}

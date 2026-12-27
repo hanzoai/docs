@@ -56,7 +56,7 @@ export default function HomePage() {
               Documentation
             </Link>
             <a
-              href="https://github.com/hanzoai/insights"
+              href="https://git.hanzo.ai/hanzoai/insights"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-2.5 text-sm font-medium text-text hover:bg-bg-elevated transition-all"
@@ -195,7 +195,7 @@ export default function HomePage() {
           />
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <CodeBlock title="Docker Compose — Quick Start">{`git clone https://github.com/hanzoai/insights
+            <CodeBlock title="Docker Compose — Quick Start">{`git clone https://git.hanzo.ai/hanzoai/insights
 cd insights
 cp .env.example .env
 docker compose up -d
@@ -246,7 +246,7 @@ Insights.capture('button_clicked', {
               description="Full feature set on your own infrastructure. Community support."
               features={['All 45+ products', 'Unlimited events', 'Full data ownership', 'GDPR-compliant', 'Community support', 'Docker & Kubernetes']}
               cta="Deploy Now"
-              ctaHref="https://github.com/hanzoai/insights"
+              ctaHref="https://git.hanzo.ai/hanzoai/insights"
               ctaExternal
             />
             <PricingCard
@@ -357,7 +357,7 @@ Insights.capture('button_clicked', {
                 Self-hosted product analytics by Hanzo AI. 45+ products, GDPR-ready, open source.
               </p>
               <a
-                href="https://github.com/hanzoai/insights"
+                href="https://git.hanzo.ai/hanzoai/insights"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-text-dim hover:text-text transition-colors"
@@ -378,7 +378,7 @@ Insights.capture('button_clicked', {
               { text: 'Getting Started', href: '/docs/getting-started' },
               { text: 'API Reference', href: '/docs/api' },
               { text: 'Self-Hosting', href: '/docs/self-hosting' },
-              { text: 'GitHub', href: 'https://github.com/hanzoai/insights', external: true },
+              { text: 'GitHub', href: 'https://git.hanzo.ai/hanzoai/insights', external: true },
             ]} />
             <FooterColumn title="Hanzo" links={[
               { text: 'Hanzo AI', href: 'https://hanzo.ai', external: true },
@@ -440,7 +440,7 @@ const STACK = [
 const SDKS = [
   'JavaScript — Browser + Node.js',
   'Python — pip install hanzo-insights',
-  'Go — github.com/hanzoai/insights-go',
+  'Go — git.hanzo.ai/hanzoai/insights-go',
   'REST API — Any language',
   'iOS / Android — Mobile SDKs',
   'React Native — Cross-platform',

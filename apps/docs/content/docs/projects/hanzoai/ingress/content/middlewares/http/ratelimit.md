@@ -704,7 +704,7 @@ http:
 
 #### `redis.tls`
 
-Same as this [config](https://github.com/hanzoai/ingress/blob/main/docs/content/providers/redis/#tls)
+Same as this [config](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/providers/redis/#tls)
 
 _Optional_
 

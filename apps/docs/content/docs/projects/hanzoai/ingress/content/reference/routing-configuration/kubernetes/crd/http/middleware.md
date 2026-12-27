@@ -5,7 +5,7 @@ description: "Learn how to configure a Hanzo Ingress Kubernetes Middleware to re
 
 `Middleware` is the CRD implementation of a [middleware](../../../http/middlewares/overview.md).
 
-Before creating `Middleware` objects, you need to apply the [Kubernetes CRDs](https://github.com/hanzoai/ingress/blob/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
+Before creating `Middleware` objects, you need to apply the [Kubernetes CRDs](https://git.hanzo.ai/hanzoai/ingress/src/branch/main/docs/content/reference/dynamic-configuration/kubernetes-crd/#definitions) to your Kubernetes cluster.
 
 This registers the `Middleware` kind and other CRD resources.
 

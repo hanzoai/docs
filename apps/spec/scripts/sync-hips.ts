@@ -28,7 +28,7 @@ function resolveHipsDir(): { dir: string; cleanup?: () => void } {
   for (const dir of candidates) if (existsSync(dir)) return { dir }
 
   const tmp = mkdtempSync(join(tmpdir(), 'hips-'))
-  execSync(`git clone --depth 1 https://github.com/hanzoai/hips.git ${tmp}`, { stdio: 'inherit' })
+  execSync(`git clone --depth 1 https://git.hanzo.ai/hanzoai/hips.git ${tmp}`, { stdio: 'inherit' })
   return { dir: join(tmp, 'HIPs'), cleanup: () => rmSync(tmp, { recursive: true, force: true }) }
 }
 
@@ -143,7 +143,7 @@ index: true
 
 These are the Hanzo Improvement Proposals — the binding standards for the Hanzo,
 Lux, and Zoo ecosystems. They are synced verbatim from the canonical
-[hanzoai/hips](https://github.com/hanzoai/hips) repository; this site renders
+[hanzoai/hips](https://git.hanzo.ai/hanzoai/hips) repository; this site renders
 them, it does not own them.
 
 | HIP | Title | Status |

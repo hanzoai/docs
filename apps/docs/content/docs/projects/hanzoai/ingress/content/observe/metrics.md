@@ -19,7 +19,7 @@ Hanzo Ingress supports the following metrics providers:
 
 ## Configuration
 
-To enable metrics in Hanzo Ingress, you need to configure the metrics provider in your static configuration file or helm values if you are using the [Helm chart](https://github.com/hanzoai/ingress-helm-chart). The following example shows how to configure the OpenTelemetry provider to send metrics to a collector.
+To enable metrics in Hanzo Ingress, you need to configure the metrics provider in your static configuration file or helm values if you are using the [Helm chart](https://git.hanzo.ai/hanzoai/ingress-helm-chart). The following example shows how to configure the OpenTelemetry provider to send metrics to a collector.
 
 ```yaml tab="Structured (YAML)"
 metrics:

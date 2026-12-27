@@ -12,7 +12,7 @@ Because `spa build` outputs a self-contained static directory (`dist/`), every H
 |---:|---|---|---|---|---|
 | 1 | **Local FS** | `dist/` on disk | `spa serve -root dist` or desktop webview | Local `hanzod` or remote `api.hanzo.ai` | None |
 | 2 | **`hanzod` (`hanzoai/node`)** | Local static bundle dir | Local `hanzod` daemon | Co-located loopback `/v1/<svc>` | None (works offline) |
-| 3 | **Hanzo Ingress** | `ghcr.io/hanzoai/spa` scratch container or S3 backend | [`hanzoai/ingress`](https://github.com/hanzoai/ingress) | Routes `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` | Self-hosted K8s or Docker |
+| 3 | **Hanzo Ingress** | `ghcr.io/hanzoai/spa` scratch container or S3 backend | [`hanzoai/ingress`](https://git.hanzo.ai/hanzoai/ingress) | Routes `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` | Self-hosted K8s or Docker |
 | 4 | **Hanzo S3** | Synced `dist/` prefix in `hanzoai/s3` | `hanzoai/ingress` static plugin | Separate `/v1/*` route (never SPA fallback) | `hanzoai/s3` + `hanzoai/ingress` |
 | 5 | **Generic S3 / Object Storage** | Synced `dist/` in AWS S3, MinIO, GCS, R2, Ceph RGW, or Spaces | Bucket static endpoint or reverse proxy | Separate `/v1/*` origin | Any S3-compatible bucket |
 | 6 | **Nginx / Caddy (Self-Hosted)** | `dist/` mounted read-only | Independent Nginx or Caddy | Reverse-proxy `/v1/*` and `/zap/*` before SPA fallback | Standard HTTP server |
@@ -92,7 +92,7 @@ docker run --rm -p 3000:3000 \
 
 ## 4. Hanzo Ingress + Hanzo S3
 
-For managed or self-hosted Kubernetes clusters running [`hanzoai/ingress`](https://github.com/hanzoai/ingress) ([HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard)):
+For managed or self-hosted Kubernetes clusters running [`hanzoai/ingress`](https://git.hanzo.ai/hanzoai/ingress) ([HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard)):
 
 1. **Container backend:** Deploy the digest-pinned scratch `ghcr.io/hanzoai/spa` image behind `hanzoai/ingress`, routing `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` and `/` to the SPA service.
 2. **S3 static plugin:** Upload hashed `assets/` first (immutable cache header), then upload `index.html`, `404.html`, and `config.json` (`no-cache`) to your `hanzoai/s3` bucket prefix served by the `hanzoai/ingress` static plugin:

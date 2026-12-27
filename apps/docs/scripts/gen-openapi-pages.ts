@@ -551,7 +551,7 @@ function specification(name: string, hips: Corpus): string[] {
   // look like a written one, which is the one thing a reader must not conclude.
   if (!hip) {
     L.push(
-      `Specification pending — no HIP in [hanzoai/hips](https://github.com/hanzoai/hips) ` +
+      `Specification pending — no HIP in [hanzoai/hips](https://git.hanzo.ai/hanzoai/hips) ` +
         `declares \`capability: ${name}\` yet. What this capability serves is below, ` +
         'from the API document; what it is — the store it owns, how it meters, what it ' +
         'publishes — is written as a HIP under HIP-0139.',
@@ -561,7 +561,7 @@ function specification(name: string, hips: Corpus): string[] {
   }
 
   const url =
-    `https://github.com/hanzoai/hips/blob/${hips.pin}/HIPs/${hip.file}`;
+    `https://git.hanzo.ai/hanzoai/hips/src/branch/${hips.pin}/HIPs/${hip.file}`;
   L.push(
     `> **HIP-${text(hip.hip)} · ${text(hip.title)}** — ${text(hip.status)} · ` +
       `[read the specification →](${url})`,

@@ -32,7 +32,7 @@ export default function HomePage() {
               Read the docs
             </Link>
             <a
-              href="https://github.com/luxfi/pulsar"
+              href="https://git.hanzo.ai/luxfi/pulsar"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 rounded-2xl border border-fd-border bg-fd-background px-8 py-4 text-base font-semibold hover:bg-fd-muted transition"
@@ -194,7 +194,7 @@ export default function HomePage() {
               </p>
               <div className="flex gap-4 text-sm">
                 <a
-                  href="https://github.com/luxfi/pulsar"
+                  href="https://git.hanzo.ai/luxfi/pulsar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-fd-muted-foreground hover:text-fd-foreground inline-flex items-center gap-1"
@@ -202,7 +202,7 @@ export default function HomePage() {
                   <Github className="h-3.5 w-3.5" /> luxfi/pulsar
                 </a>
                 <a
-                  href="https://github.com/luxfi/corona"
+                  href="https://git.hanzo.ai/luxfi/corona"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-fd-muted-foreground hover:text-fd-foreground inline-flex items-center gap-1"
@@ -233,8 +233,8 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-fd-border pt-6 text-xs text-fd-muted-foreground">
             <span>&copy; 2026 Lux Industries, Inc. Apache-2.0.</span>
             <div className="flex gap-4">
-              <a href="https://github.com/luxfi/pulsar/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-fd-foreground">License</a>
-              <a href="https://github.com/luxfi/pulsar/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" className="hover:text-fd-foreground">Security</a>
+              <a href="https://git.hanzo.ai/luxfi/pulsar/src/branch/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-fd-foreground">License</a>
+              <a href="https://git.hanzo.ai/luxfi/pulsar/src/branch/main/SECURITY.md" target="_blank" rel="noopener noreferrer" className="hover:text-fd-foreground">Security</a>
             </div>
           </div>
         </div>

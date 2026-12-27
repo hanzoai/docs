@@ -213,8 +213,8 @@ export function InstallTabs() {
               <div className="text-fd-muted-foreground italic py-1"># You clearly know what you&apos;re doing</div>
               <div className="flex items-center gap-2 py-1 group/line">
                 <span className="text-brand select-none">$</span>
-                <span>git clone https://github.com/hanzoai/bot.git</span>
-                <CopyButton text="git clone https://github.com/hanzoai/bot.git" />
+                <span>git clone https://git.hanzo.ai/hanzoai/bot.git</span>
+                <CopyButton text="git clone https://git.hanzo.ai/hanzoai/bot.git" />
               </div>
               <div className="flex items-center gap-2 py-1 group/line">
                 <span className="text-brand select-none">$</span>
@@ -237,7 +237,7 @@ export function InstallTabs() {
                 <span className="text-sm text-fd-muted-foreground">Menubar access to your bot. Works great alongside the CLI.</span>
               </div>
               <a
-                href="https://github.com/hanzoai/bot/releases/latest"
+                href="https://git.hanzo.ai/hanzoai/bot/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-br from-brand to-[#991b1b] rounded-xl text-white font-semibold no-underline transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(255,77,77,0.4)]"

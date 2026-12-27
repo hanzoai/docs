@@ -64,7 +64,7 @@ const DIRECTORY: { title: string; links: { label: string; href: string }[] }[] =
       { label: 'Guides & Tutorials', href: '/docs/guides' },
       { label: 'Blog', href: '/blog' },
       { label: 'Discord (#docs)', href: 'https://discord.gg/XthHQQj' },
-      { label: 'GitHub', href: 'https://github.com/hanzoai' },
+      { label: 'GitHub', href: 'https://git.hanzo.ai/hanzoai' },
       { label: 'Research & Papers', href: 'https://hanzo.ai/research' },
       { label: 'System Status', href: 'https://status.hanzo.ai' },
       { label: 'Support', href: 'https://hanzo.ai/support' },
@@ -86,7 +86,7 @@ const DIRECTORY: { title: string; links: { label: string; href: string }[] }[] =
 
 const SOCIALS = [
   { name: 'discord', label: 'Discord', href: 'https://discord.gg/XthHQQj' },
-  { name: 'github', label: 'GitHub', href: 'https://github.com/hanzoai' },
+  { name: 'github', label: 'GitHub', href: 'https://git.hanzo.ai/hanzoai' },
   { name: 'x', label: 'X', href: 'https://x.com/hanzoai' },
 ] as const;
 
