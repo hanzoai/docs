@@ -8,7 +8,7 @@ description: Hanzo SQL 19.0 — ACID relational database with native vector sear
 
 **Hanzo SQL** (`hanzoai/sql`, release line `19.0`) is Hanzo's ACID-compliant relational database engine for transactional workloads, hybrid vector retrieval, structured JSONB storage, full-text search, geospatial queries, scheduled jobs, and zero-copy foreign data federation over binary [ZAP](/docs/zap).
 
-Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mesh at `sql.zt:5432` with mandatory Pure-PQ TLS 1.3 (`MLKEM1024:X25519MLKEM768` key exchange and `ML-DSA-65` certificates signed by the **Hanzo Internal Pure-PQ ML-DSA-65 CA**) and `sslmode=verify-full`.
+Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mesh at `sql.zt:5432` with mandatory Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` key exchange and `ML-DSA-65` certificates signed by the Per-Org Name-Constrained **`ML-DSA-87` Root CA**) and `sslmode=verify-full`.
 
 - **Product overview:** [hanzo.ai/sql](https://hanzo.ai/sql)
 - **Managed console:** [platform.hanzo.ai](https://platform.hanzo.ai)
@@ -25,7 +25,7 @@ Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mes
 | **JSONB & Full-Text** | Binary-indexed `jsonb` with GIN operators, JSON Path queries, and weighted full-text `tsvector` ranking |
 | **Geospatial & Scheduling** | Spatial indexing, geometry/geography types, and in-database `cron` job scheduling |
 | **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP on `:9651` / `:9652` for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
-| **Pure-PQ TLS 1.3 (`verify-full`)** | `MLKEM1024:X25519MLKEM768` key agreement + `ML-DSA-65` leaf certificates anchored to `/etc/hanzo/pki/ca.crt` |
+| **Pure-PQ TLS 1.3 (`verify-full`)** | Strict `ML-KEM-1024` key agreement + `ML-DSA-65` leaf certificates anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) |
 | **Quasar Consensus HA (`sqlha`)** | Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum commit, continuous WAL archiving to `s3.zt`, and `<5s` divergence recovery via `sql-rewind` |
 
 ---
@@ -172,13 +172,13 @@ Every `sqld` listener enforces strict post-quantum transport security:
 # /etc/hanzo/sql/sqld.conf (managed by Hanzo K8s / Universe)
 ssl = on
 ssl_min_protocol_version = 'TLSv1.3'
-ssl_groups = 'MLKEM1024:X25519MLKEM768'
+ssl_groups = 'MLKEM1024'
 ssl_cert_file = '/etc/hanzo/pki/sql/server.crt'
 ssl_key_file  = '/etc/hanzo/pki/sql/server.key'
 ssl_ca_file   = '/etc/hanzo/pki/ca.crt'
 ```
 
-- **CA Authority:** `Hanzo Internal Pure-PQ ML-DSA-65 CA` minted and rotated by [Hanzo KMS](/docs/kms).
+- **CA Authority:** Per-Org Name-Constrained `ML-DSA-87` Root CA (`hanzo-mldsa87-root`) minted and rotated by [Hanzo KMS](/docs/kms).
 - **Client Verification:** Every service pod and workstation mounts `/etc/hanzo/pki/ca.crt` and dials `sql.zt:5432` with `sslmode=verify-full`.
 
 ---

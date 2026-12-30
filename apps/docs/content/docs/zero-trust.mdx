@@ -1,54 +1,58 @@
 ---
 icon: ShieldCheck
 title: Zero Trust Networking (zt)
-description: One command (`hanzo link`) for post-quantum Git (`git.zt`), IAM-secured machine SSH (`ssh.zt`), and localhost sharing (`*.share.hanzo.ai`) over Hanzo Zero Trust — zero open ports, zero cloudflared, zero ngrok.
+description: One command (`hanzo link`) for post-quantum Git (`git@git.hanzo.zt`), IAM-secured SSH (`ssh.zt`), native `hanzo-dns` (`.zt` & `<dest_hash>.rns.zt`), and localhost sharing over Hanzo Zero Trust — zero open ports, zero cloudflared, zero ngrok.
 ---
 
 # Hanzo Zero Trust (`zt`)
 
 **No public port 22. No `cloudflared`. No ngrok. No static tunnel tokens.**
-Hanzo Zero Trust (`zt` · [hanzo.ai/zt](https://hanzo.ai/zt)) connects your machines, repositories, and local ports over one IAM-authenticated, post-quantum encrypted overlay (`MLKEM1024` + `ML-DSA-65`). See [Hanzo ZT](/docs/zt) for the `.zt` internal service mesh architecture and Quasar HA controller reference.
+Hanzo Zero Trust (`zt` · [hanzo.ai/zt](https://hanzo.ai/zt)) connects your machines, repositories, and services over one IAM-authenticated, Strict Pure-PQ encrypted fabric (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) using Pure Native Binary [ZAP](/docs/zap) (`0x82`/`0x83`/`0x84`). See [Hanzo ZT](/docs/zt) for Per-Org Name-Constrained `ML-DSA-87` Root CA federation, native `hanzo-dns` (`:9182`), and RNS `DestHash` discovery.
 
-## Five commands (`hanzo link` & `hanzo contribute`)
+## Core Commands (`hanzo auth`, `hanzo link`, `hanzo contribute`)
 
-Sign in once with `hanzo auth login`, then use the top-level `hanzo link` and `hanzo contribute` surface:
+Authenticate fabric-first over `iam.zt:9653` (Pure-PQ ZAP), then link your host:
 
 ```bash
-hanzo auth login                                # authenticate once with Hanzo IAM
-hanzo link                                      # link this machine to Hanzo ZT & Fleet
+hanzo auth login                                # authenticate fabric-first via iam.zt:9653 (Pure-PQ ZAP)
+hanzo auth ssh-cert                             # mint short-lived IAM SSH cert for git.hanzo.zt & ssh.zt
+hanzo link                                      # join org .zt fabric, hanzo-dns & Fleet
 hanzo link --name "$(hostname -s)" --contribute # link + opt in to public compute contribution
 hanzo link ssh                                  # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git                                  # configure PQ Factory Git over git.zt
+hanzo link git                                  # configure PQ Factory Git over git@git.hanzo.zt
 hanzo link 3000                                 # publish localhost:3000 -> https://<token>.share.hanzo.ai
 ```
 
 | Command | What it does |
 |---|---|
-| `hanzo link` | Joins this machine to your org's ZT identity, registers CPU/GPUs with Fleet (`/v1/fleet`), and publishes an IAM-scoped multiplexed `tmux` terminal |
-| `hanzo link --name <host> --contribute` | Links the machine on ZT + `/v1/devices` with `share_scope = "network"`, Ed25519-signs `~/.hanzo/contribute/policy.json`, and wakes `hanzod` (optional `--stake <amount>` for Stake-for-SI; personal `provider_accounts` and API keys never leave `personal`/`org` scope) |
-| `hanzo contribute` | Inspect, enable (`--zen8-beta --stake <n> --consent --sync`), or disable public compute contribution and the 48-hour cohort — see [The Network](/docs/network) |
+| `hanzo auth login` | Authenticates with Hanzo IAM fabric-first over `iam.zt:9653` (Pure-PQ ZAP) or browser OIDC fallback |
+| `hanzo auth ssh-cert` | Mints a short-lived IAM SSH certificate over `iam.zt:9653` for `git@git.hanzo.zt` and `ssh.zt` |
+| `hanzo link` | Joins this machine to your org's `.zt` fabric (`*.hanzo.zt` / `*.lux.zt` / `*.zoo.zt`), activates `hanzo-dns` (`:9182`) + RNS `DestHash` discovery, and registers CPU/GPUs with Fleet (`/v1/fleet`) |
+| `hanzo link --name <host> --contribute` | Links on ZT + `/v1/devices` (`share_scope = "network"`), `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json`, and wakes `hanzod` (optional `--stake <amount>` for Stake-for-SI) |
+| `hanzo contribute` | Inspect, enable (`--zen8-beta --stake <n> --consent --sync`), or disable public compute contribution — see [The Network](/docs/network) |
 | `hanzo link ssh` | Hosts SSH over `ssh.zt` (`127.0.0.1:22` only, zero public `:22`) and configures your local dialer |
-| `hanzo link git` | Configures `hanzo-git-ssh`, FIPS 203/204 PQ keys, and `[url "git@git.zt:"]` for Hanzo Factory |
-| `hanzo link <port>` | Publishes any local port to `https://<token>.share.hanzo.ai` via native zrok over Hanzo ZT |
+| `hanzo link git` | Configures `hanzo-git-ssh`, FIPS 203/204 PQ keys, and `[url "git@git.hanzo.zt:"]` for Hanzo Factory |
+| `hanzo link <port>` | Publishes any local port to `https://<token>.share.hanzo.ai` over Hanzo ZT |
 
 ---
 
-## 1. Post-Quantum Git (`git.zt`)
+## 1. Post-Quantum Git (`git@git.hanzo.zt`)
 
-All Factory repositories (`git@git.zt:<org>/<repo>.git`) travel exclusively over the Hanzo ZT native fabric via `hanzo-git-ssh` — **fail-closed ZT-only**, with zero `cloudflared` and zero public TCP `:22` fallback.
+All Factory repositories (`git@git.hanzo.zt:<org>/<repo>.git`) travel exclusively over the Hanzo ZT fabric via `hanzo-git-ssh` — **fail-closed ZT-only**, with zero `cloudflared` and zero public TCP `:22` fallback.
 
 ```bash
+hanzo auth ssh-cert
 hanzo link git
-git clone git@git.zt:<org>/<repo>.git
+git clone git@git.hanzo.zt:<org>/<repo>.git
 ```
 
-### Cryptography & policy
+### Cryptography & Policy
 
-- **Key exchange:** FIPS 203 ML-KEM (`mlkem768x25519-sha256` / `ML-KEM-1024`)
-- **Host & user keys:** FIPS 204 ML-DSA (`ml-dsa-44` / `ml-dsa-65` / `ml-dsa-87`)
-- **Fail-closed transport:** Refuses raw TCP and `cloudflared` fallback if the ZT tunnel is down (`fail-closed: ZT-only, no Cloudflare or public TCP fallback`)
-- **Factory-only push guard:** Blocks direct GitHub pushes so every push lands on Hanzo Factory first
-- **Audit trail:** Every Git SSH session appends a JSON record to `~/.hanzo/audit/git-push.jsonl` (`ts_utc`, `host`, `transport`, `kex_negotiated`, `host_key_sha256`, `identity`, `remote_cmd`, `exit_code`, `bytes_in`, `bytes_out`, `error`)
+- **Key exchange:** Strict FIPS 203 `ML-KEM-1024`
+- **Host & user certificates:** FIPS 204 `ML-DSA-65` chained to the Hanzo `ML-DSA-87` Name-Constrained Root CA (`*.hanzo.zt`) + short-lived IAM SSH certs from `hanzo auth ssh-cert`
+- **Fail-closed transport:** Refuses raw TCP and `cloudflared` fallback if the ZT fabric is unreachable
+- **Factory-only push guard:** Blocks direct pushes to GitHub mirrors so every push lands on Hanzo Factory first
+- **Audit trail:** Every Git SSH session appends a JSON record to `~/.hanzo/audit/git-push.jsonl`
 
 ### `~/.gitconfig`
 
@@ -58,7 +62,7 @@ git clone git@git.zt:<org>/<repo>.git
 [core]
   sshCommand = ~/.local/bin/hanzo-git-ssh
 
-[url "git@git.zt:"]
+[url "git@git.hanzo.zt:"]
   insteadOf = https://git.hanzo.ai/
   insteadOf = https://factory.hanzo.ai/
   insteadOf = git@git.hanzo.ai:
@@ -66,103 +70,92 @@ git clone git@git.zt:<org>/<repo>.git
   pushInsteadOf = git@github.com:
 ```
 
-See [Hanzo Factory](/docs/factory) for full Git, key registration, and troubleshooting details.
+See [Hanzo Factory](/docs/factory) for full Git, certificate minting, and troubleshooting details.
 
 ---
 
 ## 2. IAM-Secured Machine SSH (`ssh.zt`)
 
-Reach any linked workstation, GPU box, or cloud node over Hanzo ZT with **zero public TCP port 22**. Sessions authenticate with your Hanzo IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`).
+Reach any linked workstation, GPU box, or cloud node over Hanzo ZT with **zero public TCP port 22**. Sessions authenticate with short-lived IAM SSH certificates (`hanzo auth ssh-cert` via `iam.zt:9653`) over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`).
 
 ### On the host machine
 
 Keep `sshd` bound to loopback (`127.0.0.1:22`) and publish it on your org's ZT fabric:
 
 ```bash
-hanzo login
+hanzo auth login
 hanzo link ssh
 ```
 
-`hanzo link ssh` installs a persistent background service so the host stays reachable across reboots without opening any firewall port.
-
 ### From any authorized client
 
-```sshconfig
-# ~/.ssh/config (written automatically by `hanzo link ssh`)
-Host ssh.zt *.ssh.zt
-  HostName 127.0.0.1
-  Port 2223
-  ProxyCommand none
-  ServerAliveInterval 60
-  ServerAliveCountMax 10
-```
-
-Connect directly:
-
 ```bash
+hanzo auth ssh-cert
 ssh <user>@ssh.zt
 # or target a specific linked node
 ssh <user>@<node>.ssh.zt
 ```
 
 <Callout type="info">
-**Strict identity & audience scoping.** Dialing and hosting use distinct ZT identities so a client laptop never accidentally hosts production services. Published shells require both the IAM provider (`hanzo`) and the exact authorized email identity — never opening access to every account on a provider.
+**Strict identity & org isolation.** Each org uses a separate `ML-DSA-87` Root CA with X.509 Name Constraints (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`). Dialing and hosting use distinct ZT identities so a client laptop never hosts production services.
 </Callout>
 
 ---
 
-## 3. Zero-Trust Share (`hanzo link <port>`)
+## 3. Private DNS (`hanzo-dns`), Browser `.zt` Access & Multi-Tenant Privacy
+
+Every linked node runs native **`hanzo-dns`** resolving two classes of addresses directly over Pure-PQ ZAP (`:9182`):
+
+- **Org `.zt` domains (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`):** Backed by Quasar HA (`:9182`) with per-org `ML-DSA-87` Name-Constrained Root CAs.
+- **Permissionless RNS peers (`<dest_hash>.rns.zt`):** Each peer derives a 128-bit `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` and broadcasts signed announces over LAN mDNS/multicast and multi-hop Pure-PQ ZAP gossip. Connections verify the peer's public key against `<dest_hash>` directly (CA-less pinning).
+
+### Open `.zt` Sites Directly in Your Browser (Hanzo Extension `v1.9.37+`)
+
+Install the **Hanzo Browser Extension (`v1.9.37+`)** in Chrome, Brave, Arc, or Firefox to browse `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` with **zero VPN and zero OS DNS edits**:
+
+- Installs a `.zt`-only PAC rule sending `.zt` hosts to the local `hanzod` Pure-PQ bridge (`127.0.0.1:9188`) while keeping all other traffic `DIRECT`.
+- Bridges browser requests into Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) authenticated with your active Hanzo IAM session.
+
+### Self-Service IAM Multi-Tenant Privacy
+
+- **Blind `NXDOMAIN`:** Unauthorized or out-of-org queries return `NXDOMAIN` — zero existence oracle across customer orgs or platform infrastructure.
+- **Opaque-Only LAN mDNS / RNS Broadcasts:** Zero customer org or service names in local multicast frames; only opaque `DestHash` values are broadcast.
+- **Tenant-Keyed Caches:** DNS and local proxy caches key on `(caller_org, caller_sub, qname)` — zero cross-user or cross-org cache bleed.
+- **Double Enforcement:** IAM access control is enforced at both `hanzo-dns` resolve time and Pure-PQ mTLS 1.3 connect time.
+
+---
+
+## 4. Zero-Trust Share (`hanzo link <port>`)
 
 Publish any localhost service to `https://<token>.share.hanzo.ai` over Hanzo ZT while keeping the service bound strictly to `127.0.0.1` — zero public firewall ports, zero Cloudflare Tunnel, zero ngrok.
 
 ```bash
-# HTTP reverse proxy (default)
 hanzo link 3000
-
-# Optional reserved name or backend mode
 hanzo link 3000 --name my-app
 hanzo link ./dist --backend-mode static
 hanzo link 5432 --backend-mode tcpTunnel
 ```
 
-Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunnel`, `udpTunnel`.
-
-### Zero-config IAM provisioning (`POST /v1/network/share/enable`)
-
-Per-org zrok accounts are provisioned **server-side** directly from your `hanzo login` IAM JWT via `POST /v1/network/share/enable`:
-
-- No separate signup
-- No manual `zrok enable`
-- No hand-edited config file
-- Your org is derived server-side from the IAM JWT
-
-```bash
-curl -s -X POST https://api.hanzo.ai/v1/network/share/enable \
-  -H "Authorization: Bearer $HANZO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{}' | jq '.'
-```
+Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunnel`, `udpTunnel`. Per-org share accounts are provisioned server-side from your IAM identity via `POST /v1/network/share/enable`.
 
 ---
 
-## 4. Flat CLI & Control Plane Reference
-
-Every Hanzo workflow uses flat top-level commands backed by canonical `/v1/` planes:
+## 5. Flat CLI & Control Plane Reference
 
 | Surface | Commands | Canonical Plane |
 |---|---|---|
-| **Setup & Diagnostics** | `hanzo login`, `hanzo init`, `hanzo doctor` | `/v1/iam` |
-| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `/v1/network/share/enable` |
-| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, `/v1/network/settlements` |
-| **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git.zt` (Factory) |
-| **Intelligence & Compute** | `hanzo science`, `hanzo model`, `hanzo data`, `hanzo memory`, `hanzo compute` | `/v1/research`, `/v1/fleet`, `/v1/flow` |
+| **Auth & Certificates** | `hanzo auth login`, `hanzo auth ssh-cert`, `hanzo doctor` | `iam.zt:9653` (Pure-PQ ZAP) / `/v1/iam` |
+| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `hanzo-dns` (`:9182`) |
+| **Node, Server & MicroVM** | `hanzo node`, `hanzo serve --zap-addr`, `hanzo vm` | `hanzod` (`:3692`), Pure-PQ ZAP, rootless microVM |
+| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/tasks/*`, `/v1/network/settlements` |
+| **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git@git.hanzo.zt` (Factory) |
 | **Flat Run Lifecycle** | `hanzo run`, `hanzo ps`, `hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`, `hanzo inspect` | `/v1/fleet`, `/v1/flow`, `/v1/research` |
 
 ## Related
 
 <Cards>
-  <Card title="Hanzo ZT Mesh Architecture" href="/docs/zt" description="Pure-PQ MLKEM1024 + ML-DSA-65 .zt fabric, sql.zt/s3.zt/kv.zt addressing, and Quasar HA." />
-  <Card title="Hanzo Factory (git.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT, hanzo-git-ssh, and ~/.hanzo/audit/git-push.jsonl." />
-  <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Persistent background node daemon, device linking, and ssh.zt setup." />
-  <Card title="Hanzo IAM & KMS" href="/docs/iam" description="Short-lived IAM certificates and KMS PKI roots backing Zero Trust." />
+  <Card title="Hanzo ZT Mesh Architecture" href="/docs/zt" description="Pure-PQ ML-KEM-1024 + ML-DSA-65 fabric, Per-Org ML-DSA-87 Root CAs, hanzo-dns, and RNS DestHash." />
+  <Card title="Hanzo Factory (git@git.hanzo.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT, hanzo-git-ssh, and ~/.hanzo/audit/git-push.jsonl." />
+  <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Persistent node daemon, hanzo serve --zap-addr, and rootless hanzo vm microVMs." />
+  <Card title="Hanzo IAM & KMS" href="/docs/iam" description="Fabric-first auth over iam.zt:9653 and Per-Org ML-DSA-87 Root CAs." />
 </Cards>

@@ -1,12 +1,12 @@
 ---
 icon: Globe
 title: Hanzo Edge
-description: Unified global edge network terminating Pure-PQ TLS 1.3 (MLKEM1024), HTTP/3 QUIC, binary ZAP (/v1/zap), S3 Sites static hosting, and strict-CA .zt origin routing.
+description: Unified global edge network terminating Pure-PQ TLS 1.3 (ML-KEM-1024), HTTP/3 QUIC, binary WebSocket ZAP streaming (/v1/ws), S3 Sites static hosting, and strict-CA .zt origin routing.
 ---
 
 # Hanzo Edge
 
-**Hanzo Edge** is Hanzo's global L4/L7 edge plane uniting Pure-PQ TLS 1.3 (`MLKEM1024`), HTTP/3 QUIC, native binary [ZAP](/docs/zap) termination (`/v1/zap`, `/v1/ws`), the immutable **[Hanzo S3](/docs/s3) Sites static engine**, and dark-by-default `.zt` origin routing powered by [Hanzo Ingress](/docs/ingress).
+**Hanzo Edge** is Hanzo's global L4/L7 edge plane uniting Pure-PQ TLS 1.3 (`ML-KEM-1024`), HTTP/3 QUIC, native binary WebSocket [ZAP](/docs/zap) streaming (`/v1/ws`, `BinaryMessage` carrying ZAP frames instead of UTF-8 SSE), the immutable **[Hanzo S3](/docs/s3) Sites static engine**, and dark-by-default `.zt` origin routing powered by [Hanzo Ingress](/docs/ingress).
 
 - **Product overview:** [hanzo.ai/edge](https://hanzo.ai/edge)
 - **Cluster ingress controller:** [Hanzo Ingress](/docs/ingress)
@@ -19,8 +19,8 @@ description: Unified global edge network terminating Pure-PQ TLS 1.3 (MLKEM1024)
 
 | Capability | Implementation |
 |---|---|
-| **Pure-PQ TLS 1.3 & HTTP/3** | Negotiates `MLKEM1024:X25519MLKEM768` over TCP + QUIC on every public domain (`api.hanzo.ai`, `platform.hanzo.ai`, `docs.hanzo.ai`, and customer custom domains) |
-| **Unified API Entry (`api.hanzo.ai/v1/`)** | Single global entry point for REST, streaming SSE, WebSockets (`/v1/ws`), binary ZAP (`/v1/zap`), and MCP (`/v1/mcp`) with zero extra gateway hops |
+| **Pure-PQ TLS 1.3 & HTTP/3** | Negotiates `ML-KEM-1024` over TCP + QUIC on every public domain (`api.hanzo.ai`, `platform.hanzo.ai`, `docs.hanzo.ai`, and customer custom domains) |
+| **Unified API Entry (`api.hanzo.ai/v1/`)** | Single global entry point for REST, native binary WebSocket streaming (`/v1/ws`, `BinaryMessage` carrying ZAP frames — replacing UTF-8 SSE), and MCP (`/v1/mcp`) with zero extra gateway hops |
 | **S3 Sites Static Engine (`hanzoai/static`)** | Streams immutable content-addressed static releases straight from [Hanzo S3](/docs/s3) with Brotli/Zstd compression, `Accept: text/markdown` agent twins, and atomic zero-downtime release switches |
 | **Zero-Trust `.zt` Origin Links** | Origins sit dark on `.zt` with zero public IP exposure; edge nodes dial origins over Pure-PQ mTLS verified against `rootCAs` (`/etc/hanzo/pki/ca.crt`) |
 | **Header & Identity Boundary** | Strips untrusted client identity headers at the perimeter; mints verified caller identity exclusively via Gateway + [Hanzo IAM](/docs/iam) |

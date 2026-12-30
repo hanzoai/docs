@@ -18,11 +18,11 @@ description: Distributed erasure-coded object and volume storage with native bin
 
 | Plane | Endpoint | Protocol & Security | Primary Workloads |
 |---|---|---|---|
-| **Native Binary ZAP** | `zap+pq://s3.zt:18901` | Zero-copy binary ZAP over Pure-PQ mTLS (`MLKEM1024` + `ML-DSA-65`) | [Hanzo VFS](/docs/vfs) block I/O, [Hanzo SQL](/docs/sql) WAL archiving, [Hanzo Base](/docs/base) SQLite snapshots, [Hanzo Datastore](/docs/datastore) cold tier |
-| **S3 HTTP Gateway** | `https://s3-http.zt:9005` | HTTPS TLS 1.3 (`MLKEM1024`) with SigV4 & Hanzo IAM credentials | Standard S3 SDKs, CI artifacts, OCI layers, Iceberg tables, public/signed asset delivery |
+| **Native Binary ZAP** | `zap+pq://s3.zt:18901` | Zero-copy binary ZAP (`0x82`/`0x83`/`0x84`) over Strict Pure-PQ mTLS (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) — zero `gRPC` | [Hanzo VFS](/docs/vfs) block I/O, [Hanzo SQL](/docs/sql) WAL archiving, [Hanzo Base](/docs/base) SQLite snapshots, [Hanzo Datastore](/docs/datastore) cold tier |
+| **S3 HTTP Gateway** | `https://s3-http.zt:9005` | Strict Pure-PQ HTTPS TLS 1.3 (`ML-KEM-1024`) with SigV4 & Hanzo IAM credentials | Standard S3 SDKs, CI artifacts, OCI layers, Iceberg tables, public/signed asset delivery |
 | **Sites Plane** | `https://*.hanzo.site` / custom domains | Immutable content-addressed releases served via [Hanzo Edge](/docs/edge) | Static apps, documentation exports, atomic zero-downtime release flips |
 
-Every internal call verifies the **Hanzo Internal Pure-PQ ML-DSA-65 CA** (`/etc/hanzo/pki/ca.crt`).
+Every internal call verifies the org's Name-Constrained **`ML-DSA-87` Root CA** (`/etc/hanzo/pki/ca.crt`).
 
 ---
 
@@ -73,12 +73,26 @@ client.put_object(
 )
 ```
 
-### Local Single-Binary Cluster (`s3 mini`)
+### Local Single-Binary Cluster & `-*.port.zap` Flags
+
+All master, volume, filer, and S3 object-plane RPC runs exclusively over Pure-PQ binary ZAP using the `-*.port.zap` flags (zero `gRPC`):
 
 ```bash
 # Spin up master + volume + filer + S3 HTTP + ZAP object plane locally
-S3_BUCKET=dev-bucket s3 mini -dir=/var/lib/hanzo/s3-dev
+S3_BUCKET=dev-bucket s3 mini \
+  -dir=/var/lib/hanzo/s3-dev \
+  -master.port.zap=19333 \
+  -volume.port.zap=18080 \
+  -filer.port.zap=18888 \
+  -s3.port.zap=18901
 ```
+
+| Flag | Component | Role |
+|---|---|---|
+| `-master.port.zap` | Master | Topology, volume placement, and leader heartbeats over Pure-PQ ZAP |
+| `-volume.port.zap` | Volume | Replication, erasure coding, and block reads/writes over Pure-PQ ZAP |
+| `-filer.port.zap` | Filer | Directory metadata sync and watch streams over Pure-PQ ZAP |
+| `-s3.port.zap` | S3 Gateway | Zero-copy ZAP object plane (`zap+pq://s3.zt:18901`) for VFS, SQL, Base, and Datastore |
 
 ---
 

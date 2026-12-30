@@ -42,8 +42,7 @@ Every class but `exec` **requires** a project, and a project has **one live
 sandbox at a time** — a second lease over a project that already has one is
 refused by name rather than silently giving you a second machine.
 
-You may *request* a runtime (`gvisor` or `kata-fc`); the owner decides, and the
-answer tells you what you actually got.
+Every sandbox runs inside a rootless hardware microVM (`hanzo vm`, `RuntimeClass: vm`) over Pure-PQ binary ZAP (`zap+vsock://`, zero `bwrap`, zero `containerd`, zero `ttrpc`). See [Hanzo VM](/docs/vm).
 
 ## Two verbs for ending, and the difference matters
 

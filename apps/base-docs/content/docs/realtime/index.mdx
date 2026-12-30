@@ -1,9 +1,9 @@
 ---
 title: Realtime
-description: Subscribe to database changes with Server-Sent Events for live, reactive applications.
+description: Subscribe to database changes over native binary WebSocket (/v1/ws, BinaryMessage carrying ZAP frames) for live, reactive applications.
 ---
 
-Base broadcasts every record change over Server-Sent Events (SSE). Subscribe from any client to build reactive UIs without polling.
+Base broadcasts every record change as binary ZAP (`0x84`) frames over native binary WebSocket (`/v1/ws`, `BinaryMessage` payloads) at the browser/client edge — replacing UTF-8 SSE. Subscribe from any client to build reactive UIs without polling.
 
 ## Subscribing to Changes
 
@@ -103,7 +103,7 @@ Realtime subscriptions respect API rules. If a user doesn't have read access to 
 
 ## Connection Management
 
-The SDK automatically manages the SSE connection:
+The SDK automatically manages the binary WebSocket (`/v1/ws`) connection:
 
 - **Auto-reconnect** on network interruption
 - **Token refresh** when auth expires

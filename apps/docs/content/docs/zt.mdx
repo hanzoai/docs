@@ -1,15 +1,16 @@
 ---
 icon: Shield
 title: Hanzo ZT
-description: Post-quantum Zero-Trust mesh fabric (.zt internal addressing for sql.zt, s3.zt, kv.zt, datastore.zt, git.hanzo.zt) with MLKEM1024 + ML-DSA-65 mutual mTLS, dark-by-default endpoints, Quasar HA controller, and short-lived IAM certificates.
+description: Strict Pure-PQ Zero-Trust fabric (.hanzo.zt, .lux.zt, .zoo.zt, .rns.zt) with ML-KEM-1024 + ML-DSA-65, Per-Org ML-DSA-87 Name-Constrained Root CAs, native hanzo-dns (:9182), and RNS DestHash discovery.
 ---
 
 # Hanzo ZT
 
-**Hanzo ZT** is Hanzo's post-quantum Zero-Trust mesh fabric. Every internal database, object store, message bus, Git host, and cluster node lives on an authenticated **`.zt` internal address** (`sql.zt`, `s3.zt`, `kv.zt`, `datastore.zt`, `pubsub.zt`, `git.hanzo.zt`, `ssh.zt`) that is **dark by default** — unreachable from the public internet with zero exposed firewall ports and zero legacy cluster-local DNS domains.
+**Hanzo ZT** is Hanzo's post-quantum Zero-Trust fabric. Every internal database, object store, message bus, Git host, and peer resolves on an authenticated **`.zt` address** (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) or a permissionless **`<dest_hash>.rns.zt`** peer address — **dark by default**, with zero exposed public ports and zero legacy cluster-local DNS.
 
 - **Product overview:** [hanzo.ai/zt](https://hanzo.ai/zt)
 - **CLI & Workstation Linking Guide:** [Zero Trust Networking (`hanzo link`)](/docs/zero-trust)
+- **Wire Protocol:** [ZAP Protocol (`0x82`/`0x83`/`0x84`)](/docs/zap)
 - **Network OpenAPI reference:** [Network API](/docs/openapi/network)
 
 ---
@@ -18,29 +19,58 @@ description: Post-quantum Zero-Trust mesh fabric (.zt internal addressing for sq
 
 | Layer | Specification |
 |---|---|
-| **Key Exchange** | FIPS 203 `MLKEM1024` (with `X25519MLKEM768` compatibility where negotiated) |
-| **Identity & Signatures** | FIPS 204 `ML-DSA-65` mutual TLS (`mTLS`) client and server certificates |
-| **Trust Anchor** | `Hanzo Internal Pure-PQ ML-DSA-65 CA` (`/etc/hanzo/pki/ca.crt`), minted and rotated via [Hanzo KMS](/docs/kms) |
-| **Identity Lifecycle** | Short-lived IAM-issued certificates (`hanzo.id`) with automatic background renewal and instant revocation |
-| **Control Plane HA** | **Quasar HA Controller** (`hanzoai/ha`) synchronizing identity policies, service registries, and edge router topology without a single point of failure |
-| **Network Posture** | **Dark-by-default** — services dial outbound to mesh routers over Pure-PQ TLS; no inbound TCP listeners are opened on public interfaces |
+| **Wire Protocol** | Pure Native Zero-Copy Binary PQ [ZAP](/docs/zap) (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3, empty ALPN) — zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP` |
+| **Key Exchange** | Strict FIPS 203 `ML-KEM-1024` (no classical or hybrid downgrade on Pure-PQ links) |
+| **Workload & Peer Auth** | FIPS 204 `ML-DSA-65` mutual TLS (`mTLS`) certificates or CA-less RNS `DestHash` pinning |
+| **Per-Org Root CA Federation** | Separate FIPS 204 `ML-DSA-87` Root CAs per brand with X.509 Name Constraints (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) — zero brand bleed, zero cross-org spoofing |
+| **Private DNS (`hanzo-dns`)** | Native `hanzo-dns` resolving `.zt` (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) and `<dest_hash>.rns.zt` directly over Pure-PQ ZAP (`:9182`) |
+| **RNS Peer Discovery** | 128-bit `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` signed announces over LAN mDNS/multicast + multi-hop Pure-PQ ZAP gossip |
+| **Control Plane HA** | **Quasar HA** (`hanzoai/ha`, `:9182`) synchronizing policies, service registries, and writer leases — zero `etcd`, zero `kine`, zero `ZooKeeper`, zero `NuRaft` |
+
+---
+
+## Per-Org Name-Constrained PQ Root CA Federation
+
+Each organization mints and isolates its own **FIPS 204 `ML-DSA-87` Root CA** with strict X.509 Name Constraints so no org can ever issue a valid certificate for another org's domain:
+
+| Brand / Org | Root CA | Permitted DNS Subtree | Peer / Workload Leaf |
+|---|---|---|---|
+| **Hanzo** | Hanzo `ML-DSA-87` Root CA | `*.hanzo.zt`, `*.zt` | Short-lived `ML-DSA-65` cert via [Hanzo KMS](/docs/kms) / `iam.zt:9653` |
+| **Lux** | Lux `ML-DSA-87` Root CA | `*.lux.zt` | Short-lived `ML-DSA-65` cert |
+| **Zoo** | Zoo `ML-DSA-87` Root CA | `*.zoo.zt` | Short-lived `ML-DSA-65` cert |
+| **Permissionless RNS** | None (CA-less) | `<dest_hash>.rns.zt` | Self-authenticated `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` |
+
+---
+
+## Native `hanzo-dns` & RNS Discovery (`:9182`)
+
+`hanzo-dns` replaces external DNS sidecars and cluster-local suffixes by resolving every `.zt` and `.rns.zt` name directly over Pure-PQ ZAP (`:9182`):
+
+1. **Managed `.zt` Zones (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`):** Authoritative records live in Quasar HA (`:9182`) and replicate over Pure-PQ ZAP with instant `pinned_writer` failover updates.
+2. **Permissionless RNS Zones (`<dest_hash>.rns.zt`):** Every node derives its 128-bit identity `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` (32 lowercase hex characters) and broadcasts `ML-DSA-65`-signed announces over:
+   - **LAN mDNS / multicast** for zero-config local discovery.
+   - **Multi-hop Pure-PQ ZAP gossip** across linked ZT peers for WAN reachability without a central registry.
+3. **CA-less Verification:** Dialing `zap+pq://<dest_hash>.rns.zt:<port>` verifies that the peer's TLS 1.3 `ML-DSA-65` public key hashes to `<dest_hash>` directly — no CA chain required.
 
 ---
 
 ## Canonical `.zt` Service Addressing
 
-Every Hanzo service resolves identically across laptops, GPU nodes, and Kubernetes pods via `.zt` DNS — eliminating environment-specific host overrides and legacy cluster-local suffixes:
+Every service resolves identically across laptops, GPU nodes, and Kubernetes pods via `hanzo-dns`:
 
 | `.zt` Address | Service | Transport |
 |---|---|---|
-| `sql.zt:5432` | [Hanzo SQL](/docs/sql) writer (Quasar `pinned_writer`) | Pure-PQ TLS 1.3 (`sslmode=verify-full`) |
-| `datastore.zt:9651` / `:9440` | [Hanzo Datastore](/docs/datastore) columnar OLAP | Pure-PQ binary ZAP & TLS 1.3 |
-| `s3.zt:18901` | [Hanzo S3](/docs/s3) native binary object plane | Pure-PQ binary ZAP mTLS |
-| `s3-http.zt:9005` | [Hanzo S3](/docs/s3) S3-compatible HTTP gateway | Pure-PQ HTTPS TLS 1.3 |
-| `kv.zt:6380` / `:9653` | [Hanzo KV](/docs/kv) in-memory store & streams | Pure-PQ TLS 1.3 & binary ZAP |
-| `pubsub.zt:9654` | [Hanzo PubSub](/docs/pubsub) durable event bus | Pure-PQ binary ZAP mTLS |
-| `git.hanzo.zt` / `git.zt` | [Hanzo Factory](/docs/factory) canonical Git host | Post-quantum SSH (`hanzo-git-ssh`, fail-closed) |
-| `ssh.zt` / `<node>.ssh.zt` | Authenticated node shells | Short-lived IAM SSH certs over ZT (zero public `:22`) |
+| `iam.zt:9653` | [Hanzo IAM](/docs/iam) fabric auth & SSH cert minting | Strict Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`) |
+| `quasar.zt:9182` | Quasar HA & `hanzo-dns` resolver (`hanzoai/ha`) | Strict Pure-PQ binary ZAP |
+| `sql.zt:5432` | [Hanzo SQL](/docs/sql) writer (Quasar `pinned_writer`) | Strict Pure-PQ TLS 1.3 (`sslmode=verify-full`) |
+| `datastore.zt:9651` / `:9440` | [Hanzo Datastore](/docs/datastore) columnar OLAP | Strict Pure-PQ binary ZAP & TLS 1.3 |
+| `s3.zt:18901` | [Hanzo S3](/docs/s3) native binary object plane | Strict Pure-PQ binary ZAP mTLS |
+| `s3-http.zt:9005` | [Hanzo S3](/docs/s3) S3-compatible HTTP gateway | Strict Pure-PQ HTTPS TLS 1.3 |
+| `kv.zt:6380` / `:9653` | [Hanzo KV](/docs/kv) in-memory store & streams | Strict Pure-PQ TLS 1.3 & binary ZAP |
+| `pubsub.zt:9654` | [Hanzo PubSub](/docs/pubsub) durable event bus | Strict Pure-PQ binary ZAP mTLS |
+| `git.hanzo.zt` | [Hanzo Factory](/docs/factory) canonical Git host | Post-quantum SSH (`hanzo-git-ssh`, fail-closed) |
+| `ssh.zt` / `<node>.ssh.zt` | Authenticated node shells | Short-lived IAM SSH certs via `iam.zt:9653` |
+| `<dest_hash>.rns.zt` | Permissionless RNS peers | Strict Pure-PQ binary ZAP + CA-less `DestHash` pin |
 
 ---
 
@@ -49,25 +79,28 @@ Every Hanzo service resolves identically across laptops, GPU nodes, and Kubernet
 ### Enroll a Workstation or Server
 
 ```bash
-# 1. Authenticate once with Hanzo IAM
+# 1. Authenticate fabric-first with Hanzo IAM (iam.zt:9653 over Pure-PQ ZAP)
 hanzo auth login
 
-# 2. Join the organization's .zt mesh with short-lived ML-DSA-65 credentials
+# 2. Mint a short-lived SSH cert for git@git.hanzo.zt and ssh.zt
+hanzo auth ssh-cert
+
+# 3. Join your org's .zt mesh and enable local hanzo-dns + RNS discovery
 hanzo link
 
-# 3. Configure fail-closed post-quantum Git over git.hanzo.zt / git.zt
+# 4. Configure fail-closed post-quantum Git over git@git.hanzo.zt
 hanzo link git
 
-# 4. Host or dial zero-port-22 SSH over ssh.zt
+# 5. Host or dial zero-port-22 SSH over ssh.zt
 hanzo link ssh
 
-# 5. Verify active .zt routes and certificate expiry
+# 6. Verify active .zt / .rns.zt routes and certificate expiry
 hanzo doctor
 ```
 
 ### Enforce Strict Service-to-Service Policy
 
-Access on Hanzo ZT is default-deny. Every `.zt` service requires an explicit dial policy binding an IAM principal (user, workload, or runner) to a target service and port:
+Access on Hanzo ZT is default-deny. Every `.zt` service requires an explicit dial policy binding an IAM principal to a target service and port:
 
 ```yaml
 apiVersion: zt.hanzo.ai/v1
@@ -78,22 +111,44 @@ spec:
   identities:
     - "spiffe://hanzo.id/org/hanzo/service/billing"
   services:
-    - host: "sql.zt"
+    - host: "sql.hanzo.zt"
       port: 5432
-      protocol: "tls-pq"
+      protocol: "zap-pq"
   tls:
     minVersion: "TLSv1.3"
-    keyExchange: ["MLKEM1024", "X25519MLKEM768"]
+    keyExchange: ["ML-KEM-1024"]
     signatureAlgorithm: "ML-DSA-65"
+    rootCA: "hanzo-mldsa87-root"
+    alpn: []
     requireClientCert: true
 ```
 
 ---
 
+## Browser `.zt` Access (Hanzo Extension `v1.9.37+`)
+
+Open `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` directly in **Chrome, Brave, Arc, or Firefox** with **zero VPN and zero OS DNS edits**:
+
+- **`.zt`-only PAC rule:** Hanzo Extension (`v1.9.37+`) installs a scoped PAC policy routing only `.zt` hosts to the local `hanzod` Pure-PQ bridge at `127.0.0.1:9188`. All non-`.zt` browser traffic stays `DIRECT`.
+- **Transparent Pure-PQ mTLS:** `hanzod` (`127.0.0.1:9188`) resolves the target via `hanzo-dns` (`:9182`) and dials the upstream over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) using your active IAM identity.
+
+---
+
+## Self-Service IAM Multi-Tenant Privacy
+
+Every `.zt` name and lookup is isolated per IAM tenant — zero cross-org discovery and zero leakage:
+
+- **Blind `NXDOMAIN`:** Unauthorized or out-of-org lookups always return `NXDOMAIN` (never `REFUSED` or `403`), eliminating existence oracles across customer orgs and platform infrastructure.
+- **Opaque-Only LAN mDNS / RNS Broadcasts:** Local multicast and gossip frames carry only cryptographic `DestHash` identifiers — zero customer org names, hostnames, or service labels on the wire.
+- **Tenant-Keyed Caches:** DNS and proxy caches key strictly on `(caller_org, caller_sub, qname)` so cached resolutions never bleed across users or workspaces.
+- **Double Enforcement:** IAM policy is enforced twice — first at `hanzo-dns` resolution time and again at Pure-PQ mTLS 1.3 connect time — so even a raw IP or spoofed host fails closed.
+
+---
+
 ## Fail-Closed Transport Guarantees
 
-- **Zero Public Fallback:** `hanzo-git-ssh`, `hanzo link ssh`, and internal `.zt` service dialers fail closed immediately if the ZT tunnel or certificate chain is unavailable.
-- **Separate Dial vs. Bind Identities:** Workstation identities are granted `dial` permission only and cannot impersonate or bind production `.zt` endpoints.
+- **Zero Public Fallback:** `hanzo-git-ssh`, `hanzo link ssh`, and internal `.zt` service dialers fail closed immediately if the ZT fabric or certificate chain is unavailable.
+- **Zero Cross-Org Spoofing:** Name-constrained `ML-DSA-87` Root CAs enforce hard cryptographic separation across `*.hanzo.zt`, `*.lux.zt`, and `*.zoo.zt`.
 - **Audited Sessions:** Every administrative Git and SSH session emits signed JSONL audit receipts linked to the caller's Hanzo IAM principal and forwarded to [Hanzo O11y](/docs/o11y).
 
 ---
@@ -101,8 +156,8 @@ spec:
 ## Related
 
 <Cards>
-  <Card title="Zero Trust Networking Guide" href="/docs/zero-trust" description="Day-to-day workflows for hanzo link, git.zt, ssh.zt, and localhost sharing." />
-  <Card title="Hanzo Factory" href="/docs/factory" description="Canonical Git hosting over git.hanzo.zt with FIPS 203/204 SSH." />
-  <Card title="Hanzo IAM" href="/docs/iam" description="Short-lived X.509, ML-DSA, and SSH certificates minted by hanzo.id." />
-  <Card title="Hanzo KMS" href="/docs/kms" description="Root PKI CA custody and automated certificate rotation." />
+  <Card title="Zero Trust Networking Guide" href="/docs/zero-trust" description="Day-to-day workflows for hanzo link, git@git.hanzo.zt, ssh.zt, and hanzo auth ssh-cert." />
+  <Card title="Hanzo Factory" href="/docs/factory" description="Canonical Git hosting over git@git.hanzo.zt with FIPS 203/204 SSH." />
+  <Card title="Hanzo IAM" href="/docs/iam" description="Fabric-first auth over iam.zt:9653 and short-lived ML-DSA-65 / SSH certs." />
+  <Card title="Hanzo KMS" href="/docs/kms" description="Per-Org ML-DSA-87 Root CA custody and automated certificate rotation." />
 </Cards>

@@ -10,7 +10,17 @@ This document specifies the ZAP wire protocol, including message encoding, RPC s
 
 ## Wire Format
 
-ZAP uses a native zero-copy little-endian binary wire format for all messages.
+ZAP uses a single native zero-copy little-endian binary wire format for all service-to-service, node, and storage RPC.
+
+### Frame Types (`0x82` / `0x83` / `0x84`)
+
+Every ZAP message is prefixed with a 1-byte frame opcode and little-endian payload length:
+
+| Opcode | Name | Direction & Role |
+|---|---|---|
+| `0x82` | **Request** | Unary or stream-open RPC call carrying target service, method ID, correlation ID, and zero-copy payload |
+| `0x83` | **Response** | Terminal unary reply or status/exception matching the request correlation ID |
+| `0x84` | **Stream** | Full-duplex ordered stream chunk, watch event, or flow-control frame on an open stream |
 
 ### Message Structure
 
@@ -142,31 +152,33 @@ Client                          Server
 
 ## Transport Requirements
 
-### Cloud & Edge Transport Hierarchy (`/v1/zap`, `/v1/ws`, `/v1/sse`)
+### One Wire Protocol (Service-to-Service & Edge)
 
-All public Hanzo Cloud and `hanzod` services expose a zero-sidecar binary ZAP transport under the canonical `/v1` namespace ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) / [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+All internal Hanzo services, nodes, storage planes, and consensus peers speak **Pure Native Zero-Copy Binary PQ ZAP** directly (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + FIPS 204 `ML-DSA-65`, empty ALPN). There is zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero `etcd`/`kine`, and zero `ZooKeeper`/`NuRaft` anywhere in the stack.
 
-1. **QUIC WebTransport (Primary full-duplex):** `https://zap.hanzo.ai/v1/zap`
-2. **Binary WebSocket (Universal duplex fallback):** `wss://api.hanzo.ai/v1/ws`
-3. **Binary HTTP/2 RPC (Unary/stream):** `POST https://api.hanzo.ai/v1/zap` with `Content-Type: application/x-zap`
-4. **SSE Compatibility Stream:** `GET https://api.hanzo.ai/v1/sse?topic=...&cursor=...`
+At the browser and client edge ([HIP-0119](https://hips.hanzo.ai/hip-0119-hanzo-service-conventions) / [HIP-0128](https://hips.hanzo.ai/hip-0128-resource-surface-standard) / [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
+
+1. **Direct Pure-PQ Binary ZAP (Service-to-Service & CLI):** `zap+pq://<service>.<org>.zt:<port>` over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN)
+2. **Native Binary WebSocket (Browser & Client Streaming Edge):** `wss://api.hanzo.ai/v1/ws` carrying raw ZAP frames (`0x82`/`0x83`/`0x84`) inside WebSocket `BinaryMessage` frames — replacing UTF-8 SSE
+3. **Local Host & MicroVM IPC:** `zap+unix:///run/hanzo/<svc>.sock` and `zap+vsock://cid:<port>`
 
 Authenticated sessions automatically mint stateless `ZPT1` AES-256-GCM session tickets (`Method.TICKET = 0x0003`) for sub-microsecond cross-pod resumption without repeating IAM verification.
 
 ### Direct Pure-PQ TCP Transport (`zap+pq://`)
 
-Direct service-to-service and infrastructure ZAP connections use Pure-PQ TLS (`ML-KEM-1024` + `ML-DSA-65`):
+Direct service-to-service and infrastructure ZAP connections enforce Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` key exchange + `ML-DSA-65` mutual TLS, empty ALPN — no classical/hybrid fallback):
 
-- Infrastructure HA / Kine KV CAS (`hanzoai/ha` Quasar): `:9182`
-- Cloud ZAP listener: `:9653`
-- Node / Engine ZAP listener: `:3692`
-- Connection: Persistent, bidirectional, length-prefixed binary frames
+- Quasar HA / `hanzo-dns` `.zt` & `.rns.zt` resolver (`hanzoai/ha`): `:9182`
+- IAM fabric & Cloud ZAP listener (`iam.zt`, `hanzo serve --zap-addr`): `:9653`
+- Node / Engine ZAP listener (`hanzod`): `:3692`
+- S3 native ZAP plane (`s3 -s3.port.zap`): `:18901`
+- Connection: Persistent, bidirectional, `0x82`/`0x83`/`0x84` binary frames
 
 Connection URL format:
 ```text
-zap+pq://host:port   # Canonical Pure-PQ TLS (ML-KEM-1024 + ML-DSA-65)
-zap+tls://host:port  # Standard TLS
-zap://host:port      # Loopback development only
+zap+pq://host:port          # Canonical Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN)
+zap+unix:///run/hanzo/s.sock # Local host IPC (kernel peer credentials)
+zap+vsock://cid:9650        # Host <-> hanzo-vm guest agent IPC
 ```
 
 ### Unix Socket Transport
@@ -174,64 +186,54 @@ zap://host:port      # Loopback development only
 For local IPC:
 
 ```text
-zap+unix:///path/to/socket
+zap+unix:///run/hanzo/iam.sock
 ```
 
-### WebSocket Transport
+### Binary WebSocket Edge Transport (`/v1/ws`)
 
 For browser and NAT-traversed clients:
 
 ```text
 wss://api.hanzo.ai/v1/ws
-zap+wss://host:port/v1/ws  # Direct TLS alias
 ```
 
-Binary WebSocket frames carry native ZAP v2 request/response envelopes (`magic: 5a 41 50 00`).
+Every WebSocket `BinaryMessage` carries a native ZAP binary frame (`0x82` request, `0x83` response, `0x84` stream chunk) directly with zero UTF-8 text or SSE framing overhead.
 
 ## Security
 
-### Post-Quantum Handshake
+### Strict Pure-PQ TLS 1.3 Handshake (Empty ALPN)
 
-When using `zap+pq://`:
-
-```text
-Client                          Server
-  |                                |
-  |  PQHandshakeInit               |
-  |  - X25519 public key           |
-  |  - ML-KEM-768 public key       |
-  |  - Nonce                       |
-  |  - Version                     |
-  |------------------------------->|
-  |                                |
-  |  PQHandshakeResponse           |
-  |  - X25519 public key           |
-  |  - ML-KEM ciphertext           |
-  |  - Identity signature (opt)    |
-  |  - Server nonce                |
-  |<-------------------------------|
-  |                                |
-  |  [Derive shared secret]        |
-  |  sk = HKDF(X25519_DH ||        |
-  |            ML-KEM_decap)       |
-  |                                |
-  |  PQChannelMessage (encrypted)  |
-  |<------------------------------>|
-```
-
-### Channel Messages
-
-After handshake, all RPC messages are encrypted:
+When dialing `zap+pq://`, peers establish a Strict Pure-PQ TLS 1.3 session with empty ALPN (`NextProtos: nil`) so ZAP frames ride directly on the encrypted record stream without HTTP negotiation:
 
 ```text
-struct PQChannelMessage
-  sequence UInt64        # Replay protection
-  ciphertext Data        # AEAD encrypted
-  tag Data               # Authentication tag
-  associatedData Data    # Plaintext metadata
+Client                                   Server
+  |                                        |
+  |  TLS 1.3 ClientHello                   |
+  |  - Group: ML-KEM-1024 (FIPS 203)       |
+  |  - ALPN: (empty)                       |
+  |  - SNI: <service>.<org>.zt or .rns.zt  |
+  |--------------------------------------->|
+  |                                        |
+  |  TLS 1.3 ServerHello + CertVerify      |
+  |  - ML-KEM-1024 ciphertext              |
+  |  - ML-DSA-65 cert (Per-Org ML-DSA-87   |
+  |    Name-Constrained CA or RNS DestHash)|
+  |<---------------------------------------|
+  |                                        |
+  |  Client Certificate + CertVerify       |
+  |  - ML-DSA-65 mutual auth               |
+  |--------------------------------------->|
+  |                                        |
+  |  0x82 / 0x83 / 0x84 Binary ZAP Frames  |
+  |<======================================>|
 ```
 
-Encryption: ChaCha20-Poly1305 or AES-256-GCM
+### Trust Verification
+
+Two orthogonal verification modes cover both managed organizations and permissionless peer-to-peer meshes:
+
+- **Per-Org Name-Constrained PQ Root CA Federation:** Separate `ML-DSA-87` Root CAs per brand (Hanzo `*.hanzo.zt`, Lux `*.lux.zt`, Zoo `*.zoo.zt`) with X.509 Name Constraints — zero brand bleed, zero cross-org spoofing.
+- **CA-less `DestHash` Pinning (RNS Peers):** Permissionless `<dest_hash>.rns.zt` peers verify directly against `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` with zero central CA.
 
 ## Error Handling
 

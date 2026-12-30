@@ -1,142 +1,41 @@
 ---
 title: Architecture
-description: System design, data flow, and component interactions in Hanzo DNS.
+description: Native hanzo-dns architecture — Pure-PQ ZAP (:9182) resolution for .zt and .rns.zt zones, RNS DestHash discovery, Per-Org ML-DSA-87 Name-Constrained Root CAs, and public DNS sync.
 ---
 
-Hanzo DNS is a multi-tenant DNS management system with SQL as the source of truth, CoreDNS as the authoritative resolver, and Cloudflare at the edge.
+**Hanzo DNS (`hanzo-dns`)** combines native private `.zt` / `<dest_hash>.rns.zt` resolution over Pure-PQ ZAP (`:9182`) with multi-tenant public zone management backed by Hanzo SQL.
 
 ## System Overview
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Hanzo Console                         │
-│  features/dns/  (tRPC + @hanzo/ui components)           │
-│  Zone list → Record table → Audit log → DIG tool        │
-└──────────────┬──────────────────────────────────────────┘
-               │ tRPC (org-scoped)
-┌──────────────▼──────────────────────────────────────────┐
-│  SQL        (Prisma)                                     │
-│  DnsZone, DnsRecord, DnsAuditLog — scoped by orgId      │
-└──────┬─────────────────────────────┬────────────────────┘
-       │                             │
-┌──────▼──────────┐    ┌─────────────▼───────────────────┐
-│  DNS Operator    │    │  Cloudflare Sync Controller     │
-│  (Go, K8s)       │    │  CF API reconciliation          │
-│  CRDs → CoreDNS  │    │  for public zones               │
-└──────┬──────────┘    └─────────────────────────────────┘
-       │ POST /v1/dns/sync
-┌──────▼──────────────────────────────────────────────────┐
-│  CoreDNS (hanzodns plugin)                               │
-│  In-memory zone store → :53 resolution                   │
-│  :8443 REST API (OIDC-protected)                         │
-└─────────────────────────────────────────────────────────┘
+```text
+Workstation / Pod / hanzod
+   │
+   ├──► hanzo-dns (local resolver)
+   │       ├── *.hanzo.zt / *.lux.zt / *.zoo.zt  ──► Pure-PQ ZAP (:9182) ──► Quasar HA
+   │       └── <dest_hash>.rns.zt                ──► LAN mDNS/multicast + Multi-hop ZAP Gossip
+   │
+   └──► Public Zones (/v1/dns) ──► Hanzo SQL ──► DNS Operator ──► Edge DNS Sync
 ```
 
-## Components
+## Native `.zt` & `.rns.zt` Resolution (`:9182`)
 
-### Hanzo Console (UI + API)
+1. **Managed Org Zones (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`):**
+   - Authoritative service endpoints and `pinned_writer` targets live in **Quasar HA** (`hanzoai/ha`, `:9182`) — zero `etcd`, zero `kine`, zero `ZooKeeper`, zero `gRPC`.
+   - `hanzo-dns` queries and subscribes to live updates over Strict Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`, `ML-KEM-1024` + `ML-DSA-65`, empty ALPN).
+   - Each brand is isolated by its own **Name-Constrained `ML-DSA-87` Root CA** (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) — zero brand bleed and zero cross-org spoofing.
 
-The Console provides the user-facing interface for DNS management. It's implemented as a feature module within the existing Hanzo Console application.
+2. **Permissionless RNS Discovery (`<dest_hash>.rns.zt`):**
+   - Every peer derives a 128-bit destination hash: `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]`.
+   - Peers broadcast `ML-DSA-65`-signed announces over **LAN mDNS / multicast** (opaque-only — zero customer names in multicast) and **multi-hop Pure-PQ ZAP gossip**.
+   - `hanzo-dns` resolves `<dest_hash>.rns.zt` directly from verified announces; TLS 1.3 handshakes pin the peer's `ML-DSA-65` public key against `<dest_hash>` (CA-less verification).
 
-**Stack**: Next.js, React, tRPC, Prisma, @hanzo/ui
+3. **Browser `.zt` Bridge & Multi-Tenant Privacy:**
+   - **Hanzo Extension (`v1.9.37+`)** installs a `.zt`-only PAC rule pointing `.zt` domains to the local `hanzod` Pure-PQ bridge (`127.0.0.1:9188`, all other traffic `DIRECT`) so Chrome/Brave/Arc/Firefox open `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` with zero VPN or OS DNS edits.
+   - **Blind `NXDOMAIN`:** Unauthorized or cross-org queries return `NXDOMAIN` — zero existence oracle across customer orgs or platform infra.
+   - **Tenant-Keyed Caches & Double Enforcement:** DNS and proxy caches key on `(caller_org, caller_sub, qname)` and enforce IAM policy at both resolve time and Pure-PQ mTLS 1.3 connect time.
 
-**Key files**:
-- `features/dns/types.ts` — Zod schemas for validation
-- `features/dns/server/dnsRouter.ts` — tRPC router with org-scoped CRUD
-- `features/dns/hooks.ts` — React Query hooks with cache invalidation
-- `features/dns/components/` — Dashboard, zone list, record table, forms
+## Public Zone Pipeline
 
-### SQL (Source of Truth)
-
-All DNS state lives in SQL, managed by Prisma:
-
-- **DnsZone** — Zone metadata, org scoping, CF zone linkage
-- **DnsRecord** — DNS records with CF sync flag and tracking
-- **DnsAuditLog** — Change history with user attribution
-
-SQL is the **single source of truth**. CoreDNS and Cloudflare are derived views that are reconciled by the operator.
-
-### DNS Operator (Reconciliation)
-
-A Kubernetes operator written in Go with controller-runtime. It has four controllers:
-
-1. **DnsZone Controller** — Syncs zone records to CoreDNS via `/v1/dns/sync`
-2. **DnsRecord Controller** — Validates records and triggers zone re-sync
-3. **Cloudflare Controller** — Pushes records with `syncToCloudflare` to CF API
-4. **SQL Watcher** — Polls PG for changes and creates/updates CRDs
-
-### CoreDNS (Authoritative DNS)
-
-A CoreDNS fork with the `hanzodns` plugin that provides:
-
-- **In-memory zone store** — Thread-safe record storage
-- **REST API** (`:8443`) — CRUD operations + bulk sync
-- **DNS handler** (`:53`) — Serves DNS queries from the in-memory store
-- **OIDC middleware** — JWT validation for API access
-
-### Cloudflare (Edge DNS)
-
-Cloudflare provides edge DNS resolution for public zones. Records are pushed via the CF API by the DNS Operator when `syncToCloudflare` is set.
-
-## Data Flow
-
-### Record Creation
-
-```
-User → Console UI → tRPC createRecord → SQL INSERT
-                                              ↓
-                              Audit log entry created
-                                              ↓
-                         DNS Operator detects change
-                              ↓                    ↓
-                     CoreDNS /v1/dns/sync    CF API (if sync=true)
-                              ↓                    ↓
-                     DNS resolution (:53)    Edge resolution
-```
-
-### DNS Query Resolution
-
-```
-Client → :53 query → CoreDNS hanzodns plugin
-                          ↓
-                   In-memory store lookup
-                          ↓
-              Match found → DNS response
-              No match → NXDOMAIN or fallback
-```
-
-## Design Decisions
-
-### Why SQL as Source of Truth?
-
-- Console already uses Prisma/SQL — no new infrastructure
-- Relational model fits zone/record hierarchy naturally
-- ACID transactions for consistent audit logging
-- Prisma migrations for schema evolution
-
-### Why Not K8s ConfigMaps?
-
-- ConfigMaps have size limits (1MB)
-- No built-in multi-tenancy or access control
-- CRDs are used as an intermediate representation, not as source of truth
-
-### Why Cloudflare at Edge?
-
-- Global anycast network for low-latency DNS resolution
-- Built-in DDoS protection
-- Existing infrastructure (6 zones already managed)
-- Automatic SSL certificate management
-
-### Why CoreDNS as Engine?
-
-- Existing fork (`hanzo/dns`) with custom `hanzodns` plugin
-- Plugin architecture allows custom behavior
-- Production-grade DNS server used by Kubernetes
-- In-memory store for fast resolution
-
-## Security
-
-- **OIDC**: CoreDNS API protected by JWT validation (Hanzo IAM tokens)
-- **Org Scoping**: All tRPC procedures enforce org membership
-- **Audit Logging**: Every change tracked with user, action, details
-- **RBAC**: Org owners manage zones, members view-only (Phase 5)
+- **Hanzo SQL (Source of Truth):** Stores org-scoped public `DnsZone`, `DnsRecord`, and `DnsAuditLog` rows.
+- **Canonical `/v1/dns` API:** Authenticated by Hanzo IAM over UDS / Pure-PQ ZAP (`iam.zt:9653`); every mutation writes an immutable audit log entry.
+- **Edge Reconciliation:** Reconciles public records to edge DNS providers when edge sync is enabled.

@@ -6,11 +6,14 @@ description: Install and run hanzod in the background on macOS, Linux, and Windo
 
 # Hanzo Node (`hanzod`) & Device Linking
 
-**`hanzod`** is the per-machine Hanzo daemon (`127.0.0.1:3690` daemon API,
-`:3692` Pure-PQ native binary ZAP with `ZPT1` stateless session tickets, `:9182`
-Quasar HA / Kine ZAP KV CAS per [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts),
-`:9630` sovereign L1 RPC, `:9631` P2P — zero gRPC, zero sidecars). Leave `hanzod` running in the
+**`hanzod`** (`hanzo node`) is the per-machine Hanzo daemon (`127.0.0.1:3690` daemon API,
+`127.0.0.1:9188` local Pure-PQ `.zt` browser bridge for Hanzo Extension `v1.9.37+`,
+`:3692` Strict Pure-PQ native binary ZAP `0x82`/`0x83`/`0x84` with `ML-KEM-1024` + `ML-DSA-65` and empty ALPN, `:9182`
+Quasar HA & native `hanzo-dns` `.zt` / `<dest_hash>.rns.zt` resolver per [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts),
+`:9630` sovereign L1 RPC, `:9631` P2P — zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero `etcd`/`kine`, zero `ZooKeeper`/`NuRaft`, zero sidecars). Leave `hanzod` running in the
 background and your machine automatically links to your Hanzo org:
+
+- **Browser `.zt` bridge (`127.0.0.1:9188`)** — pairs with **Hanzo Extension (`v1.9.37+`)** via a `.zt`-only PAC rule (all other traffic `DIRECT`) so `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` open natively in Chrome/Brave/Arc/Firefox with zero VPN or OS DNS edits, tenant-keyed `(caller_org, caller_sub, qname)` caches, blind `NXDOMAIN`, and double IAM enforcement at resolve + Pure-PQ mTLS 1.3 connect time.
 
 - **Automatic device linking** — registers your CPU, GPUs, and VRAM in your org
   fleet using your [Hanzo IAM](/docs/quickstart) identity.
@@ -212,21 +215,24 @@ Or install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
    **Hanzo Node Console** window for blockchain RPC (`:9630`), local AI cluster
    status, `<network>.zt` overlay identity, models, and live logs.
 
-## Automatic Device Linking, `ssh.zt`, `git.zt`, Sharing & Public Compute (`hanzo link`)
+## Automatic Device Linking, `ssh.zt`, `git@git.hanzo.zt`, `hanzo serve` & Public Compute
 
-One top-level command connects your machine to Hanzo Zero Trust, Fleet (`/v1/fleet`), post-quantum Git (`git.zt`), IAM-secured SSH (`ssh.zt`), localhost sharing (`*.share.hanzo.ai`), and optional public compute contribution:
+One top-level CLI connects your machine to Hanzo Zero Trust, `hanzo-dns` (`.zt` & `<dest_hash>.rns.zt`), Fleet (`/v1/fleet`), post-quantum Git (`git@git.hanzo.zt`), IAM-secured SSH (`ssh.zt`), localhost sharing (`*.share.hanzo.ai`), and Pure-PQ ZAP services:
 
 ```bash
-hanzo auth login                                            # authenticate once with Hanzo IAM
-hanzo link                                                  # link this machine to Hanzo ZT & Fleet
+hanzo auth login                                            # fabric-first auth via iam.zt:9653 (Pure-PQ ZAP)
+hanzo auth ssh-cert                                         # mint short-lived IAM SSH cert via iam.zt:9653
+hanzo node                                                  # run hanzod foreground (or `hanzod install` for service)
+hanzo serve --zap-addr 127.0.0.1:9653                       # serve Pure-PQ binary ZAP directly
+hanzo link                                                  # link machine to org .zt fabric, hanzo-dns & Fleet
 hanzo link --name "$(hostname -s)" --contribute             # link + opt in to public compute contribution
 hanzo link --name "$(hostname -s)" --contribute --stake 1000 # link + contribute with Stake-for-SI boost (LUX/AI/ZOO)
 hanzo link ssh                                              # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git                                              # configure PQ Factory Git over git.zt
+hanzo link git                                              # configure PQ Factory Git over git@git.hanzo.zt
 hanzo link 3000                                             # publish localhost:3000 -> https://<token>.share.hanzo.ai
 ```
 
-Passing `--contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and Ed25519-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state afterward with the flat `hanzo contribute` command — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
+Passing `--contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state afterward with the flat `hanzo contribute` command — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
 
 <Steps>
 
@@ -240,7 +246,7 @@ On any workstation, GPU node, or cloud host:
 hanzo link ssh
 ```
 
-`sshd` stays bound strictly to `127.0.0.1:22`. Sessions authenticate with your Hanzo IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`) with zero open inbound ports.
+`sshd` stays bound strictly to `127.0.0.1:22`. Sessions authenticate with short-lived IAM SSH certificates (`hanzo auth ssh-cert` over `iam.zt:9653`) over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) with zero open inbound ports.
 
 </Step>
 
@@ -273,9 +279,9 @@ ssh <user>@<node>.ssh.zt
 
 </Steps>
 
-## Native MicroVM Workloads with OS-Native GPU Acceleration (`hanzo-vm` + `hanzod`) [#native-microvm-workloads]
+## Rootless MicroVM Workloads with OS-Native GPU Acceleration (`hanzo vm` + `hanzod`) [#native-microvm-workloads]
 
-Any joined machine can run hardware-isolated native microVMs (`hanzo-vm`) with OS-native GPU acceleration managed directly or through the local `hanzod` daemon (`127.0.0.1:3690`).
+Any joined machine can run rootless, hardware-isolated microVMs (`hanzo vm` / `hanzo-vm`) with OS-native GPU acceleration — zero `bwrap`, zero `containerd`, zero `ttrpc`, controlled exclusively over Pure-PQ binary ZAP (`zap+unix://`, `zap+vsock://`, `zap+pq://`):
 
 ### Per-OS Hypervisor & GPU Acceleration Matrix
 
@@ -356,5 +362,5 @@ Settings → Node → Open Node Console** (or from the tray menu) to inspect:
   <Card title="Hanzo VM" href="/docs/vm" description="Sub-100ms native hardware microVMs (hanzo-vm) and GPU vsock bridges." />
   <Card title="Hanzo OS" href="/docs/os" description="Declarative operating system shipping hanzod, hanzo-vm, and hanzo-kube." />
   <Card title="Hanzo ZT" href="/docs/zt" description="Pure-PQ .zt mesh fabric securing ssh.zt, git.hanzo.zt, and cluster links." />
-  <Card title="Hanzo Factory (git.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT via hanzo-git-ssh." />
+  <Card title="Hanzo Factory (git@git.hanzo.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT via hanzo-git-ssh and hanzo auth ssh-cert." />
 </Cards>

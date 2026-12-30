@@ -12,7 +12,7 @@ Hanzo separates **infrastructure substrate**, **platform & project workloads**, 
 
 | Layer | Commands | Scope & Lifecycle |
 | --- | --- | --- |
-| **1. Infrastructure Substrate** | `hanzo start` · `hanzo stop` · `hanzo restart` | Boots/halts the warm local `k3s` Kubernetes cluster (`hanzoai/vm` on macOS/Windows, native cgroups/containerd on Linux) and `hanzod` daemon. Stays warm across projects. |
+| **1. Infrastructure Substrate** | `hanzo start` · `hanzo stop` · `hanzo restart` | Boots/halts the warm local `hanzo-kube` runtime, rootless `hanzo vm` microVMs (zero `bwrap`/`containerd`/`ttrpc`), and `hanzod` (`hanzo node`) daemon. Stays warm across projects. |
 | **2. Platform & Project Workloads** | `hanzo up` · `hanzo down` · `hanzo status` | Reconciles `hanzo.yaml` / `compose.yaml` into isolated Kubernetes namespaces (e.g. `hanzo-cloud`, `solar-crm`) so multiple apps run side-by-side without port collisions. |
 | **3. Interactive Coding & Models** | `hanzo dev` · `hanzo pull` · `hanzo engine serve` | Runs the terminal coding agent (`hanzoai/dev-v1`) with HIP-0300 MCP tools and optional local `zen6-flash` weights against your local or cloud `/v1` gateway. |
 

@@ -28,19 +28,21 @@ status: shipped
 Connect any workstation, GPU box, or cloud host with zero open inbound ports, zero `cloudflared`, and zero ngrok:
 
 ```bash
-hanzo auth login                                # authenticate once with Hanzo IAM
-hanzo link                                      # join org ZT overlay & register with /v1/fleet
+hanzo auth login                                # authenticate fabric-first over iam.zt:9653 (Pure-PQ ZAP)
+hanzo auth ssh-cert                             # mint short-lived IAM SSH cert for git.hanzo.zt & ssh.zt
+hanzo link                                      # join org .zt overlay, hanzo-dns (:9182) & /v1/fleet
 hanzo link --name "$(hostname -s)" --contribute # link + opt in to public compute contribution
 hanzo link ssh                                  # host IAM-secured ssh.zt (127.0.0.1:22 only)
-hanzo link git                                  # configure PQ Factory Git over git.zt (hanzo-git-ssh)
+hanzo link git                                  # configure PQ Factory Git over git@git.hanzo.zt (hanzo-git-ssh)
 hanzo link 3000                                 # share localhost:3000 -> https://<token>.share.hanzo.ai
 ```
 
-- **`--contribute` & `hanzo contribute`**: Links the machine on ZT + `/v1/devices` (`share_scope = "network"`), Ed25519-signs `~/.hanzo/contribute/policy.json`, and joins the 48-hour cohort over `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, and `/v1/network/settlements` — see [The Network](/docs/network#contribute-idle-compute).
+- **`--contribute` & `hanzo contribute`**: Links the machine on ZT + `/v1/devices` (`share_scope = "network"`), `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json`, and joins the 48-hour cohort over `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, and `/v1/network/settlements` — see [The Network](/docs/network#contribute-idle-compute).
 
-- **`git.zt`**: Fail-closed PQ Git SSH (`hanzo-git-ssh`, FIPS 203 ML-KEM KEX + FIPS 204 ML-DSA keys, audited to `~/.hanzo/audit/git-push.jsonl`).
-- **`ssh.zt`**: IAM JWT over TLS 1.3 (`ML-KEM-1024` / `X25519MLKEM768`) with `Host ssh.zt *.ssh.zt` in `~/.ssh/config`.
-- **Zero-Trust Share (`POST /v1/share/enable`)**: Server-side IAM zrok provisioning from your `hanzo login` JWT (no manual `zrok enable`, supports `proxy`, `web`, `static`/`caddy`, `tcpTunnel`, `udpTunnel` via `--backend-mode` and optional `--name`).
+- **`git@git.hanzo.zt`**: Fail-closed PQ Git SSH (`hanzo-git-ssh`, Strict FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` certs via `hanzo auth ssh-cert`, audited to `~/.hanzo/audit/git-push.jsonl`).
+- **`ssh.zt`**: Short-lived IAM SSH certs minted over `iam.zt:9653` Pure-PQ ZAP with Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`).
+- **Private DNS (`hanzo-dns`) & RNS Discovery**: Native `hanzo-dns` resolves `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and permissionless `<dest_hash>.rns.zt` (`DestHash = SHA-256(ML-DSA-65 pubkey)[..16]`) over Pure-PQ ZAP (`:9182`) with Per-Org `ML-DSA-87` Name-Constrained Root CAs and CA-less RNS pinning.
+- **Zero-Trust Share (`POST /v1/network/share/enable`)**: Server-side IAM zrok provisioning from your `hanzo auth login` token (supports `proxy`, `web`, `static`, `tcpTunnel`, `udpTunnel` via `--backend-mode` and optional `--name`).
 
 ## Architecture & contract
 
@@ -123,7 +125,7 @@ curl -s -X POST https://api.hanzo.ai/v1/mcp \
 
 ## Next steps & Hanzo University
 
-- [Zero Trust Networking (zt)](/docs/zero-trust) · [Hanzo Factory (`git.zt`)](/docs/factory) · [Sovereign Zero-Trust AI](/docs/cybersecurity/sovereign-zero-trust) · [The Network](/docs/network)
+- [Zero Trust Networking (zt)](/docs/zero-trust) · [Hanzo Factory (`git@git.hanzo.zt`)](/docs/factory) · [Sovereign Zero-Trust AI](/docs/cybersecurity/sovereign-zero-trust) · [The Network](/docs/network)
 
 - **[SYS 103 — Systems Engineering](https://hanzo.university/systems-engineering)** ([Launch interactive lab on hanzo.app/learn](https://hanzo.app/learn/systems-engineering))
 - **[CYB 401 — Sovereign Zero-Trust AI](https://hanzo.university/sovereign-zero-trust-ai)** ([Launch interactive lab on hanzo.app/learn](https://hanzo.app/learn/sovereign-zero-trust-ai))

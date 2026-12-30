@@ -42,7 +42,7 @@ Configure this machine and workspace so you can operate the entire Hanzo AI Oper
 4. Wire Hanzo CLI, Local Runtime Lifecycle, Desktop, Mobile, Dev, Bot & Live Usage Visibility:
    - Install native CLI + Dev + MCP + local inference engine: `curl -fsSL https://hanzo.sh | sh` (or `npm i -g hanzo`)
    - Sign in with `hanzo auth login` (or headless wallet signup + free API key via https://hanzoskills.com/hanzo.md) and export HANZO_API_KEY.
-   - Canonical local CLI lifecycle: `hanzo start` / `hanzo stop` / `hanzo restart` control the local runtime (VM, k3s, containerd); `hanzo up` / `hanzo down` control Hanzo Cloud & app workloads (keeping k3s and image caches warm on `down`); `hanzo ps`, `hanzo status`, `hanzo doctor`, `hanzo reset` inspect and reset local state.
+   - Canonical local CLI lifecycle: `hanzo start` / `hanzo stop` / `hanzo restart` control the local runtime (rootless `hanzo vm`, `hanzo-kube`, `hanzod` — zero `bwrap`/`containerd`/`ttrpc`); `hanzo up` / `hanzo down` control Hanzo Cloud & app workloads (keeping runtime and VFS caches warm on `down`); `hanzo node`, `hanzo serve --zap-addr`, `hanzo auth ssh-cert`, `hanzo ps`, `hanzo status`, `hanzo doctor`, `hanzo reset` manage and inspect local state.
    - Install Hanzo Desktop & Mobile from https://hanzo.ai/download (docs: /docs/apps/desktop & /docs/apps/mobile) and sign in with the same Hanzo ID so ALL local & cloud agents, sessions, bot runs, and spend show up in one control plane.
    - Launch agents through the Hanzo CLI (`hanzo dev`, `hanzo --claude`, `hanzo --codex`, `hanzo --cursor`, `hanzo --agy`, `hanzo --gemini`; add `--cloud` to run model calls on your Hanzo plan) so every session and tool call registers in Hanzo Desktop & CLI automatically.
    - Verify live access & usage now: run `hanzo billing tier`, `hanzo billing balance`, and `hanzo usage summary`.
@@ -135,7 +135,7 @@ hanzo login                           # or headless wallet signup: https://hanzo
 - **Download Hanzo Desktop** (macOS / Windows / Linux): **[hanzo.ai/download](https://hanzo.ai/download)** (or **[hanzo.ai/desktop](https://hanzo.ai/desktop)**) and sign in with the same Hanzo ID.
 - **Canonical local CLI lifecycle** (runtime vs. workload separation):
   ```bash
-  hanzo start                 # start local runtime (VM, k3s, containerd)
+  hanzo start                 # start local runtime (rootless hanzo vm, hanzo-kube, hanzod)
   hanzo up                    # start Hanzo Cloud & configured apps (auto-starts runtime)
   hanzo ps                    # show local runtime, k3s, Cloud, hanzod & sandboxes
   hanzo down                  # stop Cloud & apps, keeping k3s + image cache warm

@@ -1,12 +1,12 @@
 ---
 icon: Cpu
 title: Hanzo VM
-description: Sub-100ms cold-boot native hardware microVMs (hanzo-vm) and Kubernetes CRI daemon (hanzo-container) across Linux KVM, macOS Hypervisor.framework, and Windows WHPX over Pure-PQ ZAP control planes with Hanzo VFS.
+description: Sub-100ms rootless hardware microVMs (`hanzo vm` / `hanzo-vm`) and Kubernetes CRI daemon (`hanzo-container`) across Linux KVM, macOS Hypervisor.framework, and Windows WHPX over Pure-PQ ZAP — zero bwrap, zero containerd, zero ttrpc.
 ---
 
 # Hanzo VM
 
-**Hanzo VM** (`hanzo-vm` + `hanzo-container`) is Hanzo's native hardware-virtualized microVM runtime and Kubernetes Container Runtime Interface (CRI) daemon. It boots isolated hardware microVMs in **under 100ms** across Linux (`/dev/kvm`), macOS (`Hypervisor.framework`), and Windows (`WHPX`) from a single native binary — with zero external VM shims, zero legacy RPC sidecars, and zero external container shims.
+**Hanzo VM** (`hanzo vm`, `hanzo-vm` + `hanzo-container`) is Hanzo's rootless hardware-virtualized microVM runtime and Kubernetes Container Runtime Interface (CRI) daemon. It boots isolated hardware microVMs in **under 100ms** across Linux (`/dev/kvm`), macOS (`Hypervisor.framework`), and Windows (`WHPX`) from a single native binary — with **zero `bwrap`**, **zero `containerd`**, **zero `ttrpc`**, and **zero `gRPC`**.
 
 - **Product overview:** [hanzo.ai/vm](https://hanzo.ai/vm)
 - **Kubernetes integration:** [Hanzo K8s](/docs/k8s)
@@ -21,7 +21,7 @@ description: Sub-100ms cold-boot native hardware microVMs (hanzo-vm) and Kuberne
 |---|---|
 | **VMM (`hanzo-vm`)** | Single-binary hardware microVM monitor targeting `/dev/kvm` (Linux `amd64`/`arm64`), `Hypervisor.framework` (macOS Apple Silicon/Intel), and `WHPX` (Windows) |
 | **CRI Daemon (`hanzo-container`)** | Native Kubernetes CRI server (`RuntimeClass: vm`) launching pod sandboxes directly as `hanzo-vm` microVMs over Pure-PQ binary ZAP |
-| **Control Plane Transport** | Native binary [ZAP](/docs/zap) over `zap+unix://` (host socket), `zap+vsock://` (guest agent), and `zap+pq://` (cluster control plane) |
+| **Control Plane Transport** | Pure Native Zero-Copy Binary PQ [ZAP](/docs/zap) (`0x82`/`0x83`/`0x84`) over `zap+unix://` (host socket), `zap+vsock://` (guest agent), and `zap+pq://` (Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`, empty ALPN) — zero `ttrpc`, zero `gRPC` |
 | **Image Pulls** | `N=4` pipelined concurrent OCI layer pulls from the `.zt` registry mirror (`oci.hanzo.ai` / `registry.zt`), directly unpacked into content-addressed VFS layers |
 | **Memory Density** | Dynamic `virtio-balloon` reclamation paired with in-guest `zram0` compressed swap for high-density multi-tenant sandbox packing |
 | **Storage (`Hanzo VFS`)** | Embedded [Hanzo VFS](/docs/vfs) (`FOPEN_DIRECT_IO` / `cache=none`) mounted straight into the guest — zero `virtiofsd` sidecars |
@@ -37,20 +37,20 @@ Every lifecycle operation — pod creation, container exec, log streaming, port 
 |---|---|---|
 | `zap+unix:///run/hanzo/vm.sock` | Local `hanzo-kube` / `hanzod` -> `hanzo-container` | Kernel peer UID/GID credentials |
 | `zap+vsock://cid:9650` | Host `hanzo-vm` -> Guest `hanzo-guestd` | Hardware virtio-vsock isolation, zero guest IP required |
-| `zap+pq://vm-node.zt:9650` | Fleet scheduler -> Remote host | Pure-PQ mTLS (`MLKEM1024` + `ML-DSA-65`) via `/etc/hanzo/pki/ca.crt` |
+| `zap+pq://vm-node.zt:9650` | Fleet scheduler -> Remote host | Strict Pure-PQ mTLS (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) via Per-Org `ML-DSA-87` Root CA |
 
 ---
 
 ## Quick Start
 
-### Boot a Local Hardware MicroVM (`hanzo-vm`)
+### Boot a Rootless Hardware MicroVM (`hanzo vm` / `hanzo-vm`)
 
 ```bash
 # Inspect hypervisor and GPU acceleration backends
-hanzo-vm gpu-info --json
+hanzo vm gpu-info --json
 
-# Boot an isolated microVM in <100ms with Hanzo VFS rootfs and zram0
-hanzo-vm run \
+# Boot a rootless isolated microVM in <100ms (zero bwrap, zero containerd, zero ttrpc)
+hanzo vm run \
   --image oci.hanzo.ai/hanzoai/runner:latest \
   --vcpus 4 \
   --memory 4Gi \

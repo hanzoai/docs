@@ -1,14 +1,14 @@
 ---
 title: Hanzo Zero Trust
-description: Zero-trust overlay networking SDKs with ZAP transport for 6 programming languages
+description: Strict Pure-PQ Zero-Trust fabric (.hanzo.zt, .lux.zt, .zoo.zt, .rns.zt) over native binary ZAP (0x82/0x83/0x84) with Per-Org ML-DSA-87 Root CAs, hanzo-dns (:9182), and RNS DestHash discovery.
 ---
 
 import { Card, Cards } from '@hanzo/docs-base-ui/components/card';
-import { BookOpenIcon, RocketIcon, CodeIcon, NetworkIcon, ShieldIcon, ServerIcon } from 'lucide-react';
+import { BookOpenIcon, RocketIcon, CodeIcon, NetworkIcon, ShieldIcon } from 'lucide-react';
 
 # Hanzo Zero Trust
 
-**Hanzo ZT** is a post-quantum zero-trust overlay networking SDK suite with Pure-PQ TLS 1.3 (`MLKEM1024` + `ML-DSA-65`) and native binary ZAP transport. It provides mTLS encryption over `.zt` addresses, NAT traversal, Hanzo IAM authentication, and billing enforcement across 6 programming languages.
+**Hanzo ZT** is a Strict Pure-PQ Zero-Trust networking fabric speaking one wire protocol: **Pure Native Zero-Copy Binary PQ ZAP** (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`, empty ALPN). Zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero open public ports.
 
 - **Product overview:** [hanzo.ai/zt](https://hanzo.ai/zt)
 - **Unified docs:** [docs.hanzo.ai/docs](https://docs.hanzo.ai/docs)
@@ -16,24 +16,24 @@ import { BookOpenIcon, RocketIcon, CodeIcon, NetworkIcon, ShieldIcon, ServerIcon
 
 ## Key Features
 
-- **Zero Trust Overlay**: x509 mTLS network with NAT traversal, no open ports required
-- **ZAP Transport**: Cap'n Proto RPC over ZT fabric with zero-copy binary framing
-- **Hanzo IAM Auth**: JWT authentication via hanzo.ai with external JWT support
-- **Billing Enforcement**: Balance check before dial, usage recording after session
-- **6 Language SDKs**: Rust, Go, TypeScript, Python, C++, and C with consistent APIs
-- **MCP Integration**: ZAP transport trait impl with zt:// URL scheme
+- **Strict Pure-PQ TLS 1.3 (Empty ALPN):** FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` mutual authentication on every `.zt` and `.rns.zt` link
+- **Per-Org Name-Constrained Root CAs:** Separate `ML-DSA-87` Root CAs per brand (Hanzo `*.hanzo.zt`, Lux `*.lux.zt`, Zoo `*.zoo.zt`) with X.509 Name Constraints — zero brand bleed, zero cross-org spoofing
+- **Native `hanzo-dns` (`:9182`):** Resolves `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` directly over Pure-PQ ZAP
+- **RNS Peer Discovery & CA-less Pinning:** 128-bit `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` signed announces over LAN mDNS/multicast + multi-hop Pure-PQ ZAP gossip
+- **Fabric-First IAM Auth (`iam.zt:9653`):** `hanzo auth login` and `hanzo auth ssh-cert` authenticate over Pure-PQ ZAP directly
+- **Multi-Language SDKs:** Rust, Go, TypeScript, Python, C++, and C
 
 <Cards>
   <Card
     icon={<BookOpenIcon />}
     title="Overview"
-    description="Architecture and concepts"
+    description="Architecture and core concepts"
     href="/docs/overview"
   />
   <Card
     icon={<RocketIcon />}
     title="Getting Started"
-    description="Install and connect in minutes"
+    description="Authenticate via iam.zt:9653 and dial .zt / .rns.zt peers"
     href="/docs/getting-started"
   />
   <Card
@@ -45,7 +45,7 @@ import { BookOpenIcon, RocketIcon, CodeIcon, NetworkIcon, ShieldIcon, ServerIcon
   <Card
     icon={<NetworkIcon />}
     title="Architecture"
-    description="ZT fabric and transport details"
+    description="Strict Pure-PQ ZAP fabric, Per-Org ML-DSA-87 CAs, hanzo-dns & RNS"
     href="/docs/architecture"
   />
   <Card
@@ -63,13 +63,11 @@ use hanzo_zt::{ZtClient, ZtConfig};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let client = ZtClient::connect(ZtConfig {
-        network_id: "your-network-id",
-        auth: Auth::hanzo_jwt("your-jwt-token"),
-    }).await?;
+    // Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN)
+    let client = ZtClient::connect(ZtConfig::from_env()?).await?;
 
-    // ZAP transport is automatic
-    let tools = client.zap().list_tools().await?;
+    // Dial an org service or permissionless <dest_hash>.rns.zt peer over binary ZAP
+    let tools = client.zap("zap+pq://iam.zt:9653").list_tools().await?;
     for tool in tools {
         println!("Tool: {} - {}", tool.name, tool.description);
     }
@@ -81,13 +79,11 @@ async fn main() -> Result<()> {
 ## Architecture
 
 ```text
-App --> ZAP Client --> ZT Transport --> ZT Fabric --> ZT Service
-            |                              |
-      Cap'n Proto RPC               x509 mTLS overlay
-      (zero-copy binary)            (NAT traversal built-in)
+App ──► Pure-PQ ZAP (0x82/0x83/0x84) ──► Strict TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN)
+                                                │
+                       ┌────────────────────────┴────────────────────────┐
+                       ▼                                                 ▼
+         Org .zt (hanzo-dns :9182)                         RNS Peers (<dest_hash>.rns.zt)
+         Per-Org ML-DSA-87 Root CA                         CA-less DestHash pinning +
+         (*.hanzo.zt / *.lux.zt / *.zoo.zt)                LAN mDNS + multi-hop ZAP gossip
 ```
-
-## Getting Help
-
-- [GitHub Issues](https://github.com/hanzozt/hanzo-zt/issues) - Bug reports and feature requests
-- [Discord](https://discord.gg/XthHQQj) - Community discussions

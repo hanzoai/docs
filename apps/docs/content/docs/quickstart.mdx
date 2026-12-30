@@ -68,12 +68,12 @@ hanzo version
 
 ```bash
 hanzo auth login
+hanzo auth ssh-cert
 ```
 
-That opens a browser against [hanzo.ai/login](https://hanzo.ai/login), Hanzo's identity
-provider, and stores the resulting credential locally. `hanzo auth show` prints
-who you are; `hanzo auth list` shows every identity on this machine and
-`hanzo auth use` switches between them.
+`hanzo auth login` authenticates fabric-first over `iam.zt:9653` (Strict Pure-PQ binary ZAP, falling back to browser OIDC at [hanzo.ai/login](https://hanzo.ai/login) off-fabric) and stores the credential locally. `hanzo auth ssh-cert` mints a short-lived IAM SSH certificate over `iam.zt:9653` for `git@git.hanzo.zt` and `ssh.zt`. `hanzo auth show` prints who you are; `hanzo auth list` shows every identity on this machine and `hanzo auth use` switches between them.
+
+Want to open `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, or `<dest_hash>.rns.zt` directly in Chrome, Brave, Arc, or Firefox? Install **Hanzo Extension (`v1.9.37+`)**: it sets a `.zt`-only PAC rule (`127.0.0.1:9188` local `hanzod` Pure-PQ bridge, everything else `DIRECT`) with zero VPN or OS DNS edits, backed by tenant-isolated blind `NXDOMAIN` privacy and double enforcement at resolve and mTLS connect time (see [Zero Trust Networking](/docs/zero-trust)).
 
 For a server, mint a key instead of logging a person in: **platform.hanzo.ai →
 API keys**. A secret key resolves to *you*, so it belongs on a server and never
@@ -251,16 +251,19 @@ the assertion as `winner`. [Graph](/docs/openapi/graph) is the rest of it.
 
 ## 6. Run Hanzo locally (Canonical CLI Lifecycle)
 
-The `hanzo` CLI separates the **local runtime** (VM, k3s, containerd, `hanzod`) from **platform & app workloads** (Hanzo Cloud, Engine, and your apps), so you can stop and rebuild workloads without restarting Kubernetes:
+The `hanzo` CLI separates the **local runtime** (rootless `hanzo vm` microVMs, `hanzo node` / `hanzod`, and local `hanzo-kube` — zero `bwrap`, zero `containerd`, zero `ttrpc`) from **platform & app workloads** (Hanzo Cloud, Engine, and your apps), so you can stop and rebuild workloads without restarting the runtime:
 
 | Command | Layer | What it does |
 |---|---|---|
-| `hanzo start` | Runtime | Boot the local Hanzo runtime (VM, k3s, containerd) without starting workloads (`--cpus`, `--memory`, `--disk`) |
-| `hanzo stop` | Runtime | Gracefully drain workloads, stop k3s and the VM, and reclaim CPU, memory, and ports |
+| `hanzo start` | Runtime | Boot the local Hanzo runtime (rootless `hanzo vm` microVM, `hanzo-kube`, `hanzod`) without starting workloads (`--cpus`, `--memory`, `--disk`) |
+| `hanzo stop` | Runtime | Gracefully drain workloads, stop the runtime and microVMs, and reclaim CPU, memory, and ports |
 | `hanzo restart` | Runtime | Restart the local runtime and restore previously running workloads |
 | `hanzo up` | Platform & Apps | Start Hanzo Cloud and configured apps (implicitly runs `hanzo start` if stopped; supports `--cloud-only`, `--ai-only`) |
-| `hanzo down` | Platform & Apps | Stop Cloud and app workloads while keeping k3s, image caches, and volumes warm (`--vm` also stops the runtime) |
-| `hanzo ps` | Status | Show live status of the local runtime, k3s, Hanzo Cloud, `hanzod`, and cloud sandboxes |
+| `hanzo down` | Platform & Apps | Stop Cloud and app workloads while keeping runtime, image caches, and volumes warm (`--vm` also stops the runtime) |
+| `hanzo node` | Node Daemon | Run or manage the local `hanzod` daemon (Quasar HA `:9182`, `hanzo-dns`, Pure-PQ ZAP `:3692`) |
+| `hanzo serve --zap-addr` | Binary ZAP Server | Expose a local Pure-PQ binary ZAP service (`0x82`/`0x83`/`0x84`, `ML-KEM-1024` + `ML-DSA-65`, empty ALPN) |
+| `hanzo vm` | MicroVM | Run rootless hardware microVMs (`hanzo-vm`, zero `bwrap`/`containerd`/`ttrpc`, Pure-PQ ZAP control plane) |
+| `hanzo ps` | Status | Show live status of the local runtime, Hanzo Cloud, `hanzod`, and sandboxes |
 | `hanzo dev` | Coding | Launch the open-source coding agent (`hanzoai/dev` / `hanzoai/gen`) |
 | `hanzo status` / `hanzo doctor` | Diagnostics | Inspect system health and diagnose local runtime or credential issues |
 | `hanzo reset` | State | Explicitly reset local environment state (`--all` clears cached runtime images and volumes) |

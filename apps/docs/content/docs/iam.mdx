@@ -23,8 +23,8 @@ Every Hanzo service delegates authentication exclusively to Hanzo IAM — native
 |---|---|
 | **OIDC & OAuth2** | Authorization Code + PKCE (`S256`), Refresh, `client_credentials`, Device Flow, and RFC 8693 Token Exchange |
 | **WebAuthn / Passkeys & MFA** | Hardware security keys, platform passkeys, and phishing-resistant step-up verification |
-| **Short-Lived Certificates** | Mints ephemeral `ML-DSA-65` X.509 workload certs and short-lived SSH certificates for `git.hanzo.zt` and `ssh.zt` |
-| **Native UDS ZAP Plugin** | In-node binary verification over `zap+unix:///run/hanzo/iam.sock` — zero HTTP sidecar latency |
+| **Short-Lived Certificates** | Mints ephemeral `ML-DSA-65` X.509 workload certs (chained to Per-Org `ML-DSA-87` Name-Constrained Root CAs) and short-lived SSH certificates via `hanzo auth ssh-cert` over `iam.zt:9653` Pure-PQ ZAP |
+| **Fabric-First & UDS ZAP** | In-node binary verification over `zap+unix:///run/hanzo/iam.sock` and cluster/CLI auth fabric-first over `zap+pq://iam.zt:9653` (Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`, empty ALPN) — zero HTTP sidecar, zero gRPC |
 | **Multi-Tenant Org Model** | Globally unique `<org>-<app>` application namespaces with white-label brand domains (`hanzo.id`, `lux.id`, `zoo.id`) |
 | **Strict SuperAdmin Predicate** | One unambiguous rule checked identically everywhere: **SuperAdmin iff `owner == "admin"`** |
 | **SCIM 2.0 Provisioning** | Enterprise directory synchronization (`/v1/iam/scim/v2/Users`) and RBAC policy sync with `/v1/authz` |
@@ -108,17 +108,17 @@ func main() {
 }
 ```
 
-### CLI & Short-Lived Cert Minting
+### CLI & Fabric-First Short-Lived Cert Minting (`iam.zt:9653`)
 
 ```bash
-# Browser/device-code OIDC login with PKCE + Passkey support
+# Fabric-first authentication over iam.zt:9653 (Pure-PQ ZAP) or browser OIDC fallback
 hanzo auth login
 
-# Mint a short-lived SSH cert for git.hanzo.zt and ssh.zt
-hanzo auth cert ssh --ttl 8h
+# Mint a short-lived SSH user certificate for git@git.hanzo.zt and ssh.zt over iam.zt:9653
+hanzo auth ssh-cert
 
 # Inspect active IAM identity and org scopes
-hanzo auth whoami
+hanzo auth show
 ```
 
 ---

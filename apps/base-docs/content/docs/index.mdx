@@ -16,7 +16,7 @@ Base provides everything you need to build full-stack applications:
 
 - **Database** — Hanzo SQLite for local dev, Hanzo SQL for production. Full REST API auto-generated from your schema.
 - **Authentication** — Email/password, OAuth2, and Hanzo IAM integration with fine-grained access control.
-- **Realtime** — Subscribe to database changes over SSE with optimistic update support.
+- **Realtime** — Subscribe to database changes over native binary WebSocket (`/v1/ws`, `BinaryMessage` carrying ZAP frames) with optimistic update support.
 - **File Storage** — Upload files directly to collections. Local filesystem or S3-compatible storage.
 - **Cloud Functions** — Server-side JavaScript hooks, custom routes, and scheduled tasks.
 - **Admin UI** — Built-in dashboard at `/_/` for managing everything.

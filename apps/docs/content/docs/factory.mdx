@@ -1,23 +1,23 @@
 ---
 icon: GitBranch
 title: Factory
-description: IAM-native Git hosting, CI/CD, and post-quantum Git over Hanzo Zero Trust (`git.zt`) via `hanzo-git-ssh` — FIPS 203 ML-KEM KEX, FIPS 204 ML-DSA keys, fail-closed ZT-only with zero cloudflared or public port 22.
+description: IAM-native Git hosting, CI/CD, and post-quantum Git over Hanzo Zero Trust (`git@git.hanzo.zt`) via `hanzo-git-ssh` — Strict FIPS 203 ML-KEM-1024 KEX, FIPS 204 ML-DSA-65 certs via `hanzo auth ssh-cert`, fail-closed ZT-only with zero cloudflared or public port 22.
 ---
 
-# Hanzo Factory (`git.zt`)
+# Hanzo Factory (`git@git.hanzo.zt`)
 
 **Hanzo Factory** (`git.hanzo.ai` / `factory.hanzo.ai` · [hanzo.ai/factory](https://hanzo.ai/factory)) is Hanzo's IAM-native Git host, sovereign OCI package registry (`oci.hanzo.ai`), and CI/CD plane powered by ephemeral [Hanzo Runner](/docs/runner) microVMs (`hanzo git`, `hanzo ci`, `hanzo cd`).
 
 <Callout type="info">
 **Fail-closed Zero Trust only — zero public port 22, zero `cloudflared`.**
-All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.zt:<org>/<repo>.git` using `hanzo-git-ssh` with post-quantum key exchange and signatures.
+All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.hanzo.zt:<org>/<repo>.git` using `hanzo-git-ssh` with short-lived IAM SSH certificates (`hanzo auth ssh-cert` via `iam.zt:9653`) and strict post-quantum cryptography.
 </Callout>
 
 ## Endpoints
 
 | Host | Purpose | Transport |
 |---|---|---|
-| `git@git.zt:<org>/<repo>.git` | Canonical Git push & clone | Post-quantum SSH over Hanzo ZT (`hanzo-git-ssh`, fail-closed) |
+| `git@git.hanzo.zt:<org>/<repo>.git` | Canonical Git push & clone | Post-quantum SSH over Hanzo ZT (`hanzo-git-ssh`, fail-closed) |
 | `https://git.hanzo.ai` | Web UI, code review, HTTPS clones | HTTPS (443) |
 | `https://factory.hanzo.ai` | Factory UI & CI/CD runner surface | HTTPS (443) |
 | `oci.hanzo.ai` / `pkg.hanzo.ai` | Container & package registry | HTTPS (443) |
@@ -28,15 +28,16 @@ All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.zt:<or
 
 <Step>
 
-### Install & link Git over Hanzo ZT
+### Install, mint an IAM SSH cert & link Git over Hanzo ZT
 
 ```bash
 curl -fsSL https://hanzo.sh | sh
-hanzo login
+hanzo auth login
+hanzo auth ssh-cert
 hanzo link git
 ```
 
-`hanzo link git` installs and wires `hanzo-git-ssh`, configures your ZT tunnel for `git.zt`, and writes the `[url "git@git.zt:"]` rewrite block to `~/.gitconfig`.
+`hanzo auth ssh-cert` mints a short-lived SSH user certificate fabric-first over `iam.zt:9653` (Pure-PQ ZAP). `hanzo link git` wires `hanzo-git-ssh`, configures `git.hanzo.zt` over Hanzo ZT, and writes the `[url "git@git.hanzo.zt:"]` rewrite block to `~/.gitconfig`.
 
 </Step>
 
@@ -50,7 +51,7 @@ hanzo link git
 [core]
   sshCommand = ~/.local/bin/hanzo-git-ssh
 
-[url "git@git.zt:"]
+[url "git@git.hanzo.zt:"]
   insteadOf = https://git.hanzo.ai/
   insteadOf = https://factory.hanzo.ai/
   insteadOf = git@git.hanzo.ai:
@@ -64,8 +65,8 @@ hanzo link git
 `~/.ssh/config`:
 
 ```sshconfig
-Host git.zt git.hanzo.zt factory.hanzo.zt git.hanzo.ai factory.hanzo.ai
-  HostName git.zt
+Host git.hanzo.zt git.zt factory.hanzo.zt git.hanzo.ai factory.hanzo.ai
+  HostName git.hanzo.zt
   Port 22
   User git
   ProxyCommand none
@@ -75,12 +76,12 @@ Host git.zt git.hanzo.zt factory.hanzo.zt git.hanzo.ai factory.hanzo.ai
 
 <Step>
 
-### Register your public key & clone
+### Clone and push over `git@git.hanzo.zt`
 
-Upload your public key under **Settings → SSH / GPG Keys** at `https://git.hanzo.ai`, then clone and push over `git.zt`:
+With your short-lived IAM SSH certificate minted (`hanzo auth ssh-cert`), clone and push immediately:
 
 ```bash
-git clone git@git.zt:<org>/<repo>.git
+git clone git@git.hanzo.zt:<org>/<repo>.git
 ```
 
 Host key fingerprint:
@@ -97,9 +98,9 @@ SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU
 
 `hanzo-git-ssh` enforces strict post-quantum transport and Factory-only routing:
 
-- **KEX (FIPS 203):** `mlkem768x25519-sha256` / `ML-KEM-1024`
-- **Keys & certificates (FIPS 204):** `ml-dsa-44`, `ml-dsa-65`, `ml-dsa-87`
-- **Fail-closed ZT-only:** Never falls back to `cloudflared` or public TCP `:22`. If the ZT tunnel is unreachable, `hanzo-git-ssh` exits non-zero immediately.
+- **KEX (FIPS 203):** Strict `ML-KEM-1024` over the Pure-PQ ZT transport
+- **Keys & certificates (FIPS 204):** `ML-DSA-65` host/user certificates chained to the Hanzo `ML-DSA-87` Name-Constrained Root CA (`*.hanzo.zt`) + short-lived IAM SSH certs minted via `hanzo auth ssh-cert` (`iam.zt:9653`)
+- **Fail-closed ZT-only:** Never falls back to `cloudflared` or public TCP `:22`. If the ZT fabric is unreachable, `hanzo-git-ssh` exits non-zero immediately.
 - **Factory-only push policy:** Direct pushes to `github.com` are refused (`host "github.com" blocked by Factory-only policy`); Factory is the source of truth and mirrors outbound when configured.
 
 ## Local Audit Trail (`~/.hanzo/audit/git-push.jsonl`)
@@ -108,10 +109,10 @@ Every invocation of `hanzo-git-ssh` appends a structured JSON line to `~/.hanzo/
 
 ```json
 {
-  "ts_utc": "2026-12-21T06:13:59Z",
-  "host": "git.zt",
+  "ts_utc": "2026-12-30T06:13:59Z",
+  "host": "git.hanzo.zt",
   "transport": "hanzo-zt",
-  "kex_negotiated": "mlkem768x25519-sha256",
+  "kex_negotiated": "ml-kem-1024",
   "host_key_sha256": "SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU",
   "identity": "git@workstation",
   "remote_cmd": "git-receive-pack 'hanzoai/docs.git'",
@@ -148,16 +149,16 @@ hanzo cd status             # inspect deployment promotion state
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Hanzo ZT tunnel unreachable ... (fail-closed: ZT-only, no Cloudflare or public TCP fallback)` | Local ZT tunnel for `git.zt` is stopped | Run `hanzo link git` (or check `hanzo doctor`) |
-| `host "github.com" blocked by Factory-only policy` | Remote points directly at GitHub instead of `git.zt` | Re-run `hanzo link git` or set remote to `git@git.zt:<org>/<repo>.git` |
-| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Stale entry in `~/.ssh/known_hosts` | Run `ssh-keygen -R git.zt` and verify `SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU` |
-| `Permission denied (publickey)` | Public key not registered on Factory | Add your `.pub` key in **Settings → SSH / GPG Keys** at `https://git.hanzo.ai` |
+| `Hanzo ZT tunnel unreachable ... (fail-closed: ZT-only, no Cloudflare or public TCP fallback)` | Local ZT fabric for `git.hanzo.zt` is stopped | Run `hanzo link git` (or check `hanzo doctor`) |
+| `host "github.com" blocked by Factory-only policy` | Remote points directly at GitHub instead of `git.hanzo.zt` | Re-run `hanzo link git` or set remote to `git@git.hanzo.zt:<org>/<repo>.git` |
+| `REMOTE HOST IDENTIFICATION HAS CHANGED` | Stale entry in `~/.ssh/known_hosts` | Run `ssh-keygen -R git.hanzo.zt` and verify `SHA256:tYn0PSnIYuH4gUBj0RhziT0D78qPusJSg+RILFC8iQU` |
+| `Permission denied (publickey)` | Expired or missing IAM SSH certificate | Run `hanzo auth ssh-cert` to mint a fresh short-lived certificate over `iam.zt:9653` |
 
 ## Related
 
 <Cards>
   <Card title="Hanzo Runner" href="/docs/runner" description="Ephemeral hanzo-vm CI/CD runners executing hanzo.yml and native Go OCI builds." />
-  <Card title="Hanzo ZT" href="/docs/zt" description="Post-quantum .zt Zero-Trust mesh fabric securing git.hanzo.zt and git.zt." />
-  <Card title="Zero Trust Networking (zt)" href="/docs/zero-trust" description="hanzo link, git.zt, ssh.zt, and localhost sharing over Hanzo ZT." />
-  <Card title="Hanzo KMS" href="/docs/kms" description="Scoped CI secrets injected into Factory pipelines via hanzo.yml kms:." />
+  <Card title="Hanzo ZT" href="/docs/zt" description="Strict Pure-PQ .zt fabric securing git.hanzo.zt, hanzo-dns, and RNS peers." />
+  <Card title="Zero Trust Networking (zt)" href="/docs/zero-trust" description="hanzo auth ssh-cert, hanzo link, git@git.hanzo.zt, and ssh.zt over Hanzo ZT." />
+  <Card title="Hanzo KMS" href="/docs/kms" description="Per-Org ML-DSA-87 Root CAs and scoped CI secrets via hanzo.yml kms:." />
 </Cards>

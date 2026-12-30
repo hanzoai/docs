@@ -1,181 +1,39 @@
 ---
 title: Architecture
-description: ZT fabric, transport layer, authentication flow, and network topology
+description: Strict Pure-PQ ZAP fabric, Per-Org ML-DSA-87 Name-Constrained Root CAs, native hanzo-dns (:9182), and RNS DestHash discovery.
 ---
 
 # Architecture
 
-Hanzo ZT uses a controller-managed overlay network with a decentralized data plane. The controller handles identity, policy, and certificate management while the data plane routes traffic directly between nodes through encrypted tunnels.
-
-## Network Topology
-
-```text
-                    ZT Controller
-                   (identity + policy + certificates)
-                    /            \
-                   /              \
-            ZT Node A          ZT Node B
-           (mTLS cert)        (mTLS cert)
-                \                /
-                 \              /
-                  ZT Fabric
-              (encrypted tunnels)
-                      |
-                  ZAP Transport
-              (Cap'n Proto RPC)
-```
-
-**Key principles:**
-- The **controller** is a centralized management plane — it never sees application data
-- The **data plane** is fully decentralized — nodes connect directly via UDP hole punching
-- All traffic is **mTLS encrypted** with x509 certificates issued by the controller
-- **NAT traversal** is automatic — no open ports, no firewall rules required
+Hanzo ZT connects workloads, workstations, and permissionless peers over **one wire protocol**: Pure Native Zero-Copy Binary PQ ZAP (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`, empty ALPN). Zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero `etcd`/`kine`, zero `ZooKeeper`/`NuRaft`.
 
 ## Transport Stack
 
-The full transport stack from application to wire:
-
 | Layer | Protocol | Purpose |
-|-------|----------|---------|
-| **Application** | Your code | Business logic using SDK APIs |
-| **ZAP** | Cap'n Proto RPC | 4-byte BE length-prefix framing, zero-copy serialization |
-| **ZT Transport** | mTLS | x509 certificate-based encryption and authentication |
-| **ZT Fabric** | Overlay | Virtual L2/L3 network with software-defined routing |
-| **Physical** | UDP | Hole punching through NATs and firewalls |
+|---|---|---|
+| **Application** | Service / CLI / SDK | Typed RPC and streaming handlers |
+| **Wire Framing** | Native Binary ZAP (`0x82`/`0x83`/`0x84`) | Zero-copy request (`0x82`), response (`0x83`), and stream (`0x84`) frames |
+| **Transport Security** | Strict Pure-PQ TLS 1.3 (empty ALPN) | FIPS 203 `ML-KEM-1024` KEX + FIPS 204 `ML-DSA-65` mutual auth |
+| **Trust & Naming** | Per-Org `ML-DSA-87` Root CAs / RNS `DestHash` | `hanzo-dns` (`:9182`) resolving `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` |
+| **Edge Streaming** | Native Binary WebSocket (`/v1/ws`) | `BinaryMessage` carrying ZAP frames at the browser/client edge (replacing UTF-8 SSE) |
 
-## Authentication Flow
+## Per-Org Name-Constrained PQ Root CA Federation
 
-Every connection goes through this authentication sequence:
+Each organization maintains an isolated **FIPS 204 `ML-DSA-87` Root CA** with X.509 Name Constraints:
 
-```text
- Client                      ZT Controller              Commerce API
-   |                              |                          |
-   |  1. Present JWT              |                          |
-   |----------------------------->|                          |
-   |                              |                          |
-   |  2. Validate JWT             |                          |
-   |  3. Issue x509 cert          |                          |
-   |<-----------------------------|                          |
-   |                              |                          |
-   |  4. Check balance            |                          |
-   |---------------------------------------------------->   |
-   |                              |                          |
-   |  5. Balance OK               |                          |
-   |<----------------------------------------------------|  |
-   |                              |                          |
-   |  6. Dial service (mTLS)      |                          |
-   |============================================>  Service   |
-```
+- **Hanzo Root CA (`ML-DSA-87`):** constrained to `*.hanzo.zt`, `*.zt`
+- **Lux Root CA (`ML-DSA-87`):** constrained to `*.lux.zt`
+- **Zoo Root CA (`ML-DSA-87`):** constrained to `*.zoo.zt`
 
-**Step by step:**
+Name constraints guarantee zero brand bleed and zero cross-org spoofing.
 
-1. **JWT presentation** — Client sends Hanzo IAM JWT to controller at `/edge/client/v1/authenticate?method=ext-jwt`
-2. **JWT validation** — Controller validates the JWT signature and claims
-3. **Certificate issuance** — Controller issues a short-lived x509 mTLS certificate bound to the client's identity
-4. **Balance check** — Client calls `GET /v1/billing/balance?service=NAME` on the Commerce API
-5. **Balance OK** — Commerce API confirms positive balance (no free tier)
-6. **Service dial** — Client establishes mTLS connection through the fabric to the target service
+## Native `hanzo-dns` (`:9182`) & RNS Peer Discovery
 
-## Billing Integration
+- **Org `.zt` Names:** Resolved directly over Pure-PQ ZAP (`:9182`) backed by Quasar HA (`hanzoai/ha`).
+- **RNS Peers (`<dest_hash>.rns.zt`):** Each node computes `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` and broadcasts `ML-DSA-65`-signed announces over LAN mDNS/multicast and multi-hop Pure-PQ ZAP gossip. Peers authenticate directly by verifying `SHA-256(peer_pubkey)[..16] == dest_hash` — CA-less pinning with zero central authority.
 
-Billing is enforced at the transport layer, not the application layer. This means every `dial()` call is metered regardless of what protocol runs on top.
+## Fabric-First IAM Authentication (`iam.zt:9653`)
 
-```text
-dial() ──> balance_check ──> connect ──> [transfer data] ──> close ──> record_usage
-```
-
-| Phase | Endpoint | Method | Description |
-|-------|----------|--------|-------------|
-| **Pre-dial** | `/v1/billing/balance` | GET | Check balance is positive |
-| **Post-session** | `/v1/billing/usage` | POST | Record bytes sent/received and duration |
-
-The `UsageRecord` includes:
-- **service** — Name of the dialed service
-- **session_id** — Unique session identifier
-- **bytes_sent** / **bytes_received** — Data transferred
-- **duration_ms** — Session duration in milliseconds
-
-## ZAP Framing
-
-ZAP uses a simple 4-byte big-endian length-prefix framing protocol:
-
-```text
-+---+---+---+---+---+---+---+---+---+---+---+---+---+
-| Length (4B BE) |      Cap'n Proto Payload (N bytes)  |
-+---+---+---+---+---+---+---+---+---+---+---+---+---+
-```
-
-Each frame consists of:
-1. **4 bytes**: Big-endian `uint32` containing the payload length
-2. **N bytes**: Cap'n Proto serialized message
-
-This is the same framing used by all 6 SDKs, ensuring cross-language interoperability.
-
-## Service Discovery
-
-Services are registered with the ZT controller and discovered at dial time:
-
-```text
-ctx.services()       →  GET /edge/client/v1/services
-                        Returns: [{ name, id, permissions, configs }]
-
-ctx.dial("my-svc")  →  1. Lookup service by name
-                        2. Find edge routers hosting the service
-                        3. Connect to nearest edge router
-                        4. Establish tunnel to service
-```
-
-## Controller REST API
-
-The ZT controller exposes a REST API at `/edge/client/v1`:
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/authenticate` | POST | Authenticate with JWT or API key |
-| `/current-api-session` | GET | Get current session info |
-| `/services` | GET | List available services |
-| `/sessions` | POST | Create a session to a service |
-| `/sessions` | GET | List active sessions |
-| `/edge-routers` | GET | List edge routers |
-
-All endpoints require a valid ZT session token in the `zt-session` header.
-
-## Security Model
-
-| Property | Implementation |
-|----------|---------------|
-| **Encryption** | x509 mTLS with controller-issued certificates |
-| **Authentication** | Hanzo IAM JWT + ZT controller ext-jwt |
-| **Authorization** | Service-level policies managed by controller |
-| **Identity** | Cryptographic identity bound to x509 certificate |
-| **Key rotation** | Automatic certificate renewal before expiry |
-| **NAT traversal** | UDP hole punching, no open ports required |
-| **Zero trust** | Every connection authenticated, no trusted networks |
-
-## Deployment Patterns
-
-### Client-to-Service
-
-The most common pattern. A client application dials a service through the ZT fabric:
-
-```text
-Client App  ──dial──>  ZT Fabric  ──>  Backend Service
-```
-
-### Service Mesh
-
-Multiple services communicate through the ZT fabric without exposing any ports:
-
-```text
-Service A  <──>  ZT Fabric  <──>  Service B
-                    |
-              Service C
-```
-
-### Gateway Bridge
-
-The Hanzo API Gateway bridges HTTP traffic to ZT services:
-
-```text
-Internet  ──HTTP──>  API Gateway  ──ZT──>  Backend Service
-```
+1. Client dials `zap+pq://iam.zt:9653` over Strict Pure-PQ TLS 1.3.
+2. `hanzo auth login` authenticates and caches short-lived credentials; `hanzo auth ssh-cert` mints short-lived SSH user certificates for `git@git.hanzo.zt` and `ssh.zt`.
+3. Service sessions mint stateless `ZPT1` AES-256-GCM tickets for sub-microsecond resumption.

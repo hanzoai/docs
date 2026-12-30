@@ -18,7 +18,7 @@ claude mcp add --scope user hanzo -- npx -y hanzo mcp
 
 Nothing to install first. npx fetches the `hanzo` launcher, and `hanzo mcp` is the
 native Rust MCP server over stdio, downloaded and SHA-256 verified the first time
-it runs. Bare `hanzo mcp` is stdio; `hanzo mcp -t sse` serves HTTP. Codex takes the
+it runs. Bare `hanzo mcp` is stdio; `hanzo serve --zap-addr` exposes Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`) and `/v1/ws` serves native binary WebSocket streams at the browser/client edge. Codex takes the
 same command: `codex mcp add hanzo -- npx -y hanzo mcp`. With `npm i -g hanzo`
 installed, `hanzo mcp` (or `hanzo-mcp`) runs it directly.
 
@@ -58,7 +58,7 @@ Public compute cohort, node registration, task leasing, receipt submission, and 
 | `POST /v1/network/nodes/heartbeat` | `hanzo network nodes heartbeat` | Report liveness heartbeats toward the `>99%` availability gate |
 | `POST /v1/network/tasks/enqueue` | `hanzo network tasks enqueue` | Enqueue typed, sandboxed network tasks (SuperAdmin) |
 | `POST /v1/network/tasks/lease` | `hanzo network tasks lease` | Lease an eligible typed task for a locked Stage 2 node |
-| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit an Ed25519-signed `hanzo-community-receipt/1` task receipt |
+| `POST /v1/network/tasks/submit` | `hanzo network tasks submit` | Submit an `ML-DSA-65`-signed `hanzo-community-receipt/1` task receipt |
 
 See [The Network](/docs/network#cli-and-mcp-network-surface) for full cohort rules, Stake-for-SI mechanics, and request details.
 

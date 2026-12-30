@@ -91,7 +91,7 @@ hanzo-base serve \
 
 ## Realtime Subscriptions & Offline Sync
 
-- **Change Data Capture (CDC):** Every committed insert, update, or delete emits an ordered mutation frame over `/v1/zap` and `/v1/ws`, filtered server-side by the subscriber's IAM collection rules before leaving the host.
+- **Change Data Capture (CDC):** Every committed insert, update, or delete emits an ordered binary ZAP (`0x84`) mutation frame over `zap+pq://` internally and native binary WebSocket (`/v1/ws`, `BinaryMessage` carrying ZAP frames) at the client/browser edge — zero UTF-8 SSE — filtered server-side by the subscriber's IAM collection rules before leaving the host.
 - **SQLite Streaming Replication:** Per-org SQLite WAL frames encrypt client-side via [Hanzo KMS](/docs/kms) envelope keys and stream to [Hanzo S3](/docs/s3) for instant cold-start hydration on any replica.
 
 ---

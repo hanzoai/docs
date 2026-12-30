@@ -24,8 +24,8 @@ In production, every application shares the canonical multi-tenant cluster at `k
 | **Rich Data Structures** | Strings, hashes, lists, sorted sets, bitmaps, HyperLogLog, geospatial indexes, and append-only streams |
 | **Distributed Locks & Rate Limits** | Atomic Lua scripts and fencing tokens for token-bucket rate limiting and leader leases |
 | **Quasar HA Replication** | Primary-replica replication and deterministic failover coordinated by Quasar HA over `.zt` |
-| **Pure-PQ mTLS (`kv.zt:6380`)** | Mandatory TLS 1.3 (`MLKEM1024:X25519MLKEM768` + `ML-DSA-65`) anchored to `/etc/hanzo/pki/ca.crt` |
-| **Native Binary ZAP (`:9653`)** | Zero-copy binary RPC module built into `kv-server` for high-throughput Go and Rust services |
+| **Pure-PQ mTLS (`kv.zt:6380`)** | Mandatory Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) |
+| **Native Binary ZAP (`:9653`)** | Zero-copy binary ZAP (`0x82`/`0x83`/`0x84`, empty ALPN) built into `kv-server` for high-throughput Go and Rust services |
 | **RESP2 / RESP3 Wire Compatibility** | Drop-in wire compatibility with standard RESP client libraries over TLS |
 
 ---

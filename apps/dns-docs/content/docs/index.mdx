@@ -1,10 +1,22 @@
 ---
 title: Hanzo DNS
-description: Multi-tenant DNS management with Cloudflare at edge, CoreDNS as engine, and full Hanzo Console integration.
+description: Native hanzo-dns resolving .zt (*.hanzo.zt, *.lux.zt, *.zoo.zt) and <dest_hash>.rns.zt directly over Pure-PQ ZAP (:9182), plus multi-tenant public zone management.
 index: true
 ---
 
-Hanzo DNS is a Route 53-like DNS management product. It provides multi-tenant, IAM-powered, self-service DNS management with Cloudflare at edge and CoreDNS as the authoritative engine.
+**Hanzo DNS (`hanzo-dns`)** resolves every private `.zt` service (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) and permissionless RNS peer (`<dest_hash>.rns.zt`) directly over **Strict Pure-PQ binary ZAP (`:9182`)** backed by Quasar HA — and provides IAM-scoped public DNS zone management via `/v1/dns`.
+
+## Private `.zt` & `.rns.zt` Resolution (`:9182`)
+
+| Zone | Authority | Discovery & Verification |
+|---|---|---|
+| `*.hanzo.zt` | Quasar HA (`:9182`) | Hanzo `ML-DSA-87` Name-Constrained Root CA |
+| `*.lux.zt` | Quasar HA (`:9182`) | Lux `ML-DSA-87` Name-Constrained Root CA |
+| `*.zoo.zt` | Quasar HA (`:9182`) | Zoo `ML-DSA-87` Name-Constrained Root CA |
+| `<dest_hash>.rns.zt` | RNS Gossip + LAN mDNS | CA-less `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` pinning |
+
+- **One Wire Protocol:** Zone queries, dynamic `pinned_writer` updates, and RNS announces run over Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`, empty ALPN) — zero `gRPC`, zero `etcd`/`kine`, zero `ZooKeeper`.
+- **RNS Discovery:** Peers sign 128-bit `DestHash` announces with `ML-DSA-65` over LAN mDNS/multicast and multi-hop Pure-PQ ZAP gossip; `hanzo-dns` resolves `<dest_hash>.rns.zt` locally without a central registry.
 
 - **Product overview:** [hanzo.ai/dns](https://hanzo.ai/dns)
 - **Unified docs:** [docs.hanzo.ai/docs](https://docs.hanzo.ai/docs)
@@ -14,34 +26,26 @@ Hanzo DNS is a Route 53-like DNS management product. It provides multi-tenant, I
 
 - [Zones](/docs/zones) — Create and manage DNS zones
 - [Records](/docs/records) — DNS record types and management
-- [Cloudflare Integration](/docs/cloudflare) — Edge DNS with Cloudflare sync
-- [API Reference](/docs/api-reference) — CoreDNS REST API and tRPC endpoints
+- [Cloudflare Integration](/docs/cloudflare) — Edge DNS sync for public domains
+- [API Reference](/docs/api-reference) — Canonical `/v1/dns` API
 - [Operator](/docs/operator) — Kubernetes operator for DNS reconciliation
-- [Architecture](/docs/architecture) — System design and data flow
+- [Architecture](/docs/architecture) — System design, `hanzo-dns` over `:9182`, and RNS discovery
 
 ## Quick Start
 
-### Console UI
-
-DNS zones and records are managed through the Hanzo Console. Navigate to **DNS** in the sidebar to access the dashboard.
-
-```
-Console → DNS → Create Zone → Add Records
-```
-
-### API
-
-The CoreDNS `hanzodns` plugin exposes a REST API for programmatic DNS management:
+### Public Zone API (`/v1/dns`)
 
 ```bash
-# Create a zone
-curl -X POST https://dns.hanzo.ai/v1/dns/zones \
-  -H "Authorization: Bearer $TOKEN" \
+# Create a public zone
+curl -X POST https://api.hanzo.ai/v1/dns/zones \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
   -d '{"zone": "example.com."}'
 
 # Bulk sync records
-curl -X POST https://dns.hanzo.ai/v1/dns/sync \
-  -H "Authorization: Bearer $TOKEN" \
+curl -X POST https://api.hanzo.ai/v1/dns/sync \
+  -H "Authorization: Bearer $HANZO_API_KEY" \
+  -H "Content-Type: application/json" \
   -d '{"zones": [{"zone": "example.com.", "records": [...]}]}'
 ```
 
@@ -49,8 +53,8 @@ curl -X POST https://dns.hanzo.ai/v1/dns/sync \
 
 | Concept | Description |
 |---------|-------------|
-| **Zone** | A DNS domain (e.g., `example.com`) scoped to an organization |
-| **Record** | A DNS entry (A, AAAA, CNAME, MX, TXT, SRV, NS, CAA) within a zone |
-| **Org Scoping** | All zones belong to an organization — full multi-tenant isolation |
-| **CF Sync** | Per-record flag to sync to Cloudflare for edge resolution |
-| **Audit Log** | Every DNS change is logged with user, action, and timestamp |
+| **`.zt` Private Zones** | Org-isolated internal domains (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) resolved directly by `hanzo-dns` over Pure-PQ ZAP (`:9182`) |
+| **`.rns.zt` Peer Zones** | Self-authenticating `<dest_hash>.rns.zt` addresses discovered via `ML-DSA-65`-signed LAN mDNS + multi-hop ZAP gossip |
+| **Public Zone** | An external DNS domain (`example.com`) scoped to an organization |
+| **Record** | A DNS entry (`A`, `AAAA`, `CNAME`, `MX`, `TXT`, `SRV`, `NS`, `CAA`) within a zone |
+| **Audit Log** | Every DNS change is attributed to an IAM principal and recorded immutably |

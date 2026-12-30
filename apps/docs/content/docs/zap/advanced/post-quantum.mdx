@@ -1,183 +1,75 @@
 ---
 title: Post-Quantum Cryptography
-description: ML-KEM, ML-DSA, and hybrid key exchange in ZAP
+description: Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN), Per-Org ML-DSA-87 Name-Constrained Root CAs, and CA-less RNS DestHash pinning in ZAP.
 ---
 
 # Post-Quantum Cryptography
 
-ZAP implements NIST-approved post-quantum algorithms to protect against future quantum computer attacks.
+ZAP enforces **Strict Pure-PQ** cryptography unconditionally across `zap+pq://`, `.zt` services, `.rns.zt` peers, and Quasar consensus ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)). There is no classical fallback and no hybrid `X25519` negotiation on Pure-PQ ZAP links.
 
-## Why Post-Quantum?
+## Cryptographic Suite
 
-Current encryption (RSA, ECDSA, ECDH) will be broken by large-scale quantum computers. "Harvest now, decrypt later" attacks mean sensitive data encrypted today could be exposed in the future.
+- **Key Encapsulation:** **ML-KEM-1024** (NIST FIPS 203) inside Strict Pure-PQ TLS 1.3 with **empty ALPN**
+- **Workload & Peer Signatures:** **ML-DSA-65** (NIST FIPS 204) for mutual TLS certificates, RNS announces, JWT verification, and verifiable compute receipts
+- **Root CA Federation:** **ML-DSA-87** (NIST FIPS 204) per-org Root CAs with X.509 Name Constraints
+- **Session Resumption:** **AES-256-GCM** stateless `ZPT1` tickets (`Method.TICKET = 0x0003`) for sub-microsecond cross-pod resumption
 
-ZAP uses **100% Pure-PQ** cryptography by default on `zap+pq://` and cluster coordination paths ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)):
-- **ML-KEM-1024** (NIST FIPS 203, with `X25519MLKEM768` compatibility where required) for key encapsulation
-- **ML-DSA-65** (NIST FIPS 204) for identity certificates, JWT verification, and verifiable compute receipts
-- **AES-256-GCM** (`ZPT1` stateless session tickets) for sub-microsecond cross-pod resumption on `/v1/zap` and `/v1/ws`
+## Key Sizes
 
-## Key Types
+| Algorithm | Standard | Public Key | Secret Key | Signature / Ciphertext |
+|---|---|---|---|---|
+| **ML-KEM-1024** | NIST FIPS 203 | 1,568 bytes | 3,168 bytes | 1,568 bytes (ciphertext) |
+| **ML-DSA-65** | NIST FIPS 204 | 1,952 bytes | 4,032 bytes | 3,309 bytes (signature) |
+| **ML-DSA-87** | NIST FIPS 204 | 2,592 bytes | 4,896 bytes | 4,627 bytes (signature) |
 
-### ML-KEM (Kyber)
+## Strict Pure-PQ TLS 1.3 Handshake (Empty ALPN)
 
-Key encapsulation mechanism for secure key exchange:
-
-```text
-struct MLKEMPublicKey
-  # ML-KEM-768 public key (1184 bytes)
-  data Data
-
-struct MLKEMCiphertext
-  # ML-KEM-768 ciphertext (1088 bytes)
-  data Data
-```
-
-### ML-DSA (Dilithium)
-
-Digital signature scheme for authentication:
+Every `zap+pq://` connection establishes mutual Pure-PQ TLS 1.3 with empty ALPN (`NextProtos: nil`), then immediately frames `0x82` (request), `0x83` (response), and `0x84` (stream) binary ZAP messages:
 
 ```text
-struct MLDSAPublicKey
-  # ML-DSA-65 public key (1952 bytes)
-  data Data
-
-struct MLDSASignature
-  # ML-DSA-65 detached signature (3293 bytes)
-  data Data
+Client                                        Server
+  |                                              |
+  |  TLS 1.3 ClientHello                         |
+  |  - SupportedGroup: ML-KEM-1024 (FIPS 203)    |
+  |  - ALPN: (empty)                             |
+  |  - SNI: <svc>.hanzo.zt or <hash>.rns.zt      |
+  |--------------------------------------------->|
+  |                                              |
+  |  TLS 1.3 ServerHello + ML-DSA-65 CertVerify  |
+  |  - ML-KEM-1024 ciphertext (1,568B)           |
+  |  - Leaf cert chained to Org ML-DSA-87 Root   |
+  |    OR self-authenticated RNS DestHash        |
+  |<---------------------------------------------|
+  |                                              |
+  |  TLS 1.3 Client ML-DSA-65 CertVerify         |
+  |--------------------------------------------->|
+  |                                              |
+  |  0x82 / 0x83 / 0x84 Zero-Copy ZAP Frames     |
+  |<============================================>|
 ```
 
-## Hybrid Handshake
+## Per-Org Name-Constrained Root CA Federation
 
-ZAP uses a hybrid handshake combining classical and post-quantum algorithms:
+Managed `.zt` namespaces isolate trust strictly per organization using separate **ML-DSA-87 Root CAs** with **X.509 Name Constraints** (RFC 5280):
 
-### Handshake Flow
+| Organization | Root CA | Permitted DNS Subtree | Isolation Guarantee |
+|---|---|---|---|
+| **Hanzo** | Hanzo Pure-PQ ML-DSA-87 Root CA | `*.hanzo.zt`, `*.zt` | Cannot sign `.lux.zt` or `.zoo.zt` |
+| **Lux** | Lux Pure-PQ ML-DSA-87 Root CA | `*.lux.zt` | Cannot sign `.hanzo.zt` or `.zoo.zt` |
+| **Zoo** | Zoo Pure-PQ ML-DSA-87 Root CA | `*.zoo.zt` | Cannot sign `.hanzo.zt` or `.lux.zt` |
+
+A compromised intermediate or leaf in one org cannot impersonate any service in another org — zero brand bleed and zero cross-org spoofing.
+
+## CA-less `DestHash` Pinning (Permissionless RNS Peers)
+
+Peers operating outside a managed org use Reticulum-style self-authenticating 128-bit destination hashes resolved under `<dest_hash>.rns.zt`:
 
 ```text
-Client                                     Server
-  |                                           |
-  |  PQHandshakeInit                          |
-  |  - X25519 ephemeral public key (32B)      |
-  |  - ML-KEM-768 public key (1184B)          |
-  |  - Nonce (32B)                            |
-  |  - Version                                |
-  |  - Optional: identity key + signature     |
-  |------------------------------------------>|
-  |                                           |
-  |  PQHandshakeResponse                      |
-  |  - X25519 ephemeral public key (32B)      |
-  |  - ML-KEM ciphertext (1088B)              |
-  |  - Client nonce echo                      |
-  |  - Server nonce (32B)                     |
-  |  - Optional: identity key + signature     |
-  |<------------------------------------------|
-  |                                           |
-  |  [Both derive shared secret]              |
-  |  ss = HKDF(X25519_DH || ML-KEM_decap)     |
-  |                                           |
-  |  PQChannelMessage (encrypted RPC)         |
-  |<==========================================>|
+DestHash = SHA-256(ML-DSA-65_pubkey)[0..16]   # 16 bytes -> 32 lowercase hex chars
+FQDN     = <hex(DestHash)>.rns.zt
 ```
 
-### Init Message
-
-```text
-struct PQHandshakeInit
-  # Client's X25519 ephemeral public key (32 bytes)
-  x25519PublicKey Data
-
-  # Client's ML-KEM-768 public key for key encapsulation
-  mlkemPublicKey MLKEMPublicKey
-
-  # Optional: Client's ML-DSA identity public key for authentication
-  identityKey MLDSAPublicKey
-
-  # Optional: signature over (x25519PublicKey || mlkemPublicKey)
-  identitySignature MLDSASignature
-
-  # Random nonce to prevent replay attacks
-  nonce Data
-
-  # Protocol version
-  version UInt16
-```
-
-### Response Message
-
-```text
-struct PQHandshakeResponse
-  # Server's X25519 ephemeral public key (32 bytes)
-  x25519PublicKey Data
-
-  # ML-KEM ciphertext containing encapsulated shared secret
-  mlkemCiphertext MLKEMCiphertext
-
-  # Optional: Server's ML-DSA identity public key
-  identityKey MLDSAPublicKey
-
-  # Optional: signature over (clientNonce || x25519PublicKey || mlkemCiphertext)
-  identitySignature MLDSASignature
-
-  # Echo client nonce to bind response to request
-  clientNonce Data
-
-  # Server nonce for session binding
-  serverNonce Data
-```
-
-## Key Derivation
-
-The shared secret combines both classical and post-quantum sources:
-
-```text
-X25519_DH = X25519(client_sk, server_pk)
-ML_KEM_SS = ML-KEM.Decapsulate(client_sk, ciphertext)
-
-shared_secret = HKDF-SHA256(
-  IKM = X25519_DH || ML_KEM_SS,
-  salt = client_nonce || server_nonce,
-  info = "ZAP-PQ-1"
-)
-```
-
-This ensures security even if one algorithm is broken.
-
-## Channel Encryption
-
-After handshake, all messages are encrypted:
-
-```text
-struct PQChannelMessage
-  # Sequence number for replay protection
-  sequence UInt64
-
-  # AEAD-encrypted payload (ChaCha20-Poly1305 or AES-256-GCM)
-  ciphertext Data
-
-  # AEAD authentication tag
-  tag Data
-
-  # Associated data (plaintext, authenticated but not encrypted)
-  associatedData Data
-```
-
-## Key Rotation
-
-For long-lived sessions, keys can be rotated:
-
-```text
-struct PQKeyRotation
-  # New ML-KEM public key for next epoch
-  newMlkemPublicKey MLKEMPublicKey
-
-  # ML-KEM ciphertext for the new key
-  mlkemCiphertext MLKEMCiphertext
-
-  # Signature over (epoch || newMlkemPublicKey) with identity key
-  signature MLDSASignature
-
-  # Epoch number (monotonically increasing)
-  epoch UInt64
-```
+During the TLS 1.3 handshake, the dialer checks that `SHA-256(peer_mldsa65_pubkey)[0..16]` equals the `<dest_hash>` in the target hostname and verifies the peer's `CertificateVerify` signature — full post-quantum authentication with zero central CA.
 
 ## Usage Examples
 
@@ -186,12 +78,12 @@ struct PQKeyRotation
 ```rust
 use zap_protocol::pq::{Identity, connect_pq};
 
-// Generate identity
-let identity = Identity::generate()?;
+// Generate ML-DSA-65 identity (DestHash derived automatically)
+let identity = Identity::generate_mldsa65()?;
 identity.save("./identity.key")?;
 
-// Connect with PQ-TLS
-let client = connect_pq("zap+pq://localhost:9000", identity).await?;
+// Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN)
+let client = connect_pq("zap+pq://iam.zt:9653", identity).await?;
 ```
 
 ### Go
@@ -199,13 +91,10 @@ let client = connect_pq("zap+pq://localhost:9000", identity).await?;
 ```go
 import "zap-proto.io/go/pq"
 
-// Generate identity
-identity, _ := pq.GenerateIdentity()
-identity.Save("./identity.key")
-
-// Connect with PQ-TLS
-client, _ := zap.Connect(ctx, "zap+pq://localhost:9000",
-    zap.WithPQIdentity(identity))
+identity, _ := pq.GenerateMLDSA65()
+client, _ := zap.Connect(ctx, "zap+pq://iam.zt:9653",
+    zap.WithPQIdentity(identity),
+    zap.WithStrictPurePQ()) // ML-KEM-1024 + ML-DSA-65, empty ALPN
 ```
 
 ### Python
@@ -213,35 +102,19 @@ client, _ := zap.Connect(ctx, "zap+pq://localhost:9000",
 ```python
 from zap_protocol.pq import Identity, connect_pq
 
-# Generate identity
-identity = Identity.generate()
-identity.save("./identity.key")
-
-# Connect with PQ-TLS
-client = await connect_pq("zap+pq://localhost:9000", identity)
+identity = Identity.generate_mldsa65()
+client = await connect_pq("zap+pq://iam.zt:9653", identity)
 ```
 
-## Security Considerations
+## Security Properties
 
-1. **Key Storage**: ML-DSA private keys are large (~4KB). Use secure storage.
-2. **Memory Safety**: Zeroize key material after use.
-3. **Side Channels**: Use constant-time implementations.
-4. **Hybrid Security**: Security relies on at least one algorithm being secure.
-
-## Performance
-
-| Operation | Time (ms) | Size (bytes) |
-|-----------|-----------|--------------|
-| ML-KEM keygen | 0.1 | 1184 pub, 2400 priv |
-| ML-KEM encap | 0.15 | 1088 ct, 32 ss |
-| ML-KEM decap | 0.15 | 32 ss |
-| ML-DSA keygen | 0.5 | 1952 pub, 4032 priv |
-| ML-DSA sign | 1.5 | 3293 sig |
-| ML-DSA verify | 0.3 | - |
-| Full handshake | ~5 | ~4KB total |
+1. **Zero Classical Fallback:** Pure-PQ ZAP listeners reject classical RSA/ECDSA/X25519 handshakes fail-closed.
+2. **Empty ALPN:** Disables HTTP protocol negotiation on `zap+pq://` sockets so raw `0x82`/`0x83`/`0x84` frames start on byte 0 after the TLS handshake.
+3. **Zeroization:** Private ML-DSA-65 and ML-KEM-1024 key buffers are zeroized immediately on drop.
+4. **Constant-Time Primitives:** All lattice operations run in constant time without secret-dependent branches.
 
 ## References
 
 - [NIST FIPS 203: ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
 - [NIST FIPS 204: ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
-- [RFC 9180: HPKE](https://www.rfc-editor.org/rfc/rfc9180.html)
+- [Hanzo ZT & RNS Discovery](/docs/zt)
