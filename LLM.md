@@ -20,7 +20,7 @@ Lead source links with https://factory.hanzo.ai/zenlm and link weights directly 
 
     push  ->  github.com/hanzo-docs/docs         origin; GitHub Actions is OFF here
       ->  git.hanzo.ai/hanzoai/docs              a pull mirror; sync + dispatch (RELEASE.md)
-          .github/workflows/deploy.yml           the forge reads this directory natively
+          .github/workflows/deploy.yml           Hanzo Factory reads this directory natively
       ->  pnpm build --filter=docs               NEXT_EXPORT=1 -> apps/docs/out
       ->  hanzoai/ci .github/actions/site        Sites project `docs`
       ->  s3://hanzo-sites/hanzo/docs            what docs.hanzo.ai serves
@@ -30,7 +30,7 @@ The host is a route, not a workload: `Host(docs.hanzo.ai)` -> Middleware
 `charts/app/values/hanzo/static-sites.yaml`. Nothing is pinned and nothing rolls;
 the publish IS the deploy.
 
-The other workflows in `.github/workflows/` run on the same forge: `lint.yml` and
+The other workflows in `.github/workflows/` run on Hanzo Factory: `lint.yml` and
 `test.yml` on pull requests, `release.yml` on push (the npm packages),
 `sync-zen-pricing.yml` daily, `deploy-cloud.yml` for `apps/cloud` (Sites project
 `hanzo-cloud`), and eight `deploy-*-docs.yml` that still `wrangler pages deploy`

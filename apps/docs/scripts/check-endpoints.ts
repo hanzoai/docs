@@ -173,7 +173,7 @@ const STAGED = [
 export function checkEndpoints(): { checked: number; unknown: Array<[string, string]> } {
   const doc = loadDocument(DOCUMENT);
   // Only `/v1` routes, because only those are what a page's `/v1/...` can mean.
-  // The document also serves the forge at `/{org}/{repo}/…`, whose first segment
+  // The document also serves Hanzo Factory at `/{org}/{repo}/…`, whose first segment
   // is a parameter and so names any path with enough segments: left in, that one
   // template alone accepted every route on this site, invented ones included.
   const paths = Object.keys(doc.raw.paths)

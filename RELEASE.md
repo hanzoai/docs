@@ -27,7 +27,7 @@ queue there (Actions is also disabled on hanzo-docs/docs).
 
 ## The credential
 
-The publish job logs in to KMS with the forge `hanzoai` org's
+The publish job logs in to KMS with the Hanzo Factory `hanzoai` org's
 `KMS_CLIENT_ID`/`KMS_CLIENT_SECRET` (org-level Actions secrets on git.hanzo.ai,
 holder `hanzo-admin-agent`) and reads `HANZO_DEPLOY_TOKEN` at `/deploy`, env
 `prod`, in KMS org `hanzo`. KMS opens a value only to a holder that
@@ -38,7 +38,7 @@ secret lives in this repo.
 
 ## Fire it
 
-A push to GitHub `main` reaches the forge on its 10-minute mirror tick, and the
+A push to GitHub `main` reaches Hanzo Factory on its 10-minute mirror tick, and the
 mirrored push runs `cicd.yml`. To move it now, or to re-run without a push:
 
 ```sh
@@ -49,7 +49,7 @@ curl -X POST -H "Authorization: token $FORGE_TOKEN" \
   -d '{"ref":"main"}'
 ```
 
-`FORGE_TOKEN` needs `write:repository`: mint one on the forge pod as the git user
+`FORGE_TOKEN` needs `write:repository`: mint one on the Hanzo Factory pod as the git user
 (`gitd admin user generate-access-token --username <you> --token-name <name>
 --scopes write:repository --raw`), or pass your Hanzo IAM login
 (`curl -u "<you>:$(hanzo auth token)"`). KMS `deploy/FORGE_TOKEN` is

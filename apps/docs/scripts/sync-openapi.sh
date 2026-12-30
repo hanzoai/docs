@@ -28,7 +28,7 @@
 # whose contents must agree with the document does not get a second upstream.
 #
 # The repo is `hanzo-inc/cloud`, which is where the tree lives. `hanzoai/cloud`
-# still resolves — the forge 301s it here and `curl -L` follows with the header
+# still resolves — Hanzo Factory 301s it here and `curl -L` follows with the header
 # intact — but a name that only works through a redirect is a name that stops
 # working the day the redirect is tidied up, and it reads like the public OSS
 # split, which is a different tree with a different document.
@@ -72,7 +72,7 @@ DOC_PATH="$(sed -n 's/^path=//p' "$LOCK" 2>/dev/null || true)"
 DOC_PATH="${DOC_PATH:-openapi.yaml}"
 DOCUMENT="$SPECS_DIR/$DOC_PATH"
 
-# The forge serves its API at /v1/, NOT /api/v1/ — /api/v1 answers with a 404
+# Hanzo Factory serves its API at /v1/, NOT /api/v1/ — /api/v1 answers with a 404
 # that reads exactly like a rejected credential.
 if [ -n "$REF" ] && [ -n "${FORGE_TOKEN:-}" ] && \
    curl -fsSL -H "Authorization: token $FORGE_TOKEN" \

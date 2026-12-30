@@ -1629,7 +1629,7 @@
       "repo": "mod",
       "slug": "mod",
       "name": "Mod",
-      "description": "The Go module proxy: answers for our module names, reads the source from the forge.",
+      "description": "The Go module proxy: answers for our module names, reads the source from Hanzo Factory.",
       "archived": false,
       "repoUrl": "https://git.hanzo.ai/hanzoai/mod",
       "route": "/docs/projects/hanzoai/mod"
@@ -2699,7 +2699,7 @@
       "repo": "voice",
       "slug": "voice",
       "name": "Voice",
-      "description": "Mirror of git.hanzo.ai/hanzoai/voice — canonical source is the forge",
+      "description": "Mirror of git.hanzo.ai/hanzoai/voice — canonical source is Hanzo Factory",
       "archived": false,
       "repoUrl": "https://git.hanzo.ai/hanzoai/voice",
       "route": "/docs/projects/hanzoai/voice"

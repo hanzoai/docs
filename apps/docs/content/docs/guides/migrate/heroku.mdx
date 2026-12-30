@@ -224,7 +224,7 @@ and returns the DSN in that single response; no later read carries it. Name
 attachment; leave it out and you hold the string yourself.
 
 **The CI board is not wired.** `GET /v1/platform/ci` answers 501 rather than an
-empty list, because a deployment with no forge Actions client and a forge with no
+empty list, because a deployment with no Hanzo Factory Actions client and a Factory instance with no
 runs must not look the same. Runs do happen — repos build from `.hanzo/workflows`
 on git.hanzo.ai — the API just does not enumerate them yet. Builds triggered by a
 deploy are a different record and are listed at `GET /v1/platform/builds`.

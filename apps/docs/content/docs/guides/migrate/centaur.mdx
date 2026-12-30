@@ -238,7 +238,7 @@ Centaur uses one mechanism — placeholder in, substitution on the wire — for 
 things. Hanzo keeps them apart because they have different owners and lifetimes.
 
 The **person's identity** is the sandbox's identity: exchanged from their own token, alive as long
-as the lease, delivered on stdin. `git` finds it through a credential helper scoped to the forge
+as the lease, delivered on stdin. `git` finds it through a credential helper scoped to the Hanzo Factory
 host; `hanzo` keeps it in its own store. It appears in no pod spec and no Kubernetes object.
 
 **Provider keys** belong to the organization and are money. They live sealed in KMS and are spent
