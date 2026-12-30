@@ -19,6 +19,6 @@
     "src/*"
   ],
   "scripts": {
-    "sync:pricing": "node ./scripts/sync-pricing.ts"
+    "sync:pricing": "bun ./scripts/sync-pricing.ts"
   }
 }

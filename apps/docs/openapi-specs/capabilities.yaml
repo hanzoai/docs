@@ -71,7 +71,7 @@ domains:
     # `environment` is what a repository is before its agent starts — install,
     # start and secrets — so it files beside `agent`. `train` runs a training
     # job on a model and bills it by the second, so it files beside `ml`.
-    tags: [ai, zen, studio, engine, ml, train, agent, environment, skills, eval, benchmark,
+    tags: [ai, zen, studio, engine, ml, train, learning, science, agent, environment, skills, eval, benchmark,
            research, prompt, exec, sandbox, tool, ask, code, lsp, translate]
 
   - id: data
@@ -88,7 +88,7 @@ domains:
     # everything the fleet has built. `space` is where work lives — drives,
     # folders and files — the product over the same backend `s3` is the raw
     # plane for, so the two are siblings rather than layers.
-    tags: [base, provisioning, s3, space, kv, graph, search, index, knowledge,
+    tags: [base, provisioning, s3, space, kv, memory, graph, search, index, knowledge,
            catalog, taxonomy, sync, crawl, websearch]
 
   - id: streams
@@ -105,7 +105,7 @@ domains:
     # providers the fleet connects to; `channel` is one inbox across them.
     # `workflow` is the durable engine: work that survives a crash, every run
     # replayable.
-    tags: [workflow, pubsub, kafka, amqp, mq, notify, email, tel, transport, auto, flow, webhook,
+    tags: [workflow, pubsub, kafka, amqp, mq, notify, email, mail, tel, transport, auto, flow, webhook,
            channel, destination, provider]
 
   - id: observability
@@ -117,7 +117,7 @@ domains:
     # plane over it. `event` is the product-analytics plane: ingest, replay,
     # timeseries and the browser tag that feeds them. `leaderboard` is usage
     # ranked across an org.
-    tags: [o11y, metrics, event, usage, leaderboard, openapi]
+    tags: [o11y, metrics, analytics, event, usage, leaderboard, openapi]
 
   - id: commerce
     # ECONOMY, not "Commerce", because the domain holds a capability of that
@@ -140,7 +140,7 @@ domains:
     # which agents answer to it; `tax` the W-9s, W-8s and 1099s companies
     # exchange from the payments that moved between them. Both file beside
     # books, the ledger they read.
-    tags: [commerce, billing, treasury, plan, pricing, allowance, reward,
+    tags: [commerce, billing, finance, markets, treasury, plan, pricing, allowance, reward,
            marketplace, books, captable, referral, affiliate, author,
            licensing, x402, marketing, campaign, ad, experiment,
            principal, tax]
@@ -158,7 +158,7 @@ domains:
     # `admission` is the waitlist a flag admits an org through, so it files with
     # `flag`. `admin` and `plugins` are the operator surface — real,
     # SuperAdmin-only, and not published; see `doors:`.
-    tags: [platform, deploy, project, registry, gateway, ingress, domain,
+    tags: [platform, cd, deploy, project, registry, edge, gateway, ingress, domain,
            dns, cloudflare, compute, ci, node, network, flag, admission, admin,
            plugins]
 
@@ -175,7 +175,7 @@ domains:
     # that does not, and the annual cost is the number that actually decides
     # where to incorporate. It quotes state fees rather than metering our own, so
     # it is not Commerce.
-    tags: [git, template, blueprint, bot, world, task, patrol, framework,
+    tags: [git, template, blueprint, bot, crm, world, task, patrol, framework,
            content, form, library, guide, help, meet, share, social, link, esign, dataroom,
            company, standing, legal, patent, pref, settings, function, sbom, seo]
 
@@ -219,4 +219,3 @@ doors:
   zen: "co-resident on ai's router — it claims zen-SKU requests and passes the rest on"
   dns: "/v1/dns — a relay onto the DNS control plane that owns the zone store"
   admin: "/v1/admin — the operator surface, SuperAdmin-only and not in the public contract"
-  plugins: "/v1/admin/plugins — the operator's view of which capabilities are enabled"

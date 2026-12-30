@@ -127,9 +127,9 @@ hanzo link 5432 --backend-mode tcpTunnel
 
 Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunnel`, `udpTunnel`.
 
-### Zero-config IAM provisioning (`POST /v1/share/enable`)
+### Zero-config IAM provisioning (`POST /v1/network/share/enable`)
 
-Per-org zrok accounts are provisioned **server-side** directly from your `hanzo login` IAM JWT via `POST /v1/share/enable`:
+Per-org zrok accounts are provisioned **server-side** directly from your `hanzo login` IAM JWT via `POST /v1/network/share/enable`:
 
 - No separate signup
 - No manual `zrok enable`
@@ -137,7 +137,7 @@ Per-org zrok accounts are provisioned **server-side** directly from your `hanzo 
 - Your org is derived server-side from the IAM JWT
 
 ```bash
-curl -s -X POST https://api.hanzo.ai/v1/share/enable \
+curl -s -X POST https://api.hanzo.ai/v1/network/share/enable \
   -H "Authorization: Bearer $HANZO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}' | jq '.'
@@ -152,7 +152,7 @@ Every Hanzo workflow uses flat top-level commands backed by canonical `/v1/` pla
 | Surface | Commands | Canonical Plane |
 |---|---|---|
 | **Setup & Diagnostics** | `hanzo login`, `hanzo init`, `hanzo doctor` | `/v1/iam` |
-| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `/v1/share/enable` |
+| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `/v1/network/share/enable` |
 | **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/nodes/*`, `/v1/network/tasks/*`, `/v1/network/settlements` |
 | **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git.zt` (Factory) |
 | **Intelligence & Compute** | `hanzo science`, `hanzo model`, `hanzo data`, `hanzo memory`, `hanzo compute` | `/v1/research`, `/v1/fleet`, `/v1/flow` |

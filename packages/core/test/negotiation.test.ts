@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 import { isMarkdownPreferred, rewritePath } from '@/negotiation';
 
 describe('media-preference', () => {

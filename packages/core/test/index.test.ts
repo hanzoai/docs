@@ -1,5 +1,5 @@
 import { joinPath, splitPath } from '@/source/path';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'bun:test';
 import type { Folder, Item, Root } from '@/page-tree/definitions';
 import { findNeighbour, findSiblings } from '@/page-tree/utils';
 import { getBreadcrumbItems, searchNearestPath } from '@/breadcrumb';

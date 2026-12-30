@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { parse } from './emit-redirects';
 
 const FILE = path.join(import.meta.dirname, '..', 'public/_redirects');

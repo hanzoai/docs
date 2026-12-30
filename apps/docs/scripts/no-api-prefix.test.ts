@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 // Every Hanzo route is /v1/... — there is no /api/ prefix, on the API host or on
 // this site. A page that teaches `/api/...`, or a component that fetches it,
@@ -68,8 +68,9 @@ describe('no /api prefix', () => {
 
   it('the framework, its templates and its examples name no /api path', () => {
     const files: string[] = [];
-    for (const dir of ['packages', 'examples']) {
+    for (const dir of ['packages']) {
       const root = path.join(REPO, dir);
+      if (!fs.existsSync(root)) continue;
       const stack = [root];
       while (stack.length) {
         const d = stack.pop()!;

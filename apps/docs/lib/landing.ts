@@ -154,9 +154,9 @@ export const domains = [
   { name: 'Streams', desc: 'Move messages and run work in the background, reliably. PubSub, Tasks, Pipelines, Crawl.', icon: 'Workflow', href: '/docs/openapi/pubsub', tag: 'Streams' },
   { name: 'Observability', desc: 'See exactly what your system is doing, live. Metrics, Logs, Traces, Sessions, Evals, Analytics.', icon: 'Activity', href: '/docs/openapi/o11y', tag: 'Observe' },
   { name: 'Commerce', desc: 'Turn usage into money — meter it, price it, bill it, reward it. Commerce, Billing, Marketplace, Referrals.', icon: 'ShoppingCart', href: '/docs/openapi/commerce', tag: 'Commerce' },
-  { name: 'Platform', desc: 'Ship your code and run it anywhere. Gateway, Machines, Edge, Registry.', icon: 'Server', href: '/docs/openapi/gateway', tag: 'Platform' },
+  { name: 'Platform', desc: 'Ship your code and run it anywhere. Edge, Machines, CD, Registry.', icon: 'Server', href: '/docs/openapi/edge', tag: 'Platform' },
   { name: 'Applications', desc: 'The finished products people use every day. Chat, Studio, Dev, Integrations, Apps.', icon: 'LayoutGrid', href: '/docs/openapi/git', tag: 'Apps' },
-  { name: 'Chain', desc: "The networks the cloud speaks to — enumerate them, call one, read a holder's balances. Web3, Explorer.", icon: 'Globe', href: '/docs/openapi/web3', tag: 'Chain' },
+  { name: 'Chain', desc: "The networks the cloud speaks to — enumerate them, call one, read a holder's balances. Explorer, Market.", icon: 'Globe', href: '/docs/openapi/explorer', tag: 'Chain' },
 ] as const;
 
 export const tooling = {

@@ -12,7 +12,7 @@ want, and why none of them is called a loop.**
 | | What it is | Address |
 |---|---|---|
 | **[auto](/docs/openapi/auto)** | automations that run themselves, on a schedule or a webhook | `/v1/auto` |
-| **[flow](/docs/openapi/flow)** | durable multi-step flows and visual agent workflows | `/v1/flow` |
+| **[workflow](/docs/openapi/workflow)** | durable multi-step flows and visual agent workflows | `/v1/workflow` |
 | **[agents](/docs/concepts/agents)** | a model deciding what to do next | `/v1/agent` |
 
 Pick by who decides the next step. **auto** and **flow**: you did, in advance.
@@ -63,7 +63,7 @@ as a warning.
 
 ## flow — the canvas
 
-[flow](/docs/openapi/flow) is a visual canvas for agent workflows: build it,
+[workflow](/docs/openapi/workflow) is a visual canvas for agent workflows: build it,
 run it, read every run. Four operations — `/v1/flow/workflows`,
 `/v1/flow/workflows/{workflow}`, `/v1/flow/runs`, `/v1/flow/status`.
 
@@ -78,7 +78,7 @@ four operations rather than forty.
   `/v1/auto/hooks/{source}/{event}` brings it in;
 - a **schedule** → a five-field cron on the flow, or on an
   [agent](/docs/concepts/agents) that runs continuously;
-- a **run** → [flow](/docs/openapi/flow) (`/v1/flow/runs`) or [fleet runs](/docs/science/fleet-runs) (`/v1/fleet/runs`), for work you enqueue yourself.
+- a **run** → [workflow](/docs/openapi/workflow) (`/v1/workflow`) or [fleet runs](/docs/science/fleet-runs) (`/v1/fleet/runs`), for work you enqueue yourself.
 
 ## Next
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { camelId, pascalId, pascalTag, snakeId, toolOperations } from './openapi-surfaces';
 import { ops as toolOps } from './sync-mcp-tools';
 

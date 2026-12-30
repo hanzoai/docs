@@ -11,7 +11,7 @@ import { parseFrontmatter } from '../utils/frontmatter';
 import type { ServerOptions } from '../runtime/server';
 
 export interface IndexFilePluginOptions {
-  target?: 'default' | 'vite';
+  target?: 'default';
 
   /**
    * add `.js` extensions to imports, needed for ESM without bundler resolution
@@ -95,8 +95,6 @@ export default function indexFile(options: IndexFilePluginOptions = {}): Plugin 
 
         // dynamic collections always require re-generation on change
         if (dynamicCollections.length === 0) {
-          // vite uses `import.meta.glob`, no need to re-generate
-          if (target === 'vite') return;
           // only re-generate when adding/deleting entries
           if (target === 'default' && event === 'change') return;
         }
@@ -107,7 +105,6 @@ export default function indexFile(options: IndexFilePluginOptions = {}): Plugin 
 
         if (!updatedCollection) return;
         if (!isDynamic(updatedCollection)) {
-          if (target === 'vite') return;
           if (target === 'default' && event === 'change') return;
         }
 

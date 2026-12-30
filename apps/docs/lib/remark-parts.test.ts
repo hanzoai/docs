@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { remark } from 'remark';
 import remarkMdx from 'remark-mdx';
 import type { Root } from 'mdast';

@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Visor",
+  "title": "Hanzo Visor — Virtual Machine Management",
+  "description": "Launch and manage VMs across AWS, DigitalOcean, and Hetzner. Browser terminal, block storage, multi-cloud.",
+  "url": "https://visor.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/visor"
+}

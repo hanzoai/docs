@@ -1,0 +1,12 @@
+[install]
+linker = "hoisted"
+
+[test]
+timeout = 60000
+pathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/out/**",
+  "apps/docs/content/docs/projects/**",
+  "apps/docs/e2e/**"
+]

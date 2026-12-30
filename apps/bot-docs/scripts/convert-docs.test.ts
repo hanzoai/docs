@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { mdxSafe, relink } from './convert-docs';
 
 // Markdown the bot repo writes on purpose, which MDX reads as JSX and refuses:

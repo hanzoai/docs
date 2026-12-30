@@ -1,13 +1,14 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path, { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'out');
 process.chdir(ROOT);
 
-const port = process.env.PORT ?? '3000';
+const port = Number(process.env.PORT ?? 3000);
 
 async function runBuild(): Promise<void> {
   await new Promise<void>((res, rej) => {
@@ -19,16 +20,41 @@ async function runBuild(): Promise<void> {
   });
 }
 
-if (!fs.existsSync(path.join(ROOT, 'out/index.html'))) {
-  console.log('[dev] initial esbuild build...');
+if (!fs.existsSync(path.join(OUT, 'index.html'))) {
+  console.log('[dev] initial Bun.build()...');
   await runBuild();
 }
 
-console.log(`[dev] starting native hanzo serve out -p ${port}`);
-const server = spawn('hanzo', ['serve', 'out', '-p', port], {
-  cwd: ROOT,
-  stdio: 'inherit',
+const server = Bun.serve({
+  port,
+  hostname: '0.0.0.0',
+  fetch(req) {
+    const url = new URL(req.url);
+    if (url.pathname === '/health') {
+      return Response.json({ status: 'ok', service: 'docs' });
+    }
+    const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    const candidates = rel
+      ? [path.resolve(OUT, rel), path.resolve(OUT, rel, 'index.html')]
+      : [path.resolve(OUT, 'index.html')];
+
+    for (const candidate of candidates) {
+      if (
+        (candidate === OUT || candidate.startsWith(OUT + path.sep)) &&
+        fs.existsSync(candidate) &&
+        fs.statSync(candidate).isFile()
+      ) {
+        return new Response(Bun.file(candidate), { headers: { 'cache-control': 'no-cache' } });
+      }
+    }
+    const nf = path.join(OUT, '404.html');
+    return fs.existsSync(nf)
+      ? new Response(Bun.file(nf), { status: 404 })
+      : new Response('Not Found', { status: 404 });
+  },
 });
+
+console.log(`[dev] docs listening on http://0.0.0.0:${server.port}`);
 
 let building = false;
 let queued = false;
@@ -64,12 +90,3 @@ for (const dir of ['app', 'components', 'lib', 'content']) {
     if (filename) scheduleRebuild(`${dir}/${filename}`);
   });
 }
-
-process.on('SIGINT', () => {
-  server.kill('SIGINT');
-  process.exit(0);
-});
-process.on('SIGTERM', () => {
-  server.kill('SIGTERM');
-  process.exit(0);
-});

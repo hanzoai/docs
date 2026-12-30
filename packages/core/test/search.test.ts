@@ -1,5 +1,5 @@
 import { createI18nSearchAPI, createSearchAPI, type ExportedData } from '@/search/server';
-import { expect, test } from 'vitest';
+import { expect, test } from 'bun:test';
 import { structure } from '@/mdx-plugins';
 
 test('Search API', async () => {

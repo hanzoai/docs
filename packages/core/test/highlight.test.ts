@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test } from 'bun:test';
 import { createContentHighlighter } from '@/search';
 
 test('highlight search results', () => {

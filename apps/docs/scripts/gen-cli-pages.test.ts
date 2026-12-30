@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { guideLines, guidePages, heading, spelling, words } from './gen-cli-pages';
 import type { CliCommand } from './sync-cli-commands';
 import { firstSentence } from './mdx';

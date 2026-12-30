@@ -1,0 +1,53 @@
+{
+  "name": "Hanzo Flow",
+  "title": "Hanzo Flow — Visual AI Workflow Builder",
+  "description": "Build, test, and deploy AI-powered workflows visually. Drag-and-drop interface with 100+ components, built-in API server, and MCP support.",
+  "url": "https://flow.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/flow",
+  "cta": {
+    "label": "Read Docs",
+    "href": "/docs",
+    "secondaryLabel": "Open Flow",
+    "secondaryHref": "https://app.flow.hanzo.ai"
+  },
+  "stats": [
+    {
+      "value": "100+",
+      "label": "Components"
+    },
+    {
+      "value": "Visual",
+      "label": "Builder"
+    },
+    {
+      "value": "REST",
+      "label": "API"
+    },
+    {
+      "value": "MCP",
+      "label": "Ready"
+    }
+  ],
+  "features": [
+    {
+      "title": "Visual Builder",
+      "description": "Drag-and-drop editor for AI workflows with real-time execution tracing.",
+      "href": "/docs"
+    },
+    {
+      "title": "100+ Components",
+      "description": "LLMs, vector stores, embeddings, tools, agents, and custom components.",
+      "href": "/docs"
+    },
+    {
+      "title": "Built-in API",
+      "description": "Every flow publishes automatically as a REST endpoint.",
+      "href": "/docs"
+    },
+    {
+      "title": "MCP Server",
+      "description": "Expose any workflow directly as an MCP tool.",
+      "href": "/docs"
+    }
+  ]
+}

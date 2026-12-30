@@ -1,20 +1,43 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, mock } from 'bun:test';
 import { format, modelContext, register, sitePath, tools, type Tool } from './webmcp';
 
-const hit = (url: string, content: string, type: 'page' | 'heading' | 'text' = 'page') => ({ id: url, url, type, content });
+const hit = (url: string, content: string, type: 'page' | 'heading' | 'text' = 'page') => ({
+  id: url,
+  url,
+  type,
+  content,
+});
 
-afterEach(() => vi.unstubAllGlobals());
+const savedGlobals = new Map<string, PropertyDescriptor | undefined>();
+function stubGlobal(key: string, value: unknown) {
+  if (!savedGlobals.has(key)) {
+    savedGlobals.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
+  }
+  Object.defineProperty(globalThis, key, {
+    value,
+    configurable: true,
+    writable: true,
+  });
+}
+
+afterEach(() => {
+  for (const [key, desc] of savedGlobals) {
+    if (desc) Object.defineProperty(globalThis, key, desc);
+    else delete (globalThis as Record<string, unknown>)[key];
+  }
+  savedGlobals.clear();
+});
 
 describe('modelContext', () => {
   it('prefers document.modelContext, then navigator.modelContext', () => {
     const doc = { registerTool: () => undefined };
     const nav = { registerTool: () => undefined };
-    vi.stubGlobal('document', { modelContext: doc });
-    vi.stubGlobal('navigator', { modelContext: nav });
+    stubGlobal('document', { modelContext: doc });
+    stubGlobal('navigator', { modelContext: nav });
     expect(modelContext()).toBe(doc);
-    vi.stubGlobal('document', {});
+    stubGlobal('document', {});
     expect(modelContext()).toBe(nav);
-    vi.stubGlobal('navigator', {});
+    stubGlobal('navigator', {});
     expect(modelContext()).toBeUndefined();
   });
 });
@@ -22,16 +45,23 @@ describe('modelContext', () => {
 describe('sitePath', () => {
   it('takes a path or a docs.hanzo.ai URL and refuses other hosts', () => {
     expect(sitePath('/docs/agents', 'http://localhost:3000')).toBe('/docs/agents');
-    expect(sitePath('https://docs.hanzo.ai/docs/api-keys?x=1#y', 'http://localhost:3000')).toBe('/docs/api-keys');
+    expect(sitePath('https://docs.hanzo.ai/docs/api-keys?x=1#y', 'http://localhost:3000')).toBe(
+      '/docs/api-keys',
+    );
     expect(sitePath('https://evil.example/docs', 'https://docs.hanzo.ai')).toBeUndefined();
   });
 });
 
 describe('tools', () => {
-  const fetch = vi.fn(async (url: URL | string) =>
-    String(url).endsWith('/docs/quickstart.md') ? new Response('# Quickstart\n') : new Response('no', { status: 404 }),
+  const fetch = mock(async (url: URL | string) =>
+    String(url).endsWith('/docs/quickstart.md')
+      ? new Response('# Quickstart\n')
+      : new Response('no', { status: 404 }),
   ) as unknown as typeof globalThis.fetch;
-  const search = vi.fn(async () => [hit('/docs/api-keys', 'API <mark>keys</mark>'), hit('/docs/agents#key', 'Get a <mark>key</mark>', 'heading')]);
+  const search = mock(async () => [
+    hit('/docs/api-keys', 'API <mark>keys</mark>'),
+    hit('/docs/agents#key', 'Get a <mark>key</mark>', 'heading'),
+  ]);
   const [searchDocs, getPage] = tools({ search, fetch, origin: 'https://docs.hanzo.ai' });
 
   it('are read-only, named, and describe their input', () => {
@@ -47,14 +77,23 @@ describe('tools', () => {
     const out = await searchDocs.execute({ query: 'keys', limit: 1 });
     expect(search).toHaveBeenCalledWith('keys');
     expect(JSON.parse(out.content[0].text)).toEqual([
-      { type: 'page', text: 'API keys', url: 'https://docs.hanzo.ai/docs/api-keys', markdown: 'https://docs.hanzo.ai/docs/api-keys.md' },
+      {
+        type: 'page',
+        text: 'API keys',
+        url: 'https://docs.hanzo.ai/docs/api-keys',
+        markdown: 'https://docs.hanzo.ai/docs/api-keys.md',
+      },
     ]);
     expect((await searchDocs.execute({})).isError).toBe(true);
   });
 
   it('get_page returns the twin, and refuses what is not a page here', async () => {
-    expect((await getPage.execute({ path: '/docs/quickstart' })).content[0].text).toBe('# Quickstart\n');
-    expect((await getPage.execute({ path: 'https://docs.hanzo.ai/docs/quickstart/' })).content[0].text).toBe('# Quickstart\n');
+    expect((await getPage.execute({ path: '/docs/quickstart' })).content[0].text).toBe(
+      '# Quickstart\n',
+    );
+    expect((await getPage.execute({ path: 'https://docs.hanzo.ai/docs/quickstart/' })).content[0].text).toBe(
+      '# Quickstart\n',
+    );
     expect((await getPage.execute({ path: '/docs/nope' })).isError).toBe(true);
     expect((await getPage.execute({ path: 'https://evil.example/x' })).isError).toBe(true);
   });
@@ -82,7 +121,10 @@ describe('register', () => {
       },
     };
     const done = new AbortController();
-    const named = (name: string) => ({ ...tools({ search: async () => [], fetch, origin: 'https://docs.hanzo.ai' })[0], name });
+    const named = (name: string) => ({
+      ...tools({ search: async () => [], fetch, origin: 'https://docs.hanzo.ai' })[0],
+      name,
+    });
     register(ctx, [named('a'), named('b'), named('c'), named('d')], done.signal);
     expect(seen).toEqual(['a', 'd']);
     done.abort();

@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Insights",
+  "title": "Hanzo Insights — Product Analytics Platform",
+  "description": "Self-hosted product analytics with event tracking, feature flags, session replay, and A/B testing. Open source, privacy-first, built by Hanzo AI.",
+  "url": "https://insights.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/insights"
+}

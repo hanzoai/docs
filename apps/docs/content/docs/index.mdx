@@ -57,7 +57,7 @@ one domain. Nothing is duplicated, so nothing is ambiguous.
     { name: 'AuthZ', href: '/docs/openapi/authz' },
     { name: 'KMS', href: '/docs/openapi/kms' },
     { name: 'Wallet', href: '/docs/openapi/wallet' },
-    { name: 'Trust', href: '/docs/openapi/trust' },
+    { name: 'Audit', href: '/docs/openapi/audit' },
   ]}
 >
   Who someone is, what they may touch, and where secrets stay. Every other
@@ -90,7 +90,7 @@ one domain. Nothing is duplicated, so nothing is ambiguous.
   links={[
     { name: 'PubSub', href: '/docs/openapi/pubsub' },
     { name: 'Workflows', href: '/docs/openapi/workflow' },
-    { name: 'Flow', href: '/docs/openapi/flow' },
+    { name: 'Workflow', href: '/docs/openapi/workflow' },
     { name: 'Crawl', href: '/docs/openapi/crawl' },
   ]}
 >
@@ -106,8 +106,8 @@ one domain. Nothing is duplicated, so nothing is ambiguous.
   links={[
     { name: 'O11y', href: '/docs/openapi/o11y' },
     { name: 'Metrics', href: '/docs/openapi/metrics' },
-    { name: 'Experiment', href: '/docs/openapi/experiment' },
-    { name: 'Eval', href: '/docs/openapi/eval' },
+    { name: 'Flags', href: '/docs/openapi/flag' },
+    { name: 'Science', href: '/docs/openapi/science' },
     { name: 'Event', href: '/docs/openapi/event' },
   ]}
 >
@@ -133,13 +133,13 @@ one domain. Nothing is duplicated, so nothing is ambiguous.
 
 <ProductSection
   title="Platform"
-  href="/docs/openapi/gateway"
+  href="/docs/openapi/edge"
   snippet={<Example lang="bash" code="hanzo deploy ." />}
-  action={{ label: 'Ship your code', href: '/docs/openapi/gateway' }}
+  action={{ label: 'Ship your code', href: '/docs/openapi/edge' }}
   links={[
-    { name: 'Gateway', href: '/docs/openapi/gateway' },
+    { name: 'Edge', href: '/docs/openapi/edge' },
     { name: 'Visor', href: '/docs/openapi/compute' },
-    { name: 'Ingress', href: '/docs/openapi/ingress' },
+    { name: 'CD', href: '/docs/openapi/cd' },
     { name: 'Registry', href: '/docs/openapi/registry' },
   ]}
 >

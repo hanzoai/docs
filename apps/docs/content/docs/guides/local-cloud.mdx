@@ -105,7 +105,7 @@ export HANZO_BASE_URL="${HANZO_BASE_URL:-http://localhost:8000}"
 
 # Verify local cloud gateway + cluster health
 curl -fsSL "$HANZO_BASE_URL/v1/models" | jq '.data | length'
-curl -fsSL https://api.hanzo.ai/v1/deploy/health \
+curl -fsSL https://api.hanzo.ai/v1/cd/health \
   -H "Authorization: Bearer $HANZO_API_KEY"
 ```
 </Tab>

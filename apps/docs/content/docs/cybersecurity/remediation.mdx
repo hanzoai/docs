@@ -116,7 +116,7 @@ curl -X POST https://api.hanzo.ai/v1/mcp \
 
 ## Incident rollback path
 
-If a remediation patch or deployment triggers elevated error rates in `GET /v1/o11y` or `GET /v1/eval/metrics`, roll back immediately via `POST https://api.hanzo.ai/v1/deploy/applications/{name}/rollback` or `POST https://api.hanzo.ai/v1/capabilities/{name}/rollback`.
+If a remediation patch or deployment triggers elevated error rates in `GET /v1/o11y`, inspect releases and roll back via `GET /v1/cd/applications/{name}/releases` or `POST /v1/cd/release`.
 
 ## Related courses & docs
 

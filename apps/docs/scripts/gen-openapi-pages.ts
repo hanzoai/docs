@@ -667,7 +667,7 @@ function renderProduct(
   L.push(`title: ${yamlString(p.title)}`);
   L.push(
     `description: ${yamlString(
-      firstSentence(synopsis) || `${p.title} — ${p.operations.length} operations on ${doc.server}.`,
+      firstSentence(synopsis).replace(/:$/, '.') || `${p.title} — ${p.operations.length} operations on ${doc.server}.`,
     )}`,
   );
   L.push('---');

@@ -1,10 +1,10 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
- * Pure Go esbuild static site builder for hanzoai/docs (https://docs.hanzo.ai/).
- * Zero Next.js. Modeled on hanzo-inc/blog/scripts/build.ts and scaled with
- * split ESM chunks + Node worker_threads pools for ~3,500+ MDX docs pages.
+ * Pure Bun static site builder for hanzoai/docs (https://docs.hanzo.ai/).
+ * Zero Next.js, zero esbuild. Uses Bun.build() + worker_threads pools for
+ * ~3,500+ MDX docs pages.
  */
-import * as esbuild from 'esbuild';
+import type { BunPlugin } from 'bun';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -13,9 +13,9 @@ import {
   mkdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from 'node:fs';
-import { createRequire } from 'node:module';
 import os from 'node:os';
 import path, { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -23,7 +23,6 @@ import { Worker } from 'node:worker_threads';
 import { generateCollections } from './gen-collections.ts';
 import { buildHtmlDocument, type AssetPaths } from './html-doc.ts';
 
-const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'out');
 const ASSETS = join(OUT, 'assets');
@@ -33,37 +32,14 @@ process.chdir(ROOT);
 
 const t0 = performance.now();
 const cpuCount = os.cpus().length;
-const defaultWorkers = Math.max(2, Math.min(12, Math.floor(cpuCount * 0.6)));
+const defaultWorkers = Math.max(2, Math.min(8, Math.floor(cpuCount * 0.5)));
 const requestedWorkers = Number(process.env.HANZO_DOCS_WORKERS);
-const workerLimit = Number.isFinite(requestedWorkers) && requestedWorkers >= 1 ? Math.floor(requestedWorkers) : defaultWorkers;
+const workerLimit =
+  Number.isFinite(requestedWorkers) && requestedWorkers >= 1
+    ? Math.floor(requestedWorkers)
+    : defaultWorkers;
 const MDX_WORKERS = workerLimit;
 const RENDER_WORKERS = workerLimit;
-
-const RESOLVE_EXTS = [
-  '.web.tsx',
-  '.web.ts',
-  '.web.jsx',
-  '.web.js',
-  '.tsx',
-  '.ts',
-  '.jsx',
-  '.js',
-  '.mjs',
-  '.json',
-];
-
-const ASSET_LOADERS: Record<string, esbuild.Loader> = {
-  '.woff2': 'file',
-  '.woff': 'file',
-  '.ttf': 'file',
-  '.otf': 'file',
-  '.svg': 'file',
-  '.png': 'file',
-  '.jpg': 'file',
-  '.jpeg': 'file',
-  '.webp': 'file',
-  '.ico': 'file',
-};
 
 const EMPTY_PROJECT_MODULE = join(ROOT, 'lib/empty-project-module.ts');
 
@@ -95,7 +71,25 @@ const FOREIGN_PREFIXES = [
   '@site',
 ];
 
-const rnWebShimPlugin: esbuild.Plugin = {
+const WEB_EXTS = ['.web.tsx', '.web.ts', '.web.jsx', '.web.js'];
+const ALL_EXTS = [...WEB_EXTS, '.tsx', '.ts', '.jsx', '.js', '.mjs', '.json'];
+
+function tryResolveFile(basePath: string): string | null {
+  if (existsSync(basePath) && statSync(basePath).isFile()) return basePath;
+  for (const ext of ALL_EXTS) {
+    const p = basePath + ext;
+    if (existsSync(p) && statSync(p).isFile()) return p;
+  }
+  if (existsSync(basePath) && statSync(basePath).isDirectory()) {
+    for (const ext of ALL_EXTS) {
+      const p = join(basePath, 'index' + ext);
+      if (existsSync(p) && statSync(p).isFile()) return p;
+    }
+  }
+  return null;
+}
+
+const rnWebShimPlugin: BunPlugin = {
   name: 'rn-web-shim',
   setup(build) {
     build.onResolve({ filter: /^@react-native\/assets-registry\/registry$/ }, (args) => ({
@@ -107,45 +101,101 @@ const rnWebShimPlugin: esbuild.Plugin = {
         'export function getAssetByID() { return null; } export function registerAsset() { return 1; }',
       loader: 'js',
     }));
+
+    build.onResolve({ filter: /^react-native$/ }, () => ({
+      path: Bun.resolveSync('react-native-web', ROOT),
+    }));
+
+    // Static aliases (collections/* and MDX part shims)
+    const allAliases: Record<string, string> = { ...COLLECTIONS_ALIAS, ...PARTS_ALIAS };
+    build.onResolve({ filter: /^(?:collections\/|@hanzo\/mdx:collections\/|fumadocs-ui\/components\/|@hanzo\/docs-ui\/components\/|@hanzo\/docs-base-ui\/components\/)/ }, (args) => {
+      const mapped = allAliases[args.path];
+      if (mapped) return { path: mapped };
+      return undefined;
+    });
+
+    // Prefer .web.{tsx,ts,js} for relative imports when present (React Native Web / @hanzo/gui)
+    build.onResolve({ filter: /^\.\.?\/[^?]+$/ }, (args) => {
+      if (args.namespace !== 'file' && args.namespace !== '') return undefined;
+      const base = resolve(args.resolveDir, args.path);
+      for (const ext of WEB_EXTS) {
+        const candidate = base + ext;
+        if (existsSync(candidate) && statSync(candidate).isFile()) {
+          return { path: candidate };
+        }
+      }
+      return undefined;
+    });
   },
 };
 
-const projectDocsFallbackPlugin: esbuild.Plugin = {
+const emptyCssPlugin: BunPlugin = {
+  name: 'empty-css-ssr',
+  setup(build) {
+    build.onLoad({ filter: /\.css$/ }, () => ({
+      contents: '',
+      loader: 'js',
+    }));
+  },
+};
+
+const projectDocsFallbackPlugin: BunPlugin = {
   name: 'project-docs-fallback',
   setup(build) {
-    // Redirect known foreign doc-platform prefixes everywhere
-    build.onResolve({ filter: /^(@docusaurus|@theme|nextra|@mintlify|@hanzo\/icons|@site|\/snippets|\/src\/components)(\/|$)/ }, () => ({
-      path: EMPTY_PROJECT_MODULE,
-    }));
+    build.onResolve(
+      {
+        filter:
+          /^(@docusaurus|@theme|nextra|@mintlify|@hanzo\/icons|@site|\/snippets|\/src\/components)(\/|$)/,
+      },
+      () => ({ path: EMPTY_PROJECT_MODULE }),
+    );
 
-    // Safety-net for any unresolvable import originating inside ported project/service MDX docs
-    build.onResolve({ filter: /.*/ }, async (args) => {
-      if (args.pluginData?.skipFallback) return null;
-      if (args.namespace === 'fumadocs-mdx' || args.importer.includes('/content/docs/projects/') || args.importer.includes('/content/docs/services/')) {
+    // Handle relative & unknown imports originating from virtual fumadocs-mdx modules
+    build.onResolve({ filter: /.*/, namespace: 'fumadocs-mdx' }, (args) => {
+      if (args.path.includes('?collection=')) return undefined;
+      if (
+        args.path.startsWith('react') ||
+        args.path.startsWith('@hanzo/docs') ||
+        args.path.startsWith('@hanzo/gui') ||
+        args.path.startsWith('@hanzo/ui') ||
+        args.path.startsWith('node:')
+      ) {
+        return undefined;
+      }
+      if (args.path.startsWith('@/')) {
+        const resolved = tryResolveFile(join(ROOT, args.path.slice(2)));
+        return { path: resolved ?? EMPTY_PROJECT_MODULE };
+      }
+      if (args.path.startsWith('.') || args.path.startsWith('/')) {
+        const importerFile = args.importer.split('?')[0]!;
+        const base = args.path.startsWith('/')
+          ? join(ROOT, args.path.slice(1))
+          : resolve(dirname(importerFile), args.path);
+        const resolved = tryResolveFile(base);
+        if (resolved) return { path: resolved };
         if (
-          args.path.startsWith('react') ||
-          args.path.startsWith('@hanzo/docs') ||
-          args.path.startsWith('@hanzo/gui') ||
-          args.path.startsWith('@hanzo/ui') ||
-          args.path.startsWith('@/') ||
-          args.path.startsWith('node:') ||
-          args.path.includes('?collection=') ||
-          FOREIGN_PREFIXES.some((p) => args.path.startsWith(p))
+          importerFile.includes('/content/docs/projects/') ||
+          importerFile.includes('/content/docs/services/')
         ) {
-          return null;
-        }
-        const resolved = await build.resolve(args.path, {
-          resolveDir: args.resolveDir,
-          kind: args.kind,
-          importer: args.importer,
-          pluginData: { skipFallback: true },
-        });
-        if (resolved.errors.length > 0) {
           return { path: EMPTY_PROJECT_MODULE };
         }
-        return null;
+        return undefined;
       }
-      return null;
+      if (FOREIGN_PREFIXES.some((p) => args.path.startsWith(p))) {
+        return { path: EMPTY_PROJECT_MODULE };
+      }
+      const importerFile = args.importer.split('?')[0]!;
+      try {
+        return { path: Bun.resolveSync(args.path, dirname(importerFile)) };
+      } catch {
+        if (
+          importerFile.includes('/content/docs/projects/') ||
+          importerFile.includes('/content/docs/services/')
+        ) {
+          return { path: EMPTY_PROJECT_MODULE };
+        }
+        return undefined;
+      }
     });
   },
 };
@@ -199,7 +249,7 @@ async function createMdxWorkerPool(count: number): Promise<MdxWorkerPool> {
   return {
     compile(kind, filePath, query) {
       const id = nextId++;
-      const w = workers[rr++ % workers.length];
+      const w = workers[rr++ % workers.length]!;
       return new Promise((resolveFn, rejectFn) => {
         pending.set(id, { resolve: resolveFn, reject: rejectFn });
         w.postMessage({ id, kind, filePath, query });
@@ -212,7 +262,7 @@ async function createMdxWorkerPool(count: number): Promise<MdxWorkerPool> {
 }
 
 // =========================================================================
-// Stage 1: Generate .docs/ collections (zero Next.js)
+// Stage 1: Generate .docs/ collections (zero Next.js, pure Bun)
 // =========================================================================
 console.log('[build] 1/6 generating .docs collections...');
 const t1 = performance.now();
@@ -220,7 +270,7 @@ await generateCollections();
 console.log(`[build] 1/6 collections ready in ${Math.round(performance.now() - t1)}ms`);
 
 // =========================================================================
-// Stage 2: Build split ESM SSR bundle with Go esbuild + parallel MDX pool
+// Stage 2: Build split ESM SSR bundle with Bun.build() + parallel MDX pool
 // =========================================================================
 console.log(`[build] 2/6 compiling MDX & SSR bundle (${MDX_WORKERS} workers)...`);
 const t2 = performance.now();
@@ -232,43 +282,37 @@ const mdxPool = await createMdxWorkerPool(MDX_WORKERS);
 let mdxCompiledCount = 0;
 let frontmatterCount = 0;
 
-const fumadocsMdxPoolPlugin: esbuild.Plugin = {
-  name: 'fumadocs-mdx-esbuild-pool',
+const fumadocsMdxPoolPlugin: BunPlugin = {
+  name: 'bun-mdx-pool',
   setup(build) {
     build.onResolve({ filter: /\?collection=/ }, (args) => {
       const qIdx = args.path.indexOf('?');
       const relPath = args.path.slice(0, qIdx);
       const query = args.path.slice(qIdx);
-      const absPath = resolve(args.resolveDir, relPath);
+      const baseDir = args.resolveDir || dirname(args.importer.split('?')[0]!);
+      const absPath = resolve(baseDir, relPath);
       const isMeta = absPath.endsWith('.json') || absPath.endsWith('.yaml') || absPath.endsWith('.yml');
-      // Include query in virtual path so ?only=frontmatter and full MDX have distinct esbuild module IDs!
       return {
         path: `${absPath}${query}`,
         namespace: isMeta ? 'fumadocs-meta' : 'fumadocs-mdx',
-        pluginData: { absPath, query, resolveDir: dirname(absPath) },
       };
     });
 
     build.onLoad({ filter: /.*/, namespace: 'fumadocs-meta' }, async (args) => {
-      const { absPath, query, resolveDir } = args.pluginData as {
-        absPath: string;
-        query: string;
-        resolveDir: string;
-      };
+      const qIdx = args.path.indexOf('?');
+      const absPath = qIdx >= 0 ? args.path.slice(0, qIdx) : args.path;
+      const query = qIdx >= 0 ? args.path.slice(qIdx) : '';
       const res = await mdxPool.compile('meta', absPath, query);
       return {
         contents: res.code,
         loader: res.moduleType === 'json' ? 'json' : 'js',
-        resolveDir,
       };
     });
 
     build.onLoad({ filter: /.*/, namespace: 'fumadocs-mdx' }, async (args) => {
-      const { absPath, query, resolveDir } = args.pluginData as {
-        absPath: string;
-        query: string;
-        resolveDir: string;
-      };
+      const qIdx = args.path.indexOf('?');
+      const absPath = qIdx >= 0 ? args.path.slice(0, qIdx) : args.path;
+      const query = qIdx >= 0 ? args.path.slice(qIdx) : '';
       const isFm = query.includes('only=frontmatter');
       try {
         const res = await mdxPool.compile('mdx', absPath, query);
@@ -277,19 +321,16 @@ const fumadocsMdxPoolPlugin: esbuild.Plugin = {
         return {
           contents: res.code,
           loader: 'jsx',
-          resolveDir,
         };
       } catch (err) {
         if (absPath.includes('/content/docs/projects/') || absPath.includes('/content/docs/services/')) {
-          // Ported upstream docs fallback: render a clean error placeholder instead of aborting the whole build
           const msg = err instanceof Error ? err.message : String(err);
           console.warn(`[mdx] fallback for ${path.relative(ROOT, absPath)}: ${msg.split('\n')[0]}`);
           return {
             contents: isFm
               ? `export const frontmatter = { title: ${JSON.stringify(path.basename(absPath, path.extname(absPath)))} };`
-              : `export const frontmatter = {}; export const toc = []; export const structuredData = { headings: [], contents: [] }; export default function Fallback(){ return null; }`,
+              : `export const frontmatter = {}; export const toc = []; export const structuredData = { headings: [], contents: [] }; export const _markdown = ''; export default function Fallback(){ return null; }`,
             loader: 'jsx',
-            resolveDir,
           };
         }
         throw err;
@@ -298,9 +339,6 @@ const fumadocsMdxPoolPlugin: esbuild.Plugin = {
   },
 };
 
-// Pure-Node / native packages kept external in SSR so Node loads them directly
-// while @hanzo/gui, @hanzo/ui, @hanzogui/*, react-native-web, react-native-svg are BUNDLED
-// so `.web.*` and `react-native -> react-native-web` resolve cleanly.
 const SSR_EXTERNALS = [
   'react',
   'react-dom',
@@ -353,38 +391,29 @@ for (const [k, v] of Object.entries(publicEnv)) {
 }
 
 try {
-  await esbuild.build({
-    entryPoints: [join(ROOT, 'app/ssr-entry.tsx')],
-    bundle: true,
-    splitting: true,
-    format: 'esm',
-    platform: 'node',
-    target: ['node24'],
+  const ssrResult = await Bun.build({
+    entrypoints: [join(ROOT, 'app/ssr-entry.tsx')],
     outdir: SSR_DIR,
-    chunkNames: 'chunks/[name]-[hash]',
-    resolveExtensions: RESOLVE_EXTS,
-    alias: {
-      'react-native': 'react-native-web',
-      ...COLLECTIONS_ALIAS,
-      ...PARTS_ALIAS,
+    target: 'bun',
+    format: 'esm',
+    splitting: true,
+    naming: {
+      entry: '[name].[ext]',
+      chunk: 'chunks/[name]-[hash].[ext]',
+      asset: 'assets/[name]-[hash].[ext]',
     },
     external: SSR_EXTERNALS,
-    plugins: [rnWebShimPlugin, fumadocsMdxPoolPlugin, projectDocsFallbackPlugin],
-    banner: {
-      js: "import { createRequire as __cr } from 'node:module'; const require = __cr(import.meta.url);",
-    },
+    plugins: [emptyCssPlugin, rnWebShimPlugin, fumadocsMdxPoolPlugin, projectDocsFallbackPlugin],
     define,
-    loader: {
-      ...ASSET_LOADERS,
-      '.css': 'empty',
-    },
-    logLevel: 'warning',
   });
+  if (!ssrResult.success) {
+    for (const log of ssrResult.logs) console.error(log);
+    throw new Error('SSR Bun.build() failed');
+  }
 } finally {
   await mdxPool.close();
 }
 
-// Mark .build-ssr as ESM so Node imports its .js chunks natively
 writeFileSync(join(SSR_DIR, 'package.json'), '{"type":"module"}\n');
 console.log(
   `[build] 2/6 SSR bundle built (${mdxCompiledCount} MDX, ${frontmatterCount} frontmatter) in ${Math.round(performance.now() - t2)}ms`,
@@ -405,7 +434,6 @@ writeFileSync(clientTreeJsonPath, JSON.stringify(ssr.getSerializedClientTree()))
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(ASSETS, { recursive: true });
 
-// Copy public/ + app icons into out/
 if (existsSync(join(ROOT, 'public'))) {
   cpSync(join(ROOT, 'public'), OUT, { recursive: true });
 }
@@ -415,9 +443,9 @@ for (const icon of ['favicon.ico', 'icon.svg', 'apple-icon.png']) {
 }
 
 // =========================================================================
-// Stage 4: Build hashed client bundle + CSS + lazy chunks with Go esbuild
+// Stage 4: Build hashed client bundle + CSS + lazy chunks with Bun.build()
 // =========================================================================
-const virtualTreePlugin: esbuild.Plugin = {
+const virtualTreePlugin: BunPlugin = {
   name: 'virtual-client-tree',
   setup(build) {
     build.onResolve({ filter: /^virtual:client-tree$/ }, () => ({
@@ -426,42 +454,38 @@ const virtualTreePlugin: esbuild.Plugin = {
   },
 };
 
-const clientResult = await esbuild.build({
-  entryPoints: [{ in: join(ROOT, 'app/client-entry.tsx'), out: 'app' }],
-  bundle: true,
+const clientResult = await Bun.build({
+  entrypoints: [join(ROOT, 'app/client-entry.tsx')],
+  outdir: ASSETS,
+  target: 'browser',
+  format: 'esm',
   splitting: true,
   minify: true,
-  format: 'esm',
-  target: ['es2022'],
-  outdir: ASSETS,
-  entryNames: '[name]-[hash]',
-  chunkNames: 'chunk-[name]-[hash]',
-  assetNames: '[name]-[hash]',
   publicPath: '/assets/',
-  resolveExtensions: RESOLVE_EXTS,
-  alias: {
-    'react-native': 'react-native-web',
-    ...PARTS_ALIAS,
+  naming: {
+    entry: 'app-[hash].[ext]',
+    chunk: 'chunk-[name]-[hash].[ext]',
+    asset: '[name]-[hash].[ext]',
   },
   plugins: [rnWebShimPlugin, virtualTreePlugin],
-  banner: {
-    js: `globalThis.process ??= { env: ${JSON.stringify(publicEnv)} };`,
-  },
+  banner: `globalThis.process ??= { env: ${JSON.stringify(publicEnv)} };`,
   define,
-  loader: ASSET_LOADERS,
-  metafile: true,
-  logLevel: 'warning',
 });
+
+if (!clientResult.success) {
+  for (const log of clientResult.logs) console.error(log);
+  throw new Error('Client Bun.build() failed');
+}
 
 let jsBundle = '';
 let cssBundle = '';
-for (const outPath of Object.keys(clientResult.metafile.outputs)) {
-  const rel = '/' + path.relative(OUT, resolve(ROOT, outPath)).split(path.sep).join('/');
-  if (rel.startsWith('/assets/app-') && rel.endsWith('.js')) jsBundle = rel;
+for (const out of clientResult.outputs) {
+  const rel = '/' + path.relative(OUT, out.path).split(path.sep).join('/');
+  if (out.kind === 'entry-point' && rel.endsWith('.js')) jsBundle = rel;
   if (rel.startsWith('/assets/app-') && rel.endsWith('.css')) cssBundle = rel;
+  if (!cssBundle && rel.endsWith('.css')) cssBundle = rel;
 }
 
-// Emit shared @hanzo/gui base CSS if non-empty
 let guiCssBundle: string | undefined;
 const guiBaseCss = ssr.getGuiBaseCss();
 if (guiBaseCss && guiBaseCss.trim().length > 0) {
@@ -484,7 +508,7 @@ console.log(`[build] 4/6 rendering ${allSlugs.length} docs pages across ${RENDER
 const t4 = performance.now();
 
 const buckets: string[][][] = Array.from({ length: RENDER_WORKERS }, () => []);
-allSlugs.forEach((slug, i) => buckets[i % RENDER_WORKERS].push(slug));
+allSlugs.forEach((slug, i) => buckets[i % RENDER_WORKERS]!.push(slug));
 
 const summaryFiles: string[] = [];
 const workerPromises = buckets.map((slugs, idx) => {
@@ -530,18 +554,14 @@ function writeHtml(relPath: string, rendered: { html: string; pageData: unknown;
   writeFileSync(full, buildHtmlDocument({ ...rendered, assets }));
 }
 
-// Landing /
 writeHtml('index.html', ssr.renderLandingPage());
 
-// 404
 const nf = ssr.renderNotFoundPage();
 writeHtml('404.html', nf);
 writeHtml('404/index.html', nf);
 
-// Callback
 writeHtml('callback/index.html', ssr.renderCallbackPage());
 
-// Blog index, posts, RSS, and blog Markdown twins
 const blogRoutes = await ssr.renderBlogRoutes();
 writeHtml('blog/index.html', blogRoutes.index);
 writeFileSync(join(OUT, 'blog/rss.xml'), blogRoutes.rssXml);
@@ -554,7 +574,6 @@ for (const post of blogRoutes.posts) {
   writeFileSync(join(mdDir, 'content.md'), post.markdown);
 }
 
-// Collect worker summaries (preserving original source order by URL lookup)
 const summaryByUrl = new Map<string, any>();
 for (const file of summaryFiles) {
   const lines = readFileSync(file, 'utf8').split('\n');
@@ -568,7 +587,6 @@ const orderedSummaries = allSlugs
   .map((slug) => summaryByUrl.get(slug.length === 0 ? '/docs' : `/docs/${slug.join('/')}`))
   .filter(Boolean);
 
-// llms-full.txt (from worker summaries — zero extra MDX loads!)
 writeFileSync(
   join(OUT, 'llms-full.txt'),
   orderedSummaries
@@ -577,7 +595,6 @@ writeFileSync(
     .join('\n\n'),
 );
 
-// Remaining static endpoints
 const endpoints = await ssr.renderStaticEndpoints(orderedSummaries);
 writeFileSync(join(OUT, 'llms.txt'), endpoints.llmsTxt);
 mkdirSync(join(OUT, 'llms.mdx'), { recursive: true });
@@ -595,11 +612,10 @@ if (endpoints.epubBuffer) {
 
 console.log(`[build] 5/6 endpoints ready in ${Math.round(performance.now() - t5)}ms`);
 
-// Stage 7: Cleanup temporary SSR build directory
 rmSync(SSR_DIR, { recursive: true, force: true });
 
 const elapsed = Math.round(performance.now() - t0);
 console.log(
-  `[build] 6/6 DONE: ${totalRendered} docs + ${blogRoutes.posts.length + 4} site routes built purely with Go esbuild in ${(elapsed / 1000).toFixed(1)}s -> out/`,
+  `[build] 6/6 DONE: ${totalRendered} docs + ${blogRoutes.posts.length + 4} site routes built purely with Bun.build() in ${(elapsed / 1000).toFixed(1)}s -> out/`,
 );
 process.exit(0);

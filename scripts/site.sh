@@ -1,21 +1,14 @@
 #!/usr/bin/env bash
-# Builds apps/docs/out using our pure Go esbuild static site builder, and
+# Builds apps/docs/out using pure Bun (Bun.build + Bun.markdown), and
 # refuses an export that is not a site.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-bun_version=1.3.11
-if [ "$(bun --version 2>/dev/null || true)" != "$bun_version" ]; then
-  bun_dir="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/bun-$bun_version"
-  npm install --silent --no-save --no-audit --no-fund --prefix "$bun_dir" "bun@$bun_version"
-  export PATH="$bun_dir/node_modules/.bin:$PATH"
-fi
-echo "node $(node --version), pnpm $(pnpm --version), bun $(bun --version)"
+echo "bun $(bun --version)"
 
-pnpm install --frozen-lockfile
+bun install --frozen-lockfile
 
-key="$(cd packages/analytics && node --input-type=module \
-  -e "import { keyFor } from '@hanzo/event'; process.stdout.write(keyFor('docs.hanzo.ai') ?? '')")"
+key="$(bun -e "import { keyFor } from '@hanzo/event'; process.stdout.write(keyFor('docs.hanzo.ai') ?? '')")"
 case "$key" in
   pk-*) ;;
   *) echo "::error::@hanzo/event resolves no pk- key for docs.hanzo.ai"; exit 1 ;;
@@ -30,9 +23,7 @@ case "$code" in
   *) echo "::error::the ingest key is refused ($code): $(cat "$answer")"; exit 1 ;;
 esac
 
-pnpm turbo run build --filter='docs^...'
-
-HANZO_DOCS_SYNC=0 NODE_OPTIONS=--max-old-space-size=8192 pnpm --filter docs build
+HANZO_DOCS_SYNC=0 bun run --cwd apps/docs build
 
 sh scripts/check-export.sh apps/docs/out
 grep -rqF "$key" apps/docs/out \

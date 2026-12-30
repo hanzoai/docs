@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths:
       - 'apps/bootnode-docs/**'
-      - 'packages/**'
+      - 'scripts/build-docs.ts'
+      - 'scripts/docs-client.ts'
+      - 'scripts/docs-styles.css'
+      - 'bun.lock'
       - '.hanzo/workflows/deploy-bootnode-docs.yml'
   workflow_dispatch:
 
@@ -16,15 +19,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      # apps/bootnode-docs runs its build:pre and build:post hooks under bun.
       - uses: oven-sh/setup-bun@v2
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build --filter bootnode-docs
+        with:
+          bun-version: 1.3.9
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/bootnode-docs build
 
       - name: Publish to the Sites plane
         uses: https://git.hanzo.ai/hanzoai/ci/.github/actions/site@v1

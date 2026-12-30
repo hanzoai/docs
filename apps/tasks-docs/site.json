@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Tasks",
+  "title": "Hanzo Tasks — Durable Execution for AI Agents",
+  "description": "Durable workflow execution engine for AI agent orchestration. Built on Temporal.",
+  "url": "https://tasks.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/tasks"
+}

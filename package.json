@@ -1,34 +1,41 @@
 {
   "name": "hanzo-docs",
-  "description": "Hanzo Docs \u2014 the documentation framework and hub for the Hanzo ecosystem (docs.hanzo.ai).",
+  "description": "Hanzo Docs — the documentation framework and hub for the Hanzo ecosystem (docs.hanzo.ai).",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.9",
+  "engines": {
+    "bun": ">=1.3.9"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "build": "turbo run build",
-    "clean": "turbo run clean",
-    "dev": "turbo run dev",
-    "dev:examples": "turbo run dev --filter=./examples/*",
-    "lint": "turbo run lint",
+    "build": "bun run build:docs && bun run build:sites",
+    "build:docs": "bun run --cwd apps/docs build",
+    "build:sites": "bun scripts/build-docs.ts --all",
+    "clean": "rm -rf apps/*/out apps/docs/.docs apps/docs/.build-ssr packages/*/dist",
+    "dev": "bun run --cwd apps/docs dev",
+    "serve": "bun scripts/serve-docs.ts apps/docs",
+    "lint": "bun run --cwd apps/docs lint",
     "lint:format": "oxfmt --check",
     "format": "oxfmt",
-    "release": "turbo run build --filter=./packages/* && pnpm -r publish --access public --no-git-checks && changeset tag",
-    "test": "vitest",
-    "types:check": "turbo run types:check --continue",
-    "validate:guides": "node scripts/validate-guides.mjs",
-    "version": "changeset version && node scripts/update-stackblitz-versions.ts && pnpm install --lockfile-only"
+    "test": "bun test --timeout 60000 scripts apps/docs/lib apps/docs/scripts apps/bot-docs/scripts",
+    "types:check": "bun run --cwd apps/docs types:check",
+    "validate:guides": "bun scripts/validate-guides.ts"
   },
   "devDependencies": {
-    "@changesets/cli": "catalog:",
-    "concurrently": "catalog:",
-    "oxfmt": "catalog:",
-    "oxlint": "catalog:",
-    "rimraf": "catalog:",
-    "turbo": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "@types/bun": "^1.3.9",
+    "oxfmt": "^0.65.0",
+    "oxlint": "^1.80.0",
+    "typescript": "7.0.2"
   },
-  "engines": {
-    "node": ">= 24.14.0"
-  },
-  "packageManager": "pnpm@11.24.0"
+  "overrides": {
+    "@hanzo/event": "0.3.66",
+    "@hanzogui/animations-reanimated": "npm:@hanzogui/animation-helpers@8.3.5",
+    "@noble/hashes": "1.8.0",
+    "zod": "^4.5.2"
+  }
 }

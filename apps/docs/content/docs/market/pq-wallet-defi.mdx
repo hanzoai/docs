@@ -18,7 +18,7 @@ For wire-level ML-DSA-65 key sizes and ZAP message authentication, see [ZAP Post
 
 ## Hanzo L1 network configuration
 
-Connect via the public Hanzo L1 RPC endpoints, a local `hanzod` node (`http://127.0.0.1:9630/v1/chain/hanzo/rpc`), or the authenticated Cloud [Web3 RPC API](/docs/openapi/web3/post-web3-rpc-by-chain) (`POST https://api.hanzo.ai/v1/web3/rpc/hanzo`):
+Connect via the public Hanzo L1 RPC endpoints, a local `hanzod` node (`http://127.0.0.1:9630/v1/chain/hanzo/rpc`), or the authenticated Cloud [Chain Explorer API](/docs/openapi/explorer):
 
 | Network | Chain ID / Network ID | Public JSON-RPC endpoint | Local `hanzod` RPC | Settlement coin |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Connect via the public Hanzo L1 RPC endpoints, a local `hanzod` node (`http://12
 
 ```bash
 # Verify Hanzo L1 chain ID via the Cloud Web3 RPC API
-curl -s -X POST https://api.hanzo.ai/v1/web3/rpc/hanzo \
+curl -s -X POST http://127.0.0.1:9630/v1/chain/hanzo/rpc \
   -H "Authorization: Bearer $HANZO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'

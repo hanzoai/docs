@@ -2,60 +2,35 @@
   "name": "@hanzo/docs-epub",
   "version": "1.0.0",
   "description": "EPUB export for Hanzo Docs",
-  "keywords": [
-    "documentation",
-    "epub",
-    "export",
-    "hanzo-docs"
-  ],
   "homepage": "https://docs.hanzo.ai",
   "license": "MIT",
-  "repository": "github:hanzoai/docs",
-  "files": [
-    "dist"
-  ],
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "publishConfig": {
-    "access": "public"
+    ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsdown",
-    "clean": "rimraf dist",
-    "dev": "tsdown --watch --clean false",
-    "lint": "oxlint .",
     "types:check": "tsc --noEmit"
   },
   "dependencies": {
-    "epub-gen-memory": "catalog:",
-    "rehype-stringify": "catalog:",
-    "remark": "catalog:",
-    "remark-gfm": "catalog:",
-    "remark-rehype": "catalog:",
-    "unified": "catalog:",
-    "unist-util-visit": "catalog:"
+    "epub-gen-memory": "^1.1.2",
+    "rehype-stringify": "^10.0.1",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@types/mdast": "catalog:",
-    "@types/node": "catalog:",
     "@hanzo/docs-core": "workspace:*",
-    "rimraf": "catalog:",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "26.4.0",
     "tsconfig": "workspace:*",
-    "tsdown": "catalog:",
-    "typescript": "catalog:",
-    "vfile": "catalog:"
+    "typescript": "7.0.2",
+    "vfile": "^6.0.3"
   },
   "peerDependencies": {
-    "@hanzo/docs-core": ">=17.0.1"
-  },
-  "engines": {
-    "node": ">=18"
+    "@hanzo/docs-core": ">=16.0.0"
   }
 }

@@ -1,0 +1,54 @@
+{
+  "name": "Hanzo Cloud",
+  "title": "Hanzo Cloud — AI Infrastructure Platform",
+  "description": "Unified AI infrastructure platform. Chat, embeddings, images, reranking, usage analytics, team management, and API key provisioning on one host.",
+  "url": "https://cloud.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/cloud",
+  "badge": "api.hanzo.ai/v1",
+  "cta": {
+    "label": "Read Docs",
+    "href": "/docs",
+    "secondaryLabel": "Open Console",
+    "secondaryHref": "https://cloud.hanzo.ai"
+  },
+  "stats": [
+    {
+      "value": "enso + Zen",
+      "label": "First-Party Models"
+    },
+    {
+      "value": "<50ms",
+      "label": "Added Latency"
+    },
+    {
+      "value": "Multi-region",
+      "label": "Automated Failover"
+    },
+    {
+      "value": "5000 req/s",
+      "label": "Capacity"
+    }
+  ],
+  "features": [
+    {
+      "title": "AI API",
+      "description": "Chat, embeddings, images, and reranking on api.hanzo.ai/v1 with one key.",
+      "href": "/docs"
+    },
+    {
+      "title": "Usage Analytics",
+      "description": "Real-time token usage, cost tracking, and Datastore-powered dashboards.",
+      "href": "/docs"
+    },
+    {
+      "title": "Team Management",
+      "description": "Organizations, teams, and RBAC via Hanzo IAM with granular API key scopes.",
+      "href": "/docs"
+    },
+    {
+      "title": "Security & Compliance",
+      "description": "End-to-end encryption, audit logs, and SOC 2 Type II controls.",
+      "href": "/docs"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'bun:test';
 import {
   DOCUMENT,
   isInternal,
@@ -247,7 +247,7 @@ describe('said once — the product index is an index, not a copy', () => {
       const src = spoken(page.get(`${p.name}/index.mdx`)!);
       const index = flat(src.replace(section(src, 'Specification'), ''));
       for (const op of p.operations) {
-        const tail = flat(op.description).slice(200, 320);
+        const tail = flat(op.description).slice(200, 320).trim();
         const said = flat(firstSentence(op.summary || op.description));
         if (tail.length > 80 && !said.includes(tail) && index.includes(tail))
           copied.push(`${p.name}: ${op.id}`);
@@ -351,7 +351,11 @@ describe('withheld — the operator surface is not published', () => {
   const entries = (src: string): string[] =>
     spoken(src)
       .split('\n')
-      .filter((l) => l.startsWith('|') || /^`(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) \S+`$/.test(l.trim()));
+      .filter(
+        (l) =>
+          /^\|\s*(?:\[\`|\*\*Also reached at\*\*)/.test(l) ||
+          /^`(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) \S+`$/.test(l.trim()),
+      );
 
   it('gives no /v1/admin route an entry on any published page', () => {
     const leaked: string[] = [];

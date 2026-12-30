@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo ZT",
+  "title": "Hanzo ZT — Zero Trust SDK Suite",
+  "description": "Zero-trust overlay networking SDKs with ZAP transport for 6 programming languages.",
+  "url": "https://zerotrust.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/zt"
+}

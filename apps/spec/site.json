@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Standards",
+  "title": "Hanzo Standards (HIPs)",
+  "description": "Canonical Hanzo Improvement Proposals (HIPs) — binding specifications for the Hanzo, Lux, and Zoo ecosystems.",
+  "url": "https://spec.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/hips"
+}

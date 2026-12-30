@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import * as path from 'node:path';
-import { expect, test } from 'vitest';
+import { expect, test } from 'bun:test';
 import { z } from 'zod';
 import { ValidationError } from '@/utils/validation';
 import { defineCollections, defineConfig, defineDocs } from '@/config';

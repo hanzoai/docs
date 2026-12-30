@@ -1,35 +1,12 @@
 {
   "name": "insights-docs",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "next build",
-    "dev": "next dev --port 3006",
-    "start": "next start",
-    "types:check": "docs-mdx && next typegen && tsc --noEmit"
-  },
-  "dependencies": {
-    "@hanzogui/shell": "^7.6.3",
-    "@hanzo/brand": "^1.4.1",
-    "@hanzo/docs-analytics": "workspace:*",
-    "@hanzo/docs-core": "workspace:*",
-    "@hanzo/docs-mdx": "workspace:*",
-    "@hanzo/docs-base-ui": "workspace:*",
-    "lucide-react": "catalog:",
-    "next": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "tailwind-merge": "catalog:",
-    "@hanzo/ui": "catalog:"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "catalog:",
-    "@types/mdx": "catalog:",
-    "@types/node": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "postcss": "catalog:",
-    "tailwindcss": "catalog:",
-    "typescript": "catalog:"
+    "build": "bun ../../scripts/build-docs.ts .",
+    "dev": "bun ../../scripts/serve-docs.ts . --watch",
+    "serve": "bun ../../scripts/serve-docs.ts .",
+    "clean": "rm -rf out"
   }
 }

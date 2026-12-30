@@ -6,17 +6,16 @@ import {
   createIntegratedConfigLoader,
   createMdxLoader,
   createMetaLoader,
-} from '@hanzo/docs-mdx/esbuild';
+} from '@hanzo/docs-mdx/bun';
 
-const { root, configPath, outDir } = workerData as {
+const { configPath, outDir } = workerData as {
   root: string;
   configPath: string;
   outDir: string;
 };
 
-
 const core = createCore({
-  environment: 'esbuild',
+  environment: 'bun',
   configPath,
   outDir,
 });

@@ -1,0 +1,7 @@
+{
+  "name": "Pulsar",
+  "title": "Pulsar — Threshold ML-DSA-65",
+  "description": "A 2-round threshold ML-DSA-65 signing and DKG system whose per-party-aggregated signature is bit-identical to a single-party FIPS 204 signature.",
+  "url": "https://pulsar.lux.network",
+  "repoUrl": "https://git.hanzo.ai/luxfi/threshold"
+}

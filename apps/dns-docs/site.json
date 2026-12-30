@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo DNS",
+  "title": "Hanzo DNS — Multi-Tenant DNS Management",
+  "description": "Multi-tenant DNS management with Cloudflare at edge, CoreDNS as engine, and full console integration.",
+  "url": "https://dns.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/dns"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Platform",
+  "title": "Hanzo Platform — Deploy Anywhere",
+  "description": "Deploy to Kubernetes, Docker Swarm, or bare VMs from one dashboard. Multi-cluster fleet management, git-powered builds, and real-time monitoring.",
+  "url": "https://platform.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/paas"
+}

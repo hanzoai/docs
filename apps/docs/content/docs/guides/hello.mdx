@@ -163,7 +163,7 @@ curl -X POST https://api.hanzo.ai/v1/pubsub/publish \
 
 ## 3. Deploy Edge Sites, Serverless Functions & Zero-Trust K8s
 
-Move seamlessly from local iteration (`hanzo up`) to global edge static hosting (`/v1/project/{slug}/deploy`), serverless functions (`/v1/function`), and GitOps Kubernetes reconciliation (`/v1/deploy/applications`):
+Move seamlessly from local iteration (`hanzo up`) to global edge static hosting (`/v1/project/{slug}/deploy`), serverless functions (`/v1/function`), and GitOps Kubernetes reconciliation (`/v1/cd/applications`):
 
 ```bash
 # 1. Test full stack locally on warm k3s
@@ -178,7 +178,7 @@ curl -X POST https://api.hanzo.ai/v1/project/acme-web/deploy \
   -H "Content-Type: application/json" \
   -d '{"branch":"main"}'
 
-curl -fsSL https://api.hanzo.ai/v1/deploy/applications \
+curl -fsSL https://api.hanzo.ai/v1/cd/applications \
   -H "Authorization: Bearer $HANZO_API_KEY"
 ```
 

@@ -1,5 +1,5 @@
 import { blog } from '@/lib/source';
-import { PathUtils } from '@hanzo/docs/core/source';
+import { PathUtils } from '@hanzo/docs-core/source';
 import { Posts } from '@/components/posts';
 import { alternates } from '@/lib/metadata';
 

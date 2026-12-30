@@ -1,5 +1,5 @@
 import { notFound } from '@/lib/router';
-import { PathUtils } from '@hanzo/docs/core/source';
+import { PathUtils } from '@hanzo/docs-core/source';
 import { blog } from '@/lib/source';
 import { bodyOf } from '@/lib/get-llm-text';
 import { ORIGIN, toMarkdown, twin } from '@/lib/markdown';

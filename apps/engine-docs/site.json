@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Engine",
+  "title": "Hanzo Engine — Multi-Backend Inference Server",
+  "description": "The multi-backend inference server — OpenAI, Anthropic, and MCP APIs over CUDA, ROCm, Metal, Vulkan, and CPU.",
+  "url": "https://engine.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/engine"
+}

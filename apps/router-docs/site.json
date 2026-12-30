@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Router",
+  "title": "Hanzo Router — Memory- & Task-Aware Model Router",
+  "description": "The memory- and task-aware model router — picks the right model per request across local engines and cloud providers.",
+  "url": "https://router.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/router"
+}

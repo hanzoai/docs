@@ -1,19 +1,19 @@
 'use client';
 import type { ComponentProps, FC, ReactNode } from 'react';
 import { createContext, use, useMemo } from 'react';
-import type { StaticImport } from 'next/dist/shared/lib/get-img-props';
+
+export interface StaticImageData {
+  src: string;
+  height?: number;
+  width?: number;
+  blurDataURL?: string;
+}
+
+export type StaticImport = StaticImageData | { default: StaticImageData };
 
 export interface ImageProps extends Omit<ComponentProps<'img'>, 'src'> {
   sizes?: string;
-
-  /**
-   * Next.js Image component has other allowed type for `src`
-   */
   src?: string | StaticImport;
-
-  /**
-   * priority of image (from Next.js)
-   */
   priority?: boolean;
 }
 

@@ -4,25 +4,19 @@ import { buildConfig } from './build';
 import type { Core } from '../core';
 
 async function compileConfig(core: Core) {
-  const { build } = await import('esbuild');
   const { configPath, outDir } = core.getOptions();
 
-  const transformed = await build({
-    entryPoints: [{ in: configPath, out: 'source.config' }],
-    bundle: true,
+  const result = await Bun.build({
+    entrypoints: [configPath],
     outdir: outDir,
-    target: 'node22',
-    write: true,
-    platform: 'node',
+    naming: 'source.config.mjs',
+    target: 'bun',
     format: 'esm',
     packages: 'external',
-    outExtension: {
-      '.js': '.mjs',
-    },
-    allowOverwrite: true,
   });
 
-  if (transformed.errors.length > 0) {
+  if (!result.success) {
+    for (const log of result.logs) console.error(log);
     throw new Error('failed to compile configuration file');
   }
 }

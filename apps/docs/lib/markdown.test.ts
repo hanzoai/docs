@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { absolute, toMarkdown, twin, twinPath } from './markdown';
 import { markdown as landing } from './landing';
 

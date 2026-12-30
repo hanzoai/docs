@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo ML",
+  "title": "Hanzo ML — Multi-Backend Tensor & Kernel Framework",
+  "description": "The multi-backend tensor and ML framework beneath Hanzo Engine, with the full quantization zoo and write-once GPU kernel DSL.",
+  "url": "https://ml.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/ml"
+}

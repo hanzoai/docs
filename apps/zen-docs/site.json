@@ -1,0 +1,8 @@
+{
+  "name": "Zen LM",
+  "title": "Zen LM — Open Frontier AI Models",
+  "description": "Explore Zen 1 through Zen 8. Find model weights, run a released checkpoint, and learn about the Zen architecture.",
+  "url": "https://zenlm.io",
+  "repoUrl": "https://git.hanzo.ai/zenlm/zen",
+  "badge": "Zen 1 — Zen 8"
+}

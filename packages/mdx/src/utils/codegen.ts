@@ -9,20 +9,14 @@ export interface GlobImportOptions {
 }
 
 export interface CodeGenOptions {
-  target: 'default' | 'vite';
+  target: 'default';
   outDir: string;
-  /**
-   * add .js extension to imports
-   */
   jsExtension: boolean;
   globCache: Map<string, Promise<string[]>>;
 }
 
 export type CodeGen = ReturnType<typeof createCodegen>;
 
-/**
- * Code generator (one instance per file)
- */
 export function createCodegen({
   target = 'default',
   outDir = '',
@@ -31,10 +25,6 @@ export function createCodegen({
 }: Partial<CodeGenOptions>) {
   let eagerImportId = 0;
   const banner: string[] = ['// @ts-nocheck'];
-
-  if (target === 'vite') {
-    banner.push('/// <reference types="vite/client" />');
-  }
 
   return {
     options: {
@@ -48,7 +38,6 @@ export function createCodegen({
     async pushAsync(insert: Promise<string | undefined>[]) {
       for (const line of await Promise.all(insert)) {
         if (line === undefined) continue;
-
         this.lines.push(line);
       }
     },
@@ -57,28 +46,9 @@ export function createCodegen({
       patterns: string | string[],
       options: GlobImportOptions,
     ): Promise<string> {
-      if (target === 'vite') {
-        return this.generateViteGlobImport(patterns, options);
-      }
-
       return this.generateNodeGlobImport(patterns, options);
     },
 
-    generateViteGlobImport(
-      patterns: string | string[],
-      { base, ...rest }: GlobImportOptions,
-    ): string {
-      patterns = (typeof patterns === 'string' ? [patterns] : patterns).map(normalizeViteGlobPath);
-
-      return `import.meta.glob(${JSON.stringify(patterns)}, ${JSON.stringify(
-        {
-          base: normalizeViteGlobPath(path.relative(outDir, base)),
-          ...rest,
-        },
-        null,
-        2,
-      )})`;
-    },
     async generateNodeGlobImport(
       patterns: string | string[],
       { base, eager = false, query = {}, import: importName }: GlobImportOptions,
@@ -144,25 +114,11 @@ export function createCodegen({
   };
 }
 
-/**
- * convert into POSIX & relative file paths, such that Vite can accept it.
- */
-function normalizeViteGlobPath(file: string) {
-  file = slash(file);
-  if (file.startsWith('./')) return file;
-  if (file.startsWith('/')) return `.${file}`;
-
-  return `./${file}`;
-}
-
-export function slash(path: string): string {
-  const isExtendedLengthPath = path.startsWith('\\\\?\\');
-
-  if (isExtendedLengthPath) {
-    return path;
+export function slash(filePath: string): string {
+  if (filePath.startsWith('\\\\?\\')) {
+    return filePath;
   }
-
-  return path.replaceAll('\\', '/');
+  return filePath.replaceAll('\\', '/');
 }
 
 export function ident(code: string, tab: number = 1) {

@@ -1,5 +1,5 @@
 import { codeToHtml } from 'shiki';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { shikiConfig } from './shiki';
 
 // The code theme every block on the site is drawn in, held to what a reader

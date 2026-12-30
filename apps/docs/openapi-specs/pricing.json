@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10T00:40:09.136Z",
+  "updated": "2026-12-30T07:57:18.020Z",
   "enso": [
     {
       "id": "enso-flash",
@@ -49,8 +49,8 @@
       ],
       "fullName": "Zen Embedding",
       "links": {
-        "github": "https://git.hanzo.ai/zenlm/zen-embedding",
-        "huggingface": "https://huggingface.co/zenlm/zen-embedding-8B"
+        "github": "https://github.com/zenlm/zen-embedding",
+        "huggingface": "https://huggingface.co/zenlm/zen-embedding"
       },
       "name": "zen-embedding",
       "owned_by": "zenlm",
@@ -61,7 +61,7 @@
         "output": 0.01
       },
       "provider": "Hanzo",
-      "tier": "starter"
+      "tier": ""
     },
     {
       "context": 128000,
@@ -73,19 +73,19 @@
       ],
       "fullName": "Zen Guard — Content Safety",
       "links": {
-        "github": "https://git.hanzo.ai/zenlm/zen-guard",
+        "github": "https://github.com/zenlm/zen-guard",
         "huggingface": "https://huggingface.co/zenlm/zen-guard"
       },
       "name": "zen-guard",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": 0.03,
-        "cacheWrite": 0.375,
+        "cacheRead": 0,
+        "cacheWrite": null,
         "input": 0.3,
         "output": 0.96
       },
       "provider": "Hanzo",
-      "tier": "starter"
+      "tier": ""
     },
     {
       "context": 1000000,
@@ -97,7 +97,7 @@
       ],
       "fullName": "Zen VL — Vision-Language",
       "links": {
-        "github": "https://git.hanzo.ai/zenlm/zen-vl"
+        "github": "https://github.com/zenlm/zen-vl"
       },
       "name": "zen-vl",
       "owned_by": "zenlm",
@@ -108,7 +108,7 @@
         "output": 0
       },
       "provider": "Hanzo",
-      "tier": "pro",
+      "tier": "",
       "vision": true
     },
     {
@@ -124,22 +124,22 @@
       ],
       "fullName": "Zen5 (Default)",
       "links": {
-        "github": "https://git.hanzo.ai/zenlm/zen5"
+        "github": "https://github.com/zenlm/zen5"
       },
       "name": "zen5",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": null,
+        "cacheRead": 0.42,
         "cacheWrite": null,
-        "input": 0,
-        "output": 0
+        "input": 2.28,
+        "output": 7.26
       },
       "provider": "Hanzo",
       "specs": {
         "arch": "Zen frontier MoE",
         "params": "35B (3B active)"
       },
-      "tier": "pro"
+      "tier": ""
     },
     {
       "context": 1000000,
@@ -155,20 +155,20 @@
       "name": "zen5-coder",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": null,
+        "cacheRead": 0.42,
         "cacheWrite": null,
-        "input": 0,
-        "output": 0
+        "input": 2.28,
+        "output": 7.26
       },
       "provider": "Hanzo",
       "specs": {
         "arch": "Zen Coder MoE",
         "params": "80B (MoE)"
       },
-      "tier": "pro"
+      "tier": ""
     },
     {
-      "context": 1000000,
+      "context": 65536,
       "description": "Smallest and cheapest text-only Zen5 chat tier. 4B-class dense, sub-100ms TTFT, 32K context. For high-volume routing and simple agent loops.",
       "family": "zen",
       "features": [
@@ -181,20 +181,20 @@
       "name": "zen5-flash",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": null,
+        "cacheRead": 0.05292,
         "cacheWrite": null,
-        "input": 0,
-        "output": 0
+        "input": 0.2646,
+        "output": 0.5292
       },
       "provider": "Hanzo",
       "specs": {
         "arch": "Zen dense",
         "params": "4B"
       },
-      "tier": "starter"
+      "tier": ""
     },
     {
-      "context": 1000000,
+      "context": 32768,
       "description": "Frontier agentic at the lowest cost in the family. Built on a 230B agentic MoE (10B active) (230B MoE / 10B active, released Feb 2026). 80.2% SWE-Bench Verified, 76.3% BrowseComp; trained on 200K+ real-world environments via large-scale RL.",
       "family": "zen",
       "features": [
@@ -208,17 +208,17 @@
       "name": "zen5-mini",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": null,
+        "cacheRead": 0.09,
         "cacheWrite": null,
-        "input": 0,
-        "output": 0
+        "input": 0.09,
+        "output": 0.39
       },
       "provider": "Hanzo",
       "specs": {
         "arch": "Zen MoE",
         "params": "230B (10B active)"
       },
-      "tier": "pro"
+      "tier": ""
     },
     {
       "context": 1000000,
@@ -235,31 +235,33 @@
       "name": "zen5-pro",
       "owned_by": "zenlm",
       "pricing": {
-        "cacheRead": null,
+        "cacheRead": 0.010875,
         "cacheWrite": null,
-        "input": 0,
-        "output": 0
+        "input": 1.305,
+        "output": 2.61
       },
       "provider": "Hanzo",
       "specs": {
         "arch": "Zen Flash MoE",
         "params": "284B (37B active)"
       },
-      "tier": "ultra"
+      "tier": ""
     },
     {
       "context": 1000000,
-      "description": "Hanzo's proprietary frontier model — Opus-class reasoning by default with 1M-context overflow.",
+      "description": "Adaptive Enso router — routes each request to Enso Flash, Pro, Max, or Ultra by reasoning depth and bills at the tier that answers, starting at Enso Flash.",
       "family": "enso",
       "features": [
         "1M context window",
         "Frontier reasoning"
       ],
-      "fullName": "Enso",
+      "fullName": "Enso Auto",
+      "id": "enso-auto",
       "links": {
-        "github": "https://git.hanzo.ai/hanzoai/enso"
+        "github": "https://github.com/hanzoai/enso"
       },
-      "name": "enso",
+      "name": "enso-auto",
+      "order": 1,
       "owned_by": "hanzo",
       "pricing": {
         "cacheRead": 0.033,
@@ -268,11 +270,11 @@
         "output": 1.65
       },
       "provider": "Hanzo",
-      "tier": "ultra max"
+      "tier": ""
     },
     {
       "context": 1000000,
-      "description": "Fast, economical Enso tier for high-volume, low-latency everyday work, with 1M-context overflow.",
+      "description": "Fast, economical Enso model for high-volume, low-latency everyday chat, coding, and tool calls.",
       "family": "enso",
       "features": [
         "1M context window",
@@ -280,9 +282,10 @@
       ],
       "fullName": "Enso Flash",
       "links": {
-        "github": "https://git.hanzo.ai/hanzoai/enso"
+        "github": "https://github.com/hanzoai/enso"
       },
       "name": "enso-flash",
+      "order": 2,
       "owned_by": "hanzo",
       "pricing": {
         "cacheRead": 0.033,
@@ -291,11 +294,11 @@
         "output": 1.65
       },
       "provider": "Hanzo",
-      "tier": "pro"
+      "tier": ""
     },
     {
       "context": 1000000,
-      "description": "Adaptive fan-out — probes a task-appropriate model, escalates to a top-K panel only when needed, then verifies-then-selects the best answer.",
+      "description": "Adaptive fan-out frontier model — probes a task-appropriate model, escalates to a top-K panel when needed, then verifies and selects the best answer.",
       "family": "enso",
       "features": [
         "200K context window",
@@ -303,9 +306,10 @@
       ],
       "fullName": "Enso Ultra",
       "links": {
-        "github": "https://git.hanzo.ai/hanzoai/enso"
+        "github": "https://github.com/hanzoai/enso"
       },
       "name": "enso-ultra",
+      "order": 5,
       "owned_by": "hanzo",
       "pricing": {
         "cacheRead": 0.2618,
@@ -314,13 +318,14 @@
         "output": 26.18
       },
       "provider": "Hanzo",
-      "tier": "ultra max"
+      "tier": ""
     },
     {
       "category": "specialty",
-      "context": null,
-      "description": "Hanzo's decision model: a typed answer with a probability on every option, at POST /v1/decisions. A native decision writes 0 output tokens.",
+      "context": 131072,
+      "description": "Hanzo Kai — typed decision and structured judgment model answering at /v1/decisions under strict JSON schema.",
       "endpoint": "/v1/decisions",
+      "family": "kai",
       "features": [
         "choice, score and noul questions",
         "A probability on every option",
@@ -328,13 +333,13 @@
       ],
       "fullName": "Kai",
       "links": {
-        "github": "https://git.hanzo.ai/hanzoai/kai"
+        "github": "https://github.com/hanzoai/kai"
       },
       "name": "kai",
       "owned_by": "hanzo",
       "pricing": {
-        "cacheRead": 0.0021000000000000003,
-        "cacheWrite": 0.026250000000000002,
+        "cacheRead": 0.0021,
+        "cacheWrite": 0.02625,
         "input": 0.021,
         "output": 0
       },
@@ -344,37 +349,7 @@
         "arch": "Encoder (mmBERT-base, 22 layers × 768)",
         "params": "322.1M encoder, 60.2M yes/no reader"
       },
-      "tier": "starter"
-    },
-    {
-      "category": "specialty",
-      "context": null,
-      "description": "Hanzo's decision model: a typed answer with a probability on every option, at POST /v1/decisions. A native decision writes 0 output tokens.",
-      "endpoint": "/v1/decisions",
-      "features": [
-        "choice, score and noul questions",
-        "A probability on every option",
-        "0 output tokens"
-      ],
-      "fullName": "Kai",
-      "links": {
-        "github": "https://git.hanzo.ai/hanzoai/kai"
-      },
-      "name": "hanzo/kai",
-      "owned_by": "hanzo",
-      "pricing": {
-        "cacheRead": 0.0021000000000000003,
-        "cacheWrite": 0.026250000000000002,
-        "input": 0.021,
-        "output": 0
-      },
-      "pricingUnit": "token",
-      "provider": "Hanzo",
-      "specs": {
-        "arch": "Encoder (mmBERT-base, 22 layers × 768)",
-        "params": "322.1M encoder, 60.2M yes/no reader"
-      },
-      "tier": "starter"
+      "tier": ""
     },
     {
       "category": "specialty",
@@ -436,8 +411,8 @@
       "name": "zenlm/zen6",
       "owned_by": "hanzo",
       "pricing": {
-        "cacheRead": 0.22799999999999998,
-        "cacheWrite": 2.8499999999999996,
+        "cacheRead": null,
+        "cacheWrite": null,
         "input": 2.28,
         "output": 7.26
       },
@@ -446,7 +421,7 @@
       "specs": {
         "arch": "decision"
       },
-      "tier": "starter"
+      "tier": ""
     },
     {
       "category": "specialty",
@@ -460,8 +435,8 @@
       "name": "zenlm/zen6-flash",
       "owned_by": "hanzo",
       "pricing": {
-        "cacheRead": 0.22799999999999998,
-        "cacheWrite": 2.8499999999999996,
+        "cacheRead": null,
+        "cacheWrite": null,
         "input": 2.28,
         "output": 7.26
       },
@@ -470,26 +445,59 @@
       "specs": {
         "arch": "decision"
       },
-      "tier": "starter"
+      "tier": ""
     },
     {
+      "context": 1000000,
+      "description": "Adaptive Enso router — routes each request to Enso Flash, Pro, Max, or Ultra by reasoning depth and bills at the tier that answers, starting at Enso Flash.",
       "family": "enso",
-      "fullName": "enso-max",
-      "name": "enso-max",
+      "fullName": "Enso Auto",
+      "id": "enso-auto",
+      "name": "enso-auto",
+      "order": 1,
       "owned_by": "hanzo",
       "pricing": {
-        "cacheRead": 0.215,
-        "cacheWrite": 5.375,
-        "input": 4.3,
-        "output": 21.5
+        "cacheRead": 0.033,
+        "cacheWrite": 0.4125,
+        "input": 0.33,
+        "output": 1.65
       },
       "provider": "Hanzo",
-      "context": 1000000
+      "tier": ""
     },
     {
+      "context": 1048576,
+      "description": "Low-latency Zen 6 chat and routing model for high-throughput interactive and background agent loops.",
+      "fullName": "Zen 6 Flash",
+      "name": "zen6-flash",
+      "pricing": {
+        "cacheRead": 0.008,
+        "cacheWrite": 0.1875,
+        "input": 0.15,
+        "output": 0.6
+      },
+      "provider": "Hanzo"
+    },
+    {
+      "context": 1048576,
+      "description": "General-purpose Zen 6 frontier MoE model for reasoning, synthesis, and multimodal tool use.",
+      "fullName": "Zen 6",
+      "name": "zen6",
+      "pricing": {
+        "cacheRead": 0.024,
+        "cacheWrite": 0.75,
+        "input": 0.6,
+        "output": 2.4
+      },
+      "provider": "Hanzo"
+    },
+    {
+      "context": 1000000,
+      "description": "Balanced frontier reasoning and coding model for production agents, tool use, and repo-scale engineering.",
       "family": "enso",
-      "fullName": "enso-pro",
+      "fullName": "Enso Pro",
       "name": "enso-pro",
+      "order": 3,
       "owned_by": "hanzo",
       "pricing": {
         "cacheRead": 0.165,
@@ -498,7 +506,63 @@
         "output": 16.5
       },
       "provider": "Hanzo",
-      "context": 1000000
+      "tier": ""
+    },
+    {
+      "context": 1048576,
+      "description": "Code-specialized Zen 6 model tuned for repository-scale code generation, debugging, and agentic refactoring.",
+      "fullName": "Zen 6 Coder",
+      "name": "zen6-coder",
+      "pricing": {
+        "cacheRead": 0.165,
+        "cacheWrite": 2.0625,
+        "input": 1.65,
+        "output": 13
+      },
+      "provider": "Hanzo"
+    },
+    {
+      "context": 1000000,
+      "description": "Extended frontier reasoning model for deep multi-step architecture, research, and autonomous coding loops.",
+      "family": "enso",
+      "fullName": "Enso Max",
+      "name": "enso-max",
+      "order": 4,
+      "owned_by": "hanzo",
+      "pricing": {
+        "cacheRead": 0.215,
+        "cacheWrite": 5.375,
+        "input": 4.3,
+        "output": 21.5
+      },
+      "provider": "Hanzo",
+      "tier": ""
+    },
+    {
+      "context": 1048576,
+      "description": "Maximum-compute Zen 6 flagship for deep scientific, mathematical, and long-horizon autonomous reasoning.",
+      "fullName": "Zen 6 Max",
+      "name": "zen6-max",
+      "pricing": {
+        "cacheRead": 2.8,
+        "cacheWrite": 35,
+        "input": 28,
+        "output": 168
+      },
+      "provider": "Hanzo"
+    },
+    {
+      "context": 32768,
+      "description": "High-dimensional multilingual retrieval and code search embeddings via /v1/embeddings.",
+      "fullName": "Zen Embedding 3",
+      "name": "zen-embedding-3",
+      "pricing": {
+        "cacheRead": 0.17,
+        "cacheWrite": 0.21250000000000002,
+        "input": 0.17,
+        "output": 0.17
+      },
+      "provider": "Hanzo"
     }
   ],
   "tools": [
@@ -554,11 +618,6 @@
       "paid": 4,
       "total": 4
     },
-    "Aion-labs": {
-      "free": 0,
-      "paid": 6,
-      "total": 6
-    },
     "Allen AI": {
       "free": 1,
       "paid": 1,
@@ -574,15 +633,10 @@
       "paid": 1,
       "total": 1
     },
-    "Anthracite-org": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
     "Anthropic": {
       "free": 0,
-      "paid": 32,
-      "total": 32
+      "paid": 21,
+      "total": 21
     },
     "Arcee": {
       "free": 0,
@@ -599,25 +653,15 @@
       "paid": 5,
       "total": 5
     },
-    "Bytedance": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "Bytedance-seed": {
-      "free": 0,
-      "paid": 6,
-      "total": 6
-    },
     "Cognitivecomputations": {
       "free": 0,
       "paid": 1,
       "total": 1
     },
     "Cohere": {
-      "free": 1,
-      "paid": 5,
-      "total": 6
+      "free": 13,
+      "paid": 4,
+      "total": 17
     },
     "DeepCogito": {
       "free": 2,
@@ -629,30 +673,10 @@
       "paid": 13,
       "total": 19
     },
-    "Deepseek": {
-      "free": 0,
-      "paid": 17,
-      "total": 17
-    },
-    "Dots-studio": {
-      "free": 1,
-      "paid": 0,
-      "total": 1
-    },
-    "Elorian": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "Fireworks": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
     "Google": {
       "free": 4,
-      "paid": 39,
-      "total": 43
+      "paid": 28,
+      "total": 32
     },
     "Gryphe": {
       "free": 0,
@@ -664,11 +688,6 @@
       "paid": 2,
       "total": 2
     },
-    "Ibm-granite": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
     "Inception": {
       "free": 0,
       "paid": 1,
@@ -679,25 +698,10 @@
       "paid": 4,
       "total": 5
     },
-    "Inclusionai": {
-      "free": 0,
-      "paid": 4,
-      "total": 4
-    },
-    "Inference-net": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
     "Kwaipilot": {
       "free": 0,
       "paid": 3,
       "total": 3
-    },
-    "Liquid": {
-      "free": 2,
-      "paid": 3,
-      "total": 5
     },
     "Mancer": {
       "free": 0,
@@ -710,29 +714,19 @@
       "total": 1
     },
     "Meta": {
-      "free": 0,
+      "free": 2,
       "paid": 10,
-      "total": 10
-    },
-    "Meta-llama": {
-      "free": 0,
-      "paid": 8,
-      "total": 8
+      "total": 12
     },
     "Microsoft": {
       "free": 0,
-      "paid": 1,
-      "total": 1
+      "paid": 2,
+      "total": 2
     },
     "MiniMax": {
       "free": 0,
       "paid": 8,
       "total": 8
-    },
-    "Minimax": {
-      "free": 0,
-      "paid": 5,
-      "total": 5
     },
     "Minimaxai": {
       "free": 1,
@@ -744,30 +738,15 @@
       "paid": 18,
       "total": 18
     },
-    "Mistralai": {
-      "free": 0,
-      "paid": 21,
-      "total": 21
-    },
-    "Moondream": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
     "Moonshot": {
       "free": 2,
       "paid": 8,
       "total": 10
     },
-    "Moonshotai": {
-      "free": 0,
-      "paid": 9,
-      "total": 9
-    },
     "Morph": {
       "free": 0,
-      "paid": 4,
-      "total": 4
+      "paid": 2,
+      "total": 2
     },
     "NVIDIA": {
       "free": 9,
@@ -779,25 +758,10 @@
       "paid": 2,
       "total": 2
     },
-    "Nex-agi": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
     "Nous Research": {
       "free": 0,
       "paid": 4,
       "total": 4
-    },
-    "Nousresearch": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "Nvidia": {
-      "free": 4,
-      "paid": 7,
-      "total": 11
     },
     "OpenAI": {
       "free": 1,
@@ -809,21 +773,6 @@
       "paid": 5,
       "total": 6
     },
-    "Openai": {
-      "free": 0,
-      "paid": 98,
-      "total": 98
-    },
-    "Openrouter": {
-      "free": 1,
-      "paid": 6,
-      "total": 7
-    },
-    "Particle-ai": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
     "Pearl AI": {
       "free": 1,
       "paid": 0,
@@ -831,8 +780,8 @@
     },
     "Perceptron": {
       "free": 0,
-      "paid": 2,
-      "total": 2
+      "paid": 1,
+      "total": 1
     },
     "Perplexity": {
       "free": 0,
@@ -849,32 +798,12 @@
       "paid": 0,
       "total": 2
     },
-    "Prism-ml": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
     "Qwen": {
-      "free": 0,
-      "paid": 44,
-      "total": 44
-    },
-    "Recursive": {
-      "free": 1,
-      "paid": 0,
-      "total": 1
-    },
-    "Reflection": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
+      "free": 6,
+      "paid": 49,
+      "total": 55
     },
     "Reka": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
-    "Rekaai": {
       "free": 0,
       "paid": 2,
       "total": 2
@@ -884,30 +813,15 @@
       "paid": 2,
       "total": 2
     },
-    "Ricursiveai": {
+    "Sakana": {
       "free": 0,
       "paid": 1,
       "total": 1
-    },
-    "Sakana": {
-      "free": 0,
-      "paid": 4,
-      "total": 4
     },
     "Sao10K": {
       "free": 2,
       "paid": 3,
       "total": 5
-    },
-    "Sao10k": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
-    "Scaledown": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
     },
     "Speakleash": {
       "free": 1,
@@ -919,11 +833,6 @@
       "paid": 2,
       "total": 2
     },
-    "Stepfun": {
-      "free": 0,
-      "paid": 3,
-      "total": 3
-    },
     "Swiss AI": {
       "free": 4,
       "paid": 0,
@@ -931,35 +840,15 @@
     },
     "Tencent": {
       "free": 0,
-      "paid": 8,
-      "total": 8
+      "paid": 3,
+      "total": 3
     },
     "TheDrummer": {
       "free": 0,
       "paid": 4,
       "total": 4
     },
-    "Thedrummer": {
-      "free": 0,
-      "paid": 3,
-      "total": 3
-    },
     "Thinking Machines": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
-    "Thinkingmachines": {
-      "free": 1,
-      "paid": 3,
-      "total": 4
-    },
-    "Typesafe": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "Unbiased": {
       "free": 0,
       "paid": 2,
       "total": 2
@@ -971,8 +860,8 @@
     },
     "Upstage": {
       "free": 0,
-      "paid": 2,
-      "total": 2
+      "paid": 1,
+      "total": 1
     },
     "Utter Project": {
       "free": 1,
@@ -984,25 +873,10 @@
       "paid": 1,
       "total": 1
     },
-    "X-ai": {
-      "free": 0,
-      "paid": 10,
-      "total": 10
-    },
     "Xiaomi": {
       "free": 0,
-      "paid": 5,
-      "total": 5
-    },
-    "Xingchen-agi": {
-      "free": 1,
-      "paid": 0,
-      "total": 1
-    },
-    "Z-ai": {
-      "free": 0,
-      "paid": 20,
-      "total": 20
+      "paid": 2,
+      "total": 2
     },
     "Zhipu": {
       "free": 9,
@@ -1013,59 +887,19 @@
       "free": 0,
       "paid": 6,
       "total": 6
-    },
-    "~anthropic": {
-      "free": 0,
-      "paid": 4,
-      "total": 4
-    },
-    "~deepseek": {
-      "free": 0,
-      "paid": 3,
-      "total": 3
-    },
-    "~google": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
-    },
-    "~moonshotai": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "~openai": {
-      "free": 0,
-      "paid": 5,
-      "total": 5
-    },
-    "~unbiased": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "~x-ai": {
-      "free": 0,
-      "paid": 1,
-      "total": 1
-    },
-    "~z-ai": {
-      "free": 0,
-      "paid": 2,
-      "total": 2
     }
   },
   "catalogue": {
-    "models": 534,
-    "makers": 71,
+    "models": 622,
+    "makers": 75,
     "kai": {
       "input": 0.021,
       "output": 0
     },
-    "captured": "2026-11-10"
+    "captured": "2026-12-30"
   },
   "meta": {
-    "captured": "2026-11-10",
+    "captured": "2026-12-30",
     "source": "live"
   }
 }

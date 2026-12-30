@@ -28,7 +28,7 @@ status: shipped
 ```mermaid
 flowchart TD
     User["Customer Browser / CLI"] --> IAM["Hanzo IAM · hanzo.ai<br/>OIDC + PKCE + Org Claims"]
-    IAM --> Edge["Your App · /v1/deploy/applications"]
+    IAM --> Edge["Your App · /v1/cd/applications"]
     Edge --> Ent["Entitlements & AuthZ<br/>/v1/entitlement · /v1/authz/check"]
     Edge --> Base["Tenant Data · /v1/base/bases/{org}<br/>Secrets · /v1/kms/secrets"]
     Edge --> Intel["Intelligence Loop<br/>Kai /v1/decisions → Enso /v1/chat/completions → Zen 6"]
@@ -68,7 +68,7 @@ Record product and economic events via `POST https://api.hanzo.ai/v1/event`, mon
 <Step>
 ### 5. Deploy & roll back deterministically
 
-Ship application builds through `/v1/deploy/applications` and roll back instantly on anomaly via `POST https://api.hanzo.ai/v1/deploy/applications/{name}/rollback`.
+Ship application builds through `/v1/cd/applications` and inspect or roll back releases via `GET https://api.hanzo.ai/v1/cd/applications/{name}/releases`.
 </Step>
 </Steps>
 

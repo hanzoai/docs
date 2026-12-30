@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { validateGuides } from '../../../scripts/validate-guides.mjs';
+import { describe, expect, it } from 'bun:test';
+import { validateGuides } from '../../../scripts/validate-guides.ts';
 
 describe('intelligence engineering guides & frontmatter validation', () => {
   it('validates all 50 flagship guides across 8 categories, canonical frontmatter, links, courses, and strict /v1/ routes', () => {

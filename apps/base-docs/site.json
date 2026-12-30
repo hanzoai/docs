@@ -1,0 +1,7 @@
+{
+  "name": "Hanzo Base",
+  "title": "Hanzo Base — The Realtime Backend",
+  "description": "Open-source backend-as-a-service. One binary for local dev, infinite scale in the cloud. Auth, database, realtime, storage, and cloud functions.",
+  "url": "https://base.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/base"
+}

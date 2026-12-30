@@ -89,7 +89,7 @@
 /factory           /docs/factory          301
 /zen               /docs/models           301
 /products/chat        /docs/chat          301
-/products/flow        /docs/openapi/flow  301
+/products/flow        /docs/openapi/workflow  301
 /products/llms        /docs/models        301
 /products/mcps        /docs/mcp           301
 /products/realtimedb  /docs/kv 301
@@ -145,7 +145,7 @@
 # points at /docs/openapi/agent.
 /docs/crawl        /docs/openapi/crawl              301
 /docs/embeddings   /docs/openapi/ai/post-embeddings 301
-/docs/gateway      /docs/openapi/gateway            301
+/docs/gateway      /docs/openapi/edge            301
 /docs/functions    /docs/openapi/function           301
 /docs/machines     /docs/openapi/compute            301
 # The product cards on /docs linked /docs/<product>; core infrastructure products
@@ -156,7 +156,7 @@
 /docs/authz        /docs/openapi/authz              301
 /docs/billing      /docs/openapi/billing            301
 /docs/commerce     /docs/openapi/commerce           301
-/docs/experiments  /docs/openapi/experiment         301
+/docs/experiments  /docs/openapi/flag         301
 /docs/gpus         /docs/openapi/compute            301
 # Hanzo Graph (HIP-1198, the assertion plane) is documented as its capability;
 # /docs/graph is the address a reader types and the one the product links.
@@ -166,7 +166,7 @@
 /docs/registry     /docs/openapi/registry           301
 /docs/search       /docs/openapi/search             301
 /docs/storage      /docs/s3                         301
-/docs/tasks        /docs/openapi/flow               301
+/docs/tasks        /docs/openapi/workflow           301
 /docs/forge        /docs/factory                    301
 /docs/science/gpu-jobs /docs/science/fleet-runs     301
 /docs/getting-started  /docs/quickstart             301
@@ -191,7 +191,7 @@
 
 # QA: a guessed program slug → the real page. /docs/startups is itself a page,
 # so it needs no rule.
-/docs/deploy       /docs/openapi/deploy   301
+/docs/deploy       /docs/openapi/cd   301
 
 # The Guides destination: the nav item, the URL, the page title and the
 # sidebar heading are one word now. These were /docs/start and two folders
@@ -310,8 +310,8 @@
 /docs/openapi/iam/post-iam-signin/log-in                       /docs/openapi/iam/post-iam-signin               301
 /docs/openapi/iam/post-iam-oauth-logout/log-in                 /docs/openapi/iam/post-iam-oauth-logout         301
 /docs/openapi/iam/post-iam-signup/log-in                       /docs/openapi/iam/post-iam-signup               301
-/docs/openapi/deploy/post-deploy-logout/log-in                 /docs/openapi/deploy                            301
-/docs/openapi/deploy/get-deploy-login/log-in                   /docs/openapi/deploy                            301
+/docs/openapi/deploy/post-deploy-logout/log-in                 /docs/openapi/cd                            301
+/docs/openapi/deploy/get-deploy-login/log-in                   /docs/openapi/cd                            301
 /docs/openapi/provider/post-provider-github-claim              /docs/openapi/provider                          301
 /docs/openapi/agents/get-agents-sessions-stream                /docs/openapi/agent                             301
 /docs/openapi/agents/patch-agents-by-ref                       /docs/openapi/agent                             301
@@ -328,8 +328,8 @@
 /docs/openapi/commerce/get-commerce-deposits                   /docs/openapi/commerce                          301
 /docs/openapi/commerce/get-commerce-plans-entries              /docs/openapi/commerce                          301
 /docs/openapi/commerce/post-commerce-plans-entries             /docs/openapi/commerce                          301
-/docs/openapi/deploy/get-deploy-version                        /docs/openapi/deploy                            301
-/docs/openapi/deploy/get-deploy-settings                       /docs/openapi/deploy                            301
+/docs/openapi/deploy/get-deploy-version                        /docs/openapi/cd                            301
+/docs/openapi/deploy/get-deploy-settings                       /docs/openapi/cd                            301
 /docs/openapi/flags/get-flags-defs                             /docs/openapi/flag                              301
 /docs/openapi/guide/get-guide-blueprint-versions               /docs/openapi/guide                             301
 /docs/openapi/platform/post-platform-fleet-by-app-deploy       /docs/openapi/platform                          301
@@ -385,14 +385,14 @@
 /js-overview                                                   /docs/sdks/typescript                           301
 /go-overview                                                   /docs/sdks/go                                   301
 /how-to-use                                                    /docs/quickstart                                301
-/deployment/digital-ocean                                      /docs/openapi/deploy                            301
-/deployment/azure                                              /docs/openapi/deploy                            301
-/deployment/gcp                                                /docs/openapi/deploy                            301
-/deployment/hugging-face                                       /docs/openapi/deploy                            301
-/deployment/railway                                            /docs/openapi/deploy                            301
-/deployment/aws                                                /docs/openapi/deploy                            301
-/deployment/render                                             /docs/openapi/deploy                            301
-/configuration/deployment                                      /docs/openapi/deploy                            301
+/deployment/digital-ocean                                      /docs/openapi/cd                            301
+/deployment/azure                                              /docs/openapi/cd                            301
+/deployment/gcp                                                /docs/openapi/cd                            301
+/deployment/hugging-face                                       /docs/openapi/cd                            301
+/deployment/railway                                            /docs/openapi/cd                            301
+/deployment/aws                                                /docs/openapi/cd                            301
+/deployment/render                                             /docs/openapi/cd                            301
+/configuration/deployment                                      /docs/openapi/cd                            301
 /pubsub/getting-started                                        /docs/openapi/pubsub                            301
 /pubsub/streams                                                /docs/openapi/pubsub                            301
 /agents/quickstart                                             /docs/agents                                    301

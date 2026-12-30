@@ -1,12 +1,14 @@
-name: Deploy Cloud Landing Page
+name: Deploy Cloud Docs
 
 on:
   push:
     branches: [main]
     paths:
       - 'apps/cloud/**'
-      - 'packages/**'
-      - 'pnpm-lock.yaml'
+      - 'scripts/build-docs.ts'
+      - 'scripts/docs-client.ts'
+      - 'scripts/docs-styles.css'
+      - 'bun.lock'
       - '.hanzo/workflows/deploy-cloud.yml'
   workflow_dispatch:
 
@@ -17,19 +19,11 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      - run: pnpm --filter @hanzo/cloud build
-        env:
-          NODE_OPTIONS: '--max-old-space-size=8192'
+          bun-version: 1.3.9
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/cloud build
 
       - name: Publish to the Sites plane
         uses: https://git.hanzo.ai/hanzoai/ci/.github/actions/site@v1

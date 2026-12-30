@@ -1,0 +1,29 @@
+{
+  "name": "Hanzo Team",
+  "title": "Hanzo Team — Project Management & Collaboration",
+  "description": "All-in-one project management, issue tracking, knowledge base, and real-time collaboration for modern engineering teams.",
+  "url": "https://team.hanzo.ai",
+  "repoUrl": "https://git.hanzo.ai/hanzoai/team",
+  "features": [
+    {
+      "title": "Issue Tracking",
+      "description": "Kanban boards, sprints, and customizable engineering workflows.",
+      "href": "/docs"
+    },
+    {
+      "title": "Knowledge Base",
+      "description": "Collaborative documents as your team single source of truth.",
+      "href": "/docs"
+    },
+    {
+      "title": "Real-Time Chat",
+      "description": "Threaded conversations linked directly to issues and docs.",
+      "href": "/docs"
+    },
+    {
+      "title": "Time & Planning",
+      "description": "Team planner, time-blocking, and workload views.",
+      "href": "/docs"
+    }
+  ]
+}

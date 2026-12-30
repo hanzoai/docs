@@ -1,5 +1,5 @@
 import { frontmatter } from '@/content/md/frontmatter';
-import { test, expect } from 'vitest';
+import { test, expect } from 'bun:test';
 
 test('parse frontmatter', () => {
   expect(frontmatter('---\ntitle: hello world\ndescription: I love Hanzo Docs\n---\nwow looks cool.'))

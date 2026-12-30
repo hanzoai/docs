@@ -67,9 +67,12 @@ export function early(line: string, text: string): string {
  *   its own name      `Delete removes …` on the page for delete: a word of
  *                     the operation's name, then a verb that is not
  */
+const PROPER_BRANDS = new Set(['Meta']);
+
 export function named(line: string, own: string[]): string {
   const [first = '', second = ''] = line.trim().split(/\s+/);
   const word = first.replace(/(?:['’]s)?[^A-Za-z0-9]*$/, '');
+  if (PROPER_BRANDS.has(word)) return '';
   if (/^Is$/.test(word) && /^[a-z]/.test(second) && !/^[^.!]*\?/.test(line))
     return 'opens with "Is"';
   if (/[a-z0-9][A-Z]/.test(word) && !BRANDS.has(word)) return `opens with the identifier ${word}`;

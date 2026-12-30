@@ -1,8 +1,8 @@
-import { createCore, loadConfig, indexFile, _Defaults } from '@hanzo/docs-mdx/esbuild';
+import { createCore, loadConfig, indexFile, _Defaults } from '@hanzo/docs-mdx/bun';
 
 export async function generateCollections() {
   const core = createCore({
-    environment: 'esbuild',
+    environment: 'bun',
     configPath: _Defaults.configPath,
     outDir: _Defaults.outDir,
     plugins: [indexFile({ target: 'default' })],
@@ -13,6 +13,6 @@ export async function generateCollections() {
   await core.emit({ write: true });
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('gen-collections.ts')) {
+if (import.meta.main) {
   await generateCollections();
 }

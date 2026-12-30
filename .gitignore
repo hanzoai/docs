@@ -17,13 +17,10 @@ node_modules
 /coverage
 
 # outputs
-.turbo
-.next
 dist
 out
-.contentlayer
-.eslintcache
 .docs
+.build-ssr
 
 # production
 /build

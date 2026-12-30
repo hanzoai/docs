@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 
 // The files an agent reads before any page: robots.txt, the API catalog and
 // auth.md. Each is served as written from public/.
