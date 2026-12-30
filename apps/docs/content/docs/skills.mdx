@@ -6,7 +6,7 @@ description: Complete progressive setup for Claude Code, Codex, Cursor, Windsurf
 
 > **Canonical drop-in `CLAUDE.md` / `AGENTS.md`**: [hanzoskills.com/CLAUDE.md](https://hanzoskills.com/CLAUDE.md) · [hanzo.ai/CLAUDE.md](https://hanzo.ai/CLAUDE.md) · [hanzoskills.com/AGENTS.md](https://hanzoskills.com/AGENTS.md)
 
-[hanzoskills.com](https://hanzoskills.com) publishes **1,477+ plain-markdown skills** across 14 categories and a progressive index of **2,832+ public open-source repositories** hosted on [forge.hanzo.ai](https://forge.hanzo.ai) — over plain HTTPS, with zero authentication required.
+[hanzoskills.com](https://hanzoskills.com) publishes **1,477+ plain-markdown skills** across 14 categories and a progressive index of **2,832+ public open-source repositories** hosted on [factory.hanzo.ai](https://factory.hanzo.ai) — over plain HTTPS, with zero authentication required.
 
 Everything uses **3-tier progressive disclosure**: an agent loads a compact Tier-0 index (~7–8 KB) up front, drills into a single category or organization at Tier 1 only when needed, and fetches one `SKILL.md` or clones one repository at Tier 2 on demand.
 
@@ -50,19 +50,19 @@ Configure this machine and workspace so you can operate the entire Hanzo AI Oper
 
 5. Business AI Operating System & App SDK (Deploy OSS Apps or Build Custom Mods):
    - Org & KMS bootstrap: follow https://docs.hanzo.ai/docs/run-your-org (`hanzo kms put` for secrets, scoped org API keys).
-   - Core OSS Stack (git.hanzo.ai/hanzoai/* & forge.hanzo.ai/hanzoai/*): `hanzoai/cli`, `hanzoai/gen`, `hanzoai/cloud`, `hanzoai/node`, `hanzoai/vm`, `hanzoai/engine`, `hanzoai/dev`, `hanzoai/desktop`, `hanzoai/mobile`, `hanzoai/chat`, `hanzoai/extension`, `hanzoai/mcp`. Build custom apps against `@hanzo/mod` (https://docs.hanzo.ai/docs/apps/mods).
-   - Deploy or connect OSS business apps from https://forge.hanzo.ai/hanzoai/* (`hanzo deploy .` or self-host):
-     * Web Analytics: forge.hanzo.ai/hanzoai/analytics (skill: /skills/hanzo-analytics/SKILL.md)
-     * Product Insights & Feature Flags: forge.hanzo.ai/hanzoai/insights (skill: /skills/hanzo-insights/SKILL.md)
-     * Marketing, Social & Ads: forge.hanzo.ai/hanzoai/post & hanzoai/ads (skill: /skills/hanzo-post/SKILL.md + /categories/growth-product.md)
+   - Core OSS Stack (git.hanzo.ai/hanzoai/* & factory.hanzo.ai/hanzoai/*): `hanzoai/cli`, `hanzoai/gen`, `hanzoai/cloud`, `hanzoai/node`, `hanzoai/vm`, `hanzoai/engine`, `hanzoai/dev`, `hanzoai/desktop`, `hanzoai/mobile`, `hanzoai/chat`, `hanzoai/extension`, `hanzoai/mcp`. Build custom apps against `@hanzo/mod` (https://docs.hanzo.ai/docs/apps/mods).
+   - Deploy or connect OSS business apps from https://factory.hanzo.ai/hanzoai/* (`hanzo deploy .` or self-host):
+     * Web Analytics: factory.hanzo.ai/hanzoai/analytics (skill: /skills/hanzo-analytics/SKILL.md)
+     * Product Insights & Feature Flags: factory.hanzo.ai/hanzoai/insights (skill: /skills/hanzo-insights/SKILL.md)
+     * Marketing, Social & Ads: factory.hanzo.ai/hanzoai/post & hanzoai/ads (skill: /skills/hanzo-post/SKILL.md + /categories/growth-product.md)
      * Team Workspace, Commerce, Billing, Cal, Mail, Workflows & Studio: hanzoai/team, hanzoai/commerce, hanzoai/billing, hanzoai/cal, hanzoai/mail, hanzoai/flow, hanzoai/studio, hanzoai/o11y
    - Full platform API (https://api.hanzo.ai/v1): zero-auth discovery at GET /v1 and /v1/openapi.json (Enso, Zen, Kai /v1/decisions, IAM, KMS, Base, SQL, KV, Vector, S3, PubSub, Tasks, Sandboxes, Billing/USDC).
 
-6. Progressive skills & Forge OSS (2,832+ public repos — NEVER fetch /all.md):
+6. Progressive skills & Factory OSS (2,832+ public repos — NEVER fetch /all.md):
    - Skills: https://hanzoskills.com/llms.txt -> /categories/<slug>.md -> /skills/<id>/SKILL.md
-   - Forge OSS: https://hanzoskills.com/oss/index.md -> /oss/<org>.md -> `git clone https://forge.hanzo.ai/<org>/<repo>.git`
+   - Factory OSS: https://hanzoskills.com/oss/index.md -> /oss/<org>.md -> `git clone https://factory.hanzo.ai/<org>/<repo>.git`
 
-Docs: https://docs.hanzo.ai/docs/skills · Skills: https://hanzoskills.com · Platform: https://hanzo.ai · Forge: https://forge.hanzo.ai
+Docs: https://docs.hanzo.ai/docs/skills · Skills: https://hanzoskills.com · Platform: https://hanzo.ai · Factory: https://factory.hanzo.ai
 ```
 
 ## 2. Native Per-Agent Configuration
@@ -171,32 +171,32 @@ hanzo login                           # or headless wallet signup: https://hanzo
 
 Every business can stand up a complete, sovereign AI Operating System by deploying Hanzo's open-source apps on Hanzo Cloud (`hanzo deploy .` / [platform.hanzo.ai](https://platform.hanzo.ai)) or self-hosting on its own cluster. Start with **[Run Your Org](/docs/run-your-org)** to create your org, scoped API keys, and `hanzo kms put` secrets, then deploy the business apps you need:
 
-| Business Function | OSS Repository on Forge | Skill (Tier 2) | What It Gives Your Business |
+| Business Function | OSS Repository on Factory | Skill (Tier 2) | What It Gives Your Business |
 | --- | --- | --- | --- |
-| **Web Analytics** | [`hanzoai/analytics`](https://forge.hanzo.ai/hanzoai/analytics) | [`hanzo-analytics`](https://hanzoskills.com/skills/hanzo-analytics/SKILL.md) | Privacy-first, cookieless, anti-adblock web traffic, real-time dashboards & revenue attribution (`analytics.hanzo.ai`) |
-| **Product Insights** | [`hanzoai/insights`](https://forge.hanzo.ai/hanzoai/insights) | [`hanzo-insights`](https://hanzoskills.com/skills/hanzo-insights/SKILL.md) | Product event tracking, funnels, session recording, cohorts, feature flags & A/B experiments (`insights.hanzo.ai`) |
-| **Marketing, Social & Ads** | [`hanzoai/post`](https://forge.hanzo.ai/hanzoai/post) · [`hanzoai/ads`](https://forge.hanzo.ai/hanzoai/ads) | [`hanzo-post`](https://hanzoskills.com/skills/hanzo-post/SKILL.md) · [`growth-product`](https://hanzoskills.com/categories/growth-product.md) | Multi-channel social publishing, campaign automation, plus 30+ growth skills (`marketing-strategy`, `ai-seo`, `programmatic-seo`, `page-cro`, `cold-email`, `ad-creative`) |
-| **Team Workspace** | [`hanzoai/team`](https://forge.hanzo.ai/hanzoai/team) | [`hanzo-team`](https://hanzoskills.com/skills/hanzo-team/SKILL.md) | Shared workspace for humans, bots, and agents (`hanzo.team`) |
-| **Commerce & Billing** | [`hanzoai/commerce`](https://forge.hanzo.ai/hanzoai/commerce) · [`hanzoai/billing`](https://forge.hanzo.ai/hanzoai/billing) | [`hanzo-commerce`](https://hanzoskills.com/skills/hanzo-commerce/SKILL.md) | Orders, subscriptions, invoices, metered usage, card & crypto checkout |
-| **Calendar & Booking** | [`hanzoai/cal`](https://forge.hanzo.ai/hanzoai/cal) | — | Scheduling & booking on native Hanzo Base (`cal.hanzo.ai`) |
-| **Business Mail** | [`hanzoai/mail`](https://forge.hanzo.ai/hanzoai/mail) | — | Self-hosted SMTP/IMAP/webmail with DKIM, SPF & DMARC |
-| **Autonomous Bots & Workflows** | [`hanzoai/bot`](https://forge.hanzo.ai/hanzoai/bot) · [`hanzoai/flow`](https://forge.hanzo.ai/hanzoai/flow) | [`hanzo-bot`](https://hanzoskills.com/skills/hanzo-bot/SKILL.md) · [`hanzo-flow`](https://hanzoskills.com/skills/hanzo-flow/SKILL.md) | Resident support/ops/sales bots + visual & code workflow orchestration |
-| **Creative Studio & Chat** | [`hanzoai/studio`](https://forge.hanzo.ai/hanzoai/studio) · [`hanzoai/chat`](https://forge.hanzo.ai/hanzoai/chat) | — | Brand assets, images, posters, slides, docs & multi-model chat |
-| **Observability & Core Cloud** | [`hanzoai/o11y`](https://forge.hanzo.ai/hanzoai/o11y) · [`hanzoai/cloud`](https://forge.hanzo.ai/hanzoai/cloud) · [`hanzoai/base`](https://forge.hanzo.ai/hanzoai/base) | [`hanzo-cloud`](https://hanzoskills.com/skills/hanzo-cloud/SKILL.md) · [`hanzo-base`](https://hanzoskills.com/skills/hanzo-base/SKILL.md) | OpenTelemetry metrics/logs/traces, IAM, KMS, Base, SQL, KV, Vector, S3 & single-binary Cloud |
+| **Web Analytics** | [`hanzoai/analytics`](https://factory.hanzo.ai/hanzoai/analytics) | [`hanzo-analytics`](https://hanzoskills.com/skills/hanzo-analytics/SKILL.md) | Privacy-first, cookieless, anti-adblock web traffic, real-time dashboards & revenue attribution (`analytics.hanzo.ai`) |
+| **Product Insights** | [`hanzoai/insights`](https://factory.hanzo.ai/hanzoai/insights) | [`hanzo-insights`](https://hanzoskills.com/skills/hanzo-insights/SKILL.md) | Product event tracking, funnels, session recording, cohorts, feature flags & A/B experiments (`insights.hanzo.ai`) |
+| **Marketing, Social & Ads** | [`hanzoai/post`](https://factory.hanzo.ai/hanzoai/post) · [`hanzoai/ads`](https://factory.hanzo.ai/hanzoai/ads) | [`hanzo-post`](https://hanzoskills.com/skills/hanzo-post/SKILL.md) · [`growth-product`](https://hanzoskills.com/categories/growth-product.md) | Multi-channel social publishing, campaign automation, plus 30+ growth skills (`marketing-strategy`, `ai-seo`, `programmatic-seo`, `page-cro`, `cold-email`, `ad-creative`) |
+| **Team Workspace** | [`hanzoai/team`](https://factory.hanzo.ai/hanzoai/team) | [`hanzo-team`](https://hanzoskills.com/skills/hanzo-team/SKILL.md) | Shared workspace for humans, bots, and agents (`hanzo.team`) |
+| **Commerce & Billing** | [`hanzoai/commerce`](https://factory.hanzo.ai/hanzoai/commerce) · [`hanzoai/billing`](https://factory.hanzo.ai/hanzoai/billing) | [`hanzo-commerce`](https://hanzoskills.com/skills/hanzo-commerce/SKILL.md) | Orders, subscriptions, invoices, metered usage, card & crypto checkout |
+| **Calendar & Booking** | [`hanzoai/cal`](https://factory.hanzo.ai/hanzoai/cal) | — | Scheduling & booking on native Hanzo Base (`cal.hanzo.ai`) |
+| **Business Mail** | [`hanzoai/mail`](https://factory.hanzo.ai/hanzoai/mail) | — | Self-hosted SMTP/IMAP/webmail with DKIM, SPF & DMARC |
+| **Autonomous Bots & Workflows** | [`hanzoai/bot`](https://factory.hanzo.ai/hanzoai/bot) · [`hanzoai/flow`](https://factory.hanzo.ai/hanzoai/flow) | [`hanzo-bot`](https://hanzoskills.com/skills/hanzo-bot/SKILL.md) · [`hanzo-flow`](https://hanzoskills.com/skills/hanzo-flow/SKILL.md) | Resident support/ops/sales bots + visual & code workflow orchestration |
+| **Creative Studio & Chat** | [`hanzoai/studio`](https://factory.hanzo.ai/hanzoai/studio) · [`hanzoai/chat`](https://factory.hanzo.ai/hanzoai/chat) | — | Brand assets, images, posters, slides, docs & multi-model chat |
+| **Observability & Core Cloud** | [`hanzoai/o11y`](https://factory.hanzo.ai/hanzoai/o11y) · [`hanzoai/cloud`](https://factory.hanzo.ai/hanzoai/cloud) · [`hanzoai/base`](https://factory.hanzo.ai/hanzoai/base) | [`hanzo-cloud`](https://hanzoskills.com/skills/hanzo-cloud/SKILL.md) · [`hanzo-base`](https://hanzoskills.com/skills/hanzo-base/SKILL.md) | OpenTelemetry metrics/logs/traces, IAM, KMS, Base, SQL, KV, Vector, S3 & single-binary Cloud |
 
-Deploy any OSS business app from Forge to your Hanzo Cloud org:
+Deploy any OSS business app from Factory to your Hanzo Cloud org:
 
 ```bash
-git clone https://forge.hanzo.ai/hanzoai/analytics.git && cd analytics
+git clone https://factory.hanzo.ai/hanzoai/analytics.git && cd analytics
 hanzo deploy .
 ```
 
-## 7. 3-Tier Progressive Disclosure & Forge OSS Index
+## 7. 3-Tier Progressive Disclosure & Factory OSS Index
 
-| Tier | Skills Endpoint | Forge OSS Endpoint | Size |
+| Tier | Skills Endpoint | Factory OSS Endpoint | Size |
 | --- | --- | --- | --- |
 | **Tier 0** | [`/CLAUDE.md`](https://hanzoskills.com/CLAUDE.md), [`/llms.txt`](https://hanzoskills.com/llms.txt), [`/catalog.json`](https://hanzoskills.com/catalog.json) | [`/oss/index.md`](https://hanzoskills.com/oss/index.md), [`/oss/index.json`](https://hanzoskills.com/oss/index.json) | ~7–12 KB |
 | **Tier 1** | [`/categories/<slug>.md`](https://hanzoskills.com/categories/hanzo.md) | [`/oss/<org>.md`](https://hanzoskills.com/oss/hanzoai.md) | ~3–25 KB |
-| **Tier 2** | [`/skills/<id>/SKILL.md`](https://hanzoskills.com/skills/hanzo/SKILL.md) | `git clone https://forge.hanzo.ai/<org>/<repo>.git` | Single item |
+| **Tier 2** | [`/skills/<id>/SKILL.md`](https://hanzoskills.com/skills/hanzo/SKILL.md) | `git clone https://factory.hanzo.ai/<org>/<repo>.git` | Single item |
 
-Every public open-source repository on **[forge.hanzo.ai](https://forge.hanzo.ai)** also exposes a progressive `CLAUDE.md` directly at `/<owner>/<repo>/CLAUDE.md` without modifying upstream mirrors.
+Every public open-source repository on **[factory.hanzo.ai](https://factory.hanzo.ai)** also exposes a progressive `CLAUDE.md` directly at `/<owner>/<repo>/CLAUDE.md` without modifying upstream mirrors.

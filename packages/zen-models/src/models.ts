@@ -2,7 +2,7 @@
  * @zenlm/models — The single source of truth for all Zen model definitions.
  *
  * Zen is Zoo Labs Foundation's model family; Hanzo serves it. Every Hanzo site
- * (hanzo.ai, hanzo.industries, zenlm.org, etc.) imports from here.
+ * (hanzo.ai, hanzo.industries, zenlm.io, etc.) imports from here.
  * Never duplicate model specs elsewhere.
  *
  * Zen MoDE (Mixture of Diverse Experts) — Zen 5 architecture with deliberately

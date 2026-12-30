@@ -229,7 +229,7 @@ export default function PricingPage() {
         <DynamicAiModels />
         <p className="text-xs text-fd-muted-foreground mt-3">
           Or bring your own API keys for $0 token cost. Full pricing at{' '}
-          <a href="https://zenlm.org/docs/api/pricing" className="text-brand hover:underline">zenlm.org</a>.
+          <a href="https://zenlm.io/docs/api/pricing" className="text-brand hover:underline">zenlm.io</a>.
         </p>
       </section>
 

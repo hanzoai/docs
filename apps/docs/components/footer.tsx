@@ -243,7 +243,7 @@ export function Footer({ cta: _cta = false }: { cta?: boolean }) {
           gap={16}
         >
           <Text fontSize={12} {...muted}>
-            © 2014–2026 Hanzo AI Inc. · Techstars &apos;17 · 1 Ferry Building, San Francisco, CA 94105
+            © 2014–2026 Hanzo AI, Inc. · Techstars &apos;17 · San Francisco, CA
           </Text>
           <XStack gap={20} items="center" flexWrap="wrap">
             <FooterLink href="https://status.hanzo.ai" label="All systems operational" />

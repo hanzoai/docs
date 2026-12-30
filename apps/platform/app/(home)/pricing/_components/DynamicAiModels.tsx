@@ -81,7 +81,7 @@ export function DynamicAiModels() {
       <div className="overflow-x-auto rounded-2xl border border-fd-border bg-[rgba(10,15,26,0.6)] backdrop-blur-sm">
         <div className="p-8 text-center text-sm text-fd-muted-foreground">
           Model pricing available at{' '}
-          <a href="https://zenlm.org/docs/api/pricing" className="text-brand hover:underline">zenlm.org</a>.
+          <a href="https://zenlm.io/docs/api/pricing" className="text-brand hover:underline">zenlm.io</a>.
         </div>
       </div>
     )

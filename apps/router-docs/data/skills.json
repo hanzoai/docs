@@ -1395,15 +1395,6 @@
     "category": "API"
   },
   {
-    "name": "dokploy",
-    "slug": "dokploy",
-    "author": "joshuarileydev",
-    "description": "Manage Dokploy deployments, projects, applications, and domains via the Dokploy API.",
-    "emoji": "🤖",
-    "version": "1.0.0",
-    "category": "Development"
-  },
-  {
     "name": "domain-dns-ops",
     "slug": "domain-dns-ops",
     "author": "steipete",
@@ -4084,15 +4075,6 @@
     "emoji": "📦",
     "version": "1.0.0",
     "category": "General"
-  },
-  {
-    "name": "postiz",
-    "slug": "postiz",
-    "author": "nevo-david",
-    "description": "Postiz is a tool to schedule social media and chat posts to 28+ channels X, LinkedIn, LinkedIn Page, Reddit, Instagram, Facebook Page, Threads, YouTube, Google My Business, TikTok, Pinterest, Dribbble, Discord, Slack, Kick, Twitch, Mastodon, Bluesky, Lemmy, Farcaster, Telegram, Nostr, VK, Medium, Dev.to, Hashnode, WordPress, ListMonk",
-    "emoji": "🌎",
-    "version": "1.0.0",
-    "category": "Communication"
   },
   {
     "name": "pptx-creator",

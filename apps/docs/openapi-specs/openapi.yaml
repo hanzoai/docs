@@ -134286,7 +134286,7 @@ paths:
           application/json:
             example:
               name: Newsletter
-              postal: 995 Market St, San Francisco, CA 94103
+              postal: Hanzo AI, Inc. · San Francisco, CA
               visibility: public
             schema:
               $ref: '#/components/schemas/marketing.ListIn'
@@ -135413,7 +135413,7 @@ paths:
                 company: Hanzo AI Inc.
                 fromAddress: news@hanzo.ai
                 fromName: Hanzo
-                postal: 995 Market St, San Francisco, CA 94103
+                postal: Hanzo AI, Inc. · San Francisco, CA
                 provider: ses
               schema:
                 $ref: '#/components/schemas/marketing.Sender'
@@ -135445,7 +135445,7 @@ paths:
               company: Hanzo AI Inc.
               fromAddress: news@hanzo.ai
               fromName: Hanzo
-              postal: 995 Market St, San Francisco, CA 94103
+              postal: Hanzo AI, Inc. · San Francisco, CA
               provider: ses
               site: hanzo.ai
             schema:

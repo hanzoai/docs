@@ -38,21 +38,21 @@ Run any surface locally on macOS, Linux, Windows, LAN (`.local`), or your `<netw
 curl -fsSL https://hanzo.sh | sh
 
 # 2. Plain local Web app (Zen 7 local default; auto-local on localhost, *.local, *.zt)
-git clone https://forge.hanzo.ai/hanzoai/web.git && cd web
+git clone https://factory.hanzo.ai/hanzoai/web.git && cd web
 bun install && bun run dev
 # Or serve the built static edition locally (bind HOST=0.0.0.0 for LAN/.zt):
 bun run build && PORT=3000 bun start
 
 # 3. Plain local Desktop app (Tauri v2 + @hanzo/desktop-sdk + Zen 7)
-git clone https://forge.hanzo.ai/hanzoai/desktop.git && cd desktop
+git clone https://factory.hanzo.ai/hanzoai/desktop.git && cd desktop
 bun install && bun --cwd examples/minimal-chat-desktop dev
 
 # 4. Plain local Mobile app (Expo / React Native -> local hanzod / *.zt + Zen 7)
-git clone https://forge.hanzo.ai/hanzoai/mobile.git && cd mobile
+git clone https://factory.hanzo.ai/hanzoai/mobile.git && cd mobile
 bun install && bun run start
 
 # 5. Plain local Cloud control plane (native loopback binaries, zero Docker/VM)
-git clone https://forge.hanzo.ai/hanzoai/cloud.git && cd cloud
+git clone https://factory.hanzo.ai/hanzoai/cloud.git && cd cloud
 make boot
 ```
 
@@ -78,8 +78,8 @@ curl -fsSL https://hanzo.sh | sh
 hanzo start
 hanzo up --cloud
 
-# 3. Clone any OSS subsystem from Forge primary (or GitHub mirror) and hack locally
-git clone https://forge.hanzo.ai/hanzoai/cloud.git ~/work/hanzo/cloud
+# 3. Clone any OSS subsystem from Factory primary (or GitHub mirror) and hack locally
+git clone https://factory.hanzo.ai/hanzoai/cloud.git ~/work/hanzo/cloud
 cd ~/work/hanzo/cloud
 make dev
 
@@ -87,9 +87,9 @@ make dev
 hanzo dev "add integration test for /v1/kv bucket TTL expiration and run make test"
 ```
 
-## Progressive Repository Index (`hanzoskills.com` & `forge.hanzo.ai`)
+## Progressive Repository Index (`hanzoskills.com` & `factory.hanzo.ai`)
 
-Working with an AI agent across multiple repositories? Point it at [hanzoskills.com/CLAUDE.md](https://hanzoskills.com/CLAUDE.md) so it can navigate the public repositories on [forge.hanzo.ai](https://forge.hanzo.ai) and [git.hanzo.ai/hanzoai](https://git.hanzo.ai/hanzoai) through 3-tier progressive disclosure.
+Working with an AI agent across multiple repositories? Point it at [hanzoskills.com/CLAUDE.md](https://hanzoskills.com/CLAUDE.md) so it can navigate the public repositories on [factory.hanzo.ai](https://factory.hanzo.ai) and [git.hanzo.ai/hanzoai](https://git.hanzo.ai/hanzoai) through 3-tier progressive disclosure.
 
 ## Next Steps
 
