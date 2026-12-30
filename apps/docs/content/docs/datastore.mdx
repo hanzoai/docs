@@ -1,0 +1,159 @@
+---
+icon: BarChart3
+title: Hanzo Datastore
+description: Petabyte-scale columnar OLAP database for real-time analytics, vector/time-series/o11y telemetry, materialized rollups, Quasar Keeper HA (:9182), and tiered NVMe + Hanzo S3 storage over datastore.zt.
+---
+
+# Hanzo Datastore
+
+**Hanzo Datastore** (`hanzoai/datastore`) is Hanzo's petabyte-scale columnar OLAP engine built for high-ingest event streams, real-time [Hanzo O11y](/docs/o11y) traces/metrics/logs, product analytics, vector scoring, and materialized rollups.
+
+Datastore runs as a single shared multi-tenant cluster per environment — each application receives its own isolated database and IAM-scoped credentials on `datastore.zt` rather than maintaining fragmented per-app analytical databases.
+
+- **Product overview:** [hanzo.ai/datastore](https://hanzo.ai/datastore)
+- **Managed console:** [platform.hanzo.ai](https://platform.hanzo.ai)
+- **Source repository:** [git.hanzo.ai/hanzoai/datastore](https://git.hanzo.ai/hanzoai/datastore)
+
+---
+
+## Architecture
+
+| Layer | Implementation |
+|---|---|
+| **Storage Engine** | Vectorized columnar MergeTree partitions with adaptive SIMD compression (`ZSTD`, `Delta`, `Gorilla`, `T64`) |
+| **Tiered Storage** | Hot NVMe local SSDs for recent ingest and active merges, automatically tiered to [Hanzo S3](/docs/s3) (`s3.zt:18901`) for cold petabyte retention |
+| **Coordination (`:9182`)** | Native **Quasar Keeper HA** (`hanzoai/ha`) over Pure-PQ ZAP on port `9182` for replica metadata, DDL queues, and distributed locks |
+| **Transport** | Pure-PQ binary [ZAP](/docs/zap) (`zap+pq://datastore.zt:9651`) and Pure-PQ TLS 1.3 native/HTTPS interfaces (`datastore.zt:9440`, `datastore.zt:8443`) |
+| **Security** | `MLKEM1024:X25519MLKEM768` + `ML-DSA-65` mutual TLS signed by `Hanzo Internal Pure-PQ ML-DSA-65 CA` |
+
+---
+
+## Connecting over `.zt` & Binary ZAP
+
+All internal services reach Datastore exclusively over the `.zt` Zero-Trust fabric with verified CA roots (`/etc/hanzo/pki/ca.crt`):
+
+```bash
+# Native Pure-PQ TLS client connection
+datastore-client \
+  --host datastore.zt \
+  --port 9440 \
+  --secure \
+  --user app \
+  --database analytics \
+  --ca-file /etc/hanzo/pki/ca.crt \
+  --query "SELECT count(), max(ts) FROM events WHERE ts >= now() - INTERVAL 1 HOUR"
+```
+
+```go
+package main
+
+import (
+    "context"
+    "github.com/hanzoai/orm"
+    ormdb "github.com/hanzoai/orm/db"
+)
+
+func main() {
+    db, err := orm.OpenZap(&ormdb.ZapConfig{
+        Addr:     "zap+pq://datastore.zt:9651",
+        CAFile:   "/etc/hanzo/pki/ca.crt",
+        Backend:  ormdb.ZapDatastore,
+        Database: "analytics",
+    })
+    if err != nil {
+        panic(err)
+    }
+    _ = db
+    _ = context.Background()
+}
+```
+
+---
+
+## Materialized Rollups & Time-Series / O11y Tables
+
+Datastore computes incremental rollups at ingest time so dashboards and SLO queries read pre-aggregated state in milliseconds:
+
+```sql
+CREATE TABLE o11y.spans (
+  ts          DateTime64(9, 'UTC'),
+  org_id      LowCardinality(String),
+  service     LowCardinality(String),
+  trace_id    FixedString(32),
+  span_id     FixedString(16),
+  duration_ns UInt64,
+  status_code LowCardinality(String),
+  attributes  Map(String, String)
+)
+ENGINE = ReplicatedMergeTree('/hanzo/datastore/tables/{shard}/o11y/spans', '{replica}')
+PARTITION BY toYYYYMM(ts)
+ORDER BY (org_id, service, ts)
+TTL ts + INTERVAL 14 DAY TO DISK 'hanzo_s3',
+    ts + INTERVAL 365 DAY DELETE
+SETTINGS storage_policy = 'nvme_to_hanzo_s3';
+
+CREATE MATERIALIZED VIEW o11y.service_rollups_1m_mv
+ENGINE = ReplicatedAggregatingMergeTree('/hanzo/datastore/tables/{shard}/o11y/rollups_1m', '{replica}')
+PARTITION BY toYYYYMM(bucket)
+ORDER BY (org_id, service, bucket)
+AS SELECT
+  toStartOfMinute(ts)                   AS bucket,
+  org_id,
+  service,
+  countState()                          AS req_count,
+  quantilesTDigestState(0.5, 0.95, 0.99)(duration_ns / 1e6) AS latency_ms
+FROM o11y.spans
+GROUP BY bucket, org_id, service;
+```
+
+---
+
+## Tiered NVMe + Hanzo S3 Storage Policy
+
+Hot data lands on local NVMe for sub-millisecond ingest and background part merges, while older partitions transparently tier onto erasure-coded [Hanzo S3](/docs/s3) over Pure-PQ ZAP:
+
+```xml
+<storage_configuration>
+  <disks>
+    <nvme_hot>
+      <path>/var/lib/hanzo/datastore/hot/</path>
+    </nvme_hot>
+    <hanzo_s3>
+      <type>s3</type>
+      <endpoint>https://s3-http.zt:9005/datastore-cold/</endpoint>
+      <ca_bundle>/etc/hanzo/pki/ca.crt</ca_bundle>
+      <metadata_path>/var/lib/hanzo/datastore/disks/hanzo_s3/</metadata_path>
+    </hanzo_s3>
+  </disks>
+  <policies>
+    <nvme_to_hanzo_s3>
+      <volumes>
+        <hot><disk>nvme_hot</disk></hot>
+        <cold><disk>hanzo_s3</disk></cold>
+      </volumes>
+      <move_factor>0.2</move_factor>
+    </nvme_to_hanzo_s3>
+  </policies>
+</storage_configuration>
+```
+
+---
+
+## Quasar Keeper HA (`:9182`)
+
+Cluster coordination runs natively on **Quasar Keeper** (`:9182`) inside the Hanzo HA fabric:
+
+- Zero external coordination clusters or JVM runtimes.
+- Raft/Quasar quorum consensus over `zap+pq://` with `ML-DSA-65` peer authentication.
+- Automatic leader election, replicated DDL execution, and part-mutation fencing across availability zones.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo O11y" href="/docs/o11y" description="OpenTelemetry traces, metrics, logs, and LLM evaluations backed by Hanzo Datastore." />
+  <Card title="Hanzo SQL" href="/docs/sql" description="ACID relational transactions federated to Datastore via native binary zap_fdw." />
+  <Card title="Hanzo S3" href="/docs/s3" description="Erasure-coded cold tier for petabyte Datastore partitions." />
+  <Card title="ZAP Protocol" href="/docs/zap" description="Zero-copy Pure-PQ binary wire protocol powering Datastore ingest and federation." />
+</Cards>

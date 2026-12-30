@@ -18,22 +18,22 @@ import "github.com/hanzoai/orm"
 Hanzo enforces a clean separation between development simplicity and production rank:
 
 1. **Fast Embedded Local Dev (Rank 1)**: By default, `orm.OpenSQLite` boots an embedded, pure-Go SQLite instance with hardware-accelerated SQLCipher 4 encryption or in-memory tables. There are zero external container dependencies—developers run `hanzo up` and immediately have a fully functional relational data layer.
-2. **Clustered Production Backends (Rank 2 & 3)**: In production clusters, `orm.OpenZap` connects natively over the Zero-Copy Application Protocol (ZAP) to external SQL engines ([`hanzoai/sql`](https://git.hanzo.ai/hanzoai/sql) speaking the PostgreSQL wire protocol), columnar OLAP engines ([`hanzoai/datastore`](https://git.hanzo.ai/hanzoai/datastore)), and in-memory caches ([`hanzoai/kv`](https://git.hanzo.ai/hanzoai/kv)).
-3. **Identical Application Logic**: Service code remains 100% identical regardless of whether it is running against an embedded SQLite file or a clustered PostgreSQL database.
+2. **Clustered Production Backends (Rank 2 & 3)**: In production clusters, `orm.OpenZap` connects natively over the Pure-PQ Zero-Copy Application Protocol ([ZAP](/docs/zap)) to clustered relational engines ([Hanzo SQL](/docs/sql) on `sql.zt`), columnar OLAP engines ([Hanzo Datastore](/docs/datastore) on `datastore.zt`), and in-memory caches ([Hanzo KV](/docs/kv) on `kv.zt`).
+3. **Identical Application Logic**: Service code remains 100% identical regardless of whether it is running against an embedded SQLite file or a clustered Hanzo SQL database.
 
 ```
                   Go Application Logic (Model[T])
                                  │
                  ┌───────────────┴───────────────┐
                  ▼                               ▼
-       Embedded SQLite (Local Dev)     ZAP Binary Transport (Production)
-       • Zero external daemons         • Port 9651 / 9653
+       Embedded SQLite (Local Dev)     Pure-PQ ZAP Transport (.zt)
+       • Zero external daemons         • zap+pq://sql.zt:9651
        • SQLCipher 4 at-rest           • Zero-copy struct encoding
        • Sub-millisecond queries                 │
                                        ┌─────────┴─────────┐
                                        ▼                   ▼
-                               hanzoai/sql         hanzoai/datastore
-                              (PostgreSQL wire)      (Columnar OLAP)
+                                 Hanzo SQL          Hanzo Datastore
+                              (ACID + Vector)       (Columnar OLAP)
 ```
 
 ---
@@ -87,10 +87,11 @@ func main() {
         panic(err)
     }
 
-    // Clustered ZAP backend (production PostgreSQL / Datastore)
+    // Clustered Pure-PQ ZAP backend (production Hanzo SQL / Datastore)
     prodDB, err := orm.OpenZap(&ormdb.ZapConfig{
-        Addr:    "localhost:9651",
-        Backend: ormdb.ZapSQL, // or ZapDatastore, ZapKV, ZapDocumentDB
+        Addr:    "zap+pq://sql.zt:9651",
+        CAFile:  "/etc/hanzo/pki/ca.crt",
+        Backend: ormdb.ZapSQL, // or ZapDatastore, ZapKV
     })
     if err != nil {
         panic(err)
@@ -160,9 +161,9 @@ func (o *Organization) AfterCreate() error {
 | Backend | Driver | State Rank (HIP-0144) | Ideal Workload |
 |:---|:---|:---|:---|
 | **SQLite** | `orm.OpenSQLite` | **Rank 1** (Per-Tenant File) | Local dev (`hanzo up`), edge nodes, isolated per-org database files |
-| **PostgreSQL** | `orm.OpenZap` + `ZapSQL` | **Rank 3** (Shared Clustered SQL) | High-concurrency relational data, multi-writer enterprise clusters |
-| **Hanzo Datastore** | `orm.OpenZap` + `ZapDatastore` | **Rank 2** (Column Store) | Clickstream events, billing metrics, telemetry spans, high-volume time-series |
-| **KV (Valkey / Redis)** | `orm.OpenZap` + `ZapKV` | **Rank 3** (Shared KV) | Ephemeral session tokens, distributed locks, rate-limiting counters |
+| **[Hanzo SQL](/docs/sql)** | `orm.OpenZap` + `ZapSQL` | **Rank 3** (Shared Clustered SQL) | High-concurrency ACID relational & vector data over `sql.zt` |
+| **[Hanzo Datastore](/docs/datastore)** | `orm.OpenZap` + `ZapDatastore` | **Rank 2** (Column Store) | Clickstream events, billing metrics, telemetry spans, high-volume time-series |
+| **[Hanzo KV](/docs/kv)** | `orm.OpenZap` + `ZapKV` | **Rank 3** (Shared KV) | Ephemeral session tokens, distributed locks, rate-limiting counters over `kv.zt` |
 
 ---
 

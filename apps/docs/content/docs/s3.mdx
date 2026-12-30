@@ -1,0 +1,112 @@
+---
+icon: HardDrive
+title: Hanzo S3
+description: Distributed erasure-coded object and volume storage with native binary ZAP object plane (s3.zt:18901), S3 HTTP API (s3-http.zt:9005), atomic conditional writes, KMS envelope encryption, Sites plane hosting, and Pure-PQ mTLS.
+---
+
+# Hanzo S3
+
+**Hanzo S3** (`hanzoai/s3`) is Hanzo's distributed, erasure-coded object and volume storage plane. A single native Go binary (`s3`) delivers master topology coordination, high-throughput volume servers, a distributed metadata filer, a native binary [ZAP](/docs/zap) object plane, an S3-compatible HTTP gateway, and the immutable **Sites** static hosting plane.
+
+- **Product overview:** [hanzo.ai/s3](https://hanzo.ai/s3)
+- **OpenAPI reference:** [S3 API](/docs/openapi/s3)
+- **Source repository:** [git.hanzo.ai/hanzoai/s3](https://git.hanzo.ai/hanzoai/s3)
+
+---
+
+## Dual-Plane Transport (Pure-PQ Binary ZAP + S3 HTTP)
+
+| Plane | Endpoint | Protocol & Security | Primary Workloads |
+|---|---|---|---|
+| **Native Binary ZAP** | `zap+pq://s3.zt:18901` | Zero-copy binary ZAP over Pure-PQ mTLS (`MLKEM1024` + `ML-DSA-65`) | [Hanzo VFS](/docs/vfs) block I/O, [Hanzo SQL](/docs/sql) WAL archiving, [Hanzo Base](/docs/base) SQLite snapshots, [Hanzo Datastore](/docs/datastore) cold tier |
+| **S3 HTTP Gateway** | `https://s3-http.zt:9005` | HTTPS TLS 1.3 (`MLKEM1024`) with SigV4 & Hanzo IAM credentials | Standard S3 SDKs, CI artifacts, OCI layers, Iceberg tables, public/signed asset delivery |
+| **Sites Plane** | `https://*.hanzo.site` / custom domains | Immutable content-addressed releases served via [Hanzo Edge](/docs/edge) | Static apps, documentation exports, atomic zero-downtime release flips |
+
+Every internal call verifies the **Hanzo Internal Pure-PQ ML-DSA-65 CA** (`/etc/hanzo/pki/ca.crt`).
+
+---
+
+## Core Capabilities
+
+- **Erasure Coding (10+4 Reed-Solomon):** Warm and cold volumes automatically encode into erasure-coded shards across failure domains with 1.4x storage overhead and zero single-node failure risk.
+- **Atomic Conditional Writes (`If-None-Match` / `If-Match`):** Linearizable compare-and-swap object puts enable lock-free leader election, WAL segment publication, and immutable manifest pointers without an external lock database.
+- **KMS Envelope Encryption:** Every object is encrypted at rest with per-object AES-256-GCM data encryption keys wrapped by [Hanzo KMS](/docs/kms) master keys (`kms.hanzo.ai`), supporting transparent key rotation and per-org tenant isolation.
+- **Immutable Sites Releases:** Static web builds publish as content-addressed manifests; promoting or rolling back a production site is an atomic pointer flip.
+- **Iceberg REST Catalog:** Built-in Iceberg table buckets let analytical engines query parquet datasets directly on Hanzo S3 with zero external metastore.
+
+---
+
+## Quick Start
+
+### CLI & Managed API
+
+```bash
+# Authenticate with Hanzo IAM
+hanzo auth login
+
+# Create a bucket and upload an object through the unified CLI
+hanzo s3 mb s3://app-artifacts
+hanzo s3 cp ./release.tar.zst s3://app-artifacts/v1.4.0/release.tar.zst
+hanzo s3 ls s3://app-artifacts/v1.4.0/
+```
+
+### Standard S3 SDK over `s3-http.zt:9005`
+
+```python
+import boto3
+
+client = boto3.client(
+    "s3",
+    endpoint_url="https://s3-http.zt:9005",
+    aws_access_key_id=os.environ["HANZO_S3_ACCESS_KEY"],
+    aws_secret_access_key=os.environ["HANZO_S3_SECRET_KEY"],
+    region_name="us-west-1",
+    verify="/etc/hanzo/pki/ca.crt",
+)
+
+# Atomic conditional write (fails with 412 if key already exists)
+client.put_object(
+    Bucket="app-state",
+    Key="leases/epoch-42.json",
+    Body=b'{"leader":"node-a"}',
+    IfNoneMatch="*",
+)
+```
+
+### Local Single-Binary Cluster (`s3 mini`)
+
+```bash
+# Spin up master + volume + filer + S3 HTTP + ZAP object plane locally
+S3_BUCKET=dev-bucket s3 mini -dir=/var/lib/hanzo/s3-dev
+```
+
+---
+
+## Cluster Operations & Security
+
+In production clusters, Hanzo S3 separates master, volume, filer, and gateway roles managed by the Hanzo Universe operator:
+
+```bash
+# Inspect cluster topology, erasure-coded volumes, and bucket quotas
+s3 shell -master=s3-master.zt:9333 -ca=/etc/hanzo/pki/ca.crt
+```
+
+```text
+> cluster.status
+> ec.encode -collection=cold -fullPercent=80
+> s3.bucket.quota -name=app-artifacts -sizeMB=1048576
+```
+
+- **Zero plaintext storage traffic:** Volume-to-volume replication, filer metadata sync, and ZAP object reads all enforce Pure-PQ mTLS over `.zt`.
+- **Single shared instance:** All apps share the canonical Hanzo S3 cluster with strict per-org bucket prefixes and IAM policies.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo VFS" href="/docs/vfs" description="Zero-copy virtual filesystem layered directly on Hanzo S3 over binary ZAP." />
+  <Card title="Hanzo Base" href="/docs/base" description="Per-org and per-user SQLite databases backed durably by Hanzo S3." />
+  <Card title="Hanzo KMS" href="/docs/kms" description="Post-quantum envelope encryption and key rotation for S3 buckets." />
+  <Card title="S3 OpenAPI Reference" href="/docs/openapi/s3" description="REST endpoints for bucket, object, and presigned URL management." />
+</Cards>

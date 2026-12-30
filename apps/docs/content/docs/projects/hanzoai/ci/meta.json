@@ -1,6 +1,6 @@
 {
-  "title": "Ci",
-  "description": "Reusable CI/CD: build/test/deploy any repo from its hanzo.yml on arc",
+  "title": "Hanzo CI",
+  "description": "Reusable Factory CI/CD: build, test, and publish any repo from its root hanzo.yml on ephemeral Hanzo Runner microVMs.",
   "pages": [],
   "collapsible": false
 }

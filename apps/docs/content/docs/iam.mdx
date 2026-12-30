@@ -1,0 +1,133 @@
+---
+icon: KeyRound
+title: Hanzo IAM
+description: Unified OIDC/OAuth2 identity provider (hanzo.id) with WebAuthn/passkeys, short-lived SSH and X.509/ML-DSA certs, native UDS ZAP plugin, multi-tenant orgs (<org>-<app>), and strict SuperAdmin (owner == "admin") enforcement.
+---
+
+# Hanzo IAM (`hanzo.id`)
+
+**Hanzo IAM** (`hanzo.id`, `hanzoai/iam`) is the single identity, authentication, and credential authority for the entire Hanzo Cloud, Hanzo OS, and every white-labeled tenant surface.
+
+Every Hanzo service delegates authentication exclusively to Hanzo IAM — natively over a local Unix Domain Socket (UDS) [ZAP](/docs/zap) plugin (`zap+unix:///run/hanzo/iam.sock`) rather than an HTTP sidecar or bespoke middleware. Services never implement local password databases, custom OTP flows, or duplicate session token schemes.
+
+- **Product overview:** [hanzo.ai/iam](https://hanzo.ai/iam)
+- **Identity endpoint:** [hanzo.id](https://hanzo.id)
+- **OpenAPI reference:** [IAM API](/docs/openapi/iam)
+- **Source repository:** [git.hanzo.ai/hanzoai/iam](https://git.hanzo.ai/hanzoai/iam)
+
+---
+
+## Core Capabilities
+
+| Capability | Standard / Implementation |
+|---|---|
+| **OIDC & OAuth2** | Authorization Code + PKCE (`S256`), Refresh, `client_credentials`, Device Flow, and RFC 8693 Token Exchange |
+| **WebAuthn / Passkeys & MFA** | Hardware security keys, platform passkeys, and phishing-resistant step-up verification |
+| **Short-Lived Certificates** | Mints ephemeral `ML-DSA-65` X.509 workload certs and short-lived SSH certificates for `git.hanzo.zt` and `ssh.zt` |
+| **Native UDS ZAP Plugin** | In-node binary verification over `zap+unix:///run/hanzo/iam.sock` — zero HTTP sidecar latency |
+| **Multi-Tenant Org Model** | Globally unique `<org>-<app>` application namespaces with white-label brand domains (`hanzo.id`, `lux.id`, `zoo.id`) |
+| **Strict SuperAdmin Predicate** | One unambiguous rule checked identically everywhere: **SuperAdmin iff `owner == "admin"`** |
+| **SCIM 2.0 Provisioning** | Enterprise directory synchronization (`/v1/iam/scim/v2/Users`) and RBAC policy sync with `/v1/authz` |
+
+---
+
+## Strict Multi-Tenant & SuperAdmin Security Model
+
+Hanzo IAM enforces a hard security boundary between organization self-service administration and platform-level privilege:
+
+- **Application Naming:** Every OIDC client uses the globally unique `<org>-<app>` identifier (for example, `hanzo-cloud`, `hanzo-factory`, `acme-dashboard`).
+- **Org Admin (`isAdmin`):** Scoped strictly to self-service management within a single organization. An org admin can manage their org's members, apps, and keys, and holds **zero** platform-wide privilege.
+- **SuperAdmin (`owner == "admin"`):** Platform-privileged operators are provisioned directly inside the reserved `admin` organization (`owner == "admin"`). Users are never promoted from a brand or customer org into SuperAdmin. Every privileged action writes an immutable audit record.
+
+---
+
+## Standard OIDC Endpoints
+
+All endpoints adhere strictly to RFC / OpenID specifications under `/v1/iam/` (plus root discovery):
+
+| Surface | Endpoint |
+|---|---|
+| OIDC Discovery | `https://hanzo.id/.well-known/openid-configuration` |
+| JWKS | `https://hanzo.id/v1/iam/.well-known/jwks` |
+| Authorize (PKCE `S256`) | `https://hanzo.id/v1/iam/oauth/authorize` |
+| Token & RFC 8693 Exchange | `https://hanzo.id/v1/iam/oauth/token` |
+| Introspect / Revoke | `https://hanzo.id/v1/iam/oauth/introspect`, `/v1/iam/oauth/revoke` |
+| UserInfo | `https://hanzo.id/v1/iam/oauth/userinfo` |
+| Logout | `https://hanzo.id/v1/iam/oauth/logout` |
+
+---
+
+## Quick Start (`@hanzo/iam` SDK & UDS ZAP)
+
+### TypeScript / React / Next.js (`@hanzo/iam`)
+
+```ts
+import { getServerSession, validateToken } from '@hanzo/iam/server';
+
+export async function handleRequest(authHeader: string) {
+  const token = authHeader.replace(/^Bearer\s+/i, '');
+  const claims = await validateToken(token, {
+    issuer: 'https://hanzo.id',
+    audience: 'acme-web',
+  });
+
+  return {
+    userId: claims.sub,
+    org: claims.owner,
+    isSuperAdmin: claims.owner === 'admin',
+  };
+}
+```
+
+### Go Service Verification over UDS ZAP Plugin
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+
+    iam "github.com/hanzoai/iamsdk"
+)
+
+func main() {
+    // Native UDS ZAP plugin — zero HTTP sidecar hop
+    verifier, err := iam.DialZAP("zap+unix:///run/hanzo/iam.sock")
+    if err != nil {
+        panic(err)
+    }
+    defer verifier.Close()
+
+    principal, err := verifier.Verify(context.Background(), tokenFromRequest)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("caller=%s org=%s superadmin=%v\n",
+        principal.Sub, principal.Owner, principal.Owner == "admin")
+}
+```
+
+### CLI & Short-Lived Cert Minting
+
+```bash
+# Browser/device-code OIDC login with PKCE + Passkey support
+hanzo auth login
+
+# Mint a short-lived SSH cert for git.hanzo.zt and ssh.zt
+hanzo auth cert ssh --ttl 8h
+
+# Inspect active IAM identity and org scopes
+hanzo auth whoami
+```
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo KMS" href="/docs/kms" description="Post-quantum secrets and PKI CA signing bound to IAM identities." />
+  <Card title="Hanzo ZT" href="/docs/zt" description="Zero-Trust .zt mesh authenticating nodes and users via IAM certs." />
+  <Card title="Hanzo Base" href="/docs/base" description="Realtime collections authenticating natively over the IAM UDS ZAP plugin." />
+  <Card title="IAM OpenAPI Reference" href="/docs/openapi/iam" description="Complete OAuth2, OIDC, WebAuthn, and SCIM specification." />
+</Cards>

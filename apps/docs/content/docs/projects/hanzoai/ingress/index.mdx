@@ -1,8 +1,25 @@
 ---
-title: Ingress
-description: Hanzo Ingress -- cloud-native, Kubernetes-native L7 reverse proxy and load balancer for Hanzo AI infrastructure (automatic TLS, dynamic config, zero-downtime reloads).
+title: "Hanzo Ingress"
+description: "Unified L4/L7 Pure-PQ TLS 1.3 (MLKEM1024) + HTTP/3 + binary ZAP + .zt cluster ingress with Quasar pinned_writer HA routing, native CA ServersTransport verification, and S3 Sites static engine."
 ---
 
-# Ingress
+# Hanzo Ingress (`hanzoai/ingress`)
 
-Documentation imported from repository content.
+**Hanzo Ingress** is Hanzo's cloud-native L4/L7 reverse proxy, Pure-PQ TLS 1.3 + HTTP/3 terminator, binary [ZAP](/docs/zap) router, and [Hanzo S3](/docs/s3) Sites static serving engine for [Hanzo K8s](/docs/k8s).
+
+> For full `IngressRoute`, `ServersTransport` (`rootCAs`), `TLSOption` (`MLKEM1024`), and Quasar `pinned_writer` HA configuration, see **[Hanzo Ingress Documentation](/docs/ingress)**, **[Hanzo Edge](/docs/edge)**, and **[hanzo.ai/ingress](https://hanzo.ai/ingress)**.
+
+## Highlights
+
+- **Pure-PQ TLS 1.3 & HTTP/3:** Terminates `MLKEM1024:X25519MLKEM768` over TCP and QUIC with strict SNI enforcement.
+- **Native Binary ZAP & `.zt` Routing:** Proxies `/v1/zap`, `/v1/ws`, and internal TCP streams straight to `.zt` services.
+- **Quasar `pinned_writer` HA:** Tracks Quasar leader leases (`/hanzo/ha/sql/writer`, `/hanzo/ha/kv/writer`) for deterministic primary-only routing.
+- **Strict Upstream CA Verification:** Every `ServersTransport` validates against `/etc/hanzo/pki/ca.crt` via `rootCAs`.
+- **Stateless Perimeter:** Zero application logic, zero JWT validation, and zero session stickiness inside ingress.
+
+## Links
+
+- [Hanzo Ingress Documentation](/docs/ingress)
+- [Hanzo Edge Documentation](/docs/edge)
+- [Ingress OpenAPI Reference](/docs/openapi/ingress)
+- [Source Repository](https://git.hanzo.ai/hanzoai/ingress)

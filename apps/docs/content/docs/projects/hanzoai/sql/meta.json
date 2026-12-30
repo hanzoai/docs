@@ -1,6 +1,6 @@
 {
-  "title": "Sql",
-  "description": "[RETIRED — use hanzoai/sql] Identical HEAD e80fa4c80 to hanzoai/sql; the product is Hanzo SQL, not \"postgres\". Kept for history only.",
+  "title": "Hanzo SQL",
+  "description": "Hanzo SQL 19.0 — ACID relational & vector database with native binary zap_fdw, Pure-PQ TLS 1.3, and Quasar HA over sql.zt.",
   "pages": [],
   "collapsible": false
 }

@@ -1,8 +1,22 @@
 ---
-title: Base
-description: Hanzo Base — multi-tenant SQLite backend with polyglot in-process extension runtimes and age-encrypted WAL replication; the storage substrate of the Hanzo cloud.
+title: "Hanzo Base"
+description: "Realtime application data layer with collections, live subscriptions, horizontally scalable per-org/per-user SQLite-on-S3 and Hanzo SQL backends, and native Hanzo IAM over UDS ZAP."
 ---
 
-# Base
+# Hanzo Base (`hanzoai/base`)
 
-Documentation imported from repository content.
+**Hanzo Base** is Hanzo's realtime application data layer: typed collections, live subscriptions, row-level IAM access rules, and pluggable storage selected by DSN — per-org / per-user encrypted SQLite files replicated onto [Hanzo S3](/docs/s3), clustered [Hanzo SQL](/docs/sql), or embedded SQLite for local dev.
+
+> For the full DSN reference, collection rules, and SDK examples, see **[Hanzo Base Documentation](/docs/base)** and **[hanzo.ai/base](https://hanzo.ai/base)**.
+
+## Highlights
+
+- **Zero Custom Auth:** Delegates all authentication and session claims natively to [Hanzo IAM](/docs/iam) (`hanzo.id`) over a local UDS ZAP plugin (`zap+unix:///run/hanzo/iam.sock`).
+- **Horizontally Scalable Per-Tenant SQLite:** Replicates encrypted per-org and per-user SQLite WAL frames to [Hanzo S3](/docs/s3) over `zap+pq://s3.zt:18901`.
+- **Clustered SQL Parity:** Switch to [Hanzo SQL](/docs/sql) (`sql://base@sql.zt:5432/base?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt`) with zero application code changes.
+
+## Links
+
+- [Hanzo Base Documentation](/docs/base)
+- [Base OpenAPI Reference](/docs/openapi/base)
+- [Source Repository](https://git.hanzo.ai/hanzoai/base)

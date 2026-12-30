@@ -1,0 +1,106 @@
+---
+icon: Layers
+title: Hanzo Base
+description: Realtime application data layer with collections, live subscriptions, horizontally scalable per-org/per-user SQLite-on-S3 and Hanzo SQL backends, and native Hanzo IAM over UDS ZAP plugin.
+---
+
+# Hanzo Base
+
+**Hanzo Base** (`hanzoai/base`) is Hanzo's realtime application data layer. It provides typed collections, live query subscriptions, file attachments, scheduled tasks, and fine-grained row-level access rules — backed pluggably by either **per-org / per-user encrypted SQLite files replicated onto [Hanzo S3](/docs/s3)** or clustered **[Hanzo SQL](/docs/sql)**, with authentication delegated natively to **[Hanzo IAM](/docs/iam)** over a local Unix Domain Socket (UDS) [ZAP](/docs/zap) plugin.
+
+- **Product overview:** [hanzo.ai/base](https://hanzo.ai/base)
+- **OpenAPI reference:** [Base API](/docs/openapi/base)
+- **Source repository:** [git.hanzo.ai/hanzoai/base](https://git.hanzo.ai/hanzoai/base)
+
+---
+
+## Storage Architecture (DSN-Selected Backends)
+
+Hanzo Base runs the exact same collection schema, query API, and realtime subscription engine across local dev, edge nodes, and global production clusters by switching only the DSN:
+
+| Mode | Backend | Durability & Scale | Ideal Use Case |
+|---|---|---|---|
+| **Local Dev & OSS** | Embedded pure-Go SQLite (`WAL` + SQLCipher 4) | Zero external daemons; instant single-binary startup | Local development (`hanzo up`), desktop/edge apps, sovereign self-hosting |
+| **Per-Tenant Cloud** | Per-org + per-user SQLite files streamed to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`) | Linear horizontal scale; strict physical tenant isolation; instant point-in-time snapshots | Multi-tenant SaaS apps, AI agent workspaces, isolated customer databases |
+| **Shared Relational Cloud** | [Hanzo SQL](/docs/sql) (`sql://app@sql.zt:5432/base?sslmode=verify-full`) | Multi-writer ACID transactions, `vector` search, cross-org joins | High-concurrency transactional control planes and shared global tables |
+
+---
+
+## Native Hanzo IAM over UDS ZAP Plugin
+
+Hanzo Base contains **zero custom password tables, zero bespoke session tokens, and zero duplicate auth middleware**. Every request authenticates directly against [Hanzo IAM](/docs/iam) (`hanzo.id`) over a native UDS binary ZAP socket (`zap+unix:///run/hanzo/iam.sock`):
+
+- Sub-millisecond token verification and org/role claim extraction with zero HTTP sidecar hops.
+- Every collection rule evaluates canonical IAM claims (`@request.auth.org`, `@request.auth.sub`, `@request.auth.isAdmin`, and `@request.auth.owner == "admin"` for SuperAdmin).
+
+```json
+{
+  "name": "projects",
+  "listRule": "@request.auth.org = org_id",
+  "viewRule": "@request.auth.org = org_id",
+  "createRule": "@request.auth.org = @request.body.org_id",
+  "updateRule": "@request.auth.org = org_id && (@request.auth.sub = owner_id || @request.auth.isAdmin = true)",
+  "deleteRule": "@request.auth.org = org_id && @request.auth.isAdmin = true"
+}
+```
+
+---
+
+## Quick Start
+
+### TypeScript SDK (`@hanzo/sdk`)
+
+```ts
+import { createBaseClient } from '@hanzo/sdk/base';
+
+const base = createBaseClient({
+  url: 'https://api.hanzo.ai/v1/base',
+  token: process.env.HANZO_API_KEY!,
+});
+
+// Create a record in a typed collection
+const task = await base.collection('tasks').create({
+  title: 'Ship Pure-PQ docs',
+  status: 'in_progress',
+});
+
+// Subscribe to realtime mutations over binary ZAP / WebSocket
+const unsubscribe = await base.collection('tasks').subscribe('*', (event) => {
+  console.log(event.action, event.record.id, event.record.status);
+});
+```
+
+### Self-Hosted / Local Binary
+
+```bash
+# Local embedded SQLite (zero external dependencies)
+hanzo-base serve --dsn "sqlite:///var/lib/hanzo/base/local.db?journal=wal"
+
+# Production per-tenant SQLite backed by Hanzo S3 over Pure-PQ ZAP
+hanzo-base serve \
+  --dsn "s3-sqlite://zap+pq://s3.zt:18901/base-tenants?ca=/etc/hanzo/pki/ca.crt" \
+  --iam-socket "zap+unix:///run/hanzo/iam.sock"
+
+# Production shared Hanzo SQL backend with strict CA verification
+hanzo-base serve \
+  --dsn "sql://base@sql.zt:5432/base?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" \
+  --iam-socket "zap+unix:///run/hanzo/iam.sock"
+```
+
+---
+
+## Realtime Subscriptions & Offline Sync
+
+- **Change Data Capture (CDC):** Every committed insert, update, or delete emits an ordered mutation frame over `/v1/zap` and `/v1/ws`, filtered server-side by the subscriber's IAM collection rules before leaving the host.
+- **SQLite Streaming Replication:** Per-org SQLite WAL frames encrypt client-side via [Hanzo KMS](/docs/kms) envelope keys and stream to [Hanzo S3](/docs/s3) for instant cold-start hydration on any replica.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo SQL" href="/docs/sql" description="ACID relational & vector engine available as a Base production backend." />
+  <Card title="Hanzo S3" href="/docs/s3" description="Erasure-coded durable backing store for per-tenant SQLite-on-S3." />
+  <Card title="Hanzo IAM" href="/docs/iam" description="Unified OIDC/OAuth2 identity provider wired natively over UDS ZAP." />
+  <Card title="Base OpenAPI Reference" href="/docs/openapi/base" description="Complete REST & realtime specification under /v1/base." />
+</Cards>

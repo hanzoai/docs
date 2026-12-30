@@ -1,8 +1,23 @@
 ---
-title: O11y
-description: Hanzo o11y — OpenTelemetry-native observability (metrics, traces, logs) for the Hanzo platform, backed by Hanzo Datastore.
+title: "Hanzo O11y"
+description: "OpenTelemetry-native observability platform (traces, metrics, logs, LLM/agent evaluations, SLOs, and alerting) backed by Hanzo Datastore over OTLP and Pure-PQ ZAP."
 ---
 
-# O11y
+# Hanzo O11y (`hanzoai/o11y`)
 
-Documentation imported from repository content.
+**Hanzo O11y** (`platform.hanzo.ai/o11y`) is Hanzo's unified OpenTelemetry observability engine for distributed traces, metrics, structured logs, LLM/agent evaluations, SLOs, and alerting — backed directly by [Hanzo Datastore](/docs/datastore).
+
+> For full SDK configuration, `otel-collector` ZAP pipelines, and CLI queries, see **[Hanzo O11y Documentation](/docs/o11y)** and **[hanzo.ai/o11y](https://hanzo.ai/o11y)**.
+
+## Highlights
+
+- **OTLP + Pure-PQ ZAP Ingest:** Accepts standard OTLP (`:4317`/`:4318`) and native zero-copy binary ZAP (`zap+pq://o11y.zt:4319`) over `MLKEM1024` + `ML-DSA-65`.
+- **Single Analytical Store:** Persists traces, metrics, and logs inside [Hanzo Datastore](/docs/datastore) with 1-minute materialized rollups and automated NVMe-to-[Hanzo S3](/docs/s3) retention.
+- **AI & Agent Telemetry:** Native span correlation for Zen, Enso, and Kai inference requests, tool invocations, token costs, and rubric evaluations.
+
+## Links
+
+- [Hanzo O11y Documentation](/docs/o11y)
+- [O11y OpenAPI Reference](/docs/openapi/o11y)
+- [Live Dashboard](https://platform.hanzo.ai/o11y)
+- [Source Repository](https://git.hanzo.ai/hanzoai/o11y)

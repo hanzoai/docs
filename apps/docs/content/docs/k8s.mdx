@@ -1,0 +1,92 @@
+---
+icon: Server
+title: Hanzo K8s
+description: Sovereign lightweight Kubernetes control plane (/etc/hanzo, /var/lib/hanzo/k8s, oci.hanzo.ai) with Quasar consensus datastore over Pure-PQ ZAP (:9999), native Hanzo PKI CA chaining, strict-CA kubectl, and RuntimeClass vm.
+---
+
+# Hanzo K8s
+
+**Hanzo K8s** (`hanzo-kube`) is Hanzo's sovereign, single-binary Kubernetes distribution engineered for bare-metal GPU fleets, edge appliances, and multi-region cloud clusters. It replaces fragile external state stores and untrusted default images with a **Quasar consensus datastore over Pure-PQ binary ZAP (`:9999`)**, native **Hanzo PKI CA chaining** (`/etc/hanzo/pki`), sovereign images on `oci.hanzo.ai`, and hardware-isolated workloads via **`RuntimeClass: vm`** ([Hanzo VM](/docs/vm)).
+
+- **Product overview:** [hanzo.ai/k8s](https://hanzo.ai/k8s)
+- **Compute OpenAPI reference:** [Compute API](/docs/openapi/compute)
+- **MicroVM runtime:** [Hanzo VM](/docs/vm)
+- **Declarative host OS:** [Hanzo OS](/docs/os)
+
+---
+
+## Sovereign Layout & Defaults
+
+Every Hanzo K8s node follows one clean filesystem and registry contract:
+
+| Component | Canonical Path / Endpoint |
+|---|---|
+| **Configuration root** | `/etc/hanzo/` |
+| **Cluster state & runtime data** | `/var/lib/hanzo/k8s/` |
+| **PKI & CA chain** | `/etc/hanzo/pki/` (`ca.crt`, `k8s-server.crt`, `k8s-client.crt`) |
+| **Sovereign container registry** | `oci.hanzo.ai` (mirrored over `.zt`) |
+| **Consensus datastore** | Quasar KV over Pure-PQ ZAP (`zap+pq://quasar.zt:9999`) |
+| **Default sandbox runtime** | `RuntimeClass: vm` (`hanzo-container` + `hanzo-vm`) |
+| **Service addressing** | Internal `.zt` Zero-Trust names (`sql.zt`, `s3.zt`, `kv.zt`, `datastore.zt`) |
+
+---
+
+## Quasar Consensus Datastore over Pure-PQ ZAP (`:9999`)
+
+Instead of running a separate legacy Raft cluster with unencrypted peer sockets, Hanzo K8s stores all Kubernetes API state in **Quasar Consensus** over Pure-PQ binary ZAP on port `9999`:
+
+- **Linearizable CAS & Watch Streams:** Native Compare-And-Swap revisions and zero-copy watch fan-out for controllers, schedulers, and [Hanzo Ingress](/docs/ingress).
+- **Post-Quantum Peer Auth:** Every control-plane server authenticates to `quasar.zt:9999` using `MLKEM1024` key exchange and `ML-DSA-65` client certificates chained to `/etc/hanzo/pki/ca.crt`.
+- **Snapshot Continuity:** Automated Quasar state snapshots encrypt via [Hanzo KMS](/docs/kms) and stream to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`).
+
+---
+
+## Native Hanzo PKI CA Chaining & Strict-CA `kubectl`
+
+Hanzo K8s roots every cluster certificate — API server, kubelet, controller-manager, scheduler, and `kubectl` client certs — directly under the **Hanzo Internal Pure-PQ ML-DSA-65 CA** managed by [Hanzo KMS](/docs/kms).
+
+Strict CA verification is mandatory on every administrative and workload connection. Certificate skipping is never permitted.
+
+```bash
+# Fetch a short-lived IAM-scoped kubeconfig with embedded Hanzo CA bundle
+hanzo k8s kubeconfig --cluster prod-us-west --output ~/.kube/hanzo-prod.yaml
+
+# Always verify against the Hanzo Internal Pure-PQ CA
+export KUBECONFIG=~/.kube/hanzo-prod.yaml
+kubectl get nodes -o wide
+kubectl get runtimeclasses
+```
+
+```yaml
+# Excerpt of canonical /etc/hanzo/k8s/config.yaml
+cluster-name: hanzo-prod
+data-dir: /var/lib/hanzo/k8s
+datastore-endpoint: "zap+pq://quasar.zt:9999"
+datastore-cafile: /etc/hanzo/pki/ca.crt
+datastore-certfile: /etc/hanzo/pki/k8s/apiserver.crt
+datastore-keyfile: /etc/hanzo/pki/k8s/apiserver.key
+tls-min-version: VersionTLS13
+system-default-registry: oci.hanzo.ai
+container-runtime-endpoint: unix:///run/hanzo/vm.sock
+```
+
+---
+
+## Deploying Workloads (`cd.hanzo.ai` & `hanzo/universe`)
+
+Production workloads are never mutated ad-hoc with manual imperative patches:
+
+1. **Source & Semver Build:** Every service repository declares its build in `hanzo.yml` and publishes an immutable semver image to `oci.hanzo.ai` via [Hanzo Runner](/docs/runner).
+2. **Declarative State (`hanzo/universe`):** Cluster manifests pin exact image digests and semver tags (floating tags never reach a cluster).
+3. **Canary Reconciliation (`cd.hanzo.ai`):** `cd.hanzo.ai` reconciles clusters one node/replica at a time, running live health verification and rolling back automatically on the first failed check.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo VM" href="/docs/vm" description="Sub-100ms microVMs powering RuntimeClass: vm on Hanzo K8s." />
+  <Card title="Hanzo Ingress" href="/docs/ingress" description="Unified L4/L7 Pure-PQ TLS 1.3 + HTTP/3 + ZAP cluster ingress." />
+  <Card title="Hanzo ZT" href="/docs/zt" description="Post-quantum .zt mesh replacing legacy cluster-local DNS." />
+  <Card title="Hanzo OS" href="/docs/os" description="Bare-metal and overlay host OS shipping hanzo-kube natively." />
+</Cards>

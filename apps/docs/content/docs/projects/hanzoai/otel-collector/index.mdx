@@ -1,52 +1,28 @@
 ---
-title: "Otel Collector"
-description: "Hanzo O11y Otel Collector — Hanzo's OpenTelemetry Collector distro: ZAP-native + OTLP ingest into hanzoai/datastore"
+title: "Hanzo O11y Collector"
+description: "Hanzo's OpenTelemetry Collector distribution: Pure-PQ ZAP-native (:4319) + OTLP (:4317/:4318) ingest directly into Hanzo Datastore."
 ---
 
-<p align="center"><img src=".github/hero.svg" alt="otel-collector" width="880" /></p>
+# Hanzo O11y Collector (`hanzoai/otel-collector`)
 
-# Hanzo O11y Otel Collector
+The Hanzo distribution of the OpenTelemetry Collector ingests traces, metrics, and structured logs over **Pure-PQ binary ZAP** (`zap+pq://o11y.zt:4319`) plus standard OTLP (`:4317` / `:4318`) and writes directly into [Hanzo Datastore](/docs/datastore) (`zap+pq://datastore.zt:9651`) using `receiver/zapreceiver` and `exporter/zapexporter`.
 
-The Hanzo distribution of the OpenTelemetry Collector. Ingests traces / metrics /
-logs over **ZAP-native** (`zap-proto/http`, `:4319`) plus OTLP (`:4317`/`:4318`)
-and writes to the one hanzoai/datastore (Datastore). Adds `receiver/zapreceiver`
-+ `exporter/zapexporter` over upstream.
+> For full collector pipeline configuration and SDK environment variables, see **[Hanzo O11y Documentation](/docs/o11y)**.
 
-## CI/CD — canonical pattern (one and only one way)
+## Build & Release (`hanzo.yml`)
 
-Build/test/deploy is driven by a single root **`hanzo.yml`** + a ~7-line
-**`.github/workflows/cicd.yml`** that imports the reusable
-[`hanzoai/ci`](https://git.hanzo.ai/hanzoai/ci) workflow:
+Build, test, and immutable semver OCI publishing are driven by a single root **`hanzo.yml`** executed on ephemeral [Hanzo Runner](/docs/runner) (`hanzo-vm`) microVMs and deployed via `cd.hanzo.ai`:
 
-```yaml
-# .github/workflows/cicd.yml
-jobs:
-  cicd:
-    uses: hanzoai/ci/.github/workflows/build.yml@main
-    secrets: inherit
-```
-
-All build/test/deploy logic lives once in `hanzoai/ci`. It reads `hanzo.yml`
-(`images:` / `test:` / `deploy:` / `kms:`), builds + pushes each image, runs the
-tests, and rolls the deployment. **The build runs on our self-hosted arc pool
-(`hanzo-build-linux-amd64`) — zero GitHub-hosted minutes**; GitHub only
-orchestrates, our infra does the work. GHCR push uses the automatic workflow
-token; KMS (`kms.hanzo.ai`) supplies only the deploy `KUBECONFIG`.
-
-This repo builds two images from self-building multi-stage Dockerfiles (so no CI
-pre-build step is needed):
-
-| image | dockerfile | tags |
+| Image | Registry | Target |
 |---|---|---|
-| `ghcr.io/hanzoai/otel-collector` | `cmd/o11yotelcollector/Dockerfile.selfbuild` | `:zap-native-latest`, `:sha-<short>-amd64-zap-native` |
-| `ghcr.io/hanzoai/o11y-schema-migrator` | `cmd/o11yschemamigrator/Dockerfile.selfbuild` | `:latest`, `:sha-<short>-amd64` |
+| `otel-collector` | `oci.hanzo.ai/hanzoai/otel-collector` | Pure-PQ ZAP + OTLP telemetry collector |
+| `o11y-schema-migrator` | `oci.hanzo.ai/hanzoai/o11y-schema-migrator` | Hanzo Datastore telemetry schema migrations |
 
-**This is the going-forward pattern for all native-PaaS repos.** To onboard a new
-repo: add a root `hanzo.yml` and the `cicd.yml` above — nothing else. Do not add
-per-repo build logic, GitHub-hosted runners, or the legacy `hanzoai/.github`
-`docker-build.yml` / `o11y/primus.workflows` reusables (both removed here).
+Credentials and CA bundles (`/etc/hanzo/pki/ca.crt`) are injected exclusively by [Hanzo KMS](/docs/kms) (`kms.hanzo.ai`) via `hanzo.yml` `kms:`.
 
 ## Links
 
-- [Source](https://git.hanzo.ai/hanzoai/otel-collector)
+- [Hanzo O11y Documentation](/docs/o11y)
+- [Hanzo Datastore Documentation](/docs/datastore)
+- [Source Repository](https://git.hanzo.ai/hanzoai/otel-collector)
 - Licence: AGPL-3.0

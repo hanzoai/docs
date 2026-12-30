@@ -1,6 +1,6 @@
 {
-  "title": "Kv",
-  "description": "Ultra-fast key-value store with Redis API compatibility",
+  "title": "Hanzo KV",
+  "description": "Sub-millisecond in-memory key-value store, streams, pub/sub, and distributed locks with RESP2/RESP3 and Pure-PQ binary ZAP over kv.zt:6380.",
   "pages": [],
   "collapsible": false
 }

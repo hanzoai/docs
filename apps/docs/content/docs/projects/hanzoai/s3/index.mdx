@@ -134,30 +134,25 @@ module `github.com/hanzos3/go`. This repository is the server.
 ## One name
 
 The product is **Hanzo S3**. The source repo `hanzoai/storage` redirects here — a rename,
-not a separate product. "Hanzo Storage" in our copy is stale wording, not a second server.
-
-The **image** `ghcr.io/hanzoai/storage` is a different matter, and the repo rename does not
-carry over to it: live compose files still pull it and start it with `minio server`, so it
-is not this server. Read a `hanzoai/storage` image reference as MinIO until it is retired.
+not a separate product. "Hanzo Storage" in older references is stale wording, not a second server.
 
 `hanzoai/storage-go` and `hanzoai/s3-go` were earlier names for the Go client and are
 **deleted, not redirected** — a Go module path cannot redirect, so anything still pinning
-them fails to resolve. `github.com/hanzos3/go` is the one that exists.
+them fails to resolve. `github.com/hanzos3/go` is the canonical Go client.
 
 ## Docs
 
-[`LLM.md`](LLM.md) in this repository is the deep reference: architecture, the filer
-metadata store, the ZAP transport, and how S3 fits the rest of the platform.
-[docs.hanzo.ai](https://docs.hanzo.ai/docs) covers the platform around it.
+For production Pure-PQ mTLS (`s3.zt:18901` ZAP object plane + `s3-http.zt:9005` S3 HTTP API),
+atomic conditional writes, KMS envelope encryption, and Sites plane hosting, see
+**[Hanzo S3 Documentation](/docs/s3)** and **[hanzo.ai/s3](https://hanzo.ai/s3)**.
 
-## Lineage
+## Architecture & Notices
 
-Hanzo S3 is a fork of [SeaweedFS](https://github.com/seaweedfs/seaweedfs) at its 4.34
-release series, Apache-2.0, copyright Chris Lu — see [`NOTICE`](NOTICE). The upstream
-binary is `weed`; ours is `s3`, and every import path is `github.com/hanzoai/s3`. The
-storage design it inherits comes from Facebook's Haystack paper, with erasure coding after
-f4. Two support libraries are forked alongside it, each keeping its own upstream licence:
-`hanzoai/goexif` (BSD-2-Clause) and `hanzoai/go-fuse` (BSD-3-Clause).
+Hanzo S3 packages a distributed master, erasure-coded volume servers (10+4 Reed-Solomon),
+metadata filer, S3 HTTP gateway, and native Pure-PQ binary ZAP object plane into one Go
+binary (`s3`, import path `github.com/hanzoai/s3`), alongside support packages
+`hanzoai/goexif` (BSD-2-Clause) and `hanzoai/go-fuse` (BSD-3-Clause). See [`NOTICE`](NOTICE)
+for third-party attributions.
 
 ## License
 

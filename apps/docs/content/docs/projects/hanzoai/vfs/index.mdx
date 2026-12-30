@@ -1,8 +1,36 @@
 ---
-title: Vfs
-description: S3-backed virtual block filesystem with PQ encryption — unlimited write storage for stateful services
+title: "Hanzo VFS"
+description: "Zero-copy virtual filesystem layered natively on Hanzo S3 over Pure-PQ binary ZAP with FOPEN_DIRECT_IO / cache=none, microVM rootfs, and shared read-only dependency caches."
 ---
 
-# Vfs
+# Hanzo VFS (`hanzoai/vfs`)
 
-Documentation imported from repository content.
+**Hanzo VFS** is Hanzo's zero-copy, content-addressed virtual filesystem built directly on [Hanzo S3](/docs/s3) over Pure-PQ binary [ZAP](/docs/zap) (`zap+pq://s3.zt:18901`).
+
+> For complete mount flags, microVM integration, and architecture details, see **[Hanzo VFS Documentation](/docs/vfs)** and **[hanzo.ai/vfs](https://hanzo.ai/vfs)**.
+
+## Highlights
+
+- **Direct I/O (`FOPEN_DIRECT_IO` / `cache=none`):** Avoids double kernel page-cache copies and keeps memory density predictable across dense microVM fleets.
+- **Zero `virtiofsd` Overhead:** Embedded natively inside `hanzo-vm` and `hanzo-container` with zero per-sandbox filesystem proxy daemons.
+- **Copy-on-Write MicroVM Rootfs & Shared Caches:** Powers `<100ms` [Hanzo VM](/docs/vm) rootfs mounts, shared read-only build caches in [Hanzo Runner](/docs/runner), and `/v1/agent` coding sandboxes.
+- **Pure-PQ Encryption:** Transport secured by `MLKEM1024` + `ML-DSA-65` over `.zt`, with chunk-level envelope encryption managed by [Hanzo KMS](/docs/kms).
+
+## Quick Mount
+
+```bash
+hanzo-vfs mount \
+  --endpoint zap+pq://s3.zt:18901 \
+  --ca-cert /etc/hanzo/pki/ca.crt \
+  --bucket vfs-workspaces \
+  --prefix org-acme/main \
+  --mountpoint /mnt/workspace \
+  --direct-io \
+  --cache=none
+```
+
+## Links
+
+- [Hanzo VFS Documentation](/docs/vfs)
+- [Product Page](https://hanzo.ai/vfs)
+- [Source Repository](https://git.hanzo.ai/hanzoai/vfs)

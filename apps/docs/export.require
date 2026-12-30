@@ -81,6 +81,23 @@ docs/kms/index.html
 docs/machines/index.html
 docs/graph/index.html
 #
+#   First-class Data & Infrastructure product documentation (/docs/<product>)
+docs/cloud/index.html
+docs/sql/index.html
+docs/datastore/index.html
+docs/s3/index.html
+docs/vfs/index.html
+docs/kv/index.html
+docs/base/index.html
+docs/pubsub/index.html
+docs/vm/index.html
+docs/k8s/index.html
+docs/zt/index.html
+docs/iam/index.html
+docs/o11y/index.html
+docs/ingress/index.html
+docs/runner/index.html
+#
 #   Intelligence Engineering architecture & 50-Guide catalog
 docs/choose-architecture/index.html
 docs/training/index.html

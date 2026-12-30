@@ -1,0 +1,111 @@
+---
+icon: Cpu
+title: Hanzo VM
+description: Sub-100ms cold-boot native hardware microVMs (hanzo-vm) and Kubernetes CRI daemon (hanzo-container) across Linux KVM, macOS Hypervisor.framework, and Windows WHPX over Pure-PQ ZAP control planes with Hanzo VFS.
+---
+
+# Hanzo VM
+
+**Hanzo VM** (`hanzo-vm` + `hanzo-container`) is Hanzo's native hardware-virtualized microVM runtime and Kubernetes Container Runtime Interface (CRI) daemon. It boots isolated hardware microVMs in **under 100ms** across Linux (`/dev/kvm`), macOS (`Hypervisor.framework`), and Windows (`WHPX`) from a single native binary — with zero external VM shims, zero legacy RPC sidecars, and zero external container shims.
+
+- **Product overview:** [hanzo.ai/vm](https://hanzo.ai/vm)
+- **Kubernetes integration:** [Hanzo K8s](/docs/k8s)
+- **CI & Sandbox execution:** [Hanzo Runner](/docs/runner)
+- **Virtual storage layer:** [Hanzo VFS](/docs/vfs)
+
+---
+
+## Architecture
+
+| Subsystem | Implementation |
+|---|---|
+| **VMM (`hanzo-vm`)** | Single-binary hardware microVM monitor targeting `/dev/kvm` (Linux `amd64`/`arm64`), `Hypervisor.framework` (macOS Apple Silicon/Intel), and `WHPX` (Windows) |
+| **CRI Daemon (`hanzo-container`)** | Native Kubernetes CRI server (`RuntimeClass: vm`) launching pod sandboxes directly as `hanzo-vm` microVMs over Pure-PQ binary ZAP |
+| **Control Plane Transport** | Native binary [ZAP](/docs/zap) over `zap+unix://` (host socket), `zap+vsock://` (guest agent), and `zap+pq://` (cluster control plane) |
+| **Image Pulls** | `N=4` pipelined concurrent OCI layer pulls from the `.zt` registry mirror (`oci.hanzo.ai` / `registry.zt`), directly unpacked into content-addressed VFS layers |
+| **Memory Density** | Dynamic `virtio-balloon` reclamation paired with in-guest `zram0` compressed swap for high-density multi-tenant sandbox packing |
+| **Storage (`Hanzo VFS`)** | Embedded [Hanzo VFS](/docs/vfs) (`FOPEN_DIRECT_IO` / `cache=none`) mounted straight into the guest — zero `virtiofsd` sidecars |
+| **GPU Acceleration** | Host vsock GPU bridge (`metal`, `cuda`, `rocm`, `vulkan`, `wgpu`) or dedicated `vfio` PCIe passthrough (`/dev/vfio/*`) |
+
+---
+
+## Pure-PQ ZAP Control Plane
+
+Every lifecycle operation — pod creation, container exec, log streaming, port forwarding, and live memory ballooning — speaks binary ZAP directly across three transports:
+
+| Scheme | Hop | Security |
+|---|---|---|
+| `zap+unix:///run/hanzo/vm.sock` | Local `hanzo-kube` / `hanzod` -> `hanzo-container` | Kernel peer UID/GID credentials |
+| `zap+vsock://cid:9650` | Host `hanzo-vm` -> Guest `hanzo-guestd` | Hardware virtio-vsock isolation, zero guest IP required |
+| `zap+pq://vm-node.zt:9650` | Fleet scheduler -> Remote host | Pure-PQ mTLS (`MLKEM1024` + `ML-DSA-65`) via `/etc/hanzo/pki/ca.crt` |
+
+---
+
+## Quick Start
+
+### Boot a Local Hardware MicroVM (`hanzo-vm`)
+
+```bash
+# Inspect hypervisor and GPU acceleration backends
+hanzo-vm gpu-info --json
+
+# Boot an isolated microVM in <100ms with Hanzo VFS rootfs and zram0
+hanzo-vm run \
+  --image oci.hanzo.ai/hanzoai/runner:latest \
+  --vcpus 4 \
+  --memory 4Gi \
+  --balloon auto \
+  --zram 2Gi \
+  --vfs-endpoint zap+pq://s3.zt:18901 \
+  --gpu auto
+```
+
+### Run on Hanzo K8s (`RuntimeClass: vm`)
+
+Schedule any Kubernetes Pod inside a dedicated hardware microVM with zero manifest rewrites beyond `runtimeClassName: vm`:
+
+```yaml
+apiVersion: node.k8s.io/v1
+kind: RuntimeClass
+metadata:
+  name: vm
+handler: hanzo-vm
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: agent-sandbox
+  namespace: sandboxes
+spec:
+  runtimeClassName: vm
+  containers:
+    - name: runner
+      image: oci.hanzo.ai/hanzoai/runner:v1.12.0
+      resources:
+        requests:
+          cpu: "2"
+          memory: "2Gi"
+        limits:
+          cpu: "4"
+          memory: "4Gi"
+```
+
+---
+
+## Fast Cold-Start Pipeline (`<100ms`)
+
+1. **Pipelined OCI Fetch (`N=4`):** `hanzo-container` streams OCI manifests and compressed layers in 4 parallel channels from the local `.zt` mirror straight into deduplicated [Hanzo VFS](/docs/vfs) blocks.
+2. **Direct Kernel Boot:** Minimal purpose-built Linux kernel boots straight into `hanzo-guestd` over `zap+vsock://` with zero BIOS/UEFI firmware emulation.
+3. **Copy-on-Write Rootfs:** Read-only base layers mount with `FOPEN_DIRECT_IO` / `cache=none`; ephemeral guest writes stay isolated per sandbox and discard instantaneously on exit.
+4. **Elastic Memory (`virtio-balloon` + `zram0`):** Idle microVMs return unused guest pages to the host automatically while retaining sub-millisecond resume latency.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo VFS" href="/docs/vfs" description="Zero-copy S3-backed virtual filesystem embedded inside hanzo-vm." />
+  <Card title="Hanzo K8s" href="/docs/k8s" description="Sovereign Kubernetes control plane scheduling RuntimeClass: vm workloads." />
+  <Card title="Hanzo Runner" href="/docs/runner" description="Ephemeral CI/CD and /v1/agent sandboxes powered by hanzo-vm." />
+  <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Local workstation daemon managing hanzo-vm microVMs and GPU bridges." />
+</Cards>

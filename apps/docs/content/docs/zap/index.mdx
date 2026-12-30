@@ -7,7 +7,9 @@ index: true
 
 # ZAP Protocol
 
-**ZAP** (Zero-Copy App Proto) is Hanzo's 100% Pure-PQ native binary wire transport across Hanzo Cloud, `hanzod`, CLI, MCP, and SDKs. Driven **code-first** by the [`zip`](https://zap-proto.io/zip) framework in Go, Rust, and C++, typed structs and interfaces automatically generate pure `.zap` schemas and zero-copy native binary codecs over `zap+pq://` and canonical edge endpoints (`/v1/zap`, `/v1/ws`, `/v1/sse`) with FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` security, stateless `ZPT1` session tickets, and native support across all major languages.
+**ZAP** (Zero-Copy App Proto) is Hanzo's 100% Pure-PQ native binary wire transport across [Hanzo Cloud](/docs/cloud), [Hanzo ZT](/docs/zt), `hanzod`, CLI, MCP, and SDKs. Driven **code-first** by the [`zip`](https://zap-proto.io/zip) framework in Go, Rust, and C++, typed structs and interfaces automatically generate pure `.zap` schemas and zero-copy native binary codecs over `zap+pq://` (`.zt` internal addressing), `zap+unix://`, `zap+vsock://`, and canonical edge endpoints (`/v1/zap`, `/v1/ws`, `/v1/sse`) with FIPS 203 `MLKEM1024` + FIPS 204 `ML-DSA-65` security, stateless `ZPT1` session tickets, and native support across all major languages.
+
+- **Product overview:** [hanzo.ai/zap](https://hanzo.ai/zap)
 
 ```bash title="Install"
 curl -fsSL https://hanzo.sh | sh && hanzo mcp launch zap
@@ -72,7 +74,7 @@ use zap_protocol::{Zap, ClientInfo};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let client = Zap::connect("zap://localhost:9000").await?;
+    let client = Zap::connect("zap+pq://agent.zt:9651").await?;
     let info = client.init(ClientInfo::new("my-agent", "1.0.0")).await?;
 
     let tools = client.list_tools().await?;

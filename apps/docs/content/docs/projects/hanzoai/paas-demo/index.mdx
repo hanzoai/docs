@@ -1,11 +1,20 @@
 ---
-title: "Paas Demo"
-description: "Demo — proves the Hanzo native PaaS: built from git by in-cluster BuildKit, calls api.hanzo.ai/v1/chat per request."
+title: "Hanzo PaaS Demo"
+description: "Minimal reference application demonstrating native Hanzo Cloud PaaS builds on Hanzo Runner microVMs, oci.hanzo.ai publishing, and api.hanzo.ai/v1/ai inference calls."
 ---
 
-Tiny app that proves the Hanzo native cloud PaaS: built from git by in-cluster BuildKit, it calls api.hanzo.ai/v1/chat on each request.
+# Hanzo PaaS Demo (`hanzoai/paas-demo`)
+
+**Hanzo PaaS Demo** is a minimal reference application proving the end-to-end [Hanzo Cloud](/docs/cloud) native PaaS lifecycle:
+
+1. **Source Push:** Committed to [Hanzo Factory](/docs/factory) over fail-closed post-quantum Git (`git@git.hanzo.zt:hanzoai/paas-demo.git`).
+2. **Ephemeral MicroVM Build:** Built from root `hanzo.yml` inside an ephemeral [Hanzo Runner](/docs/runner) (`hanzo-vm`) sandbox and published to `oci.hanzo.ai` via Hanzo's native Go OCI image builder.
+3. **Canary Deployment:** Reconciled onto [Hanzo K8s](/docs/k8s) (`RuntimeClass: vm`) by `cd.hanzo.ai` and exposed through [Hanzo Edge](/docs/edge) with Pure-PQ TLS 1.3.
+4. **Live AI Inference:** Calls `https://api.hanzo.ai/v1/ai` per request using credentials injected from [Hanzo KMS](/docs/kms).
 
 ## Links
 
-- [Source](https://git.hanzo.ai/hanzoai/paas-demo)
+- [Hanzo Cloud Documentation](/docs/cloud)
+- [Hanzo Runner Documentation](/docs/runner)
+- [Source Repository](https://git.hanzo.ai/hanzoai/paas-demo)
 - Licence: Apache-2.0

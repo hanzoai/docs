@@ -1,0 +1,204 @@
+---
+icon: Database
+title: Hanzo SQL
+description: Hanzo SQL 19.0 — ACID relational database with native vector search (HNSW/IVFFlat), JSONB, full-text, geospatial, cron, binary zap_fdw, Pure-PQ TLS 1.3 (MLKEM1024 + ML-DSA-65), and Quasar HA over sql.zt.
+---
+
+# Hanzo SQL (`19.0`)
+
+**Hanzo SQL** (`hanzoai/sql`, release line `19.0`) is Hanzo's ACID-compliant relational database engine for transactional workloads, hybrid vector retrieval, structured JSONB storage, full-text search, geospatial queries, scheduled jobs, and zero-copy foreign data federation over binary [ZAP](/docs/zap).
+
+Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mesh at `sql.zt:5432` with mandatory Pure-PQ TLS 1.3 (`MLKEM1024:X25519MLKEM768` key exchange and `ML-DSA-65` certificates signed by the **Hanzo Internal Pure-PQ ML-DSA-65 CA**) and `sslmode=verify-full`.
+
+- **Product overview:** [hanzo.ai/sql](https://hanzo.ai/sql)
+- **Managed console:** [platform.hanzo.ai](https://platform.hanzo.ai)
+- **Source repository:** [git.hanzo.ai/hanzoai/sql](https://git.hanzo.ai/hanzoai/sql)
+
+---
+
+## Core Capabilities
+
+| Capability | Details |
+|---|---|
+| **ACID Relational Core** | Serializable MVCC transactions, declarative partitioning, logical and physical streaming replication, parallel query execution |
+| **Native `vector` Search** | Built-in `vector` extension with HNSW and IVFFlat approximate nearest-neighbor indexes, cosine/L2/inner-product distance, and hybrid relational filtering |
+| **JSONB & Full-Text** | Binary-indexed `jsonb` with GIN operators, JSON Path queries, and weighted full-text `tsvector` ranking |
+| **Geospatial & Scheduling** | Spatial indexing, geometry/geography types, and in-database `cron` job scheduling |
+| **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP on `:9651` / `:9652` for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
+| **Pure-PQ TLS 1.3 (`verify-full`)** | `MLKEM1024:X25519MLKEM768` key agreement + `ML-DSA-65` leaf certificates anchored to `/etc/hanzo/pki/ca.crt` |
+| **Quasar Consensus HA (`sqlha`)** | Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum commit, continuous WAL archiving to `s3.zt`, and `<5s` divergence recovery via `sql-rewind` |
+
+---
+
+## Connection & Environment Variables
+
+Always connect over `sql.zt` with `sslmode=verify-full` and the cluster CA bundle. Plaintext or unverified connections are rejected fail-closed at the listener.
+
+```bash
+export SQL_HOST="sql.zt"
+export SQL_PORT="5432"
+export SQL_USER="app"
+export SQL_DB="app"
+export SQL_SSLROOTCERT="/etc/hanzo/pki/ca.crt"
+
+# Connect interactively with the native Hanzo SQL CLI
+sql "sql://app@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
+```
+
+```sql
+sql=# SELECT version(), current_setting('ssl_min_protocol_version');
+sql=# SHOW ssl_groups;
+```
+
+| Variable | Canonical Production Value | Purpose |
+|---|---|---|
+| `SQL_HOST` | `sql.zt` | Zero-Trust writer endpoint pinned by Quasar HA |
+| `SQL_PORT` | `5432` | Standard SQL listener over Pure-PQ TLS 1.3 |
+| `SQL_USER` | `app` (or IAM-issued role) | Authenticated database role |
+| `SQL_DB` | `app` | Per-application database on the shared cluster |
+| `SQL_SSLROOTCERT` | `/etc/hanzo/pki/ca.crt` | Hanzo Internal Pure-PQ ML-DSA-65 CA trust anchor |
+
+---
+
+## Binaries & CLI Toolchain
+
+Hanzo SQL ships a cohesive native CLI and daemon suite under the `sql*` namespace:
+
+| Binary | Role |
+|---|---|
+| `sql` | Interactive terminal client (`sql=#` prompt) and script runner |
+| `sqld` | Primary relational database server daemon |
+| `sql-initdb` | Initialize a new data cluster with Pure-PQ TLS defaults |
+| `sql-ctl` | Start, stop, reload, and inspect a local or managed `sqld` instance |
+| `sql-dump` | Consistent logical export of a single database |
+| `sql-dumpall` | Cluster-wide logical export including roles and tablespaces |
+| `sql-restore` | Parallel restore from custom/directory archive formats |
+| `sql-rewind` | Sub-5-second timeline resynchronization after failover |
+| `sql-basebackup` | Online physical base backup streamed over Pure-PQ TLS |
+| `sql-isready` | Readiness and connection health probe |
+| `sql-bench` | Repeatable transactional and vector workload benchmark runner |
+
+```bash
+# Readiness check over Pure-PQ ZT
+sql-isready -h sql.zt -p 5432 -U app
+
+# Consistent logical backup to Hanzo S3 staging
+sql-dump "sql://app@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" \
+  --format=custom --file=app.dump
+
+# Parallel restore into a staging database
+sql-restore --jobs=4 --dbname="sql://app@sql.zt:5432/app_staging?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" app.dump
+```
+
+---
+
+## Built-In Extensions
+
+### Vector Search (`vector`)
+
+Store embeddings alongside relational rows in one transactional boundary with zero dual-write drift:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE documents (
+  id         bigserial PRIMARY KEY,
+  org_id     text NOT NULL,
+  body       text NOT NULL,
+  metadata   jsonb NOT NULL DEFAULT '{}'::jsonb,
+  embedding  vector(1536) NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- HNSW index for low-latency high-recall cosine retrieval
+CREATE INDEX documents_embedding_hnsw
+  ON documents USING hnsw (embedding vector_cosine_ops)
+  WITH (m = 16, ef_construction = 128);
+
+-- Hybrid relational + vector query
+SELECT id, body, 1 - (embedding <=> $1::vector) AS similarity
+FROM documents
+WHERE org_id = $2 AND metadata @> '{"status": "published"}'::jsonb
+ORDER BY embedding <=> $1::vector
+LIMIT 10;
+```
+
+Use IVFFlat (`USING ivfflat`) when optimizing for compact index build footprint on large static corpora.
+
+### Native Binary Federation (`zap_fdw`)
+
+`zap_fdw` connects Hanzo SQL directly to remote Hanzo services over native binary ZAP (`:9651` / `:9652`) with zero JSON serialization overhead:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS zap_fdw;
+
+CREATE SERVER datastore_zap
+  FOREIGN DATA WRAPPER zap_fdw
+  OPTIONS (
+    endpoint 'zap+pq://datastore.zt:9651',
+    ca_cert  '/etc/hanzo/pki/ca.crt'
+  );
+
+CREATE FOREIGN TABLE telemetry_rollups (
+  bucket     timestamptz,
+  service    text,
+  p99_ms     double precision,
+  req_count  bigint
+) SERVER datastore_zap
+  OPTIONS (table 'o11y.service_rollups_1m');
+```
+
+### Scheduled Jobs (`cron`)
+
+Schedule maintenance, materialized view refreshes, and retention jobs natively inside `sqld`:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS cron;
+
+SELECT cron.schedule(
+  'refresh-usage-rollups',
+  '*/5 * * * *',
+  $$REFRESH MATERIALIZED VIEW CONCURRENTLY billing_usage_hourly$$
+);
+```
+
+---
+
+## Pure-PQ TLS 1.3 & Certificate Chain
+
+Every `sqld` listener enforces strict post-quantum transport security:
+
+```ini
+# /etc/hanzo/sql/sqld.conf (managed by Hanzo K8s / Universe)
+ssl = on
+ssl_min_protocol_version = 'TLSv1.3'
+ssl_groups = 'MLKEM1024:X25519MLKEM768'
+ssl_cert_file = '/etc/hanzo/pki/sql/server.crt'
+ssl_key_file  = '/etc/hanzo/pki/sql/server.key'
+ssl_ca_file   = '/etc/hanzo/pki/ca.crt'
+```
+
+- **CA Authority:** `Hanzo Internal Pure-PQ ML-DSA-65 CA` minted and rotated by [Hanzo KMS](/docs/kms).
+- **Client Verification:** Every service pod and workstation mounts `/etc/hanzo/pki/ca.crt` and dials `sql.zt:5432` with `sslmode=verify-full`.
+
+---
+
+## High Availability (`sqlha` & Quasar Consensus)
+
+Production Hanzo SQL runs as a multi-node synchronous cluster coordinated by **`sqlha`** over the Quasar consensus plane:
+
+1. **Leader Lease (`/hanzo/ha/sql/writer`):** Exactly one node holds the fenced writer lease in Quasar. [Hanzo Edge & Ingress](/docs/ingress) pins `sql.zt:5432` exclusively to the active leaseholder (`pinned_writer`).
+2. **Synchronous Quorum Replication:** Writes commit only after quorum WAL durability across standby replicas, preventing split-brain and silent data loss.
+3. **Continuous WAL Archiving (`s3.zt`):** WAL segments and scheduled base backups stream directly to [Hanzo S3](/docs/s3) over Pure-PQ ZAP (`s3.zt:18901`) for point-in-time recovery (PITR).
+4. **Sub-5-Second `sql-rewind`:** When a former primary rejoins after a network partition or node restart, `sqlha` invokes `sql-rewind` to converge divergent pages in under 5 seconds without a full base backup restore.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Datastore" href="/docs/datastore" description="Petabyte columnar OLAP analytics and time-series rollups federated via zap_fdw." />
+  <Card title="Hanzo S3" href="/docs/s3" description="Erasure-coded object storage backing continuous SQL WAL archiving and base backups." />
+  <Card title="Hanzo Base" href="/docs/base" description="Realtime application collections backed by Hanzo SQL or SQLite-on-S3." />
+  <Card title="Hanzo ZT" href="/docs/zt" description="Post-quantum .zt Zero-Trust mesh fabric securing sql.zt:5432." />
+</Cards>

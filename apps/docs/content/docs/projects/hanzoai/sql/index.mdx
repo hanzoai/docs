@@ -1,8 +1,35 @@
 ---
-title: "Sql"
-description: "[RETIRED — use hanzoai/sql] Identical HEAD e80fa4c80 to hanzoai/sql; the product is Hanzo SQL, not \"postgres\". Kept for history only."
+title: "Hanzo SQL"
+description: "Hanzo SQL 19.0 — ACID relational database with native vector search (HNSW/IVFFlat), JSONB, full-text, geospatial, cron, binary zap_fdw, Pure-PQ TLS 1.3, and Quasar HA over sql.zt."
 ---
 
-# Sql
+# Hanzo SQL (`hanzoai/sql`)
 
-Documentation imported from repository content.
+**Hanzo SQL (`19.0`)** is Hanzo's ACID-compliant relational and vector database server (`sqld`) and native CLI suite (`sql`, `sql-initdb`, `sql-ctl`, `sql-dump`, `sql-dumpall`, `sql-restore`, `sql-rewind`, `sql-basebackup`, `sql-isready`, `sql-bench`).
+
+> For the full operator, connection, Pure-PQ TLS 1.3, and `sqlha` Quasar HA reference, see **[Hanzo SQL Documentation](/docs/sql)** and **[hanzo.ai/sql](https://hanzo.ai/sql)**.
+
+## Highlights
+
+- **ACID Relational + Native Vector:** Full MVCC transactions paired with built-in HNSW and IVFFlat vector indexes, binary JSONB, full-text search, geospatial indexing, and `cron` scheduling.
+- **Native Binary Federation (`zap_fdw`):** Query [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) directly over binary ZAP (`:9651` / `:9652`).
+- **Pure-PQ TLS 1.3 (`verify-full`):** Every production connection dials `sql.zt:5432` with `MLKEM1024:X25519MLKEM768` + `ML-DSA-65` certificates anchored to `/etc/hanzo/pki/ca.crt`.
+- **Quasar Consensus HA (`sqlha`):** Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum replication, continuous S3 WAL archiving (`s3.zt`), and `<5s` recovery via `sql-rewind`.
+
+## Quick Connect
+
+```bash
+export SQL_HOST="sql.zt"
+export SQL_PORT="5432"
+export SQL_USER="app"
+export SQL_DB="app"
+export SQL_SSLROOTCERT="/etc/hanzo/pki/ca.crt"
+
+sql "sql://app@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
+```
+
+## Links
+
+- [Hanzo SQL Documentation](/docs/sql)
+- [Product Page](https://hanzo.ai/sql)
+- [Source Repository](https://git.hanzo.ai/hanzoai/sql)

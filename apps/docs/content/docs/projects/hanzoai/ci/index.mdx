@@ -1,6 +1,6 @@
 ---
-title: "Ci"
-description: "Reusable CI/CD: build/test/deploy any repo from its hanzo.yml on arc"
+title: "Hanzo CI"
+description: "Reusable Factory CI/CD: build, test, and publish any repo from its root hanzo.yml on ephemeral Hanzo Runner microVMs."
 ---
 
 <p align="center"><img src=".github/hero.svg" alt="ci" width="880" /></p>
@@ -356,9 +356,9 @@ self-hosted runners, pass their labels:
 
 ## Delegate the build (skip runner buildx)
 
-By default the build runs buildx **on** the runner. To instead hand the build to
-the fabric's build door — `POST /v1/runner` on **api.hanzo.ai**, which launches a
-BuildKit Job in-cluster and pushes the image — pass `mode: delegate`:
+By default the build runs inside an ephemeral [Hanzo Runner](/docs/runner) (`hanzo-vm`) microVM. To delegate image publishing directly to
+the fabric's build door — `POST /v1/runner` on **api.hanzo.ai**, which launches an ephemeral
+`hanzo-vm` runner job and publishes the OCI image via Hanzo's native Go OCI builder to `oci.hanzo.ai` — pass `mode: delegate`:
 
 ```yaml
     uses: hanzoai/ci/.hanzo/workflows/build.yml@v1

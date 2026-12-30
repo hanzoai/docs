@@ -1,6 +1,6 @@
 {
-  "title": "Paas Demo",
-  "description": "Demo — proves the Hanzo native PaaS: built from git by in-cluster BuildKit, calls api.hanzo.ai/v1/chat per request.",
+  "title": "Hanzo PaaS Demo",
+  "description": "Minimal reference application demonstrating native Hanzo Cloud PaaS builds on Hanzo Runner microVMs and api.hanzo.ai/v1 inference.",
   "pages": [],
   "collapsible": false
 }

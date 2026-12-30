@@ -33,8 +33,11 @@ process.chdir(ROOT);
 
 const t0 = performance.now();
 const cpuCount = os.cpus().length;
-const MDX_WORKERS = Math.max(2, Math.min(12, Math.floor(cpuCount * 0.6)));
-const RENDER_WORKERS = Math.max(2, Math.min(12, Math.floor(cpuCount * 0.6)));
+const defaultWorkers = Math.max(2, Math.min(12, Math.floor(cpuCount * 0.6)));
+const requestedWorkers = Number(process.env.HANZO_DOCS_WORKERS);
+const workerLimit = Number.isFinite(requestedWorkers) && requestedWorkers >= 1 ? Math.floor(requestedWorkers) : defaultWorkers;
+const MDX_WORKERS = workerLimit;
+const RENDER_WORKERS = workerLimit;
 
 const RESOLVE_EXTS = [
   '.web.tsx',

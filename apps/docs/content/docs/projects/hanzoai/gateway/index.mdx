@@ -1,8 +1,22 @@
 ---
-title: "Gateway"
-description: "Hanzo Gateway — the stateless trust boundary at api.hanzo.ai: IAM identity, rate limiting, metering and CORS, then a straight forward to cloud. Routing lives in cloud, not here."
+title: "Hanzo Gateway"
+description: "Stateless trust boundary at api.hanzo.ai/v1/ — Hanzo IAM identity verification over UDS ZAP, token-bucket rate limiting, usage metering, and strict header sanitization."
 ---
 
-# Gateway
+# Hanzo Gateway (`hanzoai/gateway`)
 
-Documentation imported from repository content.
+**Hanzo Gateway** is the stateless trust boundary behind `api.hanzo.ai/v1/`. Sitting immediately behind [Hanzo Edge](/docs/edge) and [Hanzo Ingress](/docs/ingress), Gateway verifies caller identity with [Hanzo IAM](/docs/iam), enforces per-org rate limits and quota budgets in [Hanzo KV](/docs/kv), records metered usage into [Hanzo Datastore](/docs/datastore), sanitizes inbound headers, and forwards directly to [Hanzo Cloud](/docs/cloud) with zero extra gateway hops.
+
+## Responsibilities
+
+- **Identity Boundary:** Validates OAuth2/OIDC bearer tokens and `sk-` / `pk-` API keys via [Hanzo IAM](/docs/iam) (`zap+unix:///run/hanzo/iam.sock`), stripping untrusted client identity headers before minting verified internal claims.
+- **Rate Limiting & Metering:** Atomic token-bucket enforcement over `kv.zt:6380` and asynchronous usage receipt emission to [Hanzo PubSub](/docs/pubsub).
+- **Unified `/v1/` Contract:** Exposes REST, SSE, WebSockets (`/v1/ws`), MCP (`/v1/mcp`), and Pure-PQ binary [ZAP](/docs/zap) (`/v1/zap`) on one host (`api.hanzo.ai`).
+- **Strict Pure-PQ Upstream Transport:** Dials backend services exclusively over `.zt` with `/etc/hanzo/pki/ca.crt` verification.
+
+## Links
+
+- [Hanzo Cloud Documentation](/docs/cloud)
+- [Gateway OpenAPI Reference](/docs/openapi/gateway)
+- [Hanzo IAM Documentation](/docs/iam)
+- [Source Repository](https://git.hanzo.ai/hanzoai/gateway)

@@ -1,0 +1,111 @@
+---
+icon: FolderGit2
+title: Hanzo VFS
+description: Zero-copy virtual filesystem layered natively on Hanzo S3 over Pure-PQ binary ZAP — FOPEN_DIRECT_IO / cache=none, zero virtiofsd overhead, microVM rootfs, shared read-only dependency caches, and /v1/agent sandboxes.
+---
+
+# Hanzo VFS
+
+**Hanzo VFS** (`hanzoai/vfs`) is Hanzo's zero-copy virtual filesystem layered natively on [Hanzo S3](/docs/s3) over Pure-PQ binary [ZAP](/docs/zap) (`zap+pq://s3.zt:18901`). It gives stateful services, ephemeral [Hanzo VM](/docs/vm) microVMs, and `/v1/agent` coding sandboxes elastic, content-addressed filesystems without provisioning local block volumes or running heavyweight filesystem proxy daemons.
+
+- **Product overview:** [hanzo.ai/vfs](https://hanzo.ai/vfs)
+- **Source repository:** [git.hanzo.ai/hanzoai/vfs](https://git.hanzo.ai/hanzoai/vfs)
+
+---
+
+## Architecture & Design Principles
+
+| Property | Implementation |
+|---|---|
+| **Backend Storage** | Content-addressed immutable chunks stored on [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`) with automatic deduplication |
+| **Direct I/O Path** | `FOPEN_DIRECT_IO` and `cache=none` bypass duplicate kernel page-cache copies and eliminate stale cross-node cache coherence bugs |
+| **Zero `virtiofsd`** | Embedded directly inside `hanzo-vm` and `hanzo-container` — zero external `virtiofsd` sidecar processes per microVM |
+| **Encryption & Auth** | Pure-PQ mTLS (`MLKEM1024` + `ML-DSA-65`) on the ZAP transport + per-tenant chunk encryption via [Hanzo KMS](/docs/kms) |
+| **Copy-on-Write Overlays** | Instant millisecond branches for microVM rootfs images, workspace snapshots, and shared read-only dependency caches |
+
+---
+
+## Primary Workloads
+
+### 1. MicroVM Rootfs & Workspace Snapshots (`hanzo-vm`)
+
+When [Hanzo VM](/docs/vm) boots a microVM in under 100ms, its root filesystem and project workspace mount directly from Hanzo VFS with copy-on-write layering:
+
+- Base OCI rootfs layers are read-only, content-addressed, and deduplicated across every microVM on the host.
+- Dirty writes commit as sparse deltas back to Hanzo S3 on checkpoint or sandbox teardown, allowing instant pause/resume across any cluster node.
+
+### 2. Shared Read-Only Dependency Caches
+
+CI builds in [Hanzo Runner](/docs/runner) and coding sessions in `/v1/agent` sandboxes mount immutable dependency stores (Cargo registries, Go module caches, pnpm stores, Python `uv` wheels) as shared read-only VFS trees — eliminating gigabytes of repeated downloads per job.
+
+### 3. Stateful Hot/Cold Tiering
+
+Stateful engines keep hot write-ahead logs on local NVMe while streaming immutable finalized segments directly into Hanzo VFS:
+
+- Single streaming write per finalized segment — never mutated in place.
+- Content-hash deduplication across replicas: identical finalized blocks written by multiple nodes store once in Hanzo S3.
+
+---
+
+## Mounting & CLI Usage
+
+```bash
+# Mount a tenant VFS volume with direct I/O (zero double page caching)
+hanzo-vfs mount \
+  --endpoint zap+pq://s3.zt:18901 \
+  --ca-cert /etc/hanzo/pki/ca.crt \
+  --bucket vfs-workspaces \
+  --prefix org-acme/repo-main \
+  --mountpoint /mnt/workspace \
+  --direct-io \
+  --cache=none
+
+# Mount a shared read-only build cache inside an ephemeral runner
+hanzo-vfs mount \
+  --endpoint zap+pq://s3.zt:18901 \
+  --ca-cert /etc/hanzo/pki/ca.crt \
+  --bucket vfs-caches \
+  --prefix toolchain/rust-1.88 \
+  --mountpoint /var/cache/cargo \
+  --read-only \
+  --direct-io
+```
+
+### MicroVM Declarative Mount (`hanzo-vm`)
+
+```json
+{
+  "rootfs": "vfs://vfs-images/hanzo-runner:latest?ro=true&cache=none",
+  "mounts": [
+    {
+      "source": "vfs://vfs-workspaces/org-acme/session-9f2a?direct_io=true",
+      "target": "/workspace",
+      "mode": "rw"
+    },
+    {
+      "source": "vfs://vfs-caches/pnpm-store?ro=true&cache=none",
+      "target": "/root/.local/share/pnpm/store",
+      "mode": "ro"
+    }
+  ]
+}
+```
+
+---
+
+## Performance & Reliability Guarantees
+
+- **Predictable Memory Footprint:** `FOPEN_DIRECT_IO` / `cache=none` prevents runaway Linux page-cache growth when hundreds of dense microVMs share a single host.
+- **Zero Sidecar Overhead:** Eliminating `virtiofsd` removes per-VM process overhead, socket hops, and file-descriptor exhaustion under high sandbox density.
+- **Crash-Safe Commits:** Every flushed chunk is content-addressed and committed atomically via Hanzo S3 conditional puts before updating the VFS root pointer.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo S3" href="/docs/s3" description="Distributed erasure-coded object store powering VFS over zap+pq://s3.zt:18901." />
+  <Card title="Hanzo VM" href="/docs/vm" description="Sub-100ms microVMs embedding Hanzo VFS directly with zero virtiofsd." />
+  <Card title="Hanzo Runner" href="/docs/runner" description="Ephemeral CI/CD and /v1/agent sandboxes using VFS shared dependency caches." />
+  <Card title="Hanzo OS" href="/docs/os" description="Declarative operating system integrating hanzo-vm and hanzoai/vfs natively." />
+</Cards>

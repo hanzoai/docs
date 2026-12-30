@@ -1,0 +1,97 @@
+---
+icon: Cloud
+title: Hanzo Cloud
+description: Unified AI and infrastructure cloud plane (platform.hanzo.ai and api.hanzo.ai/v1/) — OpenAPI discovery, MCP server, managed data services, Compute Pools (admin.hanzo.ai), Sites plane, and zero-downtime canary rollouts (cd.hanzo.ai).
+---
+
+# Hanzo Cloud
+
+**Hanzo Cloud** (`platform.hanzo.ai` & `api.hanzo.ai/v1/`) is Hanzo's unified AI and infrastructure control plane. Every model, agent runtime, managed data store, compute pool, static site, and observability pipeline is addressed through **one unified API host (`api.hanzo.ai/v1/`)** and **one authenticated console (`platform.hanzo.ai`)** — with zero per-app host sprawl and zero extra gateway hops.
+
+- **Product overview:** [hanzo.ai/cloud](https://hanzo.ai/cloud)
+- **Platform console:** [platform.hanzo.ai](https://platform.hanzo.ai)
+- **Operator & Compute Pools:** [admin.hanzo.ai](https://admin.hanzo.ai)
+- **Continuous Delivery:** [cd.hanzo.ai](https://cd.hanzo.ai)
+- **OpenAPI reference:** [Platform API](/docs/openapi/platform)
+
+---
+
+## Discover Before Building (`/v1/`, `/v1/openapi.json`, `/v1/mcp`)
+
+Every capability on Hanzo Cloud is self-describing across three machine-readable doors:
+
+| Door | Endpoint | Purpose |
+|---|---|---|
+| **Capability Index** | `GET https://api.hanzo.ai/v1` | Live capability manifest served by the gateway |
+| **OpenAPI 3.1 Spec** | `GET https://api.hanzo.ai/v1/openapi.json` | Canonical generated contract for all `/v1/*` routes and SDKs |
+| **Unified MCP Door** | `POST https://api.hanzo.ai/v1/mcp` | Model Context Protocol endpoint projecting platform capabilities directly to AI agents |
+| **Binary ZAP Door** | `POST /v1/zap` (`api.hanzo.ai`) | Pure-PQ zero-copy binary transport over HTTP/2 and HTTP/3 QUIC |
+
+```bash
+# Discover live capabilities from the unified API endpoint
+curl -s https://api.hanzo.ai/v1 | jq .
+
+# Fetch the generated OpenAPI specification
+curl -s https://api.hanzo.ai/v1/openapi.json | jq '.info'
+```
+
+---
+
+## Managed Infrastructure Planes
+
+Hanzo Cloud provisions one shared, multi-tenant, high-availability instance of each core engine — secured internally over [Hanzo ZT](/docs/zt) (`.zt`) with Pure-PQ TLS 1.3 (`MLKEM1024` + `ML-DSA-65`) and native binary [ZAP](/docs/zap):
+
+| Domain | Products | Key Surfaces |
+|---|---|---|
+| **Data & Storage** | [Hanzo SQL](/docs/sql), [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), [Hanzo VFS](/docs/vfs), [Hanzo KV](/docs/kv), [Hanzo Base](/docs/base) | `sql.zt`, `datastore.zt`, `s3.zt`, `kv.zt`, `/v1/base`, `/v1/s3`, `/v1/kv` |
+| **Messaging & Events** | [Hanzo PubSub](/docs/pubsub), [Events](/docs/events) | `pubsub.zt`, `/v1/pubsub`, `/v1/event` |
+| **Compute & Runtimes** | [Hanzo VM](/docs/vm), [Hanzo K8s](/docs/k8s), [Hanzo Runner](/docs/runner), [Hanzo OS](/docs/os) | `RuntimeClass: vm`, `oci.hanzo.ai/hanzoai/runner`, `/v1/compute` |
+| **Identity, Secrets & Mesh** | [Hanzo IAM](/docs/iam), [Hanzo KMS](/docs/kms), [Hanzo ZT](/docs/zt) | `hanzo.id`, `kms.hanzo.ai`, `.zt` Zero-Trust fabric |
+| **Edge, Ingress & O11y** | [Hanzo Edge](/docs/edge), [Hanzo Ingress](/docs/ingress), [Hanzo O11y](/docs/o11y) | `api.hanzo.ai`, `platform.hanzo.ai/o11y`, S3 Sites plane |
+| **Intelligence & Agents** | [Models](/docs/models), [Agents](/docs/agents), [MCP](/docs/mcp), [Science](/docs/science) | Zen / Enso / Kai models, `/v1/ai`, `/v1/agent`, `/v1/mcp` |
+
+---
+
+## Compute Pools (`admin.hanzo.ai`) & Sites Plane
+
+- **Compute Pools (`admin.hanzo.ai`):** SuperAdmin operators (`owner == "admin"`) manage bare-metal GPU and CPU pools, inspect node utilization and `RuntimeClass: vm` capacity, and schedule managed workloads without touching raw cluster sockets directly.
+- **Sites Plane:** Static frontends and documentation exports build on [Hanzo Runner](/docs/runner) and publish directly as immutable content-addressed releases on [Hanzo S3](/docs/s3), served globally by [Hanzo Edge](/docs/edge).
+
+---
+
+## Zero-Downtime Canary Rollouts (`cd.hanzo.ai`)
+
+Production services never mutate in place and floating tags never reach a cluster:
+
+1. **Build Once (`hanzo.yml`):** [Hanzo Factory](/docs/factory) triggers [Hanzo Runner](/docs/runner) to test and publish a digest-pinned semver image to `oci.hanzo.ai`.
+2. **Declare (`hanzo/universe`):** Cluster state pins the exact semver version and image digest in declarative manifests.
+3. **Canary & Roll Out (`cd.hanzo.ai`):** `cd.hanzo.ai` verifies a canary replica against real traffic, rolls out one node/replica at a time, and halts and rolls back automatically on the first health or SLO regression in [Hanzo O11y](/docs/o11y).
+
+---
+
+## Quick Start
+
+```bash
+# Install the unified Hanzo CLI
+curl -fsSL https://hanzo.sh | sh
+
+# Authenticate with Hanzo IAM (hanzo.id)
+hanzo auth login
+
+# Verify identity, active org, and Zero-Trust connectivity
+hanzo doctor
+
+# Mint a scoped secret API key (sk-...) for server workloads
+hanzo account keys create --name prod-backend
+```
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Quickstart" href="/docs/quickstart" description="Make your first API, CLI, and SDK call in under 2 minutes." />
+  <Card title="Hanzo Factory" href="/docs/factory" description="IAM-native Git hosting and hanzo.yml pipelines over git.hanzo.zt." />
+  <Card title="Hanzo K8s" href="/docs/k8s" description="Sovereign Kubernetes control plane underneath Hanzo Cloud." />
+  <Card title="OpenAPI Reference" href="/docs/openapi" description="Browse every /v1 capability generated directly from openapi.json." />
+</Cards>

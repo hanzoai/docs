@@ -7,7 +7,7 @@ description: One command (`hanzo link`) for post-quantum Git (`git.zt`), IAM-sec
 # Hanzo Zero Trust (`zt`)
 
 **No public port 22. No `cloudflared`. No ngrok. No static tunnel tokens.**
-Hanzo Zero Trust (`zt`) connects your machines, repositories, and local ports over one IAM-authenticated, post-quantum encrypted overlay.
+Hanzo Zero Trust (`zt` · [hanzo.ai/zt](https://hanzo.ai/zt)) connects your machines, repositories, and local ports over one IAM-authenticated, post-quantum encrypted overlay (`MLKEM1024` + `ML-DSA-65`). See [Hanzo ZT](/docs/zt) for the `.zt` internal service mesh architecture and Quasar HA controller reference.
 
 ## Five commands (`hanzo link` & `hanzo contribute`)
 
@@ -125,7 +125,7 @@ hanzo link ./dist --backend-mode static
 hanzo link 5432 --backend-mode tcpTunnel
 ```
 
-Supported `--backend-mode` values: `proxy` (default), `web`, `static` (`caddy`), `tcpTunnel`, `udpTunnel`.
+Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunnel`, `udpTunnel`.
 
 ### Zero-config IAM provisioning (`POST /v1/share/enable`)
 
@@ -161,8 +161,8 @@ Every Hanzo workflow uses flat top-level commands backed by canonical `/v1/` pla
 ## Related
 
 <Cards>
+  <Card title="Hanzo ZT Mesh Architecture" href="/docs/zt" description="Pure-PQ MLKEM1024 + ML-DSA-65 .zt fabric, sql.zt/s3.zt/kv.zt addressing, and Quasar HA." />
   <Card title="Hanzo Factory (git.zt)" href="/docs/factory" description="Post-quantum Git over Hanzo ZT, hanzo-git-ssh, and ~/.hanzo/audit/git-push.jsonl." />
   <Card title="Hanzo Node (hanzod)" href="/docs/hanzod" description="Persistent background node daemon, device linking, and ssh.zt setup." />
-  <Card title="Zero-Trust Overlay Mesh Guide" href="/docs/guides/infrastructure/zero-trust-overlay-mesh" description="Inspect /v1/network identities, services, and routers across CLI, SDK, HTTP, and MCP." />
-  <Card title="Sovereign Zero-Trust AI" href="/docs/cybersecurity/sovereign-zero-trust" description="Default-deny AuthZ, KMS secrets, and air-gapped Zen inference." />
+  <Card title="Hanzo IAM & KMS" href="/docs/iam" description="Short-lived IAM certificates and KMS PKI roots backing Zero Trust." />
 </Cards>

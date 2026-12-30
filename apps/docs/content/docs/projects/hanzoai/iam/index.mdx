@@ -27,7 +27,7 @@ SDK** against the endpoints below — one way, no legacy paths (HIP-0111).
 | Concern | Component | Notes |
 |---|---|---|
 | HTTP | [`zap-proto/zip`](https://git.hanzo.ai/zap-proto/zip) | Typed `zip.Get[In,Out]` handlers on the `zap-proto/fiber/v3` engine; specificity routing; OpenAPI 3.1 at the edge |
-| Storage | [`hanzoai/orm`](https://git.hanzo.ai/hanzoai/orm) | Typed Go records + KV cache over one `orm.DB` abstraction. Embedded SQLite by default (`hanzoai/sqlite`, pure-Go, WAL) — never Postgres |
+| Storage | [`hanzoai/orm`](https://git.hanzo.ai/hanzoai/orm) | Typed Go records + KV cache over one `orm.DB` abstraction. Embedded SQLite by default (`hanzoai/sqlite`, pure-Go, WAL), or [Hanzo SQL](/docs/sql) / [Hanzo Datastore](/docs/datastore) over Pure-PQ ZAP |
 | OIDC / OAuth2 | in-tree | RS256 today; ML-DSA-65 hybrid JWT + real JWKS from the Cert entity. No external OIDC library |
 | Password verify | `internal/cred` | Algorithm resolved from the stored row — argon2id + bcrypt, verify-only, fail-closed |
 | Authorization | [`hanzoai/authz`](https://git.hanzo.ai/hanzoai/authz) | One canonical policy engine, called over ZAP RPC |
@@ -65,9 +65,9 @@ white-labels by domain — never the Hanzo mark on a Lux or Zoo surface.
 Every handler and the drift tool are written once against `orm.DB`, never a
 driver. Pick the backend at boot with `--store`:
 
-- `sqlite` (default) — embedded, pure-Go, WAL. No Postgres.
-- `sql` — `hanzoai/sql` over ZAP.
-- `datastore` — `hanzoai/datastore` over ZAP (ZAP-native persistence +
+- `sqlite` (default) — embedded, pure-Go, WAL.
+- `sql` — [Hanzo SQL](/docs/sql) (`sql.zt:5432`) over Pure-PQ ZAP.
+- `datastore` — [Hanzo Datastore](/docs/datastore) over Pure-PQ ZAP (ZAP-native persistence +
   snapshots, zero code change).
 
 ## Build & run
@@ -81,8 +81,8 @@ go run . serve --init-data init_data.json
 # ZAP-native persistence instead of embedded SQLite
 go run . serve --store datastore --init-data init_data.json
 
-# Read-only v1 → v2 drift report (needs a `-tags migration` build)
-go run . compare --legacy postgres://…/iam
+# Read-only v1 → v2 drift report against Hanzo SQL
+go run . compare --legacy "sql://app@sql.zt:5432/iam?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
 
 go run . version
 ```
@@ -130,4 +130,6 @@ Open source · every language · on-chain settlement. [hanzo.ai](https://hanzo.a
 
 ## Links
 
+- [Hanzo IAM Documentation](/docs/iam)
+- [IAM OpenAPI Reference](/docs/openapi/iam)
 - [Source](https://git.hanzo.ai/hanzoai/iam)

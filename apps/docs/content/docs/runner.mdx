@@ -1,0 +1,95 @@
+---
+icon: Play
+title: Hanzo Runner
+description: Unified ephemeral hanzo-vm execution engine (oci.hanzo.ai/hanzoai/runner) powering Factory CI/CD (hanzo.yml), native Go OCI image publishing to oci.hanzo.ai, and /v1/agent + /v1/dev sandboxes across amd64 and arm64.
+---
+
+# Hanzo Runner
+
+**Hanzo Runner** (`oci.hanzo.ai/hanzoai/runner`) is Hanzo's unified ephemeral execution engine built directly on [Hanzo VM](/docs/vm) hardware microVMs. One hardened multi-architecture image (`linux/amd64` and `linux/arm64`) powers every automated workload across the platform:
+
+1. **Factory CI/CD (`hanzo.yml`):** Builds, tests, security-scans, and publishes every repository hosted on [Hanzo Factory](/docs/factory) (`git.hanzo.zt`).
+2. **Native Go OCI Image Publishing:** Compiles and pushes reproducible multi-arch OCI container images straight to `oci.hanzo.ai` using Hanzo's native Go OCI builder — zero legacy daemon builders and zero privileged Docker sockets.
+3. **Agent & Developer Sandboxes (`/v1/agent`, `/v1/dev`):** Spawns sub-100ms isolated microVM workspaces for autonomous coding agents and interactive cloud dev environments.
+
+- **Product overview:** [hanzo.ai/runner](https://hanzo.ai/runner)
+- **Git & CI/CD plane:** [Hanzo Factory](/docs/factory)
+- **MicroVM runtime:** [Hanzo VM](/docs/vm)
+- **CI OpenAPI reference:** [CI API](/docs/openapi/ci)
+
+---
+
+## Architecture
+
+| Property | Implementation |
+|---|---|
+| **Isolation Boundary** | Dedicated hardware microVM (`hanzo-vm`, `/dev/kvm`) per job or agent session — destroyed completely on exit |
+| **Canonical Image** | `oci.hanzo.ai/hanzoai/runner` (`linux/amd64` and `linux/arm64`), pulled via `N=4` pipelined `.zt` mirror |
+| **Filesystem & Caches** | Copy-on-write [Hanzo VFS](/docs/vfs) rootfs + shared read-only toolchain caches (`cargo`, `go`, `pnpm`, `uv`) with `FOPEN_DIRECT_IO` / `cache=none` |
+| **Secrets & Identity** | Short-lived [Hanzo IAM](/docs/iam) workload identity + scoped [Hanzo KMS](/docs/kms) injection via `hanzo.yml` `kms:` — zero static long-lived secrets |
+| **OCI Image Publishing** | Native Go OCI image builder pushing digest-pinned semver tags directly to `oci.hanzo.ai` over Pure-PQ TLS |
+| **Control Transport** | Pure-PQ binary [ZAP](/docs/zap) over `zap+vsock://` and `zap+pq://` |
+
+---
+
+## Declarative Factory CI (`hanzo.yml`)
+
+Every repository defines its entire build, test, secret binding, and artifact pipeline in one root `hanzo.yml` file. Hanzo Runner executes every stage inside a fresh microVM and pins immutable digests for `cd.hanzo.ai`:
+
+```yaml
+# hanzo.yml
+name: payments-api
+
+kms:
+  project: hanzo-prod
+  environment: ci
+  paths:
+    - /ci/signing
+
+test:
+  command: |
+    go test -race ./...
+  platforms:
+    - linux/amd64
+    - linux/arm64
+
+images:
+  - name: oci.hanzo.ai/hanzoai/payments-api
+    dockerfile: Dockerfile
+    platforms:
+      - linux/amd64
+      - linux/arm64
+
+deploy:
+  universe: hanzo/universe
+  chart: charts/app/values/hanzo/payments-api.yaml
+```
+
+---
+
+## Agent & Developer Sandboxes (`/v1/agent` & `/v1/dev`)
+
+The same `oci.hanzo.ai/hanzoai/runner` microVM pool backs autonomous coding agents and cloud developer sessions:
+
+- **Sub-100ms Provisioning:** Agent tasks acquire a clean hardware-isolated microVM with pre-mounted read-only dependency caches and a copy-on-write workspace cloned over `git.hanzo.zt`.
+- **Network Egress Policy:** Outbound traffic enforces per-org [Hanzo ZT](/docs/zt) policies — internal `.zt` production databases remain unreachable from untrusted agent sandboxes by default.
+- **Deterministic Teardown & Artifact Capture:** Diffs, test logs, and built binaries stream back to [Hanzo S3](/docs/s3) and [Hanzo O11y](/docs/o11y) before the microVM memory and scratch disk are wiped.
+
+```bash
+# Inspect active Factory CI runs across amd64 and arm64 pools
+hanzo ci runs --repo hanzoai/payments-api
+
+# Stream live logs from a running microVM job
+hanzo ci logs <run-id> --follow
+```
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Factory" href="/docs/factory" description="IAM-native Git hosting over git.hanzo.zt triggering Hanzo Runner." />
+  <Card title="Hanzo VM" href="/docs/vm" description="Hardware microVM runtime executing oci.hanzo.ai/hanzoai/runner." />
+  <Card title="Hanzo VFS" href="/docs/vfs" description="Shared read-only build caches and copy-on-write agent workspaces." />
+  <Card title="Hanzo KMS" href="/docs/kms" description="Scoped CI secrets injected via hanzo.yml kms: paths." />
+</Cards>

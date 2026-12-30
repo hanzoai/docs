@@ -1,0 +1,75 @@
+---
+icon: Globe
+title: Hanzo Edge
+description: Unified global edge network terminating Pure-PQ TLS 1.3 (MLKEM1024), HTTP/3 QUIC, binary ZAP (/v1/zap), S3 Sites static hosting, and strict-CA .zt origin routing.
+---
+
+# Hanzo Edge
+
+**Hanzo Edge** is Hanzo's global L4/L7 edge plane uniting Pure-PQ TLS 1.3 (`MLKEM1024`), HTTP/3 QUIC, native binary [ZAP](/docs/zap) termination (`/v1/zap`, `/v1/ws`), the immutable **[Hanzo S3](/docs/s3) Sites static engine**, and dark-by-default `.zt` origin routing powered by [Hanzo Ingress](/docs/ingress).
+
+- **Product overview:** [hanzo.ai/edge](https://hanzo.ai/edge)
+- **Cluster ingress controller:** [Hanzo Ingress](/docs/ingress)
+- **Project Edge API:** [Project OpenAPI Reference](/docs/openapi/project)
+- **Unified Cloud Platform:** [Hanzo Cloud](/docs/cloud)
+
+---
+
+## Edge Plane Capabilities
+
+| Capability | Implementation |
+|---|---|
+| **Pure-PQ TLS 1.3 & HTTP/3** | Negotiates `MLKEM1024:X25519MLKEM768` over TCP + QUIC on every public domain (`api.hanzo.ai`, `platform.hanzo.ai`, `docs.hanzo.ai`, and customer custom domains) |
+| **Unified API Entry (`api.hanzo.ai/v1/`)** | Single global entry point for REST, streaming SSE, WebSockets (`/v1/ws`), binary ZAP (`/v1/zap`), and MCP (`/v1/mcp`) with zero extra gateway hops |
+| **S3 Sites Static Engine (`hanzoai/static`)** | Streams immutable content-addressed static releases straight from [Hanzo S3](/docs/s3) with Brotli/Zstd compression, `Accept: text/markdown` agent twins, and atomic zero-downtime release switches |
+| **Zero-Trust `.zt` Origin Links** | Origins sit dark on `.zt` with zero public IP exposure; edge nodes dial origins over Pure-PQ mTLS verified against `rootCAs` (`/etc/hanzo/pki/ca.crt`) |
+| **Header & Identity Boundary** | Strips untrusted client identity headers at the perimeter; mints verified caller identity exclusively via Gateway + [Hanzo IAM](/docs/iam) |
+| **DDoS & Rate Limiting** | Edge-enforced token-bucket rate limits backed by [Hanzo KV](/docs/kv) and per-tenant quota guards |
+
+---
+
+## S3 Sites Static Hosting Plane
+
+Every static web application and documentation site publishes directly to the **Sites plane** on [Hanzo S3](/docs/s3) — no container image rebuild is required for static assets:
+
+1. **Build & Verify:** [Hanzo Runner](/docs/runner) builds the static export and validates required routes and integrity gates (`check-export.sh`).
+2. **Immutable Content-Addressed Upload:** Assets upload to [Hanzo S3](/docs/s3) under a digest-pinned release ID.
+3. **Atomic Pointer Flip:** Hanzo Edge switches the live domain pointer atomically after verifying release manifest integrity; rollback to any prior release is instantaneous.
+
+```bash
+# Publish a static export to the Hanzo S3 Sites plane
+hanzo deploy site ./out --domain docs.example.com
+
+# Inspect immutable releases and roll back atomically if needed
+hanzo deploy releases --domain docs.example.com
+hanzo deploy rollback --domain docs.example.com --release rel_01j9x7k2
+```
+
+---
+
+## Agent-Native Content Negotiation
+
+Hanzo Edge supports direct Markdown twins for AI agents and automated tooling:
+
+- Requests with `Accept: text/markdown` on supported documentation domains serve the clean Markdown twin (`<page>.md`) alongside `rel="alternate"` discovery headers.
+- `/.well-known/api-catalog`, `/llms.txt`, and `/llms-full.txt` cache at the edge with zero origin round-trip latency.
+
+---
+
+## Zero-Downtime Canary & Rollback
+
+Edge traffic shifting integrates natively with `cd.hanzo.ai`:
+
+- New releases validate against live canary traffic on an isolated replica before rolling across edge nodes one at a time.
+- Elevated 5xx rates or failed health probes halt progression immediately and revert traffic to the last healthy release.
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Ingress" href="/docs/ingress" description="L4/L7 Pure-PQ cluster ingress, Quasar pinned_writer, and ServersTransport rootCAs." />
+  <Card title="Hanzo S3" href="/docs/s3" description="Erasure-coded object storage backing immutable Sites releases." />
+  <Card title="Hanzo Cloud" href="/docs/cloud" description="Unified platform at api.hanzo.ai/v1 and platform.hanzo.ai." />
+  <Card title="Hanzo ZT" href="/docs/zt" description="Dark-by-default .zt origin mesh connecting edge nodes to services." />
+</Cards>

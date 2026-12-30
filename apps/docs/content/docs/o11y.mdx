@@ -1,0 +1,104 @@
+---
+icon: Activity
+title: Hanzo O11y
+description: Managed OpenTelemetry observability (platform.hanzo.ai/o11y) for distributed traces, metrics, structured logs, LLM/agent evaluations, SLOs, and alerting over OTLP + Pure-PQ ZAP backed by Hanzo Datastore.
+---
+
+# Hanzo O11y (`platform.hanzo.ai/o11y`)
+
+**Hanzo O11y** (`platform.hanzo.ai/o11y`, alias `o11y.hanzo.ai`) is Hanzo's unified OpenTelemetry-native observability platform. It captures distributed traces, high-cardinality metrics, structured logs, LLM/agent token and quality evaluations, SLO burn rates, and multi-channel alerting in one multi-tenant plane backed directly by [Hanzo Datastore](/docs/datastore).
+
+- **Product overview:** [hanzo.ai/o11y](https://hanzo.ai/o11y)
+- **Live dashboard:** [platform.hanzo.ai/o11y](https://platform.hanzo.ai/o11y)
+- **OpenAPI reference:** [O11y API](/docs/openapi/o11y)
+- **Source repository:** [git.hanzo.ai/hanzoai/o11y](https://git.hanzo.ai/hanzoai/o11y)
+
+---
+
+## Ingest & Storage Architecture
+
+| Surface | Endpoint / Protocol | Details |
+|---|---|---|
+| **Pure-PQ Binary ZAP Ingest** | `zap+pq://o11y.zt:4319` | Zero-copy telemetry streaming from Hanzo services and `otel-collector` over `MLKEM1024` + `ML-DSA-65` |
+| **Standard OTLP / HTTP** | `https://o11y.hanzo.ai/v1/traces`, `/v1/metrics`, `/v1/logs` | Drop-in OpenTelemetry SDK compatibility authenticated with Hanzo IAM / API keys |
+| **OTLP / Native Internal** | `o11y.zt:4317` / `o11y.zt:4318` | Internal `.zt` mesh ingest verified against `/etc/hanzo/pki/ca.crt` |
+| **Analytical Storage** | [Hanzo Datastore](/docs/datastore) (`datastore.zt`) | Vectorized MergeTree tables with 1-minute materialized rollups and automated NVMe-to-[Hanzo S3](/docs/s3) tiering |
+
+---
+
+## Core Capabilities
+
+- **Distributed Tracing:** Full W3C TraceContext propagation across HTTP/3, binary [ZAP](/docs/zap), [Hanzo PubSub](/docs/pubsub), [Hanzo SQL](/docs/sql), and [Hanzo VM](/docs/vm) sandboxes with sub-second trace search and flame graphs.
+- **Metrics & SLOs:** Prometheus-compatible PromQL and SQL rollup queries, error-budget burn-rate monitors, and automated alert routing to webhooks, Slack, and incident queues.
+- **Structured Logs:** Full-text indexed JSON logs correlated automatically by `trace_id`, `span_id`, `org_id`, and `service.name`.
+- **LLM & Agent Evaluations:** First-class spans for Zen, Enso, and Kai inference calls — capturing prompt/completion tokens, latency percentiles, tool-call trees, cost attribution, and automated rubric eval scores (`/docs/openapi/eval`).
+
+---
+
+## Quick Start
+
+### Configure Any OpenTelemetry SDK
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT="https://o11y.hanzo.ai"
+export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer $HANZO_API_KEY"
+export OTEL_SERVICE_NAME="checkout-service"
+export OTEL_RESOURCE_ATTRIBUTES="deployment.environment=prod,hanzo.org=acme"
+```
+
+### Internal Collector over Pure-PQ ZAP (`hanzoai/otel-collector`)
+
+The Hanzo OpenTelemetry Collector distro ingests both OTLP (`:4317` / `:4318`) and native binary ZAP (`:4319`) and writes directly into [Hanzo Datastore](/docs/datastore):
+
+```yaml
+receivers:
+  zap:
+    endpoint: "0.0.0.0:4319"
+    tls:
+      cert_file: /etc/hanzo/pki/o11y/tls.crt
+      key_file: /etc/hanzo/pki/o11y/tls.key
+      ca_file: /etc/hanzo/pki/ca.crt
+  otlp:
+    protocols:
+      http:
+        endpoint: "0.0.0.0:4318"
+
+exporters:
+  zap_datastore:
+    endpoint: "zap+pq://datastore.zt:9651"
+    ca_file: /etc/hanzo/pki/ca.crt
+    database: o11y
+
+service:
+  pipelines:
+    traces:
+      receivers: [zap, otlp]
+      exporters: [zap_datastore]
+    metrics:
+      receivers: [zap, otlp]
+      exporters: [zap_datastore]
+    logs:
+      receivers: [zap, otlp]
+      exporters: [zap_datastore]
+```
+
+### Query Telemetry from the CLI
+
+```bash
+# Query p99 request latency over the last 15 minutes
+hanzo o11y query 'histogram_quantile(0.99, sum(rate(http_server_duration_bucket[5m])) by (le, service))'
+
+# Stream live structured logs for a service
+hanzo o11y logs --service checkout-service --level error --follow
+```
+
+---
+
+## Related
+
+<Cards>
+  <Card title="Hanzo Datastore" href="/docs/datastore" description="Columnar OLAP engine powering O11y ingest, rollups, and long-term retention." />
+  <Card title="Events" href="/docs/events" description="Product analytics ingest endpoint at /v1/event." />
+  <Card title="O11y OpenAPI Reference" href="/docs/openapi/o11y" description="Query traces, metrics, logs, and alerts over /v1/o11y." />
+  <Card title="Hanzo Cloud" href="/docs/cloud" description="Unified platform console at platform.hanzo.ai." />
+</Cards>

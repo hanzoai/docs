@@ -2,7 +2,7 @@
 # as a static export (`out/`), which ignores next.config `redirects()`. The
 # production edge (hanzoai/static) does not read this file; scripts/emit-redirects.ts
 # turns each exact rule into a 200 HTML "Moved" stub in the export. A real HTTP
-# 301 is a Traefik redirectRegex in hanzoai/universe infra/sites/docs-hanzo-ai.yaml
+# 301 is a Hanzo Ingress redirectRegex in hanzoai/universe infra/sites/docs-hanzo-ai.yaml
 # (IngressRoute docs-hanzo-ai-aliases). Write every redirect here first so the
 # stub exists as a fallback; add a universe alias when the path must return 301.
 
@@ -45,11 +45,8 @@
 # bare product paths resolve to their canonical page under /docs. Explicit list
 # only — never a catch-all, which would shadow /, /blog, /showcase.
 #
-# /cloud is where hanzo.ai's Cloud card and every "Docs" button beside the
-# product send a reader, and Hanzo Cloud is not a section of this site — it is
-# the site. So it lands on the docs home, which is the page that says what the
-# platform is, rather than on a second page restating it.
-/cloud             /docs                  301
+# /cloud is where hanzo.ai's Cloud card and Docs buttons send a reader.
+/cloud             /docs/cloud            301
 /introduction      /docs/quickstart       301
 /quickstart        /docs/quickstart       301
 /getting-started   /docs/quickstart       301
@@ -71,14 +68,33 @@
 /commerce          /docs/openapi/commerce 301
 /dev               /docs/dev              301
 /balancer          /docs/network          301
-/base              /docs/projects/hanzoai/base 301
+/base              /docs/base 301
+/sql               /docs/sql              301
+/datastore         /docs/datastore        301
+/s3                /docs/s3               301
+/vfs               /docs/vfs              301
+/kv                /docs/kv               301
+/pubsub            /docs/pubsub           301
+/vm                /docs/vm               301
+/k8s               /docs/k8s              301
+/zt                /docs/zt               301
+/zero-trust        /docs/zero-trust       301
+/iam               /docs/iam              301
+/o11y              /docs/o11y             301
+/ingress           /docs/ingress          301
+/edge              /docs/edge             301
+/runner            /docs/runner           301
+/os                /docs/os               301
+/zap               /docs/zap              301
+/factory           /docs/factory          301
+/zen               /docs/models           301
 /products/chat        /docs/chat          301
 /products/flow        /docs/openapi/flow  301
 /products/llms        /docs/models        301
 /products/mcps        /docs/mcp           301
-/products/realtimedb  /docs/projects/hanzoai/kv 301
+/products/realtimedb  /docs/kv 301
 /products/vector      /docs/openapi/search 301
-/products/base        /docs/projects/hanzoai/base 301
+/products/base        /docs/base 301
 /products/dev         /docs/dev           301
 /products/code        /docs/coding        301
 /operative            /docs/openapi/agent 301
@@ -128,18 +144,16 @@
 # it lands on that operation. AgentsModule's /docs/agents is a page now, and it
 # points at /docs/openapi/agent.
 /docs/crawl        /docs/openapi/crawl              301
-/docs/edge         /docs/openapi/project/get-project-edge  301
 /docs/embeddings   /docs/openapi/ai/post-embeddings 301
 /docs/gateway      /docs/openapi/gateway            301
 /docs/functions    /docs/openapi/function           301
-/docs/kms          /docs/openapi/kms                301
 /docs/machines     /docs/openapi/compute            301
-# The product cards on /docs linked /docs/<product> until those pages were
-# folded into the reference; each old address lands on its capability. Durable
-# flows run on /v1/flow, and the zero-trust overlay is documented at
-# /docs/zero-trust (control plane /v1/network).
+# The product cards on /docs linked /docs/<product>; core infrastructure products
+# now have dedicated first-class pages (/docs/sql, /docs/datastore, /docs/s3,
+# /docs/vfs, /docs/kv, /docs/base, /docs/pubsub, /docs/vm, /docs/k8s, /docs/zt,
+# /docs/iam, /docs/kms, /docs/o11y, /docs/ingress, /docs/edge, /docs/runner,
+# /docs/cloud). Remaining aliases land on their capability reference.
 /docs/authz        /docs/openapi/authz              301
-/docs/base         /docs/openapi/base               301
 /docs/billing      /docs/openapi/billing            301
 /docs/commerce     /docs/openapi/commerce           301
 /docs/experiments  /docs/openapi/experiment         301
@@ -147,18 +161,12 @@
 # Hanzo Graph (HIP-1198, the assertion plane) is documented as its capability;
 # /docs/graph is the address a reader types and the one the product links.
 /docs/graph        /docs/openapi/graph              301
-/docs/iam          /docs/openapi/iam                301
-/docs/kv           /docs/openapi/kv                 301
 /docs/marketplace  /docs/openapi/marketplace        301
-/docs/o11y         /docs/openapi/o11y               301
 /docs/prompts      /docs/openapi/prompt             301
-/docs/pubsub       /docs/openapi/pubsub             301
 /docs/registry     /docs/openapi/registry           301
 /docs/search       /docs/openapi/search             301
-/docs/sql          /docs/projects/hanzoai/sql       301
-/docs/storage      /docs/openapi/s3                 301
+/docs/storage      /docs/s3                         301
 /docs/tasks        /docs/openapi/flow               301
-/docs/zt           /docs/zero-trust                 301
 /docs/forge        /docs/factory                    301
 /docs/science/gpu-jobs /docs/science/fleet-runs     301
 /docs/getting-started  /docs/quickstart             301
@@ -179,7 +187,7 @@
 # Console module "Docs" buttons that link bare product paths (docsUrl + '/x').
 /crawl             /docs/openapi/crawl    301
 /functions         /docs/openapi/function 301
-/kms               /docs/openapi/kms      301
+/kms               /docs/kms              301
 
 # QA: a guessed program slug → the real page. /docs/startups is itself a page,
 # so it needs no rule.
