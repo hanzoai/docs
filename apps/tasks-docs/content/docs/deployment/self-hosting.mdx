@@ -46,29 +46,32 @@ services:
       - "8080:8080"
       - "9090:9090"
     environment:
-      - DB=postgres12
+      - DB=hanzo-sql
       - DB_PORT=5432
-      - POSTGRES_USER=tasks
-      - POSTGRES_PWD=changeme
-      - POSTGRES_SEEDS=postgres
+      - SQL_USER=tasks
+      - SQL_PASSWORD=changeme
+      - SQL_HOST=sql.zt
+      - SQL_SSLMODE=verify-full
+      - SQL_SSLROOTCERT=/etc/hanzo/pki/ca.crt
       - DYNAMIC_CONFIG_FILE_PATH=/etc/tasks/dynamic-config.yaml
     depends_on:
-      - postgres
+      - sql
     volumes:
       - ./dynamic-config.yaml:/etc/tasks/dynamic-config.yaml
+      - /etc/hanzo/pki/ca.crt:/etc/hanzo/pki/ca.crt:ro
 
-  postgres:
-    image: postgres:16-alpine
+  sql:
+    image: ghcr.io/hanzoai/sql:19.0
     environment:
-      POSTGRES_USER: tasks
-      POSTGRES_PASSWORD: changeme
+      SQL_USER: tasks
+      SQL_PASSWORD: changeme
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - sqldata:/var/lib/hanzo/sql
     ports:
       - "5432:5432"
 
 volumes:
-  pgdata:
+  sqldata:
 ```
 
 ```bash
@@ -108,15 +111,19 @@ spec:
               name: ops
           env:
             - name: DB
-              value: postgres12
-            - name: POSTGRES_SEEDS
-              value: postgres.hanzo.svc
-            - name: POSTGRES_USER
+              value: hanzo-sql
+            - name: SQL_HOST
+              value: sql.zt
+            - name: SQL_SSLMODE
+              value: verify-full
+            - name: SQL_SSLROOTCERT
+              value: /etc/hanzo/pki/ca.crt
+            - name: SQL_USER
               valueFrom:
                 secretKeyRef:
                   name: tasks-db
                   key: username
-            - name: POSTGRES_PWD
+            - name: SQL_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: tasks-db
@@ -188,13 +195,15 @@ history.defaultActivityRetryPolicy.maximumAttempts:
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `DB` | Database type (`sqlite`, `postgres12`) | `sqlite` |
-| `POSTGRES_SEEDS` | Hanzo SQL host(s) | `localhost` |
-| `POSTGRES_USER` | Database username | `temporal` |
-| `POSTGRES_PWD` | Database password | `temporal` |
+| `DB` | Database type (`sqlite`, `hanzo-sql`) | `sqlite` |
+| `SQL_HOST` | Hanzo SQL `.zt` host | `sql.zt` |
+| `SQL_USER` | Database username | `tasks` |
+| `SQL_PASSWORD` | Database password | — |
+| `SQL_SSLMODE` | Pure-PQ TLS verification mode | `verify-full` |
+| `SQL_SSLROOTCERT` | Hanzo Internal Pure-PQ ML-DSA-65 CA path | `/etc/hanzo/pki/ca.crt` |
 | `DB_PORT` | Database port | `5432` |
 | `NUM_HISTORY_SHARDS` | Number of history shards | `4` |
-| `TEMPORAL_BROADCAST_ADDRESS` | Address to advertise to clients | auto-detected |
+| `TASKS_BROADCAST_ADDRESS` | Address to advertise to clients | auto-detected |
 
 ## IAM Integration
 
@@ -245,7 +254,7 @@ scrape_configs:
 
 Key metrics to monitor:
 
-- `temporal_workflow_completed` -- Workflow completion rate
-- `temporal_workflow_failed` -- Workflow failure rate
-- `temporal_activity_execution_latency` -- Activity execution time
-- `temporal_task_queue_backlog` -- Task queue depth (scale signal)
+- `hanzo_tasks_workflow_completed` -- Workflow completion rate
+- `hanzo_tasks_workflow_failed` -- Workflow failure rate
+- `hanzo_tasks_activity_execution_latency` -- Activity execution time
+- `hanzo_tasks_queue_backlog` -- Task queue depth (scale signal)

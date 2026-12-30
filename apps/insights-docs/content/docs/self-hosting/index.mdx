@@ -23,7 +23,7 @@ Services started:
 - `insights-worker` — Celery background worker
 - `insights-sql` — Hanzo SQL (hanzoai/sql)
 - `insights-datastore` — Datastore (hanzoai/datastore)
-- `insights-kv` — Valkey/Redis (hanzoai/kv)
+- `insights-kv` — Hanzo KV (`hanzoai/kv`, `kv.zt:6380`)
 - `insights-stream` — Kafka (hanzoai/stream)
 - `insights-plugin` — Node.js event pipeline
 
@@ -45,16 +45,17 @@ kubectl apply -k https://git.hanzo.ai/hanzoai/universe/infra/k8s/insights
 | Worker | 250m–1 | 512Mi–2Gi | — |
 | Hanzo SQL | 250m–1 | 512Mi–2Gi | 20Gi |
 | Datastore | 500m–2 | 1Gi–8Gi | 50Gi |
-| Valkey | 100m–500m | 256Mi–512Mi | — |
+| Hanzo KV | 100m–500m | 256Mi–512Mi | — |
 
 ## Configuration
 
 Key environment variables:
 
 ```bash
-DATABASE_URL=postgresql://hanzo:password@sql:5432/insights
-CLICKHOUSE_HOST=datastore
-REDIS_URL=redis://kv:6379
+DATABASE_URL=sql://hanzo:password@sql.zt:5432/insights?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt
+DATASTORE_HOST=datastore.zt
+KV_URL=zap+pq://kv.zt:9653
+HANZO_CA_FILE=/etc/hanzo/pki/ca.crt
 SECRET_KEY=your-secret-key-here
 SITE_URL=https://insights.yourdomain.com
 IS_DOCKER=true

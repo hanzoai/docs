@@ -76,7 +76,7 @@ opts := workflow.ActivityOptions{
     HeartbeatTimeout: 10 * time.Second,
 
     // Retry configuration
-    RetryPolicy: &temporal.RetryPolicy{
+    RetryPolicy: &tasks.RetryPolicy{
         InitialInterval:    time.Second,
         BackoffCoefficient: 2.0,
         MaximumInterval:    time.Minute,

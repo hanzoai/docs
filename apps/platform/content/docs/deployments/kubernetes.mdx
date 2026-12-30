@@ -79,7 +79,7 @@ Pass configuration as key-value pairs. These become K8s `env` entries on the pod
 ```yaml
 variables:
   - name: DATABASE_URL
-    value: "postgres://user:pass@db:5432/app"
+    value: "sql://app:secret@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
   - name: NODE_ENV
     value: "production"
 ```
@@ -240,7 +240,7 @@ probes:
   liveness:
     enabled: true
     checkMechanism: exec
-    execCommand: "pg_isready -U postgres"
+    execCommand: "sql-isready -h sql.zt -p 5432 -U app"
     initialDelaySeconds: 30
     periodSeconds: 10
     timeoutSeconds: 5

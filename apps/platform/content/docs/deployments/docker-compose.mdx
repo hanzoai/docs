@@ -35,7 +35,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      DATABASE_URL: "postgres://user:pass@db:5432/app"
+      DATABASE_URL: "sql://app:secret@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
       NODE_ENV: "production"
     deploy:
       resources:
@@ -61,8 +61,8 @@ Pass configuration as key-value pairs:
 
 ```yaml
 variables:
-  - name: REDIS_URL
-    value: "redis://kv:6379"
+  - name: KV_URL
+    value: "zap+pq://kv.zt:9653"
   - name: SECRET_KEY
     value: "change-me"
 ```
@@ -76,7 +76,7 @@ Attach persistent storage to Compose services:
 ```yaml
 storageConfig:
   enabled: true
-  mountPath: /var/lib/postgresql/data
+  mountPath: /var/lib/hanzo/sql
   size: 10
   sizeType: gibibyte
 ```
@@ -85,12 +85,12 @@ The platform creates a named volume:
 
 ```yaml
 services:
-  postgres-abc123:
+  sql-abc123:
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - sqldata:/var/lib/hanzo/sql
 
 volumes:
-  pgdata:
+  sqldata:
     driver: local
 ```
 
@@ -115,7 +115,7 @@ services:
     networks: [env-staging]
 ```
 
-Within the network, services resolve by name: `postgres://db:5432/app`.
+Within the `.zt` fabric, services resolve over Pure-PQ TLS 1.3 (`MLKEM1024` + `ML-DSA-65`): `sql://sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt`.
 
 ### Port Publishing
 
@@ -203,8 +203,8 @@ Each container in an environment becomes a service in the same Compose file. Thi
 |-----------|------|-------|
 | `web` | Frontend | `ghcr.io/org/web:latest` |
 | `api` | Backend | `ghcr.io/org/api:latest` |
-| `db` | Database | `postgres:17-alpine` |
-| `kv` | Cache | `valkey/valkey:8-alpine` |
+| `db` | Database | `ghcr.io/hanzoai/sql:19.0` |
+| `kv` | Cache | `ghcr.io/hanzoai/kv:1.0.0` |
 
 All four share the environment network and can communicate by service name.
 

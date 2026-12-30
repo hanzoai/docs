@@ -62,7 +62,7 @@ result = await client.infra.deploy(
     replicas=2,
     env={
         "ETHEREUM_JSONRPC_HTTP_URL": "http://rpc-proxy:8545",
-        "DATABASE_URL": "postgres://...",
+        "DATABASE_URL": "sql://app:secret@sql.zt:5432/explorer?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt",
         "CHAIN_ID": "96369"
     }
 )
@@ -96,7 +96,7 @@ Services have interconnected dependencies:
 ```
 api → [web, indexer, bundler, webhook-worker, rpc-proxy]
 explorer → [rpc-proxy, graph-node]
-graph-node → [graph-postgres, graph-ipfs, rpc-proxy]
+graph-node → [graph-sql, graph-ipfs, rpc-proxy]
 bridge → [rpc-proxy]
 safe → [safe-transaction, safe-config]
 safe-transaction → [rpc-proxy]

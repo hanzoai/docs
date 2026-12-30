@@ -1,6 +1,6 @@
 ---
 title: "Trusted Proxy Auth"
-description: "Delegate gateway authentication to a trusted reverse proxy (Pomerium, Caddy, nginx + OAuth)"
+description: "Delegate gateway authentication to a trusted reverse proxy (Hanzo Ingress + Hanzo IAM or an identity-aware proxy)"
 ---
 
 # Trusted Proxy Auth
@@ -11,7 +11,7 @@ description: "Delegate gateway authentication to a trusted reverse proxy (Pomeri
 
 Use `trusted-proxy` auth mode when:
 
-- You run HanzoBot behind an **identity-aware proxy** (Pomerium, Caddy + OAuth, nginx + oauth2-proxy, Traefik + forward auth)
+- You run HanzoBot behind an **identity-aware proxy** (Hanzo Ingress + Hanzo IAM, Pomerium, or an OIDC forward-auth proxy)
 - Your proxy handles all authentication and passes user identity via headers
 - You're in a Kubernetes or container environment where the proxy is the only path to the Gateway
 - You're hitting WebSocket `1008 unauthorized` errors because browsers can't pass tokens in WS payloads
@@ -52,7 +52,7 @@ Implications:
     bind: "loopback",
 
     // CRITICAL: Only add your proxy's IP(s) here
-    trustedProxies: ["10.0.0.1", "172.17.0.1"],
+    trustedProxies: ["198.51.100.10", "172.17.0.1"],
 
     auth: {
       mode: "trusted-proxy",
@@ -140,7 +140,7 @@ Pomerium passes identity in `x-pomerium-claim-email` (or other claim headers) an
 {
   gateway: {
     bind: "lan",
-    trustedProxies: ["10.0.0.1"], // Pomerium's IP
+    trustedProxies: ["198.51.100.10"], // Pomerium's IP
     auth: {
       mode: "trusted-proxy",
       trustedProxy: {
@@ -166,83 +166,61 @@ routes:
     pass_identity_headers: true
 ```
 
-### Caddy with OAuth
+### Hanzo Ingress with Hanzo IAM Forward Auth
 
-Caddy with the `caddy-security` plugin can authenticate users and pass identity headers.
+Hanzo Ingress (`hanzoai/ingress`) terminates Pure-PQ TLS 1.3 (`MLKEM1024` + `ML-DSA-65`), authenticates users against Hanzo IAM (`hanzo.id`), and forwards verified identity headers to the Gateway over the `.zt` fabric.
 
 ```json5
 {
   gateway: {
     bind: "lan",
-    trustedProxies: ["127.0.0.1"], // Caddy's IP (if on same host)
+    trustedProxies: ["198.51.100.11"], // Hanzo Ingress IP
     auth: {
       mode: "trusted-proxy",
       trustedProxy: {
         userHeader: "x-forwarded-user",
+        requiredHeaders: ["x-forwarded-proto", "x-forwarded-host"],
       },
     },
   },
 }
 ```
 
-Caddyfile snippet:
+Hanzo Ingress route snippet:
 
+```yaml
+apiVersion: ingress.hanzo.ai/v1alpha1
+kind: IngressRoute
+metadata:
+  name: hanzo-bot-gateway
+  namespace: hanzo
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`hanzo-bot.example.com`)
+      kind: Rule
+      middlewares:
+        - name: hanzo-iam-forward-auth
+      services:
+        - name: hanzo-bot
+          port: 18789
+          serversTransport: hanzo-internal-pq
 ```
-hanzo-bot.example.com {
-    authenticate with oauth2_provider
-    authorize with policy1
 
-    reverse_proxy hanzo-bot:18789 {
-        header_up X-Forwarded-User {http.auth.user.email}
-    }
-}
-```
+### Generic OIDC Forward-Auth Proxy
 
-### nginx + oauth2-proxy
-
-oauth2-proxy authenticates users and passes identity in `x-auth-request-email`.
+Any reverse proxy that validates OIDC sessions and overwrites identity headers on HTTP and WebSocket upgrade requests can integrate with `trusted-proxy` mode:
 
 ```json5
 {
   gateway: {
     bind: "lan",
-    trustedProxies: ["10.0.0.1"], // nginx/oauth2-proxy IP
+    trustedProxies: ["198.51.100.12"], // Identity proxy IP
     auth: {
       mode: "trusted-proxy",
       trustedProxy: {
         userHeader: "x-auth-request-email",
-      },
-    },
-  },
-}
-```
-
-nginx config snippet:
-
-```nginx
-location / {
-    auth_request /oauth2/auth;
-    auth_request_set $user $upstream_http_x_auth_request_email;
-
-    proxy_pass http://hanzo-bot:18789;
-    proxy_set_header X-Auth-Request-Email $user;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-}
-```
-
-### Traefik with Forward Auth
-
-```json5
-{
-  gateway: {
-    bind: "lan",
-    trustedProxies: ["172.17.0.1"], // Traefik container IP
-    auth: {
-      mode: "trusted-proxy",
-      trustedProxy: {
-        userHeader: "x-forwarded-user",
       },
     },
   },

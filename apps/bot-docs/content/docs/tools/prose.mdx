@@ -99,12 +99,12 @@ OpenProse supports multiple state backends:
 - **filesystem** (default): `.prose/runs/...`
 - **in-context**: transient, for small programs
 - **sqlite** (experimental): requires `sqlite3` binary
-- **postgres** (experimental): requires `psql` and a connection string
+- **hanzo-sql** (experimental): requires `sql` CLI and a Pure-PQ `sql.zt:5432` connection string (`sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt`)
 
 Notes:
 
-- sqlite/postgres are opt-in and experimental.
-- postgres credentials flow into subagent logs; use a dedicated, least-privileged DB.
+- sqlite/hanzo-sql are opt-in and experimental.
+- database credentials flow into subagent logs; use a dedicated, least-privileged role.
 
 ## Remote programs
 

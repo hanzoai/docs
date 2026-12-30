@@ -23,7 +23,7 @@ By default, activities retry **infinitely** with exponential backoff:
 <Tabs items={['Go', 'Python']}>
 <Tab value="Go">
 ```go
-retryPolicy := &temporal.RetryPolicy{
+retryPolicy := &tasks.RetryPolicy{
     // First retry after 1 second
     InitialInterval: time.Second,
 
@@ -100,7 +100,7 @@ Some errors should not be retried (invalid input, authentication failures, busin
 
 ```go
 // In your activity, return an application error with non-retryable flag
-return temporal.NewNonRetryableApplicationError("invalid input", "InvalidInputError", nil)
+return tasks.NewNonRetryableApplicationError("invalid input", "InvalidInputError", nil)
 ```
 
 ```python

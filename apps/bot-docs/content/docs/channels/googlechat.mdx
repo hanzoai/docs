@@ -103,14 +103,24 @@ Use the public URL (without `:8443`) in the Google Chat app config.
 
 > Note: This configuration persists across reboots. To remove it later, run `tailscale funnel reset` and `tailscale serve reset`.
 
-### Option B: Reverse Proxy (Caddy)
-If you use a reverse proxy like Caddy, only proxy the specific path:
-```text
-your-domain.com {
-    reverse_proxy /googlechat* localhost:18789
-}
+### Option B: Reverse Proxy (Hanzo Ingress)
+If you use Hanzo Ingress (`hanzoai/ingress`), only route the specific webhook path:
+```yaml
+apiVersion: ingress.hanzo.ai/v1alpha1
+kind: IngressRoute
+metadata:
+  name: googlechat-webhook
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`your-domain.com`) && PathPrefix(`/googlechat`)
+      kind: Rule
+      services:
+        - name: hanzo-bot
+          port: 18789
 ```
-With this config, any request to `your-domain.com/` will be ignored or returned as 404, while `your-domain.com/googlechat` is safely routed to Bot.
+With this config, any request to `your-domain.com/` returns 404, while `your-domain.com/googlechat` is safely routed to Bot.
 
 ### Option C: Cloudflare Tunnel
 Configure your tunnel's ingress rules to only route the webhook path:

@@ -55,7 +55,7 @@ docker service create \
   --name api-xk8f3m2n \
   --replicas 3 \
   --publish 8080:8080 \
-  --env DATABASE_URL=postgres://... \
+  --env DATABASE_URL="sql://app:secret@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" \
   --limit-cpu 0.5 \
   --limit-memory 512M \
   ghcr.io/myorg/api:v2.1.0
@@ -142,8 +142,8 @@ Pass configuration to services:
 
 ```yaml
 variables:
-  - name: REDIS_URL
-    value: "redis://kv:6379"
+  - name: KV_URL
+    value: "zap+pq://kv.zt:9653"
   - name: LOG_LEVEL
     value: "info"
 ```
@@ -172,7 +172,7 @@ Named volumes for persistent data:
 ```yaml
 storageConfig:
   enabled: true
-  mountPath: /var/lib/postgresql/data
+  mountPath: /var/lib/hanzo/sql
   size: 10
   sizeType: gibibyte
 ```

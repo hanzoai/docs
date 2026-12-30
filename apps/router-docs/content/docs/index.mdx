@@ -3,7 +3,11 @@ title: "Hanzo Router"
 description: "The memory- and task-aware model router — picks the right model per request across local engines and cloud providers."
 ---
 
-**Hanzo Router** is the seam that decides *which model* serves a request. Given the shape of an incoming request and the set of models available, it returns a decision: reuse a loaded model, load a local one that fits memory, fall out to a cloud provider, or report no fit.
+**Hanzo Router** is the routing layer that decides *which model* serves a request. Given the shape of an incoming request and the set of models available, it returns a decision: reuse a loaded model, load a local one that fits memory, fall out to a cloud provider, or report no fit.
+
+- **Product overview:** [hanzo.ai/router](https://hanzo.ai/router)
+- **Unified docs:** [docs.hanzo.ai/docs](https://docs.hanzo.ai/docs)
+- **Managed console:** [platform.hanzo.ai](https://platform.hanzo.ai)
 
 It is a pure function of its inputs — no engine state is mutated — and it is exposed live at `POST /v1/route`.
 

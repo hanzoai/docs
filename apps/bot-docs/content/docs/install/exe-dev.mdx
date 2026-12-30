@@ -28,7 +28,7 @@ Shelley, [exe.dev](https://exe.dev)'s agent, can install HanzoBot instantly with
 prompt. The prompt used is as below:
 
 ```
-Set up HanzoBot (https://docs.hanzo-bot.ai/install) on this VM. Use the non-interactive and accept-risk flags for hanzo-bot onboarding. Add the supplied auth or token as needed. Configure nginx to forward from the default port 18789 to the root location on the default enabled site config, making sure to enable Websocket support. Pairing is done by "hanzo-bot devices list" and "hanzo-bot devices approve <request id>". Make sure the dashboard shows that HanzoBot's health is OK. exe.dev handles forwarding from port 8000 to port 80/443 and HTTPS for us, so the final "reachable" should be <vm-name>.exe.xyz, without port specification.
+Set up HanzoBot (https://docs.hanzo.bot/install) on this VM. Use the non-interactive and accept-risk flags for hanzo-bot onboarding. Add the supplied auth or token as needed. Configure Hanzo Ingress to forward port 8000 to 127.0.0.1:18789 with WebSocket upgrade support. Pairing is done by "hanzo-bot devices list" and "hanzo-bot devices approve <request id>". Make sure the dashboard shows that HanzoBot's health is OK. exe.dev handles forwarding from port 8000 to port 80/443 and HTTPS for us, so the final "reachable" should be <vm-name>.exe.xyz, without port specification.
 ```
 
 ## Manual installation
@@ -64,38 +64,25 @@ Run the HanzoBot install script:
 curl -fsSL https://hanzo-bot.ai/install.sh | bash
 ```
 
-## 4) Setup nginx to proxy HanzoBot to port 8000
+## 4) Setup Hanzo Ingress to proxy HanzoBot to port 8000
 
-Edit `/etc/nginx/sites-enabled/default` with
+Configure Hanzo Ingress (`hanzo-ingress`) to forward HTTP and WebSocket upgrades from port 8000 to `127.0.0.1:18789`:
 
-```
-server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    listen 8000;
-    listen [::]:8000;
+```yaml
+entryPoints:
+  web:
+    address: ":8000"
 
-    server_name _;
-
-    location / {
-        proxy_pass http://127.0.0.1:18789;
-        proxy_http_version 1.1;
-
-        # WebSocket support
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-
-        # Standard proxy headers
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-
-        # Timeout settings for long-lived connections
-        proxy_read_timeout 86400s;
-        proxy_send_timeout 86400s;
-    }
-}
+http:
+  routers:
+    hanzo-bot:
+      rule: "PathPrefix(`/`)"
+      service: hanzo-bot-gateway
+  services:
+    hanzo-bot-gateway:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:18789"
 ```
 
 ## 5) Access HanzoBot and grant privileges

@@ -23,7 +23,7 @@ spec:
   orgId: org_abc123
   cloudflareZoneId: cf-zone-id  # optional
   syncToCoreDNS: true
-  coreDNSEndpoint: http://coredns.dns.svc:8443
+  coreDNSEndpoint: https://dns.zt:8443
 status:
   phase: Active
   recordCount: 12
@@ -61,13 +61,13 @@ kind: DnsConnector
 metadata:
   name: main-connector
 spec:
-  endpoint: http://coredns.dns.svc:8443
+  endpoint: https://dns.zt:8443
   apiKeySecretRef:
     name: coredns-api-key
     key: api-key
   syncIntervalSeconds: 60
-  postgresConnectionRef:
-    name: postgres-connection
+  sqlConnectionRef:
+    name: sql-connection
     key: database-url
 status:
   phase: Connected

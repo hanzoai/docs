@@ -8,9 +8,9 @@ description: Get Hanzo Insights running in minutes.
 ## Prerequisites
 
 - Docker and Docker Compose
-- Hanzo SQL 14+
-- Datastore 23+
-- Redis/Valkey 7+
+- Hanzo SQL 19.0+
+- Hanzo Datastore
+- Hanzo KV
 
 ## Quick Start with Docker
 
@@ -27,9 +27,9 @@ Open `http://localhost:8000` to complete setup.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `DATABASE_URL` | Yes | Hanzo SQL connection string |
-| `CLICKHOUSE_HOST` | Yes | Datastore hostname |
-| `REDIS_URL` | Yes | Redis/Valkey URL |
+| `DATABASE_URL` | Yes | Hanzo SQL connection string (`sql://...@sql.zt:5432/insights?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt`) |
+| `DATASTORE_HOST` | Yes | Hanzo Datastore `.zt` hostname (`datastore.zt`) |
+| `KV_URL` | Yes | Hanzo KV `.zt` endpoint (`zap+pq://kv.zt:9653` or Pure-PQ mTLS `kv.zt:6380`) |
 | `SECRET_KEY` | Yes | Django secret key |
 | `SITE_URL` | Yes | Public URL (e.g. https://insights.hanzo.ai) |
 

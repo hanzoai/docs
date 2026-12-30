@@ -126,7 +126,7 @@ hanzo logs --project my-app --since 1h
 hanzo secrets list --project my-app
 
 # Set a secret
-hanzo secrets set --project my-app DATABASE_URL="postgres://..."
+hanzo secrets set --project my-app DATABASE_URL="sql://app:secret@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt"
 
 # Remove a secret
 hanzo secrets remove --project my-app DATABASE_URL

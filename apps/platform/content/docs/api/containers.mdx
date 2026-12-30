@@ -204,7 +204,7 @@ curl -X PUT https://api.hanzo.ai/v1/platform/projects/my-app/apps/web/env \
     "env": [
       { "key": "NODE_ENV", "value": "production" },
       { "key": "LOG_LEVEL", "value": "info" },
-      { "key": "DATABASE_URL", "value": "postgres://...", "secret": true }
+      { "key": "DATABASE_URL", "value": "sql://app:secret@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt", "secret": true }
     ]
   }'
 ```
