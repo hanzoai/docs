@@ -14,13 +14,15 @@ Hanzo Zero Trust (`zt` · [hanzo.ai/zt](https://hanzo.ai/zt)) connects your mach
 Authenticate fabric-first over `iam.zt:9653` (Pure-PQ ZAP), then link your host:
 
 ```bash
-hanzo auth login                                # authenticate fabric-first via iam.zt:9653 (Pure-PQ ZAP)
-hanzo auth ssh-cert                             # mint short-lived IAM SSH cert for git.hanzo.zt & ssh.zt
-hanzo link                                      # join org .zt fabric, hanzo-dns & Fleet
-hanzo link --name "$(hostname -s)" --contribute # link + opt in to public compute contribution
-hanzo link ssh                                  # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git                                  # configure PQ Factory Git over git@git.hanzo.zt
-hanzo link 3000                                 # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo auth login                    # authenticate fabric-first via iam.zt:9653 (Pure-PQ ZAP)
+hanzo auth ssh-cert                 # mint short-lived IAM SSH cert for git.hanzo.zt & ssh.zt
+hanzo link                          # join org .zt fabric, hanzo-dns & Fleet
+hanzo link status                   # inspect active .zt overlay, hanzo-dns & machine link state
+hanzo link ssh                      # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git                      # configure PQ Factory Git over git@git.hanzo.zt
+hanzo link 3000                     # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo contribute                    # opt in to public idle compute contribution (standalone command)
+hanzo contribute status             # inspect policy, 48h zen8-beta cohort timeline & Stake-for-SI
 ```
 
 | Command | What it does |
@@ -28,11 +30,11 @@ hanzo link 3000                                 # publish localhost:3000 -> http
 | `hanzo auth login` | Authenticates with Hanzo IAM fabric-first over `iam.zt:9653` (Pure-PQ ZAP) or browser OIDC fallback |
 | `hanzo auth ssh-cert` | Mints a short-lived IAM SSH certificate over `iam.zt:9653` for `git@git.hanzo.zt` and `ssh.zt` |
 | `hanzo link` | Joins this machine to your org's `.zt` fabric (`*.hanzo.zt` / `*.lux.zt` / `*.zoo.zt`), activates `hanzo-dns` (`:9182`) + RNS `DestHash` discovery, and registers CPU/GPUs with Fleet (`/v1/fleet`) |
-| `hanzo link --name <host> --contribute` | Links on ZT + `/v1/devices` (`share_scope = "network"`), `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json`, and wakes `hanzod` (optional `--stake <amount>` for Stake-for-SI) |
-| `hanzo contribute` | Inspect, enable (`--zen8-beta --stake <n> --consent --sync`), or disable public compute contribution — see [The Network](/docs/network) |
+| `hanzo link status` | Shows active `.zt` overlay connectivity, `hanzo-dns` (`:9182`) health, published shares, and `/v1/fleet` registration |
 | `hanzo link ssh` | Hosts SSH over `ssh.zt` (`127.0.0.1:22` only, zero public `:22`) and configures your local dialer |
 | `hanzo link git` | Configures `hanzo-git-ssh`, FIPS 203/204 PQ keys, and `[url "git@git.hanzo.zt:"]` for Hanzo Factory |
 | `hanzo link <port>` | Publishes any local port to `https://<token>.share.hanzo.ai` over Hanzo ZT |
+| `hanzo contribute` / `hanzo contribute status` | Opt in (`--stake <amount>` for Stake-for-SI, `--zen8-beta --consent --sync`), inspect status (`--json`), or disable public idle compute contribution (`share_scope = "network"`, `ML-DSA-65`-signed `~/.hanzo/contribute/policy.json`) — see [The Network](/docs/network#contribute-idle-compute) |
 
 ---
 
@@ -145,9 +147,9 @@ Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunne
 | Surface | Commands | Canonical Plane |
 |---|---|---|
 | **Auth & Certificates** | `hanzo auth login`, `hanzo auth ssh-cert`, `hanzo doctor` | `iam.zt:9653` (Pure-PQ ZAP) / `/v1/iam` |
-| **Zero Trust & Linking** | `hanzo link`, `hanzo link --contribute`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `hanzo-dns` (`:9182`) |
+| **Zero Trust & Linking** | `hanzo link`, `hanzo link status`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `hanzo-dns` (`:9182`) |
 | **Node, Server & MicroVM** | `hanzo node`, `hanzo serve --zap-addr`, `hanzo vm` | `hanzod` (`:3692`), Pure-PQ ZAP, rootless microVM |
-| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/tasks/*`, `/v1/network/settlements` |
+| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/tasks/*`, `/v1/network/settlements` |
 | **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git@git.hanzo.zt` (Factory) |
 | **Flat Run Lifecycle** | `hanzo run`, `hanzo ps`, `hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`, `hanzo inspect` | `/v1/fleet`, `/v1/flow`, `/v1/research` |
 

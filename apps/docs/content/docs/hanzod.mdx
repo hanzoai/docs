@@ -220,19 +220,21 @@ Or install **Hanzo Desktop** from [hanzo.ai/download](https://hanzo.ai/download)
 One top-level CLI connects your machine to Hanzo Zero Trust, `hanzo-dns` (`.zt` & `<dest_hash>.rns.zt`), Fleet (`/v1/fleet`), post-quantum Git (`git@git.hanzo.zt`), IAM-secured SSH (`ssh.zt`), localhost sharing (`*.share.hanzo.ai`), and Pure-PQ ZAP services:
 
 ```bash
-hanzo auth login                                            # fabric-first auth via iam.zt:9653 (Pure-PQ ZAP)
-hanzo auth ssh-cert                                         # mint short-lived IAM SSH cert via iam.zt:9653
-hanzo node                                                  # run hanzod foreground (or `hanzod install` for service)
-hanzo serve --zap-addr 127.0.0.1:9653                       # serve Pure-PQ binary ZAP directly
-hanzo link                                                  # link machine to org .zt fabric, hanzo-dns & Fleet
-hanzo link --name "$(hostname -s)" --contribute             # link + opt in to public compute contribution
-hanzo link --name "$(hostname -s)" --contribute --stake 1000 # link + contribute with Stake-for-SI boost (LUX/AI/ZOO)
-hanzo link ssh                                              # host IAM-secured ssh.zt (zero public port 22)
-hanzo link git                                              # configure PQ Factory Git over git@git.hanzo.zt
-hanzo link 3000                                             # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo auth login                        # fabric-first auth via iam.zt:9653 (Pure-PQ ZAP)
+hanzo auth ssh-cert                     # mint short-lived IAM SSH cert via iam.zt:9653
+hanzo node                              # run hanzod foreground (or `hanzod install` for service)
+hanzo serve --zap-addr 127.0.0.1:9653   # serve Pure-PQ binary ZAP directly
+hanzo link                              # link machine to org .zt fabric, hanzo-dns & Fleet
+hanzo link status                       # inspect ZT fabric, hanzo-dns & machine link status
+hanzo link ssh                          # host IAM-secured ssh.zt (zero public port 22)
+hanzo link git                          # configure PQ Factory Git over git@git.hanzo.zt
+hanzo link 3000                         # publish localhost:3000 -> https://<token>.share.hanzo.ai
+hanzo contribute                        # opt in to public idle compute contribution
+hanzo contribute --stake 1000           # contribute with Stake-for-SI boost (LUX/AI/ZOO)
+hanzo contribute status                 # inspect policy & 48-hour cohort progress
 ```
 
-Passing `--contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state afterward with the flat `hanzo contribute` command — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
+Running `hanzo contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state at any time with `hanzo contribute status`, `hanzo contribute enable`, and `hanzo contribute disable` — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
 
 <Steps>
 

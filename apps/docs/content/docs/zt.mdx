@@ -88,13 +88,16 @@ hanzo auth ssh-cert
 # 3. Join your org's .zt mesh and enable local hanzo-dns + RNS discovery
 hanzo link
 
-# 4. Configure fail-closed post-quantum Git over git@git.hanzo.zt
+# 4. Inspect active .zt overlay & machine link status
+hanzo link status
+
+# 5. Configure fail-closed post-quantum Git over git@git.hanzo.zt
 hanzo link git
 
-# 5. Host or dial zero-port-22 SSH over ssh.zt
+# 6. Host or dial zero-port-22 SSH over ssh.zt
 hanzo link ssh
 
-# 6. Verify active .zt / .rns.zt routes and certificate expiry
+# 7. Verify active .zt / .rns.zt routes and certificate expiry
 hanzo doctor
 ```
 

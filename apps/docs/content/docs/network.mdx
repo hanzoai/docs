@@ -1,6 +1,6 @@
 ---
 title: The Network
-description: Join any machine to Hanzo ZT and contribute idle compute with hanzo link --contribute and hanzo contribute — 48-hour anti-flake cohort, two-path zen8-beta access, Stake-for-SI, OS-native GPU microVMs, and the unified /v1/network/* CLI & MCP surface.
+description: Join any machine to Hanzo ZT with hanzo link and contribute idle compute with standalone hanzo contribute — 48-hour anti-flake cohort, two-path zen8-beta access, Stake-for-SI, OS-native GPU microVMs, and the unified /v1/network/* CLI & MCP surface.
 icon: Globe
 ---
 
@@ -55,32 +55,35 @@ are market-priced.
 
 ## Join Any Machine & Contribute Idle Compute [#contribute-idle-compute]
 
-Any machine you control can join your Hanzo Zero Trust overlay and opt in to public compute contribution with one command.
+Any machine you control can join your Hanzo Zero Trust overlay with `hanzo link` and opt in to public compute contribution with the standalone `hanzo contribute` command.
 
 ### One-command join & public compute opt-in
 
 ```bash
 hanzo auth login
-hanzo link --name "$(hostname -s)" --contribute
+hanzo link                          # join Hanzo ZT, hanzo-dns & Fleet
+hanzo link status                   # inspect active ZT fabric & machine link status
+hanzo contribute                    # opt in to public idle compute contribution
 # Optional Stake-for-SI boost (LUX/AI/ZOO):
-hanzo link --name "$(hostname -s)" --contribute --stake 1000
+hanzo contribute --stake 1000
 ```
 
-Running `hanzo link --contribute`:
+Running `hanzo contribute`:
 
-- Joins the machine to Hanzo ZT and registers it on `/v1/devices` with `share_scope = "network"`.
+- Registers the linked machine on `/v1/devices` with `share_scope = "network"` (run `hanzo link` first, or let `hanzo contribute` join Hanzo ZT automatically).
 - Keeps personal `provider_accounts` and API keys strictly in `personal` / `org` scope — they never leave your account or become visible to network workloads.
 - Writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and wakes local `hanzod` (`http://127.0.0.1:3690`).
 
-### Flat `hanzo contribute` command
+### Standalone `hanzo contribute` command
 
-Manage contribution status, enrollment, staking preview, and opt-out with one top-level verb:
+Manage contribution enrollment, status, staking preview, and opt-out with one top-level verb:
 
 ```bash
-hanzo contribute                # status
-hanzo contribute status --json  # policy, 48h Zen 8 timeline, Stake-for-SI preview
-hanzo contribute enable --zen8-beta --stake 1000 --consent --sync
-hanzo contribute disable
+hanzo contribute                                                  # opt in / run public compute contribution
+hanzo contribute status                                           # human-readable cohort & policy status
+hanzo contribute status --json                                    # policy, 48h Zen 8 timeline, Stake-for-SI preview
+hanzo contribute enable --zen8-beta --stake 1000 --consent --sync # explicit policy flags + immediate hanzod sync
+hanzo contribute disable                                          # stop public compute contribution
 ```
 
 ### 48-Hour `>99%` Anti-Flake Cohort & Two-Path `zen8-beta` Access
@@ -105,7 +108,7 @@ Public contributors qualify for **`zen8-beta`** and SI credit through a determin
 
 | Surface | How to contribute | Runtime constraints & notes |
 |---|---|---|
-| **CLI (`hanzo` v8.6.4)** | `hanzo link --name <host> --contribute`, `hanzo contribute status` | Signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and runs workloads through `hanzod` + native `hanzo-vm` microVMs |
+| **CLI (`hanzo`)** | `hanzo contribute`, `hanzo contribute status` | Signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and runs workloads through `hanzod` + native `hanzo-vm` microVMs |
 | **Desktop (`Hanzo App`)** | **Settings → Zen 8 Beta · Share Idle Compute (48 h)** | Manages local `hanzod` policy and 48-hour cohort progress without using a terminal — see [Hanzo Desktop](/docs/apps/desktop) |
 | **iOS (`Hanzo Mobile`)** | Overnight charger + Wi-Fi `BGProcessingTask` (`ai.hanzo.app.compute.zen8`) | Native Metal, 60% Jetsam memory cap (`≤4B` inference / `≤2B` LoRA, never 35B), and `.fair` thermal abort — see [Hanzo Mobile](/docs/apps/mobile) |
 | **Browser (Zero-Install WebGPU)** | `hanzo-wgpu` WGSL compute shaders via `navigator.gpu` | Zero-install Tier-0 edge workloads in WebGPU-capable browsers — see [Browser](/docs/apps/browser) |
