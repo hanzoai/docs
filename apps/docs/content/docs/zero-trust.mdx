@@ -9,7 +9,7 @@ description: One command (`hanzo link`) for post-quantum Git (`git@git.hanzo.zt`
 **No public port 22. No `cloudflared`. No ngrok. No static tunnel tokens.**
 Hanzo Zero Trust (`zt` · [hanzo.ai/zt](https://hanzo.ai/zt)) connects your machines, repositories, and services over one IAM-authenticated, Strict Pure-PQ encrypted fabric (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) using Pure Native Binary [ZAP](/docs/zap) (`0x82`/`0x83`/`0x84`). See [Hanzo ZT](/docs/zt) for Per-Org Name-Constrained `ML-DSA-87` Root CA federation, native `hanzo-dns` (`:9182`), and RNS `DestHash` discovery.
 
-## Core Commands (`hanzo auth`, `hanzo link`, `hanzo contribute`)
+## Core Commands (`hanzo 8.6.9`: `hanzo auth`, `hanzo link`, `hanzo contribute`)
 
 Authenticate fabric-first over `iam.zt:9653` (Pure-PQ ZAP), then link your host:
 
@@ -23,6 +23,7 @@ hanzo link git                      # configure PQ Factory Git over git@git.hanz
 hanzo link 3000                     # publish localhost:3000 -> https://<token>.share.hanzo.ai
 hanzo contribute                    # opt in to public idle compute contribution (standalone command)
 hanzo contribute status             # inspect policy, 48h zen8-beta cohort timeline & Stake-for-SI
+hanzo contribute credits --ledger-pubkey <BASE64>  # fail-closed ML-DSA-65 RLVR anchor verification
 ```
 
 | Command | What it does |
@@ -149,7 +150,7 @@ Supported `--backend-mode` values: `proxy` (default), `web`, `static`, `tcpTunne
 | **Auth & Certificates** | `hanzo auth login`, `hanzo auth ssh-cert`, `hanzo doctor` | `iam.zt:9653` (Pure-PQ ZAP) / `/v1/iam` |
 | **Zero Trust & Linking** | `hanzo link`, `hanzo link status`, `hanzo link ssh`, `hanzo link git`, `hanzo link <port>` | `/v1/network`, `/v1/devices`, `hanzo-dns` (`:9182`) |
 | **Node, Server & MicroVM** | `hanzo node`, `hanzo serve --zap-addr`, `hanzo vm` | `hanzod` (`:3692`), Pure-PQ ZAP, rootless microVM |
-| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status`, `hanzo contribute status --json`, `hanzo contribute enable`, `hanzo contribute disable` | `/v1/network/cohort`, `/v1/network/tasks/*`, `/v1/network/settlements` |
+| **Public Compute Contribution** | `hanzo contribute`, `hanzo contribute status`, `hanzo contribute enable`, `hanzo contribute disable`, `hanzo contribute mine`, `hanzo contribute credits --ledger-pubkey <BASE64>` | `/v1/network/cohort`, `/v1/network/tasks/*`, `/v1/network/settlements` |
 | **Code & Delivery** | `hanzo git`, `hanzo ci`, `hanzo cd` | `git@git.hanzo.zt` (Factory) |
 | **Flat Run Lifecycle** | `hanzo run`, `hanzo ps`, `hanzo logs`, `hanzo watch`, `hanzo stop`, `hanzo resume`, `hanzo retry`, `hanzo inspect` | `/v1/fleet`, `/v1/flow`, `/v1/research` |
 

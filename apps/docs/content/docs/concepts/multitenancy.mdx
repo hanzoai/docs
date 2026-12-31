@@ -70,13 +70,58 @@ not one flag. You add a SuperAdmin by **creating** a user in the `admin` org —
 never by promoting an existing org user, which would duplicate an identity and
 break separation of duties.
 
-## Orgs can nest
+## Organization Groups: Nested Org Tree (HIP-1517)
 
-An org may name one parent. The relation is a forest, at most 8 deep, and
-authority flows **downward only** — a parent can act on a child, a child can
-never act on a parent. It is not a storage merge: each org keeps its own stores.
+Organizations form a unified, tenant-agnostic **1:1 `Group ↔ Org` tree** (`Group → ... → Org → Project`) rather than a separate parallel hierarchy. A **Group** is a first-class IAM Org record marked `kind: "group"` with `allows_repos: false`: it carries its own members, SSO/OIDC configuration, post-quantum SSH CA policy, billing account, payment method, shared credit pool, and consolidated invoicing while remaining strictly a **non-repo coordinate** in Hanzo Factory.
 
-This is how a reseller holds customer orgs, and how a company holds a subsidiary.
+| `kind` | `allows_repos` | Role | Illustrative slugs |
+|---|---|---|---|
+| **`group`** | `false` | Umbrella, holding, brand, department, or lab root. Unifies billing, credit pools, consolidated invoicing, SSO/SSH CA policy, and subtree rollups. Cannot host repos, CI runners, or runtime workloads. | `hanzo`, `lux`, `zoo`, `hanzo-research`, enterprise roots |
+| **`org`** | `true` | Concrete operational tenant and Hanzo Factory namespace owning repos, projects, teams, CI runners, deployments, API keys, and runtime ACLs. | `hanzoai`, `hanzo-inc`, `zenlm`, `luxdao`, `lux-cpp`, `lux-private`, `zooai`, `zen-rlvr-agents` |
+| **`mirror`** | `true` (read-only) | Backwards-compatibility read-only mirror org under the same Group as its canonical `org`. Direct writes and pushes are rejected. | `luxfi` (read-only mirror from `luxdao` on Hanzo Factory) |
+
+### Tree invariants (`parent_org`, `max_depth = 8`)
+
+Any Org may declare at most one `parent_org` (`""` denotes an independent root org, preserving full backwards compatibility for standalone tenants):
+
+```text
+hanzo (kind: group, root, depth: 0, allows_repos: false)
+├── hanzoai (kind: org, depth: 1)
+├── hanzo-inc (kind: org, depth: 1)
+└── hanzo-research (kind: group, department, depth: 1, allows_repos: false)
+    └── zenlm (kind: org, depth: 2)
+        └── zen-rlvr-agents (kind: org, agent fleet sub-org, depth: 3)
+
+lux (kind: group, root, depth: 0, allows_repos: false)
+├── luxdao (kind: org, depth: 1)
+├── lux-cpp (kind: org, depth: 1)
+├── lux-private (kind: org, depth: 1)
+└── luxfi (kind: mirror, read-only mirror from luxdao, depth: 1)
+
+zoo (kind: group, root, depth: 0, allows_repos: false)
+└── zooai (kind: org, depth: 1)
+```
+
+Every write and traversal enforces four fail-closed invariants:
+
+1. **Single parent (`<= 1`) & strict acyclicity:** Self-parenting and cycles fail closed with `409 Conflict`.
+2. **Bounded depth (`max_depth = 8`):** Roots sit at `depth = 0`; mutations exceeding `depth = 8` fail closed with `409 Conflict`, keeping payer walks, spend caps, and policy checks strictly `O(depth)`.
+3. **Reserved `admin` root:** `admin` always has `parent_org == ""` and never confers `SuperAdmin` downward.
+4. **Dual-authority attachment & strict runtime isolation:** Attaching, reparenting, or detaching an org requires **both** `group_owner` on the target parent and org owner on the child (or `SuperAdmin`). Sibling and descendant orgs keep separate stores, KMS secrets, API keys, and CI runners — `group_owner`, `group_billing_admin`, and `group_security_admin` never implicitly grant code-write or KMS secret-read inside descendant orgs.
+
+### Unified billing, spend caps & Group API
+
+Billing accounts, payment methods, and shared credit pools inherit downward from the nearest configured ancestor (`<= 8` hops; optional `allow_child_override: true`). Optional per-node `monthly_cap_cents` caps enforce fail-closed (`402 Payment Required`) at any node in the chain — containing runaway departments or autonomous agent fleets while exact-once FIPS 204 `ML-DSA-65` `hanzo.receipt/v1` envelopes continue metering at the originating `org_id` (annotated with `parent_org` and `group_id`).
+
+| Address | Purpose |
+|---|---|
+| `POST /v1/iam/groups` · `GET /v1/iam/groups` | Create or list `kind: "group"` (`allows_repos: false`) Orgs (`?parent={org}`, `?tree=true`) |
+| `GET /v1/iam/groups/{group}` | Read Group metadata, policies, and bounded descendant tree |
+| `POST /v1/iam/groups/{group}/orgs` · `DELETE /v1/iam/groups/{group}/orgs/{org}` | Dual-authorized attach, reparent, or detach (enforces acyclicity and `max_depth = 8`) |
+| `PUT /v1/iam/groups/{group}/billing-policy` | Configure payer inheritance, shared credit pool, and consolidated invoicing |
+| `PUT /v1/billing/groups/{group}` | Bind billing account, payment method, and optional `monthly_cap_cents` |
+| `GET /v1/billing/groups/{group}/summary` | Recursive subtree billing rollup with per-node spend and caps |
+| `GET /v1/git/activity?group={group}` | Aggregated Factory git/CI activity across the Group's descendant subtree |
 
 ## Doing it
 

@@ -23,6 +23,20 @@ All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.hanzo.
 | `oci.hanzo.ai` | Sovereign OCI container registry (`hanzoai/oci`, embedded in `cloud`, S3-backed) | HTTPS (443) / `.zt` Pure-PQ |
 | `pkg.hanzo.ai` | Pure-Go package registry (`hanzoai/pkg`, embedded in `cloud`: npm/Bun, Go proxy, Cargo sparse, PyPI, generic) | HTTPS (443) / `.zt` Pure-PQ |
 
+## Canonical Org Namespaces & Non-Repo Groups (HIP-1517)
+
+Hanzo Factory enforces [HIP-1517 Organization Groups](/docs/concepts/multitenancy#organization-groups-nested-org-tree-hip-1517) so umbrella brand or holding slugs never collide with concrete code namespaces:
+
+| Group (`kind: "group"`, `allows_repos: false`) | Canonical Workspace Orgs (`kind: "org"`) | Read-Only Mirror (`kind: "mirror"`) |
+|---|---|---|
+| **`hanzo`** | `hanzoai/*`, `hanzo-inc/*`, `zenlm/*`, `hanzozt/*`, `hanzodocs/*` | — |
+| **`lux`** | **`luxdao/*`**, `lux-cpp/*`, `lux-private/*` | `luxfi/*` *(backwards-compat read-only mirror from `luxdao/*` on Hanzo Factory)* |
+| **`zoo`** | `zooai/*` | — |
+
+- **Non-repo Groups fail closed:** Repository creation, Git pushes, package publishes, and CI runner pools directly under a `kind: "group"` slug (`hanzo/<repo>`, `lux/<repo>`, `zoo/<repo>`, or any customer group root) are rejected (`403 Forbidden` on HTTP; pre-receive / `/v1/ssh/authorize` rejection on SSH).
+- **`luxdao/*` is canonical for Lux:** Always clone, push, and reference `git@git.hanzo.zt:luxdao/<repo>.git`. `luxfi/*` is a read-only backwards-compatibility mirror replicated from `luxdao/*` on Hanzo Factory — direct pushes to `luxfi/*` are rejected.
+- **Subtree activity rollups:** Group owners and security admins can query aggregated Factory git/CI activity across a group's descendant orgs via `GET /v1/git/activity?group={group}` without exposing private repo contents or secrets.
+
 ## Embedded Zero-Extra-Pod Registries (`oci.hanzo.ai` & `pkg.hanzo.ai`)
 
 Both container and language package registries run **embedded directly inside stateless `hanzoai/cloud`** (single `:9653` Pure-PQ ZAP port, content blobs on [Hanzo S3](/docs/s3), metadata on the Quasar `HZQ2` ZapDB plane) — **zero extra registry pods**:

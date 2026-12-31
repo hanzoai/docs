@@ -41,6 +41,27 @@ Hanzo IAM enforces a hard security boundary between organization self-service ad
 
 ---
 
+## Organization Groups (`Group ↔ Org` 1:1 Tree, HIP-1517)
+
+Hanzo IAM models **Organization Groups** directly as first-class Org records marked `kind: "group"` with `allows_repos: false`, linked through a strictly acyclic `parent_org` tree bounded to **`max_depth = 8`**. Top-level umbrella groups (`hanzo`, `lux`, `zoo`, or any customer enterprise root) and nested department or agent-fleet groups unify SSO/OIDC providers, Per-Org post-quantum SSH CA policies, shared credit pools, payment methods, and consolidated invoicing across concrete workspace orgs (`hanzoai`, `hanzo-inc`, `zenlm`, `luxdao`, `lux-cpp`, `zooai`) without merging runtime storage or leaking secrets across tenants.
+
+- **Three governance roles on `kind: "group"`:** `group_owner` (membership, sub-groups, dual-authorized org attach/detach, SSO/SSH CA & billing policy), `group_billing_admin` (billing accounts, payment methods, credit pools, `monthly_cap_cents` caps, subtree summaries), and `group_security_admin` (SSO/OIDC, PQ SSH CA policy, audit logs, subtree git/CI activity).
+- **Dual-authority attachment:** Attaching, reparenting, or detaching an org requires both `group_owner` on the target parent and org owner on the child (or `SuperAdmin`).
+- **Zero implicit escalation:** Group roles never confer implicit repository write, deployment mutation, or KMS secret-read inside descendant or sibling orgs; `admin` remains a root (`parent_org == ""`) and never confers `SuperAdmin` downward.
+
+| Surface | Endpoint |
+|---|---|
+| Create / list Groups | `POST /v1/iam/groups`, `GET /v1/iam/groups` (`?parent={org}&tree=true`) |
+| Inspect Group & subtree | `GET /v1/iam/groups/{group}` |
+| Attach / reparent / detach Org | `POST /v1/iam/groups/{group}/orgs`, `DELETE /v1/iam/groups/{group}/orgs/{org}` |
+| Group billing policy | `PUT /v1/iam/groups/{group}/billing-policy` |
+| Group payer & spend cap | `PUT /v1/billing/groups/{group}` (`monthly_cap_cents`) |
+| Recursive billing rollup | `GET /v1/billing/groups/{group}/summary` |
+
+See [Multitenancy & Organization Groups](/docs/concepts/multitenancy#organization-groups-nested-org-tree-hip-1517) for the complete tree invariants and Factory namespace rules.
+
+---
+
 ## Standard OIDC Endpoints
 
 All endpoints adhere strictly to RFC / OpenID specifications under `/v1/iam/` (plus root discovery):

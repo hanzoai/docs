@@ -263,7 +263,7 @@ function renderIndex(gs: Group[], commands: number, covered: number): string {
   L.push('|---|---|');
   L.push('| `hanzo login` / `init` / `doctor` | Authenticate with Hanzo IAM, scaffold a workspace, or diagnose local setup |');
   L.push('| `hanzo link` / `link status` / `link ssh` / `link git` / `link <port>` | Link a machine to Hanzo ZT & Fleet, inspect link status, host `ssh.zt`, configure PQ `git.zt`, or share a local port (`*.share.hanzo.ai`) — see [Zero Trust Networking](/docs/zero-trust) |');
-  L.push('| `hanzo contribute` / `contribute status` / `contribute enable` / `contribute disable` | Opt in to and manage public idle compute contribution, 48-hour `zen8-beta` cohort progress (`--json`), and Stake-for-SI — see [The Network](/docs/network#contribute-idle-compute) |');
+  L.push('| `hanzo contribute` / `contribute status` / `enable` / `disable` / `mine` / `credits --ledger-pubkey` | (`hanzo 8.6.9`) Opt in to and manage public idle compute contribution, sandboxed RLVR mining, fail-closed `ML-DSA-65` ledger credit verification (`--ledger-pubkey`), 48-hour `zen8-beta` cohort progress (`--json`), and Stake-for-SI — see [The Network](/docs/network#contribute-idle-compute) |');
   L.push('| `hanzo network cohort` / `settlements` / `nodes` / `tasks` | 1-to-1 flat CLI surface for `/v1/network/*` cohorts, node heartbeats, typed tasks, receipts, and settlements |');
   L.push('| `hanzo git` / `ci` / `cd` | Factory Git over `git.zt`, CI runs, and deployment promotions — see [Hanzo Factory](/docs/factory) |');
   L.push('| `hanzo science` / `model` / `data` / `memory` / `compute` | Empirical research (`/v1/research`), models, datasets, memory, and compute fleets (`/v1/fleet`) |');

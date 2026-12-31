@@ -29,6 +29,9 @@
 # Tutorials were merged into Guides.
 /tutorials         /docs/guides           301
 
+# Retired standalone /docs/zoo page now lives on The Network (/docs/network).
+/docs/zoo          /docs/network          301
+
 # Sign-in is hanzo.ai's page; this site no longer runs its own sign-in, whose
 # authorize step sent the reader to hanzo.id. Guessed aliases and trailing
 # slashes are included so emit-redirects writes a stub for each. The HTTP 301

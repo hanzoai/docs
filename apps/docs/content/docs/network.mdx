@@ -74,17 +74,22 @@ Running `hanzo contribute`:
 - Keeps personal `provider_accounts` and API keys strictly in `personal` / `org` scope — they never leave your account or become visible to network workloads.
 - Writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`) and wakes local `hanzod` (`http://127.0.0.1:3690`).
 
-### Standalone `hanzo contribute` command
+### Standalone `hanzo contribute` command (`hanzo 8.6.9`)
 
-Manage contribution enrollment, status, staking preview, and opt-out with one top-level verb:
+Manage contribution enrollment, status, RLVR mining, fail-closed ledger credit verification, and opt-out with one top-level verb in **`hanzo 8.6.9`**:
 
 ```bash
 hanzo contribute                                                  # opt in / run public compute contribution
 hanzo contribute status                                           # human-readable cohort & policy status
 hanzo contribute status --json                                    # policy, 48h Zen 8 timeline, Stake-for-SI preview
 hanzo contribute enable --zen8-beta --stake 1000 --consent --sync # explicit policy flags + immediate hanzod sync
+hanzo contribute mine --model-id zenlm/zen8                       # run sandboxed public RLVR community miner (hanzod public-rlvr)
+hanzo contribute credits --ledger-pubkey <BASE64> --proof         # fail-closed ML-DSA-65 RLVR anchor & Merkle claim proof
 hanzo contribute disable                                          # stop public compute contribution
 ```
+
+- **Fail-closed RLVR ledger anchor (`--ledger-pubkey`):** `hanzo contribute credits` verifies PoAI credit attestations and `PoAIMerkleDistributorV1.claim(...)` Merkle proofs fail-closed against a trusted base64-encoded FIPS 204 `ML-DSA-65` verifying key passed via `--ledger-pubkey <BASE64>` (or `HANZO_RLVR_LEDGER_PUBKEY`). Missing or mismatched signatures fail closed immediately.
+- **Sandboxed community RLVR miner (`hanzo contribute mine`):** Leases verifiable `math`, `code`, `tool`, or `reasoning` tasks against a loopback `hanzo-engine` (`127.0.0.1` / `[::1]`) pinned by `--model-id` and `--model-sha`, settling verified receipts to `--wallet <0xADDR>`.
 
 ### 48-Hour `>99%` Anti-Flake Cohort & Two-Path `zen8-beta` Access
 

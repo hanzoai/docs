@@ -53,6 +53,7 @@ everything else in these docs is written in it.
 | Term | What it is | Also called |
 |---|---|---|
 | **org** | The tenant. The boundary every record is scoped to, and for most capabilities a physically separate database. | tenant, organization, account, workspace, team |
+| **group** | A 1:1 IAM Org marked `kind: "group"` (`allows_repos: false`, `parent_org` tree bounded to `max_depth = 8`, HIP-1517) that unifies billing, credit pools, spend caps, and SSO/SSH CA policy across nested orgs without hosting repos or merging runtime stores. | organization group, umbrella org, holding org |
 | **project** | A scope inside one org. Never an alternative to an org. | environment, workspace |
 | **environment** | A label on a deploy — derived, not a stored resource. | stage, tier |
 | **agent** | A definition: a model, a system prompt, and a set of tool names. | assistant, bot, persona |

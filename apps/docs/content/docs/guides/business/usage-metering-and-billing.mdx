@@ -100,6 +100,14 @@ curl -s -X POST https://api.hanzo.ai/v1/mcp \
 
 - Reconcile total debits in `GET /v1/billing/ledger` against `GET /v1/billing/balance`.
 
+## Multi-Org Group Rollups & Spend Caps (HIP-1517)
+
+Organizations nested under a `kind: "group"` (`allows_repos: false`, `parent_org`, `max_depth = 8`) inherit payment methods, shared credit pools, and consolidated invoicing from their nearest configured ancestor while keeping exact-once `ML-DSA-65` `hanzo.receipt/v1` attribution on the originating `org_id`:
+
+- Configure group payer inheritance and credit-pool policy via `PUT /v1/iam/groups/{group}/billing-policy`.
+- Bind the group's billing account, payment method, and optional per-node `monthly_cap_cents` cap via `PUT /v1/billing/groups/{group}`.
+- Pull recursive subtree spend, per-node caps (`org_id`, `kind`, `parent_org`, `depth`, `monthly_cap_cents`), and consolidated totals via `GET /v1/billing/groups/{group}/summary`.
+
 ## Production guardrails
 
 - Handle HTTP `402 insufficient_balance` gracefully in customer apps with a direct top-up flow.

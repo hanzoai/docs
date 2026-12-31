@@ -238,12 +238,14 @@ hanzo link status                       # inspect ZT fabric, hanzo-dns & machine
 hanzo link ssh                          # host IAM-secured ssh.zt (zero public port 22)
 hanzo link git                          # configure PQ Factory Git over git@git.hanzo.zt
 hanzo link 3000                         # publish localhost:3000 -> https://<token>.share.hanzo.ai
-hanzo contribute                        # opt in to public idle compute contribution
+hanzo contribute                        # opt in to public idle compute contribution (hanzo 8.6.9)
 hanzo contribute --stake 1000           # contribute with Stake-for-SI boost (LUX/AI/ZOO)
 hanzo contribute status                 # inspect policy & 48-hour cohort progress
+hanzo contribute mine                   # run sandboxed public RLVR community miner (hanzod public-rlvr)
+hanzo contribute credits --ledger-pubkey <BASE64>  # verify PoAI credits & Merkle claims fail-closed
 ```
 
-Running `hanzo contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state at any time with `hanzo contribute status`, `hanzo contribute enable`, and `hanzo contribute disable` — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
+Running `hanzo contribute` registers the host on `/v1/devices` with `share_scope = "network"` (personal `provider_accounts` and API keys never leave `personal`/`org` scope), writes and `ML-DSA-65`-signs `~/.hanzo/contribute/policy.json` (`hanzo-contribution-v1`), and wakes local `hanzod` to participate in the 48-hour anti-flake cohort. Manage contribution state, sandboxed RLVR mining, and fail-closed `--ledger-pubkey` credit verification at any time with `hanzo contribute status`, `hanzo contribute enable`, `hanzo contribute mine`, `hanzo contribute credits --ledger-pubkey <BASE64>`, and `hanzo contribute disable` — see [Contribute Idle Compute & 48-Hour Cohort](/docs/network#contribute-idle-compute).
 
 <Steps>
 

@@ -65,6 +65,20 @@ gets refused while the balance still looks healthy.
   its own, so it has no address and no page; the caps themselves are platform
   flags an operator edits.
 
+## Organization Group Billing & Hierarchical Spend Caps (HIP-1517)
+
+When organizations are arranged in a nested [Organization Group](/docs/concepts/multitenancy#organization-groups-nested-org-tree-hip-1517) tree (`kind: "group"`, `allows_repos: false`, `parent_org` bounded to `max_depth = 8`), one billing account, payment method, and shared credit pool can fund every descendant workspace org (for example `hanzo` → `hanzoai`, `hanzo-inc`, `zenlm`; `lux` → `luxdao`, `lux-cpp`; `zoo` → `zooai`; or an enterprise root across departments and agent fleets):
+
+- **Downward payer inheritance:** The billing engine walks `org → parent_org → ...` (at most 8 hops) to the nearest active `billing_policy` (`payer_account_id`, payment method, shared credit pool, consolidated invoice). Independent orgs (`parent_org == ""`) remain self-billed, and a parent may allow local overrides (`allow_child_override: true`).
+- **Per-node `monthly_cap_cents` guardrails:** Any root group, department group, leaf org, or autonomous agent sub-org may carry an optional `monthly_cap_cents` ceiling. Enforcement checks accrued spend along the entire ancestor chain before admitting billable work and fails closed with `402 Payment Required` on breach.
+- **Exact-once receipt settlement:** Metered FIPS 204 `ML-DSA-65` `hanzo.receipt/v1` envelopes continue to settle exact-once at the originating `org_id` while recording `parent_org` and the resolved billing `group_id` for consolidated invoicing.
+
+| Address | Role required | Purpose |
+|---|---|---|
+| `PUT /v1/iam/groups/{group}/billing-policy` | `group_owner` or `group_billing_admin` | Set payer inheritance, `allow_child_override`, shared credit pool, and consolidated invoicing |
+| `PUT /v1/billing/groups/{group}` | `group_owner` or `group_billing_admin` | Bind billing account, payment method, and optional `monthly_cap_cents` |
+| `GET /v1/billing/groups/{group}/summary` | `group_owner` or `group_billing_admin` | Recursive descendant-subtree spend, caps, and consolidated totals |
+
 ## What happens at zero
 
 A metered call is refused. It is refused at the gate, before the work happens,
