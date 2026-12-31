@@ -1,8 +1,29 @@
-import type { OramaCloud, OramaCloudSearchParams } from '@orama/core';
 import { removeUndefined } from '@/utils/remove-undefined';
 import type { OramaIndex } from '@/search/orama-cloud';
 import { createContentHighlighter, type SortedResult } from '@/search';
 import type { SearchClient } from '../client';
+
+export interface OramaCloudSearchParams {
+  datasources?: string[];
+  term?: string;
+  limit?: number;
+  where?: Record<string, unknown>;
+  groupBy?: {
+    properties?: string[];
+    max_results?: number;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+export interface OramaCloudSearchResult {
+  hits: Array<{ id: string; document: unknown }>;
+  groups?: Array<{ result: Array<{ id: string; document: unknown }> }>;
+}
+
+export interface OramaCloudSearchClient {
+  search(params: OramaCloudSearchParams): Promise<OramaCloudSearchResult | null | undefined>;
+}
 
 interface CrawlerIndex {
   path: string;
@@ -13,7 +34,7 @@ interface CrawlerIndex {
 }
 
 export interface OramaCloudOptions {
-  client: OramaCloud;
+  client: OramaCloudSearchClient;
   /**
    * The type of your index.
    *

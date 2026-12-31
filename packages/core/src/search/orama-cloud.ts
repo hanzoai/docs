@@ -1,5 +1,18 @@
 import type { StructuredData } from '@/mdx-plugins';
-import type { AnyObject, OramaCloud } from '@orama/core';
+
+export type AnyObject = Record<string, unknown>;
+
+export interface OramaCloudClient {
+  index: {
+    set(id: string): {
+      transaction: {
+        open(): Promise<unknown>;
+        insertDocuments(docs: AnyObject[]): Promise<unknown>;
+        commit(): Promise<unknown>;
+      };
+    };
+  };
+}
 
 export interface SyncOptions {
   /**
@@ -86,7 +99,7 @@ export interface OramaIndex {
   content: string;
 }
 
-export async function sync(orama: OramaCloud, options: SyncOptions): Promise<void> {
+export async function sync(orama: OramaCloudClient, options: SyncOptions): Promise<void> {
   const { autoDeploy = true } = options;
   const index = orama.index.set(options.index);
   await index.transaction.open();
@@ -98,7 +111,7 @@ export async function sync(orama: OramaCloud, options: SyncOptions): Promise<voi
   if (autoDeploy) await index.transaction.commit();
 }
 
-export async function syncI18n(orama: OramaCloud, options: I18nSyncOptions): Promise<void> {
+export async function syncI18n(orama: OramaCloudClient, options: I18nSyncOptions): Promise<void> {
   const { autoDeploy = true, indexes } = options;
 
   const tasks = options.documents.map(async (document) => {
