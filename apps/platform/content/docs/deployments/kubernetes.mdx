@@ -240,7 +240,7 @@ probes:
   liveness:
     enabled: true
     checkMechanism: exec
-    execCommand: "sql-isready -h sql.zt -p 5432 -U app"
+    execCommand: "sql_isready -h sql.zt -p 5432 -U app"
     initialDelaySeconds: 30
     periodSeconds: 10
     timeoutSeconds: 5

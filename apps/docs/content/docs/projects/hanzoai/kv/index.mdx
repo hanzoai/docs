@@ -1,163 +1,36 @@
 ---
 title: "Hanzo KV"
-description: "Sub-millisecond in-memory key-value store, streams, pub/sub, distributed locks, and rate limiting with RESP2/RESP3 and Pure-PQ binary ZAP over kv.zt:6380."
+description: "Shared Quasar-replicated ZapDB key-value store embedded in hanzod (:9182) over Pure-PQ binary ZAP (opcode 302) with atomic CASDEL, CASEXTEND, RATELIMIT, and PUBLISH."
 ---
 
-<p align="center"><img src=".github/hero.svg" alt="kv" width="880" /></p>
+# Hanzo KV (`hanzo-kv`)
 
-<p align="center">
-  <strong>Hanzo KV</strong>
-</p>
+**Hanzo KV** is Hanzo's linearizable, sub-millisecond key-value, distributed lease, rate-limiting, and pub/sub store.
 
-<p align="center">
-  High-performance key-value store for the Hanzo ecosystem.<br/>
-  In-memory data store used as database, cache, streaming engine, and message broker.
-</p>
+In production, Hanzo runs **one shared Quasar-replicated ZapDB KV per node**, embedded natively inside [`hanzod`](/docs/hanzod) on **`:9182`** (`kv.zt:9182`) over Strict Pure-PQ binary [ZAP](/docs/zap) using opcode **`ZAP_MSG_KV_BIN = 302`**. Separate standalone Valkey/Redis pod fleets are retired.
 
-<p align="center">
-  <a href="https://git.hanzo.ai/hanzoai/kv/actions"><img src="https://git.hanzo.ai/hanzoai/kv/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://git.hanzo.ai/hanzoai/kv/releases"><img src="https://img.shields.io/github/v/release/hanzoai/kv" alt="Release" /></a>
-  <a href="https://git.hanzo.ai/hanzoai/kv/src/branch/main/LICENSE"><img src="https://img.shields.io/github/license/hanzoai/kv" alt="License" /></a>
-</p>
+> For the full operator, Quasar HA, Pure-PQ binary ZAP (`302`), and SDK reference, see **[Hanzo KV Documentation](/docs/kv)** and **[hanzo.ai/kv](https://hanzo.ai/kv)**.
 
----
+## Highlights
 
-## Features
-
-- **In-memory key-value store** -- sub-millisecond reads and writes
-- **RESP protocol** -- speaks RESP2 and RESP3, so existing clients connect unchanged
-- **Persistence** -- RDB snapshots and AOF (append-only file) for durability
-- **Replication** -- primary-replica with automatic failover via Sentinel
-- **Lua scripting** -- server-side scripting for atomic operations
-- **Pub/Sub** -- publish and subscribe messaging
-- **Streams** -- append-only log data structure for event sourcing
-- **Cluster mode** -- horizontal scaling with automatic sharding
-- **Modules** -- extensible plugin system for custom data structures
-- **ZAP native** -- built-in [ZAP binary protocol](https://git.hanzo.ai/luxfi/zap) on port 9653 (17x faster than JSON-RPC)
-- **Multi-arch** -- linux/amd64 and linux/arm64
+- **One Shared Quasar-Replicated ZapDB KV per Node:** Embedded directly in `hanzod` (`:9182`, `DomainDataKV = 0x48410004`) on top of native **ZapDB** (`lux.network/zapdb` in Go, `lux-rs/zapdb` in Rust).
+- **Pure-PQ Binary ZAP (`ZAP_MSG_KV_BIN = 302`):** Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) anchored to `/etc/hanzo/pki/ca.crt` with zero JSON/base64 inside binary frames and zero plaintext TCP.
+- **Native Atomic Operations:** Linearizable `GET`, `SET`, `DEL`, `CASDEL`, `CASEXTEND`, `RATELIMIT`, and `PUBLISH` executed directly inside the Quasar ZapDB state machine.
+- **Unified Ecosystem Surface:** Powers Cloud `sdk/coord`, Gateway token-bucket rate limiting, feature-flag caching, distributed leases, and `/v1/kv`.
 
 ## Quick Start
 
-### Docker
-
 ```bash
-docker run -d --name hanzo-kv -p 6379:6379 ghcr.io/hanzoai/kv
+# Managed CLI through api.hanzo.ai/v1/kv
+hanzo kv set app:hello world --ttl 3600
+hanzo kv get app:hello
+hanzo kv del app:hello
 ```
-
-### Connect
-
-```bash
-docker exec -it hanzo-kv kv
-
-127.0.0.1:6379> SET hello world
-OK
-127.0.0.1:6379> GET hello
-"world"
-```
-
-Any RESP client also works out of the box.
-
-### Build from Source
-
-```bash
-make
-make test
-make install
-```
-
-## CLI Tools
-
-| Command | Description |
-|---------|-------------|
-| `kv` | Interactive CLI (default) |
-| `kv-server` | Start KV server |
-| `kv-cli` | Command-line client |
-| `kv-sentinel` | High-availability sentinel |
-| `kv-benchmark` | Performance benchmarking |
-| `kv-check-aof` | AOF file integrity check |
-| `kv-check-rdb` | RDB file integrity check |
-
-## Configuration
-
-Pass a config file at startup:
-
-```bash
-kv-server /etc/kv/kv.conf
-```
-
-Or set options via command line:
-
-```bash
-kv-server --port 6379 --maxmemory 256mb --appendonly yes
-```
-
-## ZAP Binary Protocol
-
-Hanzo KV can speak [ZAP](https://git.hanzo.ai/luxfi/zap) natively on port **9653**
-via the module in `modules/zap` — no sidecar needed. ZAP is a zero-copy binary
-protocol that's 17x faster than JSON-RPC with 11x less memory usage.
-
-> **Status: source-only, NOT in the published image.** `modules/zap` builds with
-> its own Makefile but is wired into no parent build, so `ghcr.io/hanzoai/kv:9`
-> ships without `zap.so` — a running instance reports an empty `MODULE LIST` and
-> listens on 6379 only. Enabling it means building the module in the image and
-> loading it as below. Until that lands, treat KV as RESP-only and do not write
-> clients against 9653.
-
-### Enable ZAP
-
-Build `modules/zap`, then load it:
-
-```bash
-kv-server --loadmodule /path/to/zap.so
-# or with custom port:
-kv-server --loadmodule /path/to/zap.so PORT 9653
-```
-
-### ZAP Operations
-
-| Path | Body | Description |
-|------|------|-------------|
-| `/get` | `{"key":"mykey"}` | GET a key |
-| `/set` | `{"key":"mykey","value":"myval"}` | SET a key |
-| `/del` | `{"key":"mykey"}` | DEL a key |
-| `/cmd` | `{"cmd":"PING","args":[]}` | Execute any command |
-
-### Module API
-
-Develop custom modules using the KV Module API:
-
-```c
-#include "kvmodule.h"
-
-int KVModule_OnLoad(KVModuleCtx *ctx, KVModuleString **argv, int argc) {
-    if (KVModule_Init(ctx, "mymod", 1, KVMODULE_APIVER_1) == KVMODULE_ERR)
-        return KVMODULE_ERR;
-    // register commands...
-    return KVMODULE_OK;
-}
-```
-
-## Client SDKs
-
-| Language | Package | Install |
-|----------|---------|---------|
-| Python | [hanzo-kv](https://pypi.org/project/hanzo-kv) | `pip install hanzo-kv` |
-| Go | [hanzokv/go](https://github.com/hanzokv/go) | `go get github.com/hanzokv/go/v9` |
-| Node.js | [hanzokv/js](https://github.com/hanzokv/js) | `npm install @hanzo/kv` |
-
-Any RESP client library will also work.
-
-## Documentation
-
-For production Pure-PQ mTLS (`kv.zt:6380`), Quasar HA replication, binary ZAP transport, and SDK examples, see **[Hanzo KV Documentation](/docs/kv)** and **[hanzo.ai/kv](https://hanzo.ai/kv)**.
-
-## License
-
-BSD-3-Clause
-
-Copyright (c) 2024-2026 Hanzo AI Inc. All rights reserved.
 
 ## Links
 
-- [Source](https://git.hanzo.ai/hanzoai/kv)
+- [Hanzo KV Documentation](/docs/kv)
+- [KV OpenAPI Reference](/docs/openapi/kv)
+- [hanzod Documentation](/docs/hanzod)
+- [Product Page](https://hanzo.ai/kv)
+- [Source Repository](https://git.hanzo.ai/hanzoai/kv)

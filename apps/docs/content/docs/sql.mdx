@@ -24,9 +24,9 @@ Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mes
 | **Native `vector` Search** | Built-in `vector` extension with HNSW and IVFFlat approximate nearest-neighbor indexes, cosine/L2/inner-product distance, and hybrid relational filtering |
 | **JSONB & Full-Text** | Binary-indexed `jsonb` with GIN operators, JSON Path queries, and weighted full-text `tsvector` ranking |
 | **Geospatial & Scheduling** | Spatial indexing, geometry/geography types, and in-database `cron` job scheduling |
-| **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP (`datastore.zt:9996`, `s3.zt:18901`, `kv.zt:9653`) for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
+| **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP (`datastore.zt:9996`, `s3.zt:18901`, `kv.zt:9182` opcode `302`) for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
 | **Pure-PQ TLS 1.3 (`verify-full`)** | Strict `ML-KEM-1024` key agreement + `ML-DSA-65` leaf certificates anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) |
-| **Quasar Consensus HA (`sqlha`)** | Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum commit, continuous WAL archiving to `s3.zt`, and `<5s` divergence recovery via `sql-rewind` |
+| **Quasar Consensus HA (`sqlha`)** | Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum commit, continuous WAL archiving to `s3.zt`, and `<5s` divergence recovery via `sql_rewind` |
 
 ---
 
@@ -62,32 +62,41 @@ sql=# SHOW ssl_groups;
 
 ## Binaries & CLI Toolchain
 
-Hanzo SQL ships a cohesive native CLI and daemon suite under the `sql*` namespace:
+Hanzo SQL ships a cohesive native CLI and daemon suite under the `sqld` / `sql` / `sql_*` namespace:
 
 | Binary | Role |
 |---|---|
-| `sql` | Interactive terminal client (`sql=#` prompt) and script runner |
 | `sqld` | Primary relational database server daemon |
-| `sql-initdb` | Initialize a new data cluster with Pure-PQ TLS defaults |
-| `sql-ctl` | Start, stop, reload, and inspect a local or managed `sqld` instance |
-| `sql-dump` | Consistent logical export of a single database |
-| `sql-dumpall` | Cluster-wide logical export including roles and tablespaces |
-| `sql-restore` | Parallel restore from custom/directory archive formats |
-| `sql-rewind` | Sub-5-second timeline resynchronization after failover |
-| `sql-basebackup` | Online physical base backup streamed over Pure-PQ TLS |
-| `sql-isready` | Readiness and connection health probe |
-| `sql-bench` | Repeatable transactional and vector workload benchmark runner |
+| `sql` | Interactive terminal client (`sql=#` prompt) and script runner |
+| `sql_initdb` | Initialize a new data cluster with Pure-PQ TLS defaults |
+| `sql_ctl` | Start, stop, reload, and inspect a local or managed `sqld` instance |
+| `sql_dump` | Consistent logical export of a single database |
+| `sql_dumpall` | Cluster-wide logical export including roles and tablespaces |
+| `sql_restore` | Parallel restore from custom/directory archive formats |
+| `sql_isready` | Readiness and connection health probe |
+| `sql_basebackup` | Online physical base backup streamed over Pure-PQ TLS |
+| `sql_rewind` | Sub-5-second timeline resynchronization after failover |
+| `sql_checksums` | Enable, disable, or verify offline data-page checksums |
+| `sql_upgrade` | In-place major-version cluster upgrade tool |
+| `sql_resetwal` | Emergency write-ahead log reset utility for damaged clusters |
+| `sql_bench` | Repeatable transactional and vector workload benchmark runner |
 
 ```bash
 # Readiness check over Pure-PQ ZT
-sql-isready -h sql.zt -p 5432 -U app
+sql_isready -h sql.zt -p 5432 -U app
 
 # Consistent logical backup to Hanzo S3 staging
-sql-dump "sql://app@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" \
+sql_dump "sql://app@sql.zt:5432/app?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" \
   --format=custom --file=app.dump
 
 # Parallel restore into a staging database
-sql-restore --jobs=4 --dbname="sql://app@sql.zt:5432/app_staging?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" app.dump
+sql_restore --jobs=4 --dbname="sql://app@sql.zt:5432/app_staging?sslmode=verify-full&sslrootcert=/etc/hanzo/pki/ca.crt" app.dump
+
+# Online physical base backup over Pure-PQ TLS
+sql_basebackup -h sql.zt -p 5432 -U replicator -D /var/lib/hanzo/sql/basebackup --wal-method=stream --checkpoint=fast
+
+# Verify offline data-page checksums on a stopped standby
+sql_checksums --check -D /var/lib/hanzo/sql/data
 ```
 
 ---
@@ -190,7 +199,7 @@ Production Hanzo SQL runs as a multi-node synchronous cluster coordinated by **`
 1. **Leader Lease (`/hanzo/ha/sql/writer`):** Exactly one node holds the fenced writer lease in Quasar. [Hanzo Edge & Ingress](/docs/ingress) pins `sql.zt:5432` exclusively to the active leaseholder (`pinned_writer`).
 2. **Synchronous Quorum Replication:** Writes commit only after quorum WAL durability across standby replicas, preventing split-brain and silent data loss.
 3. **Continuous WAL Archiving (`s3.zt`):** WAL segments and scheduled base backups stream directly to [Hanzo S3](/docs/s3) over Pure-PQ ZAP (`s3.zt:18901`) for point-in-time recovery (PITR).
-4. **Sub-5-Second `sql-rewind`:** When a former primary rejoins after a network partition or node restart, `sqlha` invokes `sql-rewind` to converge divergent pages in under 5 seconds without a full base backup restore.
+4. **Sub-5-Second `sql_rewind`:** When a former primary rejoins after a network partition or node restart, `sqlha` invokes `sql_rewind` to converge divergent pages in under 5 seconds without a full base backup restore.
 
 ---
 

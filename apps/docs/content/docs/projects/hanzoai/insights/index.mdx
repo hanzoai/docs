@@ -10,7 +10,7 @@ description: "Product analytics, funnels, session telemetry, experiments, and fe
 ## Capabilities
 
 - **Unified Event Ingestion:** Accepts single events, JSON arrays, and standard client batches at `POST https://api.hanzo.ai/v1/event` with publishable `pk-` keys for safe browser capture.
-- **Feature Flags & Experiments:** Evaluate org-scoped and user-targeted rollouts via `/v1/flag` and `/v1/experiment` with sub-millisecond evaluation backed by `kv.zt:6380`.
+- **Feature Flags & Experiments:** Evaluate org-scoped and user-targeted rollouts via `/v1/flag` and `/v1/experiment` with sub-millisecond evaluation backed by `hanzod` Quasar ZapDB KV (`kv.zt:9182`, `ZAP_MSG_KV_BIN = 302`).
 - **Columnar Analytics:** Runs funnel, retention, and SQL queries directly over [Hanzo Datastore](/docs/datastore) materialized rollups with zero ETL lag.
 - **Native Hanzo IAM Auth:** Multi-tenant org isolation and role checks delegated directly to [Hanzo IAM](/docs/iam).
 

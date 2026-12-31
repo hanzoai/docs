@@ -39,7 +39,7 @@ curl -sS https://api.hanzo.ai/v1/provisioning/sql/orders \
 
 Step 2 answers 201 with `connectionString` while the instance is still booting;
 step 3 reconciles status against the operator's live view, so `ready` there means
-`psql` will connect. Neither path carries an organization slug — the key does.
+`sql` will connect. Neither path carries an organization slug — the key does.
 
 ### Core capabilities
 
@@ -63,7 +63,7 @@ step 3 reconciles status against the operator's live view, so `ready` there mean
 | Connection string | `connectionString` on the create result, returned once |
 | Password with a role, per branch | One admin credential per instance, minted at create and sealed in `/v1/kms` (5) |
 | Putting the credential in your app | `instance` in the create body — the DSN lands in that app's addons Secret |
-| The `pscale connect` proxy | Nothing in between. The DSN is what `psql` and your driver take |
+| The `pscale connect` proxy | Nothing in between. The DSN is what `sql` and your driver take |
 
 Six other kinds sit on the same two routes: `datastore` for analytics,
 `docdb` on the MongoDB wire protocol, `kv`, `search`, `vector` and `s3`. Same

@@ -10,7 +10,7 @@ description: "Stateless trust boundary at api.hanzo.ai/v1/ — Hanzo IAM identit
 ## Responsibilities
 
 - **Identity Boundary:** Validates OAuth2/OIDC bearer tokens and `sk-` / `pk-` API keys via [Hanzo IAM](/docs/iam) (`zap+unix:///run/hanzo/iam.sock`), stripping untrusted client identity headers before minting verified internal claims.
-- **Rate Limiting & Metering:** Atomic token-bucket enforcement over `kv.zt:6380` and asynchronous usage receipt emission to [Hanzo PubSub](/docs/pubsub).
+- **Rate Limiting & Metering:** Atomic token-bucket enforcement (`RATELIMIT`) over `hanzod` Quasar ZapDB KV (`kv.zt:9182`, `ZAP_MSG_KV_BIN = 302`) and asynchronous usage receipt emission to [Hanzo PubSub](/docs/pubsub).
 - **Unified `/v1/` Contract:** Exposes REST, SSE, WebSockets (`/v1/ws`), MCP (`/v1/mcp`), and Pure-PQ binary [ZAP](/docs/zap) (`/v1/zap`) on one host (`api.hanzo.ai`).
 - **Strict Pure-PQ Upstream Transport:** Dials backend services exclusively over `.zt` with `/etc/hanzo/pki/ca.crt` verification.
 
