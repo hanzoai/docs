@@ -19,7 +19,7 @@ public/registry
 
 # Ported project docs live under content/docs/projects/ and are TRACKED, for the
 # same reason openapi-specs is: the builder has neither the sibling checkouts nor
-# a forge token, so what it compiles is the committed copy and nothing else.
+# a Factory token, so what it compiles is the committed copy and nothing else.
 # Ignoring the path made every build write pages nobody could see in a diff and
 # nobody shipped — 965 committed files rewritten per build, and 298 repos' docs
 # on disk that production never had. Refresh with `pnpm --filter docs

@@ -35,7 +35,7 @@
 #
 # Three sources for the document, tried in order, all yielding the same bytes:
 #
-#   1. git.hanzo.ai at the locked ref, when FORGE_TOKEN is set
+#   1. git.hanzo.ai at the locked ref, when FACTORY_TOKEN is set
 #   2. a sibling checkout of the cloud tree at ../../../cloud, for offline work
 #   3. the committed snapshot already in openapi-specs/
 #
@@ -74,8 +74,8 @@ DOCUMENT="$SPECS_DIR/$DOC_PATH"
 
 # Hanzo Factory serves its API at /v1/, NOT /api/v1/ — /api/v1 answers with a 404
 # that reads exactly like a rejected credential.
-if [ -n "$REF" ] && [ -n "${FORGE_TOKEN:-}" ] && \
-   curl -fsSL -H "Authorization: token $FORGE_TOKEN" \
+if [ -n "$REF" ] && [ -n "${FACTORY_TOKEN:-}" ] && \
+   curl -fsSL -H "Authorization: token $FACTORY_TOKEN" \
      "https://git.hanzo.ai/v1/repos/$REPO/raw/$DOC_PATH?ref=$REF" -o "$tmp" 2>/dev/null; then
   got="$(sha256sum "$tmp" | cut -d' ' -f1)"
   if [ -n "$WANT" ] && [ "$got" != "$WANT" ]; then

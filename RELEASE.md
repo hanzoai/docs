@@ -42,17 +42,17 @@ A push to GitHub `main` reaches Hanzo Factory on its 10-minute mirror tick, and 
 mirrored push runs `cicd.yml`. To move it now, or to re-run without a push:
 
 ```sh
-curl -X POST -H "Authorization: token $FORGE_TOKEN" \
+curl -X POST -H "Authorization: token $FACTORY_TOKEN" \
   https://git.hanzo.ai/v1/repos/hanzoai/docs/mirror-sync
-curl -X POST -H "Authorization: token $FORGE_TOKEN" \
+curl -X POST -H "Authorization: token $FACTORY_TOKEN" \
   https://git.hanzo.ai/v1/repos/hanzoai/docs/actions/workflows/cicd.yml/dispatches \
   -d '{"ref":"main"}'
 ```
 
-`FORGE_TOKEN` needs `write:repository`: mint one on the Hanzo Factory pod as the git user
+`FACTORY_TOKEN` needs `write:repository`: mint one on the Hanzo Factory pod as the git user
 (`gitd admin user generate-access-token --username <you> --token-name <name>
 --scopes write:repository --raw`), or pass your Hanzo IAM login
-(`curl -u "<you>:$(hanzo auth token)"`). KMS `deploy/FORGE_TOKEN` is
+(`curl -u "<you>:$(hanzo auth token)"`). KMS `deploy/FACTORY_TOKEN` is
 `read:repository` only, and `mirror-sync` refuses it with 403. Run status:
 `GET /v1/repos/hanzoai/docs/actions/runs?limit=20`, then `.../runs/<id>/jobs`
 and `.../actions/jobs/<job>/logs`.

@@ -413,7 +413,7 @@ URL is a **run index**; `/actions/tasks` returns a **task id**; the thing
 from the run's job list:
 
 ```sh
-H="Authorization: token $FORGE_TOKEN"
+H="Authorization: token $FACTORY_TOKEN"
 B=https://git.hanzo.ai/v1/repos/<org>/<repo>/actions
 
 curl -s -H "$H" "$B/tasks?limit=5"            # run_number, status, head_sha, url
