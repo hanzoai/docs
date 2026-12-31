@@ -204,6 +204,20 @@ Production Hanzo SQL runs as a multi-node synchronous cluster coordinated by **`
 
 ---
 
+## Schema Hygiene & Clean-DB Recovery
+
+Schemas in Hanzo SQL (`sqld`) are strictly per-database on disk (`$PGDATA/base/<dboid>/`). Dynamic per-tenant `s_<52>` schema creation is disabled via kernel hardening (`REVOKE CREATE ON DATABASE`) so tenant workloads cannot accumulate thousands of empty schemas and bloat system catalogs (`pg_class`, `pg_attribute`, `pg_depend`).
+
+Never run hours-long in-place `DROP SCHEMA ... CASCADE` loops across thousands of dynamic schemas — doing so causes catalog lock contention, WAL storms, and residual system-catalog bloat. Instead, recover a bloated database with the **Clean-DB migration** procedure:
+
+1. **Fast Read-Only Catalog Audit (`<5s`):** Identify verified non-empty schemas using `pg_class.relpages > 0` and `pg_stat_user_tables`.
+2. **Filtered Logical Copy:** Run `sql_dump --filter` and `sql_restore` for `public` plus verified non-empty schemas into `<db>_clean`, preserving per-schema role grants and database ACLs.
+3. **Metadata Prune:** Remove stale schema/lease rows from `public.cloud_schemas` and `public.cloud_leases` in `<db>_clean`.
+4. **Atomic Database Swap:** Execute `ALTER DATABASE <db> RENAME TO <db>_old` followed by `ALTER DATABASE <db>_clean RENAME TO <db>`.
+5. **One-Shot Cleanup & Hardening:** Reclaim disk immediately with `DROP DATABASE <db>_old WITH (FORCE)` and enforce `REVOKE CREATE ON DATABASE <db> FROM PUBLIC` so dynamic schema sprawl cannot recur.
+
+---
+
 ## Related
 
 <Cards>

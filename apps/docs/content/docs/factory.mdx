@@ -48,6 +48,15 @@ Both container and language package registries run **embedded directly inside st
 
 Interactive Git pushes, SSH sessions, CI pipelines, and isolated builds spawn on-demand **`git-worker`**, **`ssh-worker`**, **`ci-worker`**, and **`sandbox`** microVMs via [Hanzo VM](/docs/vm) with zero persistent idle worker pods.
 
+## CI/CD & Build Standard
+
+Every Hanzo repository builds and tests exclusively on Hanzo Factory cluster runners:
+
+- **Workflows:** Define pipelines in `.hanzo/workflows/` and root `hanzo.yml` only — **zero `.github/workflows/`** (GitHub Actions are not used).
+- **JavaScript / TypeScript:** Use **`bun` only** (`bun install`, `bun run`, `bun test`) — never `node`, `npm`, or `pnpm`.
+- **Python:** Use **`uv`** for genuine Python projects.
+- **Native Rust `hanzo` CLI:** Trigger remote builds and tests on ephemeral cluster runners with `hanzo build --cloud` and `hanzo test --cloud`, or automatically on push to `git@git.hanzo.zt`.
+
 ## Quick setup
 
 <Steps>

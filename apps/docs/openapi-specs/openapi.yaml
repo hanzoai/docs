@@ -83013,7 +83013,7 @@ components:
             connected=<provider>&account=<label> or error=<provider>&reason=<why> added
             to its query. It must name one of this deployment's return pages (on
             api.hanzo.ai: https://hanzo.ai/?at=-/settings/integrations,
-            https://console.hanzo.ai/connectors, https://platform.hanzo.ai/connectors);
+            https://platform.hanzo.ai/connectors);
             anything else, or nothing, returns to the console's /connectors. Ignored by
             the credential path.
           type: string
@@ -84095,7 +84095,7 @@ components:
             complete=github&grant=<id> (or error=github&reason=<why>) added to its
             query. It must name one of this deployment's return pages (on
             api.hanzo.ai: https://hanzo.ai/?at=-/settings/integrations,
-            https://console.hanzo.ai/connectors, https://platform.hanzo.ai/connectors);
+            https://platform.hanzo.ai/connectors);
             anything else, or nothing, returns to the console's /connectors.
           type: string
       type: object

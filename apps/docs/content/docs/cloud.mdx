@@ -16,6 +16,27 @@ description: Unified AI and infrastructure cloud plane (platform.hanzo.ai and ap
 
 ---
 
+## Canonical Hanzo Domains
+
+| Domain | Role |
+|---|---|
+| `hanzo.ai` | Marketing, documentation, and primary account sign-in / payments |
+| `hanzo.app` | Personal workspace |
+| `hanzo.team` | Team workspace |
+| `hanzo.bot` | AI agents surface |
+| `hanzo.market` | Marketplace |
+| `platform.hanzo.ai` | **Sole canonical Cloud infrastructure console** |
+| `api.hanzo.ai` | Unified API endpoint (`/v1/`, `/v1/openapi.json`, `/v1/mcp`) |
+| `cloud.hanzo.ai` | Hanzo Cloud marketing and service surface |
+| `factory.hanzo.ai` | Hanzo Factory CI/CD and software factory UI |
+| `git.hanzo.ai` | Git web UI & HTTPS clones (`git@git.hanzo.zt` canonical ZT push) |
+| `hanzo.id` | Hanzo IAM identity surface |
+| `kms.hanzo.ai` | Hanzo KMS secrets and certificate authority |
+
+> **Note:** `console.hanzo.ai` is retired (301 redirect to `platform.hanzo.ai` or DNS TXT tombstone only — never a second console deployment). The native `hanzo console` CLI command is preserved.
+
+---
+
 ## Discover Before Building (`/v1/`, `/v1/openapi.json`, `/v1/mcp`)
 
 Every capability on Hanzo Cloud is self-describing across three machine-readable doors:
