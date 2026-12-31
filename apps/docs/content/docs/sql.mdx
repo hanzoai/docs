@@ -24,7 +24,7 @@ Every production connection terminates over the [Hanzo Zero Trust](/docs/zt) mes
 | **Native `vector` Search** | Built-in `vector` extension with HNSW and IVFFlat approximate nearest-neighbor indexes, cosine/L2/inner-product distance, and hybrid relational filtering |
 | **JSONB & Full-Text** | Binary-indexed `jsonb` with GIN operators, JSON Path queries, and weighted full-text `tsvector` ranking |
 | **Geospatial & Scheduling** | Spatial indexing, geometry/geography types, and in-database `cron` job scheduling |
-| **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP on `:9651` / `:9652` for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
+| **Native Binary `zap_fdw`** | Zero-copy foreign data wrapper over binary ZAP (`datastore.zt:9996`, `s3.zt:18901`, `kv.zt:9653`) for live federation with [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), and [Hanzo KV](/docs/kv) |
 | **Pure-PQ TLS 1.3 (`verify-full`)** | Strict `ML-KEM-1024` key agreement + `ML-DSA-65` leaf certificates anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) |
 | **Quasar Consensus HA (`sqlha`)** | Leader lease at `/hanzo/ha/sql/writer`, synchronous quorum commit, continuous WAL archiving to `s3.zt`, and `<5s` divergence recovery via `sql-rewind` |
 
@@ -127,7 +127,7 @@ Use IVFFlat (`USING ivfflat`) when optimizing for compact index build footprint 
 
 ### Native Binary Federation (`zap_fdw`)
 
-`zap_fdw` connects Hanzo SQL directly to remote Hanzo services over native binary ZAP (`:9651` / `:9652`) with zero JSON serialization overhead:
+`zap_fdw` connects Hanzo SQL directly to remote Hanzo services over native Pure-PQ binary ZAP (`datastore.zt:9996`) with zero JSON serialization overhead:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS zap_fdw;
@@ -135,7 +135,7 @@ CREATE EXTENSION IF NOT EXISTS zap_fdw;
 CREATE SERVER datastore_zap
   FOREIGN DATA WRAPPER zap_fdw
   OPTIONS (
-    endpoint 'zap+pq://datastore.zt:9651',
+    endpoint 'zap+pq://datastore.zt:9996',
     ca_cert  '/etc/hanzo/pki/ca.crt'
   );
 

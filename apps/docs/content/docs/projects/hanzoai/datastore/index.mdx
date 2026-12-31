@@ -1,31 +1,21 @@
 ---
 title: "Hanzo Datastore"
-description: "Petabyte-scale columnar OLAP database for real-time analytics, vector/time-series/o11y telemetry, materialized rollups, Quasar Keeper HA (:9182), and tiered NVMe + Hanzo S3 storage."
+description: "Hanzo Datastore v27.1.0 — petabyte-scale columnar OLAP engine on a single Pure-PQ ZAP port (:9996) with embedded C++ Quasar writer-lease HA, native S3::Zap (:18901), native IAM::Directory auth, and ENGINE = Zap(...) streaming."
 ---
 
-# Hanzo Datastore (`hanzoai/datastore`)
+# Hanzo Datastore (`hanzoai/datastore`, `v27.1.0`)
 
-**Hanzo Datastore** is Hanzo's petabyte-scale columnar OLAP engine powering real-time analytics, [Hanzo O11y](/docs/o11y) telemetry pipelines, time-series and vector workloads, and incremental materialized rollups.
+**Hanzo Datastore** (`v27.1.0`, built on upstream ClickHouse `27.1` with clean 3-part SemVer) is Hanzo's petabyte-scale columnar OLAP engine powering real-time analytics, [Hanzo O11y](/docs/o11y) telemetry pipelines, time-series and vector workloads, and incremental materialized rollups.
 
-> For the authoritative architecture, tiered NVMe + Hanzo S3 storage policy, and Quasar Keeper HA guide, see **[Hanzo Datastore Documentation](/docs/datastore)** and **[hanzo.ai/datastore](https://hanzo.ai/datastore)**.
+> For the full `v27.1.0` architecture, embedded Quasar HA, native `S3::Zap` tiering, `IAM::Directory` row isolation, and `ENGINE = Zap(...)` streaming guide, see **[Hanzo Datastore Documentation](/docs/datastore)** and **[hanzo.ai/datastore](https://hanzo.ai/datastore)**.
 
-## Highlights
+## Highlights (`v27.1.0`)
 
-- **Vectorized Columnar Engine:** MergeTree partitions with adaptive SIMD compression (`ZSTD`, `Delta`, `Gorilla`, `T64`) and incremental materialized views.
-- **Tiered NVMe + Hanzo S3 Storage:** Hot ingest on local NVMe SSDs with transparent TTL tiering to erasure-coded [Hanzo S3](/docs/s3) (`s3.zt`).
-- **Native Quasar Keeper HA (`:9182`):** Built-in consensus coordination over Pure-PQ binary ZAP with zero external coordination services.
-- **Pure-PQ `.zt` Transport:** Connects over `zap+pq://datastore.zt:9651` and TLS 1.3 (`datastore.zt:9440`) verified against `/etc/hanzo/pki/ca.crt`.
-
-## Quick Query
-
-```bash
-datastore-client \
-  --host datastore.zt \
-  --port 9440 \
-  --secure \
-  --ca-file /etc/hanzo/pki/ca.crt \
-  --query "SELECT service, count() FROM o11y.spans GROUP BY service ORDER BY count() DESC LIMIT 10"
-```
+- **Single Pure-PQ ZAP Port (`:9996`):** `MLKEM1024 + ML-DSA-65` with `zap_only_mode=true` — zero Go sidecar, zero HTTP/gRPC/legacy TCP/MySQL/Postgres ports.
+- **Embedded C++ Quasar Writer-Lease HA:** Built directly into `src/Server/Zap/{Lease,Replica}` with zero ZooKeeper and zero ClickHouse Keeper.
+- **Native Pure-PQ `S3::Zap` (`:18901`):** Direct `zt://s3` / `zap+pq://s3-ha.zt:18901` object client implementing all 15 `HanzoS3Object` operations with zero AWS SigV4/XML.
+- **Native `IAM::Directory` + `IAM::Verifier`:** UDS (`/run/hanzo/iam.sock`) / Pure-PQ ZAP (`iam.zt:9653`) `ML-DSA-65` auth, `SuperAdmin <=> !is_machine && owner == "admin"`, and automatic per-org `RowPolicy` isolation.
+- **Native `ENGINE = Zap(...)` Streaming:** Zero-copy subscription to `:9182` (`0x6C`/`0x84`) with durable `0x67` CAS cursors.
 
 ## Links
 

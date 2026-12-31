@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T07:57:18.020Z",
+  "updated": "2026-12-30T23:44:15.284Z",
   "enso": [
     {
       "id": "enso-flash",
@@ -890,16 +890,16 @@
     }
   },
   "catalogue": {
-    "models": 622,
+    "models": 621,
     "makers": 75,
     "kai": {
       "input": 0.021,
       "output": 0
     },
-    "captured": "2026-12-30"
+    "captured": "2026-12-31"
   },
   "meta": {
-    "captured": "2026-12-30",
+    "captured": "2026-12-31",
     "source": "live"
   }
 }

@@ -40,7 +40,7 @@ const SKIP = ['projects/'];
 // `<id>` counts as a path segment: pages write `releases/rel_<id>/activate` and
 // stopping at the `<` left the truncated `releases/rel_` to be reported as an
 // unknown route, which is a complaint about punctuation, not about the API.
-const ENDPOINT = /https?:\/\/api\.hanzo\.ai(\/v1\/[A-Za-z0-9_\-{}<>/.$]*)/g;
+const ENDPOINT = /https?:\/\/api\.hanzo\.ai(\/v1\/[A-Za-z0-9_\-{}<>/.$\u2026]*)/g;
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -189,7 +189,7 @@ export function checkEndpoints(): { checked: number; unknown: Array<[string, str
     const src = fs.readFileSync(file, 'utf8');
     for (const m of src.matchAll(ENDPOINT)) {
       const raw = (m[1] ?? '').replace(/[.,;:]+$/, '');
-      if (!raw || raw.replace(/\/$/, '') === '/v1' || raw.includes('...')) continue;
+      if (!raw || raw.replace(/\/$/, '') === '/v1' || raw.includes('...') || raw.includes('\u2026')) continue;
       checked++;
       const mention = segments(raw);
       if (paths.some((p) => names(mention, p))) continue;
