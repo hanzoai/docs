@@ -8,9 +8,9 @@ description: Unified ephemeral hanzo-vm execution engine (oci.hanzo.ai/hanzoai/r
 
 **Hanzo Runner** (`oci.hanzo.ai/hanzoai/runner`) is Hanzo's unified ephemeral execution engine built directly on [Hanzo VM](/docs/vm) hardware microVMs. One hardened multi-architecture image (`linux/amd64` and `linux/arm64`) powers every automated workload across the platform:
 
-1. **Factory CI/CD (`hanzo.yml`):** Builds, tests, security-scans, and publishes every repository hosted on [Hanzo Factory](/docs/factory) (`git.hanzo.zt`).
-2. **Native Go OCI Image Publishing:** Compiles and pushes reproducible multi-arch OCI container images straight to `oci.hanzo.ai` using Hanzo's native Go OCI builder — zero legacy daemon builders and zero privileged Docker sockets.
-3. **Agent & Developer Sandboxes (`/v1/agent`, `/v1/dev`):** Spawns sub-100ms isolated microVM workspaces for autonomous coding agents and interactive cloud dev environments.
+1. **Factory CI/CD (`ci-worker` + `hanzo.yml`):** Builds, tests, security-scans, and publishes every repository hosted on [Hanzo Factory](/docs/factory) (`git.hanzo.zt`).
+2. **Native Go OCI & Package Publishing:** Compiles and pushes reproducible multi-arch OCI container images to `oci.hanzo.ai` (`hanzoai/oci`) and language packages to `pkg.hanzo.ai` (`hanzoai/pkg`: pure-Go npm/Bun, Go proxy, Cargo sparse, PyPI, generic) — both embedded in `cloud` with zero extra registry pods and zero privileged Docker sockets.
+3. **On-Demand Worker & Sandbox Classes:** Spawns sub-100ms isolated **`ssh-worker`**, **`git-worker`**, **`ci-worker`**, and **`sandbox`** microVMs (`/v1/agent`, `/v1/dev`) on demand with zero persistent idle worker pods.
 
 - **Product overview:** [hanzo.ai/runner](https://hanzo.ai/runner)
 - **Git & CI/CD plane:** [Hanzo Factory](/docs/factory)

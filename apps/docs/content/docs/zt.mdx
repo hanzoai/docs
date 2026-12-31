@@ -20,12 +20,12 @@ description: Strict Pure-PQ Zero-Trust fabric (.hanzo.zt, .lux.zt, .zoo.zt, .rns
 | Layer | Specification |
 |---|---|
 | **Wire Protocol** | Pure Native Zero-Copy Binary PQ [ZAP](/docs/zap) (`0x82`/`0x83`/`0x84` over Strict Pure-PQ TLS 1.3, empty ALPN) — zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP` |
-| **Key Exchange** | Strict FIPS 203 `ML-KEM-1024` (no classical or hybrid downgrade on Pure-PQ links) |
-| **Workload & Peer Auth** | FIPS 204 `ML-DSA-65` mutual TLS (`mTLS`) certificates or CA-less RNS `DestHash` pinning |
+| **Key Exchange** | Strict FIPS 203 `ML-KEM-1024` (zero plaintext internal listeners, zero hybrid `X25519MLKEM768` or classical downgrade on internal Pure-PQ links) |
+| **Workload & Peer Auth** | FIPS 204 `ML-DSA-65/87` mutual TLS (`mTLS`) certificates or CA-less RNS `DestHash` pinning |
 | **Per-Org Root CA Federation** | Separate FIPS 204 `ML-DSA-87` Root CAs per brand with X.509 Name Constraints (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) — zero brand bleed, zero cross-org spoofing |
 | **Private DNS (`hanzo-dns`)** | Native `hanzo-dns` resolving `.zt` (`*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`) and `<dest_hash>.rns.zt` directly over Pure-PQ ZAP (`:9182`) |
 | **RNS Peer Discovery** | 128-bit `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` signed announces over LAN mDNS/multicast + multi-hop Pure-PQ ZAP gossip |
-| **Control Plane HA** | **Quasar HA** (`hanzoai/ha`, `:9182`) synchronizing policies, service registries, and writer leases — zero `etcd`, zero `kine`, zero `ZooKeeper`, zero `NuRaft` |
+| **Control & Storage Plane (`Quasar HZQ2`)** | 1× per-node **Quasar `HZQ2`** ZapDB Storage Plane (`hanzod :9182` + `0600` UDS `/run/hanzo/zapdb.sock`) synchronizing policies, service registries, writer leases, and all 5 workloads (`0x01 KV`, `0x02 SQL`, `0x03 Datastore`, `0x04 Ledger`, `0x05 Hanzo PubSub / Hanzo Streams`) — zero Raft, zero BoltDB, zero `etcd`/`kine`/`ZooKeeper`/`NuRaft` |
 
 ---
 
@@ -60,14 +60,14 @@ Every service resolves identically across laptops, GPU nodes, and Kubernetes pod
 
 | `.zt` Address | Service | Transport |
 |---|---|---|
-| `iam.zt:9653` | [Hanzo IAM](/docs/iam) fabric auth & SSH cert minting | Strict Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`) |
-| `quasar.zt:9182` | Quasar HA & `hanzo-dns` resolver (`hanzoai/ha`) | Strict Pure-PQ binary ZAP |
-| `sql.zt:5432` | [Hanzo SQL](/docs/sql) writer (Quasar `pinned_writer`) | Strict Pure-PQ TLS 1.3 (`sslmode=verify-full`) |
-| `datastore.zt:9996` | [Hanzo Datastore](/docs/datastore) `v27.1.0` columnar OLAP | Strict Pure-PQ binary ZAP (`zap_only_mode=true`) |
+| `iam.zt:9653` / `cloud.zt:9653` | Stateless [Hanzo Cloud](/docs/cloud) & [Hanzo IAM](/docs/iam) single Pure-PQ ZAP port (including embedded `oci`/`pkg`) | Strict Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`) |
+| `quasar.zt:9182` | 1× per-node **Quasar `HZQ2`** ZapDB Storage Plane & `hanzo-dns` (`hanzod` + `0600` UDS `/run/hanzo/zapdb.sock`) | Strict Pure-PQ binary ZAP / local UDS |
+| `sql.zt:5432` | [Hanzo SQL](/docs/sql) writer (`0x02 SQL` `zap_tam` ZAP `304..=308`, Quasar `pinned_writer`) | Strict Pure-PQ TLS 1.3 (`sslmode=verify-full`) |
+| `datastore.zt:9996` | [Hanzo Datastore](/docs/datastore) `v27.1.0` columnar OLAP (`0x03 Datastore`) | Strict Pure-PQ binary ZAP (`zap_only_mode=true`) |
 | `s3.zt:18901` | [Hanzo S3](/docs/s3) native binary object plane | Strict Pure-PQ binary ZAP mTLS |
 | `s3-http.zt:9005` | [Hanzo S3](/docs/s3) S3-compatible HTTP gateway | Strict Pure-PQ HTTPS TLS 1.3 |
-| `kv.zt:9182` | [Hanzo KV](/docs/kv) (`hanzod` Quasar ZapDB KV) | Strict Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`) |
-| `pubsub.zt:9654` | [Hanzo PubSub](/docs/pubsub) durable event bus | Strict Pure-PQ binary ZAP mTLS |
+| `kv.zt:9182` | [Hanzo KV](/docs/kv) (`0x01 KV` on `hanzod` Quasar `HZQ2` ZapDB, `hanzoai/kv` unified client) | Strict Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`) |
+| `pubsub.zt:9182` | [Hanzo PubSub / Hanzo Streams](/docs/pubsub) (`0x05` on `hanzod` Quasar `HZQ2` ZapDB) | Strict Pure-PQ binary ZAP (`310..=315`) |
 | `git.hanzo.zt` | [Hanzo Factory](/docs/factory) canonical Git host | Post-quantum SSH (`hanzo-git-ssh`, fail-closed) |
 | `ssh.zt` / `<node>.ssh.zt` | Authenticated node shells | Short-lived IAM SSH certs via `iam.zt:9653` |
 | `<dest_hash>.rns.zt` | Permissionless RNS peers | Strict Pure-PQ binary ZAP + CA-less `DestHash` pin |

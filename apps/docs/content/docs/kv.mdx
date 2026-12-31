@@ -1,17 +1,18 @@
 ---
 icon: Zap
 title: Hanzo KV
-description: Shared Quasar-replicated ZapDB key-value store embedded in hanzod (:9182) over Pure-PQ binary ZAP (opcode 302) with atomic CASDEL, CASEXTEND, RATELIMIT, and PUBLISH.
+description: Unified Quasar HZQ2 ZapDB storage plane embedded in hanzod (:9182 + 0600 UDS /run/hanzo/zapdb.sock) serving KV (0x01, ZAP 302) alongside SQL, Datastore, Ledger, and Hanzo PubSub / Hanzo Streams over 100% Pure-PQ binary ZAP.
 ---
 
 # Hanzo KV
 
 **Hanzo KV** (`hanzo-kv`) is Hanzo's linearizable, sub-millisecond key-value, lease coordination, rate-limiting, and pub/sub store.
 
-In production, Hanzo runs **one shared Quasar-replicated ZapDB KV per node**, embedded natively inside [`hanzod`](/docs/hanzod) on **`:9182`** (`kv.zt:9182` / `hanzod-quasar.hanzo.svc:9182`) over Strict Pure-PQ binary [ZAP](/docs/zap) using opcode **`ZAP_MSG_KV_BIN = 302`**. Separate standalone Valkey/Redis pod fleets are retired — every application shares the unified Quasar ZapDB KV plane with strict keyspace prefixes and zero sidecar hops.
+In production, Hanzo runs **1× per-node unified ZapDB Storage Plane** embedded natively inside [`hanzod`](/docs/hanzod) on **`:9182`** (`kv.zt:9182` / `hanzod-quasar.hanzo.svc:9182`) and same-node **`0600` UDS `/run/hanzo/zapdb.sock`** over **Quasar `HZQ2`** — zero Raft, zero BoltDB, and zero separate KV or cache pods. **Hanzo KV** is workload **`0x01 KV`** on that unified plane, speaking 100% Pure-PQ binary [ZAP](/docs/zap) (`ML-KEM-1024` + `ML-DSA-65/87`, zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links) using opcode **`ZAP_MSG_KV_BIN = 302`** via the unified **`hanzoai/kv`** client (`hanzoai/kv-v1` is archived).
 
 - **Product overview:** [hanzo.ai/kv](https://hanzo.ai/kv)
 - **OpenAPI reference:** [KV API](/docs/openapi/kv)
+- **Unified client repository:** [git.hanzo.ai/hanzoai/kv](https://git.hanzo.ai/hanzoai/kv) (`hanzoai/kv-v1` archived)
 - **Architecture specs:** [HIP-0403](https://hips.hanzo.ai/hip-0403-kv-crd), [HIP-1498](https://hips.hanzo.ai/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision), [HIP-1515](https://hips.hanzo.ai/hip-1515-hanzo-cloud-production-architecture)
 
 ---
@@ -20,15 +21,17 @@ In production, Hanzo runs **one shared Quasar-replicated ZapDB KV per node**, em
 
 | Capability | Details |
 |---|---|
-| **One Shared Quasar ZapDB KV per Node** | Embedded directly inside `hanzod` on `:9182` (`DomainDataKV = 0x48410004`) backed by native **ZapDB** (`lux.network/zapdb` in Go, `lux-rs/zapdb` in Rust) — zero separate cache pods, zero BoltDB/Pebble/LevelDB/RocksDB |
-| **Pure-PQ Binary ZAP (`opcode 302`)** | Mandatory Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) with zero JSON/base64 inside binary frames |
+| **1× Per-Node Unified ZapDB Storage Plane** | Embedded directly inside `hanzod` on `:9182` + `0600` UDS `/run/hanzo/zapdb.sock` over **Quasar `HZQ2`** (`lux.network/zapdb` in Go, `lux-rs/zapdb` in Rust) — zero Raft, zero BoltDB, zero separate KV pods |
+| **Five Unified Workloads** | Serves **`0x01 KV`** (ZAP `302`), **`0x02 SQL`** (`zap_tam`, ZAP `304..=308`), **`0x03 Datastore`**, **`0x04 Ledger`**, and **`0x05 Hanzo PubSub / Hanzo Streams`** (ZAP `310..=315`) on one per-node storage engine |
+| **100% Pure-PQ Binary ZAP (`opcode 302`)** | Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65/87`, empty ALPN) anchored to the Per-Org `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`) — zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links, zero JSON/base64 inside binary frames |
+| **Unified `hanzoai/kv` Client** | Single Go/Rust/CLI client library (`hanzoai/kv`) dialing `zap+unix:///run/hanzo/zapdb.sock` (`0600`) locally or `zap+pq://kv.zt:9182` across nodes (`hanzoai/kv-v1` archived) |
 | **Native Atomic Primitives** | Built-in linearizable `GET`, `SET`, `DEL`, `CASDEL` (compare-and-delete), `CASEXTEND` (compare-and-extend lease TTL), `RATELIMIT` (atomic token-bucket / sliding-window enforcement), and `PUBLISH` (atomic pub/sub fanout) |
-| **Quasar Quorum Replication & Fencing** | Replicated across the 3-node Quasar HA quorum with epoch-fenced writer leases and automatic stale-leader rejection |
+| **Quasar `HZQ2` Quorum Replication & Fencing** | Replicated across the Quasar `HZQ2` quorum with epoch-fenced writer leases and automatic stale-leader rejection |
 | **Unified Multi-Tenant Isolation** | Per-org / per-service keyspace prefixes enforced by [Hanzo IAM](/docs/iam) and [Hanzo KMS](/docs/kms) credentials |
 
 ---
 
-## Connecting over `hanzod :9182` (`ZAP_MSG_KV_BIN = 302`)
+## Connecting over `hanzod :9182` & `/run/hanzo/zapdb.sock` (`ZAP_MSG_KV_BIN = 302`)
 
 ### Managed CLI (`hanzo kv`)
 
@@ -39,9 +42,9 @@ hanzo kv get app:config:mode
 hanzo kv del app:config:mode
 ```
 
-### Native Binary ZAP Client (`hanzoai/orm` & `sdk/coord`)
+### Unified Native ZAP Client (`hanzoai/kv` & `hanzoai/orm`)
 
-Internal Go and Rust services dial `hanzod` directly on `:9182` over Strict Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`):
+Same-node workloads connect over the `0600` local UDS socket (`zap+unix:///run/hanzo/zapdb.sock`); cross-node services dial `hanzod` over Strict Pure-PQ binary ZAP (`zap+pq://kv.zt:9182`, `ZAP_MSG_KV_BIN = 302`):
 
 ```go
 package main
@@ -50,23 +53,24 @@ import (
     "context"
     "time"
 
-    "github.com/hanzoai/orm"
-    ormdb "github.com/hanzoai/orm/db"
+    "github.com/hanzoai/kv"
 )
 
 func main() {
-    db, err := orm.OpenZap(&ormdb.ZapConfig{
-        Addr:    "zap+pq://kv.zt:9182",
-        CAFile:  "/etc/hanzo/pki/ca.crt",
-        Backend: ormdb.ZapKV,
-        Opcode:  302, // ZAP_MSG_KV_BIN
+    client, err := kv.Open(kv.Config{
+        // Local same-node UDS (0600) or cross-node Pure-PQ ZAP:
+        // Endpoint: "zap+unix:///run/hanzo/zapdb.sock",
+        Endpoint: "zap+pq://kv.zt:9182",
+        CAFile:   "/etc/hanzo/pki/ca.crt",
+        Opcode:   302, // ZAP_MSG_KV_BIN (workload 0x01 KV)
     })
     if err != nil {
         panic(err)
     }
+    defer client.Close()
 
     ctx := context.Background()
-    if err := db.Set(ctx, "rate:org-acme:minute", []byte("1"), time.Minute); err != nil {
+    if err := client.Set(ctx, "rate:org-acme:minute", []byte("1"), time.Minute); err != nil {
         panic(err)
     }
 }
@@ -87,11 +91,11 @@ Instead of shipping ad-hoc Lua scripts over RESP, `ZAP_MSG_KV_BIN = 302` execute
 
 ---
 
-## Quasar High Availability & Durability
+## Quasar `HZQ2` High Availability & Durability
 
-- **Single Shared Instance per Node:** Every cluster node hosts one `hanzod` Quasar ZapDB KV replica on `:9182` participating in the Quasar consensus plane — no per-app cache StatefulSets and no separate Sentinel fleet.
+- **1× Per-Node Unified ZapDB Plane:** Every cluster node hosts one `hanzod` Quasar `HZQ2` ZapDB replica on `:9182` + `0600` UDS `/run/hanzo/zapdb.sock` serving all 5 workloads (`0x01 KV`, `0x02 SQL`, `0x03 Datastore`, `0x04 Ledger`, `0x05 Hanzo PubSub / Hanzo Streams`) — zero Raft, zero BoltDB, and zero separate KV StatefulSets.
 - **Snapshot Streaming:** Periodic ZapDB snapshots stream directly to [Hanzo S3](/docs/s3) (`s3.zt:18901`) via `hanzo.ai/vfs` ([HIP-0107](https://hips.hanzo.ai/hip-0107-streaming-replication-over-vfs)) with KMS envelope encryption.
-- **Zero-Trust Transport:** Every connection to `kv.zt:9182` terminates Strict Pure-PQ mTLS (`ML-KEM-1024` + `ML-DSA-65`) verified against `/etc/hanzo/pki/ca.crt`.
+- **Zero-Trust Transport:** Every remote connection to `kv.zt:9182` terminates Strict Pure-PQ mTLS (`ML-KEM-1024` + `ML-DSA-65/87`, zero hybrid `X25519MLKEM768`, zero plaintext internal listeners) verified against `/etc/hanzo/pki/ca.crt`; local co-located services bind `/run/hanzo/zapdb.sock` (`0600`).
 
 ---
 

@@ -6,7 +6,7 @@ description: IAM-native Git hosting, CI/CD, and post-quantum Git over Hanzo Zero
 
 # Hanzo Factory (`git@git.hanzo.zt`)
 
-**Hanzo Factory** (`git.hanzo.ai` / `factory.hanzo.ai` · [hanzo.ai/factory](https://hanzo.ai/factory)) is Hanzo's IAM-native Git host, sovereign OCI package registry (`oci.hanzo.ai`), and CI/CD plane powered by ephemeral [Hanzo Runner](/docs/runner) microVMs (`hanzo git`, `hanzo ci`, `hanzo cd`).
+**Hanzo Factory** (`git.hanzo.ai` / `factory.hanzo.ai` · [hanzo.ai/factory](https://hanzo.ai/factory)) is Hanzo's IAM-native Git host, zero-extra-pod OCI & multi-ecosystem package registry (`oci.hanzo.ai` + `pkg.hanzo.ai` embedded in `cloud`), and CI/CD plane powered by on-demand [Hanzo Runner](/docs/runner) and [Hanzo VM](/docs/vm) microVMs (`git-worker`, `ssh-worker`, `ci-worker`, `sandbox`; `hanzo git`, `hanzo ci`, `hanzo cd`).
 
 <Callout type="info">
 **Fail-closed Zero Trust only — zero public port 22, zero `cloudflared`.**
@@ -20,7 +20,19 @@ All Git-over-SSH traffic runs over the native Hanzo ZT fabric at `git@git.hanzo.
 | `git@git.hanzo.zt:<org>/<repo>.git` | Canonical Git push & clone | Post-quantum SSH over Hanzo ZT (`hanzo-git-ssh`, fail-closed) |
 | `https://git.hanzo.ai` | Web UI, code review, HTTPS clones | HTTPS (443) |
 | `https://factory.hanzo.ai` | Factory UI & CI/CD runner surface | HTTPS (443) |
-| `oci.hanzo.ai` / `pkg.hanzo.ai` | Container & package registry | HTTPS (443) |
+| `oci.hanzo.ai` | Sovereign OCI container registry (`hanzoai/oci`, embedded in `cloud`, S3-backed) | HTTPS (443) / `.zt` Pure-PQ |
+| `pkg.hanzo.ai` | Pure-Go package registry (`hanzoai/pkg`, embedded in `cloud`: npm/Bun, Go proxy, Cargo sparse, PyPI, generic) | HTTPS (443) / `.zt` Pure-PQ |
+
+## Embedded Zero-Extra-Pod Registries (`oci.hanzo.ai` & `pkg.hanzo.ai`)
+
+Both container and language package registries run **embedded directly inside stateless `hanzoai/cloud`** (single `:9653` Pure-PQ ZAP port, content blobs on [Hanzo S3](/docs/s3), metadata on the Quasar `HZQ2` ZapDB plane) — **zero extra registry pods**:
+
+| Registry | Plugin | Supported Ecosystems |
+|---|---|---|
+| **`oci.hanzo.ai`** | `hanzoai/oci` | OCI Distribution Spec v1.1 multi-arch images, Helm/OCI charts, SBOMs, and cosign/ML-DSA provenance |
+| **`pkg.hanzo.ai`** | `hanzoai/pkg` (pure-Go) | **npm / Bun**, **Go module proxy (`GOPROXY`)**, **Cargo sparse index**, **PyPI (PEP 503 / upload)**, and **generic** artifacts |
+
+Interactive Git pushes, SSH sessions, CI pipelines, and isolated builds spawn on-demand **`git-worker`**, **`ssh-worker`**, **`ci-worker`**, and **`sandbox`** microVMs via [Hanzo VM](/docs/vm) with zero persistent idle worker pods.
 
 ## Quick setup
 

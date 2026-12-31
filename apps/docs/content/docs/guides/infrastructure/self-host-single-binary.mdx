@@ -29,7 +29,7 @@ For a tested path that works without access to private modules, use [Deploy and 
 
 ## Architecture & contract
 
-One Go binary bundles Base, KMS hooks, PubSub/JetStream, and API routing with zero mandatory external Postgres or Redis during local boot. For multi-node Kubernetes clusters, `hanzo up` provisions a Dockerless local microVM k3s cluster.
+One Go binary bundles Base, KMS hooks, **Hanzo PubSub / Hanzo Streams**, and API routing with zero mandatory external databases or cache servers during local boot. For multi-node Kubernetes clusters, `hanzo up` provisions a Dockerless local microVM `hanzo-kube` cluster backed by the per-node Quasar `HZQ2` ZapDB plane (`~/.hanzo/kube.yml`).
 
 **Primary endpoint:** `GET /v1/models` · **Status:** `shipped` · **Level:** `practitioner`
 

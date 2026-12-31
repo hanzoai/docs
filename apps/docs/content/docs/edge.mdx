@@ -21,7 +21,7 @@ description: Unified global edge network terminating Pure-PQ TLS 1.3 (ML-KEM-102
 |---|---|
 | **Pure-PQ TLS 1.3 & HTTP/3** | Negotiates `ML-KEM-1024` over TCP + QUIC on every public domain (`api.hanzo.ai`, `platform.hanzo.ai`, `docs.hanzo.ai`, and customer custom domains) |
 | **Unified API Entry (`api.hanzo.ai/v1/`)** | Single global entry point for REST, native binary WebSocket streaming (`/v1/ws`, `BinaryMessage` carrying ZAP frames — replacing UTF-8 SSE), and MCP (`/v1/mcp`) with zero extra gateway hops |
-| **S3 Sites Static Engine (`hanzoai/static`)** | Streams immutable content-addressed static releases straight from [Hanzo S3](/docs/s3) with Brotli/Zstd compression, `Accept: text/markdown` agent twins, and atomic zero-downtime release switches |
+| **S3 Sites & Static SPAs (`hanzoai/spa` + `hanzoai/static`)** | Streams immutable content-addressed static SPAs (`o11y-web`, consoles, docs) compiled by [`hanzoai/spa`](/docs/spa) straight from [Hanzo S3](/docs/s3) with Brotli/Zstd compression, `Accept: text/markdown` agent twins, and atomic zero-downtime release switches — zero extra frontend pods |
 | **Zero-Trust `.zt` Origin Links** | Origins sit dark on `.zt` with zero public IP exposure; edge nodes dial origins over Pure-PQ mTLS verified against `rootCAs` (`/etc/hanzo/pki/ca.crt`) |
 | **Header & Identity Boundary** | Strips untrusted client identity headers at the perimeter; mints verified caller identity exclusively via Gateway + [Hanzo IAM](/docs/iam) |
 | **DDoS & Rate Limiting** | Edge-enforced token-bucket rate limits backed by [Hanzo KV](/docs/kv) and per-tenant quota guards |

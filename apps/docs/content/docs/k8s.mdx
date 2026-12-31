@@ -1,12 +1,12 @@
 ---
 icon: Server
 title: Hanzo K8s
-description: Sovereign lightweight Kubernetes control plane (/etc/hanzo, /var/lib/hanzo/k8s, oci.hanzo.ai) with Quasar consensus datastore over Pure-PQ ZAP (:9182 / :9999), Per-Org ML-DSA-87 Root CA chaining, strict-CA kubectl, and rootless RuntimeClass vm.
+description: Sovereign lightweight Kubernetes control plane (/etc/hanzo, /var/lib/hanzo/k8s, ~/.hanzo/kube.yml, oci.hanzo.ai) backed by the per-node Quasar HZQ2 ZapDB storage plane (:9182 + /run/hanzo/zapdb.sock), Per-Org ML-DSA-87 Root CA chaining, strict-CA kubectl, and rootless RuntimeClass vm.
 ---
 
 # Hanzo K8s
 
-**Hanzo K8s** (`hanzo-kube`) is Hanzo's sovereign, single-binary Kubernetes distribution engineered for bare-metal GPU fleets, edge appliances, and multi-region cloud clusters. It eliminates `etcd`, `kine`, `containerd`, `ttrpc`, and `gRPC` — storing cluster state directly in **Quasar consensus over Strict Pure-PQ binary ZAP (`:9182` / `:9999`)**, chaining certificates to **Per-Org Name-Constrained `ML-DSA-87` Root CAs** (`/etc/hanzo/pki`), pulling sovereign images from `oci.hanzo.ai`, and running every workload inside rootless hardware microVMs via **`RuntimeClass: vm`** ([Hanzo VM](/docs/vm)).
+**Hanzo K8s** (`hanzo-kube`) is Hanzo's sovereign, single-binary Kubernetes distribution engineered for bare-metal GPU fleets, edge appliances, and multi-region cloud clusters. It eliminates `etcd`, `kine`, `Raft`, `BoltDB`, `containerd`, `ttrpc`, and `gRPC` — storing cluster state directly in the **1× per-node Quasar `HZQ2` ZapDB Storage Plane (`hanzod :9182` + `0600` UDS `/run/hanzo/zapdb.sock`)** over 100% Pure-PQ binary ZAP (`ML-KEM-1024` + `ML-DSA-65/87`, zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links), chaining certificates to **Per-Org Name-Constrained `ML-DSA-87` Root CAs** (`/etc/hanzo/pki`), pulling sovereign images from `oci.hanzo.ai`, and running every workload inside rootless hardware microVMs via **`RuntimeClass: vm`** ([Hanzo VM](/docs/vm)).
 
 - **Product overview:** [hanzo.ai/k8s](https://hanzo.ai/k8s)
 - **Compute OpenAPI reference:** [Compute API](/docs/openapi/compute)
@@ -23,36 +23,37 @@ Every Hanzo K8s node follows one clean filesystem and registry contract:
 |---|---|
 | **Configuration root** | `/etc/hanzo/` |
 | **Cluster state & runtime data** | `/var/lib/hanzo/k8s/` |
+| **Canonical CLI kubeconfig** | `~/.hanzo/kube.yml` |
 | **PKI & CA chain** | `/etc/hanzo/pki/` (`ca.crt`, `k8s-server.crt`, `k8s-client.crt`) |
-| **Sovereign container registry** | `oci.hanzo.ai` (mirrored over `.zt`) |
-| **Consensus datastore** | Quasar KV over Pure-PQ ZAP (`zap+pq://quasar.zt:9999`) |
-| **Default sandbox runtime** | `RuntimeClass: vm` (`hanzo-container` + `hanzo-vm`) |
-| **Service addressing** | Internal `.zt` Zero-Trust names (`sql.zt`, `s3.zt`, `kv.zt`, `datastore.zt`) |
+| **Sovereign container & package registries** | `oci.hanzo.ai` (`hanzoai/oci`) & `pkg.hanzo.ai` (`hanzoai/pkg`), embedded in `cloud` |
+| **Consensus & storage plane** | 1× per-node Quasar `HZQ2` ZapDB (`zap+pq://quasar.zt:9182` + `0600` UDS `/run/hanzo/zapdb.sock`) |
+| **Default sandbox runtime** | `RuntimeClass: vm` (`hanzo-container` + `hanzo-vm`: on-demand `ssh-worker`, `git-worker`, `ci-worker`, `sandbox`) |
+| **Service addressing** | Internal `.zt` Zero-Trust names (`sql.zt`, `s3.zt`, `kv.zt`, `pubsub.zt`, `datastore.zt`) |
 
 ---
 
-## Quasar Consensus Datastore over Pure-PQ ZAP (`:9182` / `:9999`)
+## Quasar `HZQ2` ZapDB Storage Plane over Pure-PQ ZAP (`:9182` + `/run/hanzo/zapdb.sock`)
 
-Hanzo K8s stores all Kubernetes API state directly in **Quasar Consensus** over Strict Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`, `ML-KEM-1024` + `ML-DSA-65`, empty ALPN) — zero `etcd`, zero `kine`, zero `gRPC`:
+Hanzo K8s stores all Kubernetes API state directly in the **1× per-node Quasar `HZQ2` ZapDB Storage Plane** over 100% Pure-PQ binary ZAP (`0x82`/`0x83`/`0x84`, `ML-KEM-1024` + `ML-DSA-65/87`, empty ALPN — zero plaintext internal listeners, zero hybrid `X25519MLKEM768`, zero Raft, zero BoltDB, zero `etcd`, zero `kine`, zero `gRPC`):
 
 - **Linearizable CAS & Watch Streams:** Native Compare-And-Swap revisions and zero-copy `0x84` watch fan-out for controllers, schedulers, and [Hanzo Ingress](/docs/ingress).
 - **Post-Quantum Peer Auth:** Every control-plane server authenticates using `ML-KEM-1024` key exchange and `ML-DSA-65` client certificates chained to the org's Name-Constrained `ML-DSA-87` Root CA (`/etc/hanzo/pki/ca.crt`).
-- **Snapshot Continuity:** Automated Quasar state snapshots encrypt via [Hanzo KMS](/docs/kms) and stream to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`).
+- **Snapshot Continuity:** Automated Quasar `HZQ2` state snapshots encrypt via [Hanzo KMS](/docs/kms) and stream to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`).
 
 ---
 
-## Per-Org Name-Constrained PKI & Strict-CA `kubectl`
+## Per-Org Name-Constrained PKI & Strict-CA `kubectl` (`~/.hanzo/kube.yml`)
 
 Hanzo K8s roots every cluster certificate — API server, kubelet, controller-manager, scheduler, and `kubectl` client certs — directly under the org's **Name-Constrained `ML-DSA-87` Root CA** managed by [Hanzo KMS](/docs/kms).
 
-Strict CA verification is mandatory on every administrative and workload connection. Certificate skipping is never permitted.
+Strict CA verification is mandatory on every administrative and workload connection. Certificate skipping is never permitted. The canonical CLI kubeconfig path is **`~/.hanzo/kube.yml`**:
 
 ```bash
 # Fetch a short-lived IAM-scoped kubeconfig with embedded Hanzo CA bundle
-hanzo k8s kubeconfig --cluster prod-us-west --output ~/.kube/hanzo-prod.yaml
+hanzo k8s kubeconfig --cluster prod-us-west --output ~/.hanzo/kube.yml
 
 # Always verify against the Hanzo Internal Pure-PQ CA
-export KUBECONFIG=~/.kube/hanzo-prod.yaml
+export KUBECONFIG=~/.hanzo/kube.yml
 kubectl get nodes -o wide
 kubectl get runtimeclasses
 ```
@@ -61,7 +62,8 @@ kubectl get runtimeclasses
 # Excerpt of canonical /etc/hanzo/k8s/config.yaml
 cluster-name: hanzo-prod
 data-dir: /var/lib/hanzo/k8s
-datastore-endpoint: "zap+pq://quasar.zt:9999"
+datastore-endpoint: "zap+unix:///run/hanzo/zapdb.sock"
+datastore-peer-endpoint: "zap+pq://quasar.zt:9182"
 datastore-cafile: /etc/hanzo/pki/ca.crt
 datastore-certfile: /etc/hanzo/pki/k8s/apiserver.crt
 datastore-keyfile: /etc/hanzo/pki/k8s/apiserver.key

@@ -21,8 +21,8 @@ Datastore runs as a single shared multi-tenant cluster per environment — every
 | Layer | Implementation |
 |---|---|
 | **Release Line** | Clean 3-part SemVer `v27.1.0` built on upstream ClickHouse `27.1` (zero `-stable`/`-testing` suffixes) |
-| **Single Transport (`:9996`)** | Single Strict Pure-PQ binary [ZAP](/docs/zap) listener on `datastore.zt:9996` (`MLKEM1024 + ML-DSA-65`, `zap_only_mode=true`) — zero Go sidecar, zero HTTP, zero gRPC, zero legacy TCP (`:9440`), zero MySQL/Postgres wire ports |
-| **Embedded Quasar HA** | Embedded C++ Quasar writer-lease HA (`src/Server/Zap/{Lease,Replica}`) — zero ZooKeeper, zero ClickHouse Keeper, zero external coordination daemons |
+| **Single Transport (`:9996`)** | Single Strict Pure-PQ binary [ZAP](/docs/zap) listener on `datastore.zt:9996` (`ML-KEM-1024 + ML-DSA-65/87`, `zap_only_mode=true`) — zero Go sidecar, zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links, zero HTTP/gRPC/legacy TCP (`:9440`) |
+| **Unified Quasar `HZQ2` ZapDB Plane (`0x03 Datastore`)** | Coordinates embedded C++ Quasar `HZQ2` writer-lease HA (`src/Server/Zap/{Lease,Replica}`) and workload `0x03 Datastore` metadata over the 1× per-node `hanzod` ZapDB Storage Plane (`:9182` + `0600` UDS `/run/hanzo/zapdb.sock`) — zero Raft, zero ZooKeeper, zero ClickHouse Keeper |
 | **Native Object Tier (`S3::Zap`)** | Native Pure-PQ ZAP object client (`S3::Zap`, `zt://s3` / `zap+pq://s3-ha.zt:18901`) implementing all 15 `HanzoS3Object` operations — zero AWS SigV4, zero XML, zero HTTP S3 gateway |
 | **Native Auth (`IAM::Directory`)** | Native [Hanzo IAM](/docs/iam) authentication (`IAM::Directory` + `IAM::Verifier`) over UDS (`/run/hanzo/iam.sock`) or Pure-PQ ZAP (`iam.zt:9653`), `ML-DSA-65` verification, `SuperAdmin <=> !is_machine && owner == "admin"`, and automatic per-org `RowPolicy` isolation |
 | **Zero-Copy Streaming** | Native `ENGINE = Zap(...)` table engine subscribing directly to `:9182` (`0x6C`/`0x84`) with durable `0x67` compare-and-swap (CAS) cursors |

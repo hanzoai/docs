@@ -1,7 +1,7 @@
 ---
 icon: Cloud
 title: Hanzo Cloud
-description: Unified AI and infrastructure cloud plane (platform.hanzo.ai and api.hanzo.ai/v1/) — OpenAPI discovery, MCP server, managed data services, Compute Pools (admin.hanzo.ai), Sites plane, and zero-downtime canary rollouts (cd.hanzo.ai).
+description: Unified AI and infrastructure cloud plane (platform.hanzo.ai and api.hanzo.ai/v1/) — single :9653 Pure-PQ ZAP port on stateless cloud, embedded hanzoai/oci + hanzoai/pkg plugins, 1x per-node Quasar HZQ2 ZapDB storage plane, on-demand microVMs, and S3 SPA hosting.
 ---
 
 # Hanzo Cloud
@@ -40,23 +40,24 @@ curl -s https://api.hanzo.ai/v1/openapi.json | jq '.info'
 
 ## Managed Infrastructure Planes
 
-Hanzo Cloud provisions one shared, multi-tenant, high-availability instance of each core engine — secured internally over [Hanzo ZT](/docs/zt) (`.zt`) with Pure-PQ TLS 1.3 (`MLKEM1024` + `ML-DSA-65`) and native binary [ZAP](/docs/zap):
+Hanzo Cloud runs **stateless `cloud` binaries on a single `:9653` Pure-PQ ZAP port** (`ML-KEM-1024` + `ML-DSA-65/87`, zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links) backed by **1× per-node unified ZapDB Storage Plane** (`hanzod :9182` + `0600` UDS `/run/hanzo/zapdb.sock`) over **Quasar `HZQ2`** (zero Raft, zero BoltDB, zero separate KV or broker pods):
 
 | Domain | Products | Key Surfaces |
 |---|---|---|
-| **Data & Storage** | [Hanzo SQL](/docs/sql), [Hanzo Datastore](/docs/datastore), [Hanzo S3](/docs/s3), [Hanzo VFS](/docs/vfs), [Hanzo KV](/docs/kv), [Hanzo Base](/docs/base) | `sql.zt`, `datastore.zt`, `s3.zt`, `kv.zt`, `/v1/base`, `/v1/s3`, `/v1/kv` |
-| **Messaging & Events** | [Hanzo PubSub](/docs/pubsub), [Events](/docs/events) | `pubsub.zt`, `/v1/pubsub`, `/v1/event` |
-| **Compute & Runtimes** | [Hanzo VM](/docs/vm), [Hanzo K8s](/docs/k8s), [Hanzo Runner](/docs/runner), [Hanzo OS](/docs/os) | `RuntimeClass: vm`, `oci.hanzo.ai/hanzoai/runner`, `/v1/compute` |
-| **Identity, Secrets & Mesh** | [Hanzo IAM](/docs/iam), [Hanzo KMS](/docs/kms), [Hanzo ZT](/docs/zt) | `hanzo.id`, `kms.hanzo.ai`, `.zt` Zero-Trust fabric |
-| **Edge, Ingress & O11y** | [Hanzo Edge](/docs/edge), [Hanzo Ingress](/docs/ingress), [Hanzo O11y](/docs/o11y) | `api.hanzo.ai`, `platform.hanzo.ai/o11y`, S3 Sites plane |
+| **Unified ZapDB Plane (`hanzod :9182` + `/run/hanzo/zapdb.sock`)** | [Hanzo KV](/docs/kv) (`0x01`, ZAP `302`, `hanzoai/kv` unified client; `hanzoai/kv-v1` archived), [Hanzo SQL](/docs/sql) (`0x02`, `zap_tam`, ZAP `304..=308`), [Hanzo Datastore](/docs/datastore) (`0x03`), **Ledger** (`0x04`), [Hanzo PubSub / Hanzo Streams](/docs/pubsub) (`0x05`, ZAP `310..=315`) | `kv.zt:9182`, `pubsub.zt:9182`, `sql.zt:5432`, `datastore.zt:9996`, `zap+unix:///run/hanzo/zapdb.sock` (`0600`) |
+| **Object & Virtual Storage** | [Hanzo S3](/docs/s3), [Hanzo VFS](/docs/vfs), [Hanzo Base](/docs/base) | `s3.zt:18901`, `/v1/base`, `/v1/s3` |
+| **Zero-Extra-Pod Embedded Plugins** | `hanzoai/oci` (`oci.hanzo.ai`), `hanzoai/pkg` (`pkg.hanzo.ai`: pure-Go npm/Bun, Go proxy, Cargo sparse, PyPI, generic), IAM, KMS, Commerce, DNS | Embedded directly in stateless `cloud` (`:9653` Pure-PQ ZAP) — zero extra registry or sidecar pods |
+| **On-Demand MicroVMs & Compute** | [Hanzo VM](/docs/vm), [Hanzo K8s](/docs/k8s) (`~/.hanzo/kube.yml`), [Hanzo Runner](/docs/runner), [Hanzo OS](/docs/os) | On-demand `ssh-worker`, `git-worker`, `ci-worker`, `sandbox` microVMs (`RuntimeClass: vm`), `/v1/compute` |
+| **Identity, Secrets & Mesh** | [Hanzo IAM](/docs/iam), [Hanzo KMS](/docs/kms), [Hanzo ZT](/docs/zt) | `hanzo.id`, `kms.hanzo.ai`, `.zt` Pure-PQ Zero-Trust fabric |
+| **Edge, Ingress, SPAs & O11y** | [Hanzo Edge](/docs/edge), [Hanzo Ingress](/docs/ingress), [Hanzo O11y](/docs/o11y), [Hanzo SPA](/docs/spa) | `api.hanzo.ai`, `platform.hanzo.ai/o11y`; static SPAs (`o11y-web`, etc.) served via `hanzoai/spa` on Hanzo S3 |
 | **Intelligence & Agents** | [Models](/docs/models), [Agents](/docs/agents), [MCP](/docs/mcp), [Science](/docs/science) | Zen / Enso / Kai models, `/v1/ai`, `/v1/agent`, `/v1/mcp` |
 
 ---
 
-## Compute Pools (`admin.hanzo.ai`) & Sites Plane
+## Compute Pools (`admin.hanzo.ai`) & S3 SPA Sites Plane
 
-- **Compute Pools (`admin.hanzo.ai`):** SuperAdmin operators (`owner == "admin"`) manage bare-metal GPU and CPU pools, inspect node utilization and `RuntimeClass: vm` capacity, and schedule managed workloads without touching raw cluster sockets directly.
-- **Sites Plane:** Static frontends and documentation exports build on [Hanzo Runner](/docs/runner) and publish directly as immutable content-addressed releases on [Hanzo S3](/docs/s3), served globally by [Hanzo Edge](/docs/edge).
+- **Compute Pools (`admin.hanzo.ai`):** SuperAdmin operators (`owner == "admin"`) manage bare-metal GPU and CPU pools, inspect node utilization and `RuntimeClass: vm` capacity, and schedule on-demand `ssh-worker`, `git-worker`, `ci-worker`, and `sandbox` microVMs without touching raw cluster sockets directly.
+- **Zero-Extra-Pod Registries & Static SPAs:** `hanzoai/oci` (`oci.hanzo.ai`) and `hanzoai/pkg` (`pkg.hanzo.ai`, pure-Go npm/Bun, Go proxy, Cargo sparse, PyPI, and generic packages) run embedded inside `cloud`, while static SPAs (`o11y-web`, docs, consoles) build via [`hanzoai/spa`](/docs/spa) and publish directly as immutable content-addressed releases on [Hanzo S3](/docs/s3), served globally by [Hanzo Edge](/docs/edge).
 
 ---
 

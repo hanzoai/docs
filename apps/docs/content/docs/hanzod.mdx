@@ -6,12 +6,21 @@ description: Install and run hanzod in the background on macOS, Linux, and Windo
 
 # Hanzo Node (`hanzod`) & Device Linking
 
-**`hanzod`** (`hanzo node`) is the per-machine Hanzo daemon (`127.0.0.1:3690` daemon API,
-`127.0.0.1:9188` local Pure-PQ `.zt` browser bridge for Hanzo Extension `v1.9.37+`,
-`:3692` Strict Pure-PQ native binary ZAP `0x82`/`0x83`/`0x84` with `ML-KEM-1024` + `ML-DSA-65` and empty ALPN, `:9182`
-Quasar HA & native `hanzo-dns` `.zt` / `<dest_hash>.rns.zt` resolver per [HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts),
-`:9630` sovereign L1 RPC, `:9631` P2P — zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero `etcd`/`kine`, zero `ZooKeeper`/`NuRaft`, zero sidecars). Leave `hanzod` running in the
-background and your machine automatically links to your Hanzo org:
+**`hanzod`** (`hanzo node`) is the per-machine Hanzo daemon hosting the **1× per-node unified ZapDB Storage Plane** (`:9182` Pure-PQ ZAP + `0600` UDS `/run/hanzo/zapdb.sock`) over **Quasar `HZQ2`** — zero Raft, zero BoltDB, zero separate KV or broker pods, zero `gRPC`, zero `ttrpc`, zero `ZAP-HTTP`, zero `etcd`/`kine`, zero `ZooKeeper`/`NuRaft`, zero sidecars. It also exposes `127.0.0.1:3690` (daemon API), `127.0.0.1:9188` (local Pure-PQ `.zt` browser bridge for Hanzo Extension `v1.9.37+`), `:3692` (Strict Pure-PQ native binary ZAP `0x82`/`0x83`/`0x84` with `ML-KEM-1024` + `ML-DSA-65/87`, empty ALPN, zero hybrid `X25519MLKEM768` on internal links), native `hanzo-dns` `.zt` / `<dest_hash>.rns.zt` resolution ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)), `:9630` sovereign L1 RPC, and `:9631` P2P.
+
+### Unified Per-Node ZapDB Storage Plane (`:9182` + `/run/hanzo/zapdb.sock`)
+
+Every node runs exactly **one** `hanzod` ZapDB instance replicated via **Quasar `HZQ2`** serving all five core storage and streaming workloads over `zap+pq://<node>.zt:9182` (100% Pure-PQ `ML-KEM-1024` + `ML-DSA-65/87`, zero plaintext internal listeners) and same-node `0600` UDS `zap+unix:///run/hanzo/zapdb.sock`:
+
+| Workload ID | Service | ZAP Opcodes | Role |
+|---|---|---|---|
+| **`0x01`** | [Hanzo KV](/docs/kv) | `302` (`ZAP_MSG_KV_BIN`) | Linearizable KV, leases (`CASDEL`/`CASEXTEND`), rate limits (`RATELIMIT`), unified `hanzoai/kv` client (`hanzoai/kv-v1` archived) |
+| **`0x02`** | [Hanzo SQL](/docs/sql) | `304..=308` (`zap_tam`) | Relational table access method (`zap_tam`) and `sqlha` writer leases |
+| **`0x03`** | [Hanzo Datastore](/docs/datastore) | Quasar `HZQ2` / ZAP | Columnar OLAP coordination, writer leases, and stream cursors |
+| **`0x04`** | **Ledger** | Quasar `HZQ2` / ZAP | Double-entry financial ledger state and settlement outboxes |
+| **`0x05`** | [Hanzo PubSub / Hanzo Streams](/docs/pubsub) | `310..=315` | Durable topic fan-out, consumer groups, ordered streams, and DLQ replay |
+
+Leave `hanzod` running in the background and your machine automatically links to your Hanzo org:
 
 - **Browser `.zt` bridge (`127.0.0.1:9188`)** — pairs with **Hanzo Extension (`v1.9.37+`)** via a `.zt`-only PAC rule (all other traffic `DIRECT`) so `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and `<dest_hash>.rns.zt` open natively in Chrome/Brave/Arc/Firefox with zero VPN or OS DNS edits, tenant-keyed `(caller_org, caller_sub, qname)` caches, blind `NXDOMAIN`, and double IAM enforcement at resolve + Pure-PQ mTLS 1.3 connect time.
 
@@ -283,7 +292,7 @@ ssh <user>@<node>.ssh.zt
 
 ## Rootless MicroVM Workloads with OS-Native GPU Acceleration (`hanzo vm` + `hanzod`) [#native-microvm-workloads]
 
-Any joined machine can run rootless, hardware-isolated microVMs (`hanzo vm` / `hanzo-vm`) with OS-native GPU acceleration — zero `bwrap`, zero `containerd`, zero `ttrpc`, controlled exclusively over Pure-PQ binary ZAP (`zap+unix://`, `zap+vsock://`, `zap+pq://`):
+Any joined machine can run rootless, hardware-isolated microVMs (`hanzo vm` / `hanzo-vm`) — including on-demand **`ssh-worker`**, **`git-worker`**, **`ci-worker`**, and **`sandbox`** classes — with OS-native GPU acceleration, zero `bwrap`, zero `containerd`, zero `ttrpc`, controlled exclusively over Pure-PQ binary ZAP (`zap+unix://`, `zap+vsock://`, `zap+pq://`):
 
 ### Per-OS Hypervisor & GPU Acceleration Matrix
 

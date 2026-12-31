@@ -5,7 +5,7 @@ description: Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, empty ALPN), Per-O
 
 # Post-Quantum Cryptography
 
-ZAP enforces **Strict Pure-PQ** cryptography unconditionally across `zap+pq://`, `.zt` services, `.rns.zt` peers, and Quasar consensus ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)). There is no classical fallback and no hybrid `X25519` negotiation on Pure-PQ ZAP links.
+ZAP enforces **100% Pure-PQ** (`ML-KEM-1024` + `ML-DSA-65/87`) cryptography unconditionally across `zap+pq://`, stateless `cloud` (`:9653`), the per-node Quasar `HZQ2` ZapDB Storage Plane (`hanzod :9182`), `.zt` services, `.rns.zt` peers, and Quasar consensus ([HIP-1482](https://hips.hanzo.ai/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts)). There are **zero plaintext internal listeners**, **zero classical fallback**, and **zero hybrid `X25519MLKEM768` negotiation** on internal Pure-PQ ZAP links.
 
 ## Cryptographic Suite
 
@@ -108,7 +108,7 @@ client = await connect_pq("zap+pq://iam.zt:9653", identity)
 
 ## Security Properties
 
-1. **Zero Classical Fallback:** Pure-PQ ZAP listeners reject classical RSA/ECDSA/X25519 handshakes fail-closed.
+1. **Zero Plaintext & Zero Hybrid Downgrade:** Internal Pure-PQ ZAP listeners (including stateless `cloud :9653` and `hanzod :9182`) reject plaintext, classical RSA/ECDSA/X25519, and hybrid `X25519MLKEM768` handshakes fail-closed.
 2. **Empty ALPN:** Disables HTTP protocol negotiation on `zap+pq://` sockets so raw `0x82`/`0x83`/`0x84` frames start on byte 0 after the TLS handshake.
 3. **Zeroization:** Private ML-DSA-65 and ML-KEM-1024 key buffers are zeroized immediately on drop.
 4. **Constant-Time Primitives:** All lattice operations run in constant time without secret-dependent branches.

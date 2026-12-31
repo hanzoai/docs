@@ -1,21 +1,22 @@
 ---
 title: "Hanzo KV"
-description: "Shared Quasar-replicated ZapDB key-value store embedded in hanzod (:9182) over Pure-PQ binary ZAP (opcode 302) with atomic CASDEL, CASEXTEND, RATELIMIT, and PUBLISH."
+description: "Unified Quasar HZQ2 ZapDB key-value workload (0x01 KV) embedded in hanzod (:9182 + 0600 UDS /run/hanzo/zapdb.sock) over 100% Pure-PQ binary ZAP (opcode 302) with the unified hanzoai/kv client."
 ---
 
 # Hanzo KV (`hanzo-kv`)
 
 **Hanzo KV** is Hanzo's linearizable, sub-millisecond key-value, distributed lease, rate-limiting, and pub/sub store.
 
-In production, Hanzo runs **one shared Quasar-replicated ZapDB KV per node**, embedded natively inside [`hanzod`](/docs/hanzod) on **`:9182`** (`kv.zt:9182`) over Strict Pure-PQ binary [ZAP](/docs/zap) using opcode **`ZAP_MSG_KV_BIN = 302`**. Separate standalone Valkey/Redis pod fleets are retired.
+In production, Hanzo runs **1× per-node unified ZapDB Storage Plane** embedded natively inside [`hanzod`](/docs/hanzod) on **`:9182`** (`kv.zt:9182`) and same-node **`0600` UDS `/run/hanzo/zapdb.sock`** over **Quasar `HZQ2`** — zero Raft, zero BoltDB, and zero separate KV pods. **Hanzo KV** (`0x01 KV`) uses 100% Pure-PQ binary [ZAP](/docs/zap) (`ML-KEM-1024` + `ML-DSA-65/87`, opcode **`ZAP_MSG_KV_BIN = 302`**) via the unified **`hanzoai/kv`** client (`hanzoai/kv-v1` is archived).
 
-> For the full operator, Quasar HA, Pure-PQ binary ZAP (`302`), and SDK reference, see **[Hanzo KV Documentation](/docs/kv)** and **[hanzo.ai/kv](https://hanzo.ai/kv)**.
+> For the full operator, Quasar `HZQ2` 5-workload ZapDB plane, Pure-PQ binary ZAP (`302`), and SDK reference, see **[Hanzo KV Documentation](/docs/kv)** and **[hanzo.ai/kv](https://hanzo.ai/kv)**.
 
 ## Highlights
 
-- **One Shared Quasar-Replicated ZapDB KV per Node:** Embedded directly in `hanzod` (`:9182`, `DomainDataKV = 0x48410004`) on top of native **ZapDB** (`lux.network/zapdb` in Go, `lux-rs/zapdb` in Rust).
-- **Pure-PQ Binary ZAP (`ZAP_MSG_KV_BIN = 302`):** Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, empty ALPN) anchored to `/etc/hanzo/pki/ca.crt` with zero JSON/base64 inside binary frames and zero plaintext TCP.
-- **Native Atomic Operations:** Linearizable `GET`, `SET`, `DEL`, `CASDEL`, `CASEXTEND`, `RATELIMIT`, and `PUBLISH` executed directly inside the Quasar ZapDB state machine.
+- **1× Per-Node Unified ZapDB Storage Plane:** Embedded directly in `hanzod` (`:9182` + `0600` UDS `/run/hanzo/zapdb.sock`) over **Quasar `HZQ2`** (`lux.network/zapdb` in Go, `lux-rs/zapdb` in Rust), unifying `0x01 KV` (ZAP `302`), `0x02 SQL` (`zap_tam`, ZAP `304..=308`), `0x03 Datastore`, `0x04 Ledger`, and `0x05 Hanzo PubSub / Hanzo Streams` (ZAP `310..=315`).
+- **100% Pure-PQ Binary ZAP (`ZAP_MSG_KV_BIN = 302`):** Strict TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65/87`, empty ALPN) anchored to `/etc/hanzo/pki/ca.crt` with zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links, and zero JSON/base64 inside binary frames.
+- **Unified `hanzoai/kv` Client (`hanzoai/kv-v1` Archived):** Single client package supporting same-node `zap+unix:///run/hanzo/zapdb.sock` (`0600`) and cross-node `zap+pq://kv.zt:9182`.
+- **Native Atomic Operations:** Linearizable `GET`, `SET`, `DEL`, `CASDEL`, `CASEXTEND`, `RATELIMIT`, and `PUBLISH` executed directly inside the Quasar `HZQ2` ZapDB state machine.
 - **Unified Ecosystem Surface:** Powers Cloud `sdk/coord`, Gateway token-bucket rate limiting, feature-flag caching, distributed leases, and `/v1/kv`.
 
 ## Quick Start

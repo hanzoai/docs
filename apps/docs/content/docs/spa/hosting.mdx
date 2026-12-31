@@ -92,7 +92,7 @@ docker run --rm -p 3000:3000 \
 
 ## 4. Hanzo Ingress + Hanzo S3
 
-For managed or self-hosted Kubernetes clusters running [`hanzoai/ingress`](https://git.hanzo.ai/hanzoai/ingress) ([HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard)):
+For managed or self-hosted Kubernetes clusters running [`hanzoai/ingress`](https://git.hanzo.ai/hanzoai/ingress) ([HIP-0068](https://hips.hanzo.ai/hip-0068-ingress-standard)), production static SPAs — including `o11y-web`, platform consoles, and docs — compile via `hanzoai/spa` and serve directly from **Hanzo S3** with zero extra frontend pods:
 
 1. **Container backend:** Deploy the digest-pinned scratch `ghcr.io/hanzoai/spa` image behind `hanzoai/ingress`, routing `/v1/*` to `hanzoai/gateway` / `hanzoai/cloud` and `/` to the SPA service.
 2. **S3 static plugin:** Upload hashed `assets/` first (immutable cache header), then upload `index.html`, `404.html`, and `config.json` (`no-cache`) to your `hanzoai/s3` bucket prefix served by the `hanzoai/ingress` static plugin:

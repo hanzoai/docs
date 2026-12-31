@@ -1,14 +1,14 @@
 ---
 icon: Send
-title: Hanzo PubSub
-description: Durable low-latency event bus with topic fan-out, consumer groups, ordered partitions, and dead-letter replay over Pure-PQ binary ZAP on pubsub.zt.
+title: Hanzo PubSub & Streams
+description: Durable low-latency event bus and streams (workload 0x05) embedded in the per-node Quasar HZQ2 ZapDB storage plane (hanzod :9182 + 0600 UDS /run/hanzo/zapdb.sock) over 100% Pure-PQ binary ZAP (opcodes 310..=315).
 ---
 
-# Hanzo PubSub
+# Hanzo PubSub & Hanzo Streams
 
-**Hanzo PubSub** (`hanzoai/pubsub`) is Hanzo's durable, low-latency event bus for internal service decoupling, multi-subscriber topic fan-out, partitioned consumer groups, and deterministic dead-letter replay.
+**Hanzo PubSub** / **Hanzo Streams** (`hanzoai/pubsub`) is Hanzo's durable, low-latency event bus and streaming engine for internal service decoupling, multi-subscriber topic fan-out, partitioned consumer groups, and deterministic dead-letter replay.
 
-All inter-service event streams run over Pure-PQ binary [ZAP](/docs/zap) on `pubsub.zt` (`MLKEM1024` + `ML-DSA-65` mutual TLS anchored to `/etc/hanzo/pki/ca.crt`), while external producers and browsers ingest product events through `/v1/event` (see [Events](/docs/events)) and `/v1/pubsub`.
+In production, **Hanzo PubSub / Hanzo Streams** runs natively as workload **`0x05`** inside the **1× per-node unified ZapDB Storage Plane** embedded in [`hanzod`](/docs/hanzod) on **`:9182`** (`pubsub.zt:9182`) and same-node **`0600` UDS `/run/hanzo/zapdb.sock`** over **Quasar `HZQ2`** — zero Raft, zero BoltDB, and zero standalone broker pods. All internal pub/sub and stream traffic uses **100% Pure-PQ binary [ZAP](/docs/zap)** (`ML-KEM-1024` + `ML-DSA-65/87`, opcodes **`310..=315`**, zero plaintext internal listeners, zero hybrid `X25519MLKEM768` on internal links), while external producers and browsers ingest product events through `/v1/event` (see [Events](/docs/events)) and `/v1/pubsub`.
 
 - **Product overview:** [hanzo.ai/pubsub](https://hanzo.ai/pubsub)
 - **OpenAPI reference:** [PubSub API](/docs/openapi/pubsub)
@@ -21,11 +21,12 @@ All inter-service event streams run over Pure-PQ binary [ZAP](/docs/zap) on `pub
 
 | Feature | Behavior |
 |---|---|
-| **Topic Fan-Out** | Publish once to a logical topic (`orders.created`, `ci.runs`, `agent.telemetry`); fan out independently to every subscribed consumer group |
+| **Unified ZapDB Workload (`0x05`)** | Runs natively inside the 1× per-node `hanzod` Quasar `HZQ2` ZapDB Storage Plane (`:9182` + `0600` UDS `/run/hanzo/zapdb.sock`) alongside `0x01 KV`, `0x02 SQL` (`zap_tam`), `0x03 Datastore`, and `0x04 Ledger` — zero separate broker fleet |
+| **Pure-PQ Binary ZAP (`310..=315`)** | Dedicated binary ZAP opcodes `310..=315` over `zap+pq://pubsub.zt:9182` (`ML-KEM-1024` + `ML-DSA-65/87`, empty ALPN) or same-node `zap+unix:///run/hanzo/zapdb.sock` (`0600`) |
+| **Topic Fan-Out** | Publish once to a logical subject (`orders.created`, `ci.runs`, `agent.telemetry`); fan out independently to every subscribed consumer group |
 | **Consumer Groups & Ordering** | Partition-keyed strict ordering with automatic rebalancing, explicit `ACK`/`NACK`, and configurable visibility deadlines |
 | **Dead-Letter Queues & Replay** | Messages exceeding `max_deliveries` route atomically to `<topic>.dlq` with full failure metadata and one-command time-range or offset replay |
-| **Durable Log Tiering** | Replicated Quasar consensus log on local NVMe with cold segment archival to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`) |
-| **Pure-PQ Binary ZAP (`pubsub.zt`)** | Zero-copy binary framing over `zap+pq://pubsub.zt:9654` with `ML-DSA-65` mutual authentication |
+| **Durable Log Tiering** | Replicated **Quasar `HZQ2`** log on local NVMe ZapDB with cold segment archival to [Hanzo S3](/docs/s3) (`zap+pq://s3.zt:18901`) |
 
 ---
 
@@ -63,7 +64,8 @@ func main() {
     ctx := context.Background()
 
     client, err := pubsub.Connect(ctx, pubsub.Config{
-        Endpoint: "zap+pq://pubsub.zt:9654",
+        // Same-node 0600 UDS ("zap+unix:///run/hanzo/zapdb.sock") or cross-node Pure-PQ ZAP:
+        Endpoint: "zap+pq://pubsub.zt:9182",
         CAFile:   "/etc/hanzo/pki/ca.crt",
         CertFile: "/etc/hanzo/pki/client/tls.crt",
         KeyFile:  "/etc/hanzo/pki/client/tls.key",
@@ -109,7 +111,7 @@ func main() {
 
 <Cards>
   <Card title="Events" href="/docs/events" description="Public /v1/event ingest endpoint, publishable keys, and batch receipts." />
-  <Card title="Hanzo KV" href="/docs/kv" description="Sub-millisecond in-memory streams, locks, and ephemeral pub/sub over kv.zt." />
+  <Card title="Hanzo KV" href="/docs/kv" description="Workload 0x01 KV on the same per-node Quasar HZQ2 ZapDB plane (:9182 / zapdb.sock)." />
   <Card title="PubSub OpenAPI Reference" href="/docs/openapi/pubsub" description="HTTP management endpoints under /v1/pubsub." />
-  <Card title="ZAP Protocol" href="/docs/zap" description="Pure-PQ zero-copy binary transport used by pubsub.zt." />
+  <Card title="ZAP Protocol" href="/docs/zap" description="Pure-PQ zero-copy binary transport (opcodes 310..=315) powering Hanzo PubSub & Hanzo Streams." />
 </Cards>

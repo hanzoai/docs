@@ -87,17 +87,17 @@ The house vocabulary. None of these is guessable, so each gets a sentence.
 | **Pack** | The zero-configuration builder that turns a repository into a deployable image. |
 | **egress** | Outbound traffic. In billing it is the per-gigabyte charge; in architecture it is the one process permitted to make outbound calls holding a credential. |
 | **HIP** | Hanzo Improvement Proposal — a numbered design document. |
-| **Lux Consensus** | Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`) providing ordered finality with a post-quantum certificate profile. |
-| **Hanzo HA** | Infrastructure coordination framework (`hanzoai/ha` / embedded in `hanzod`): membership, topology, placement, writer leases, and monotonic fencing epochs backed by Lux Consensus. |
-| **Kine** | Kubernetes etcd-compatible adapter (`hanzoai/kine`) backed by Quasar+ZAP coordination. |
+| **Lux Consensus** | Quasar `HZQ2` consensus algorithms (`lux.network/consensus/protocol/quasar`, `luxdao`) providing ordered finality with a post-quantum certificate profile — zero Raft. |
+| **Hanzo HA / ZapDB** | 1× per-node unified **Quasar `HZQ2`** ZapDB Storage Plane (`hanzod :9182` + `0600` UDS `/run/hanzo/zapdb.sock`, `lux.network/zapdb`) serving membership, placement, writer leases, K8s API state, and all 5 workloads (`0x01 KV` ZAP `302`, `0x02 SQL` `zap_tam` ZAP `304..=308`, `0x03 Datastore`, `0x04 Ledger`, `0x05 Hanzo PubSub / Hanzo Streams` ZAP `310..=315`) — zero Raft, zero BoltDB, zero `etcd`/`kine`. |
+| **Hanzo PubSub / Hanzo Streams** | Durable topic fan-out, consumer groups, ordered streams, and DLQ replay running as workload `0x05` on the per-node Quasar `HZQ2` ZapDB plane (`:9182`, ZAP opcodes `310..=315`). |
 | **Universe** | Desired state repository (`charts/app`, `inventory/services.yaml`, `releases/lockfile.yaml`, and composable `profiles/`). |
 | **Operator** | Workload lifecycle reconciliation, promotion, and repair (`hanzoai/operator` / Hanzo CD). |
 | **Ingress** | Unified L4/L7 edge and cluster networking plane (`hanzoai/ingress`, retiring and absorbing standalone `hanzo-ha-proxy`). |
 | **Gateway** | Stateless API trust boundary (`hanzoai/gateway`: credential verification, identity header minting, policy, rate limits). |
-| **Cloud** | Application runtime (`hanzoai/cloud`: single binary hosting embedded and lazy plugins including IAM, KMS, Commerce, DNS, and Skills). |
-| **Quasar** | The Lux Consensus engine with a post-quantum certificate profile. |
-| **zt** | Hanzo Zero Trust — the IAM-authenticated, post-quantum overlay network (`hanzo link`, `git.zt`, `ssh.zt`). Zero public port 22, zero `cloudflared`. |
-| **Factory** | Hanzo's IAM-native Git host, package registry (`oci.hanzo.ai`), and CI/CD plane (`git.hanzo.ai` / `factory.hanzo.ai`). Git-over-SSH runs fail-closed over `git.zt` via `hanzo-git-ssh` (FIPS 203 ML-KEM KEX + FIPS 204 ML-DSA keys). |
+| **Cloud** | Stateless application runtime (`hanzoai/cloud`: single binary on one `:9653` Pure-PQ ZAP port hosting embedded IAM, KMS, Commerce, DNS, Skills, `hanzoai/oci` (`oci.hanzo.ai`), and `hanzoai/pkg` (`pkg.hanzo.ai`) — zero extra pods). |
+| **Quasar** | The Lux Consensus `HZQ2` engine with a Strict Pure-PQ (`ML-KEM-1024` + `ML-DSA-65/87`) certificate profile. |
+| **zt** | Hanzo Zero Trust — the IAM-authenticated, 100% Pure-PQ overlay network (`hanzo link`, `git.hanzo.zt`, `ssh.zt`). Zero public port 22, zero `cloudflared`, zero hybrid `X25519MLKEM768` on internal links. |
+| **Factory** | Hanzo's IAM-native Git host, embedded OCI & package registries (`oci.hanzo.ai` + `pkg.hanzo.ai`), and CI/CD plane (`git.hanzo.ai` / `factory.hanzo.ai`). Git-over-SSH runs fail-closed over `git.hanzo.zt` via `hanzo-git-ssh` (FIPS 203 ML-KEM-1024 + FIPS 204 ML-DSA-65/87). |
 | **hrok** | Hanzo's native zrok sharing layer over `zt` (`hanzo link <port>` → `https://<token>.share.hanzo.ai`, provisioned server-side via `POST /v1/share/enable`). |
 
 ## Distribution and storage

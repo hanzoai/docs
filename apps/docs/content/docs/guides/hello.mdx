@@ -4,7 +4,7 @@ description: "Verify gateway credentials, wire /v1/iam OIDC auth, /v1/kms secret
 icon: Rocket
 ---
 
-Build, verify, and ship a production multi-tenant AI application end-to-end: confirm gateway reachability and key scopes, load encrypted secrets from **Hanzo KMS**, publish durable **JetStream PubSub** events, and deploy static + serverless workloads to **Hanzo Sites & Zero-Trust K8s**.
+Build, verify, and ship a production multi-tenant AI application end-to-end: confirm gateway reachability and key scopes, load encrypted secrets from **Hanzo KMS**, publish durable **Hanzo PubSub / Hanzo Streams** events, and deploy static + serverless workloads to **Hanzo Sites & Zero-Trust K8s**.
 
 ## 1. Verify Gateway Reachability & API Key Scope
 
@@ -101,7 +101,7 @@ curl -X POST https://api.hanzo.ai/v1/mcp \
 </Tab>
 </Tabs>
 
-## 2. Wire IAM OIDC, KMS Secrets & JetStream PubSub
+## 2. Wire IAM OIDC, KMS Secrets & Hanzo PubSub / Hanzo Streams
 
 Every service in your app shares one identity plane (`/v1/iam`), reads zero-trust runtime secrets from `/v1/kms`, and emits asynchronous domain events over `/v1/pubsub`:
 
@@ -111,7 +111,7 @@ Every service in your app shares one identity plane (`/v1/iam`), reads zero-trus
 # Store encrypted project secrets in Hanzo KMS
 hanzo kms secrets set WEBHOOK_SIGNING_SECRET "whsec_prod_..."
 
-# Publish a durable JetStream event for background workers
+# Publish a durable Hanzo Streams event for background workers
 hanzo pubsub publish app.deployments '{"project":"acme-web","env":"production"}'
 ```
 </Tab>
@@ -152,7 +152,7 @@ curl -fsSL https://api.hanzo.ai/v1/iam/.well-known/openid-configuration
 curl -fsSL https://api.hanzo.ai/v1/kms/secrets/acme-web \
   -H "Authorization: Bearer $HANZO_API_KEY"
 
-# Publish a JetStream event
+# Publish a Hanzo PubSub / Hanzo Streams event
 curl -X POST https://api.hanzo.ai/v1/pubsub/publish \
   -H "Authorization: Bearer $HANZO_API_KEY" \
   -H "Content-Type: application/json" \

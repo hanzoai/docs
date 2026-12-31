@@ -11,8 +11,8 @@ description: "Hanzo Datastore v27.1.0 — petabyte-scale columnar OLAP engine on
 
 ## Highlights (`v27.1.0`)
 
-- **Single Pure-PQ ZAP Port (`:9996`):** `MLKEM1024 + ML-DSA-65` with `zap_only_mode=true` — zero Go sidecar, zero HTTP/gRPC/legacy TCP/MySQL/Postgres ports.
-- **Embedded C++ Quasar Writer-Lease HA:** Built directly into `src/Server/Zap/{Lease,Replica}` with zero ZooKeeper and zero ClickHouse Keeper.
+- **Single Pure-PQ ZAP Port (`:9996`):** `ML-KEM-1024 + ML-DSA-65/87` with `zap_only_mode=true` — zero Go sidecar, zero plaintext internal listeners, zero hybrid `X25519MLKEM768`, zero HTTP/gRPC/legacy TCP ports.
+- **Unified Quasar `HZQ2` ZapDB Plane (`0x03 Datastore`):** Embedded C++ Quasar `HZQ2` writer-lease HA (`src/Server/Zap/{Lease,Replica}`) integrated with the 1× per-node `hanzod` ZapDB Storage Plane (`:9182` + `0600` UDS `/run/hanzo/zapdb.sock`) — zero Raft, zero ZooKeeper, zero ClickHouse Keeper.
 - **Native Pure-PQ `S3::Zap` (`:18901`):** Direct `zt://s3` / `zap+pq://s3-ha.zt:18901` object client implementing all 15 `HanzoS3Object` operations with zero AWS SigV4/XML.
 - **Native `IAM::Directory` + `IAM::Verifier`:** UDS (`/run/hanzo/iam.sock`) / Pure-PQ ZAP (`iam.zt:9653`) `ML-DSA-65` auth, `SuperAdmin <=> !is_machine && owner == "admin"`, and automatic per-org `RowPolicy` isolation.
 - **Native `ENGINE = Zap(...)` Streaming:** Zero-copy subscription to `:9182` (`0x6C`/`0x84`) with durable `0x67` CAS cursors.

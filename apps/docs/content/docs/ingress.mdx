@@ -23,7 +23,7 @@ description: Unified L4/L7 Pure-PQ TLS 1.3 (MLKEM1024) + HTTP/3 + binary ZAP + .
 | **Native Binary ZAP & `/v1/ws` Bridge** | Proxies browser/client binary WebSocket (`/v1/ws`, `BinaryMessage` carrying ZAP frames) and L4 streams directly onto `zap+pq://` (`0x82`/`0x83`/`0x84`, empty ALPN) services — zero `gRPC`, zero `ZAP-HTTP`, zero sidecars |
 | **Quasar `pinned_writer` HA Routing** | Subscribes live to Quasar leader leases (`/hanzo/ha/sql/writer`) so L4 TCP routes (`sql.zt:5432`) track the single fenced primary instantaneously |
 | **Strict Upstream CA Verification** | Every `ServersTransport` binds `rootCAs` to `/etc/hanzo/pki/ca.crt` — unverified upstream TLS is rejected fail-closed |
-| **S3 Sites Static Engine** | Serves immutable static sites directly from [Hanzo S3](/docs/s3) content-addressed releases with instant atomic rollback |
+| **S3 Sites & Static SPAs** | Serves immutable static SPAs (`o11y-web`, docs, consoles) built by [`hanzoai/spa`](/docs/spa) directly from [Hanzo S3](/docs/s3) content-addressed releases with instant atomic rollback — zero extra frontend pods |
 | **Stateless Horizontal Scale** | Zero sticky sessions, zero JWT parsing or application logic inside ingress — identity verification lives exclusively in Gateway + [Hanzo IAM](/docs/iam) |
 
 ---
@@ -84,7 +84,7 @@ spec:
 
 ## Quasar `pinned_writer` L4 HA Routing
 
-Stateful primaries such as [Hanzo SQL](/docs/sql) (`sql.zt:5432`) publish their active writer lease in Quasar. Hanzo Ingress watches the lease over Pure-PQ ZAP (`:9182`, alongside embedded Quasar ZapDB KV on `ZAP_MSG_KV_BIN = 302`) and atomically swaps the active backend on failover, severing stale sockets to fenced nodes:
+Stateful primaries such as [Hanzo SQL](/docs/sql) (`sql.zt:5432`) publish their active writer lease in Quasar `HZQ2`. Hanzo Ingress watches the lease over Pure-PQ ZAP (`:9182` or same-node `0600` UDS `/run/hanzo/zapdb.sock`, on the unified 5-workload ZapDB Storage Plane alongside `0x01 KV` `ZAP_MSG_KV_BIN = 302`, `0x02 SQL` `zap_tam` `304..=308`, `0x03 Datastore`, `0x04 Ledger`, and `0x05 Hanzo PubSub / Hanzo Streams` `310..=315`) and atomically swaps the active backend on failover, severing stale sockets to fenced nodes:
 
 ```yaml
 apiVersion: ingress.hanzo.ai/v1alpha1

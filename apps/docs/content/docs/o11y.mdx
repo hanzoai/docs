@@ -22,7 +22,8 @@ description: Managed OpenTelemetry observability (platform.hanzo.ai/o11y) for di
 | **Pure-PQ Binary ZAP Ingest** | `zap+pq://o11y.zt:4319` | Zero-copy telemetry streaming from Hanzo services and `otel-collector` over `MLKEM1024` + `ML-DSA-65` |
 | **Standard OTLP / HTTP** | `https://o11y.hanzo.ai/v1/traces`, `/v1/metrics`, `/v1/logs` | Drop-in OpenTelemetry SDK compatibility authenticated with Hanzo IAM / API keys |
 | **OTLP / Native Internal** | `o11y.zt:4317` / `o11y.zt:4318` | Internal `.zt` mesh ingest verified against `/etc/hanzo/pki/ca.crt` |
-| **Analytical Storage** | [Hanzo Datastore](/docs/datastore) (`datastore.zt`) | Vectorized MergeTree tables with 1-minute materialized rollups and automated NVMe-to-[Hanzo S3](/docs/s3) tiering |
+| **Analytical Storage** | [Hanzo Datastore](/docs/datastore) (`datastore.zt:9996`, workload `0x03`) | Vectorized MergeTree tables with 1-minute materialized rollups and automated NVMe-to-[Hanzo S3](/docs/s3) tiering |
+| **Web Console (`o11y-web`)** | [`hanzoai/spa`](/docs/spa) on [Hanzo S3](/docs/s3) | Static SPA bundle compiled with `hanzoai/spa` and served directly from Hanzo S3 via [Hanzo Edge](/docs/edge) — zero extra frontend pods |
 
 ---
 
