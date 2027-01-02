@@ -13,7 +13,7 @@ want, and why none of them is called a loop.**
 |---|---|---|
 | **[auto](/docs/openapi/auto)** | workflows that run themselves, on a schedule or a webhook | `/v1/auto` |
 | **[flow](/docs/openapi/flow)** | saved workflows and **all executions** (`/v1/flow/runs` — sync DAG runs + durable async device runs) | `/v1/flow` (`/v1/flows`) |
-| **[workflow](/docs/openapi/workflow)** | the internal durable `hanzoai/tasks` engine underneath (worker claim wire) | `/v1/workflow` |
+| **[workflow](/docs/openapi/workflow)** | the internal durable `hanzoai/tasks` engine underneath (worker claim wire) | `/v1/flows/engine` |
 | **[agents](/docs/concepts/agents)** | a model deciding what to do next | `/v1/agent` |
 
 Pick by who decides the next step. **auto** and **flow**: you did, in advance.

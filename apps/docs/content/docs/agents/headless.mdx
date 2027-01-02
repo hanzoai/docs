@@ -114,7 +114,7 @@ Reading spends nothing.
 ```bash
 curl https://api.hanzo.ai/v1/billing/plans
 curl https://api.hanzo.ai/v1/billing/tier -H "Authorization: Bearer $HANZO_API_KEY"
-curl https://api.hanzo.ai/v1/allowance -H "Authorization: Bearer $HANZO_API_KEY"
+curl https://api.hanzo.ai/v1/billing/allowance -H "Authorization: Bearer $HANZO_API_KEY"
 ```
 
 - `GET /v1/billing/plans` needs no key: every plan with `slug`, `name`,
@@ -128,7 +128,7 @@ curl https://api.hanzo.ai/v1/allowance -H "Authorization: Bearer $HANZO_API_KEY"
   ```
 
   Compare only `effectiveAvailable` to zero; the others are its parts.
-- `GET /v1/allowance`: your free calls this period.
+- `GET /v1/billing/allowance`: your free calls this period.
 
   ```text
   {"plan", "limit", "used", "resets", "window", "pooled", "pool": {"state", "resets"}, "spent"}

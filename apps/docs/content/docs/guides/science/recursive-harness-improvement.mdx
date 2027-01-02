@@ -28,7 +28,7 @@ status: preview
 
 Local memory consolidation extracts reusable preferences without falling back to billed foreground models; Kai's `agent.learn@1` chooses `none`, `memory`, `experiment`, or `improvement` after verified tool turns; harness changes ship strictly as draft PRs validated on held-out evals.
 
-**Primary endpoint:** `GET /v1/research/runs` · **Status:** `preview` · **Level:** `fellow`
+**Primary endpoint:** `GET /v1/science/runs` · **Status:** `preview` · **Level:** `fellow`
 
 ## Run it across all four surfaces
 
@@ -73,7 +73,7 @@ print(AiApi(client).post_ai_feedback({"request_id": "chatcmpl-01J...", "signal":
 <Tab value="HTTP">
 ```bash
 # Inspect public research record and org 7-day trend
-curl -s "https://api.hanzo.ai/v1/research/runs?limit=5" | jq '.'
+curl -s "https://api.hanzo.ai/v1/science/runs?limit=5" | jq '.'
 curl -s "https://api.hanzo.ai/v1/eval/metrics?range=7d" \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```

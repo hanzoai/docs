@@ -1,6 +1,6 @@
 ---
 title: "Isolate customer orgs, Base stores, and entitlements"
-description: "Isolate customer organizations, Base datastores, and runtime plan entitlements via /v1/iam/organizations, /v1/base/bases/{org}, and /v1/entitlement/orgs/{org}."
+description: "Isolate customer organizations, Base datastores, and runtime plan entitlements via /v1/iam/organizations, /v1/base/bases/{org}, and /v1/billing/entitlement/orgs/{org}."
 product: business
 level: architect
 duration: 25 min
@@ -25,9 +25,9 @@ status: shipped
 
 ## Architecture & contract
 
-Resolve tenant entitlements server-side from IAM-verified org claims (`GET /v1/entitlement/orgs/{org}`) before opening Base queries (`/v1/base/bases/{org}`) or routing into paid model tiers.
+Resolve tenant entitlements server-side from IAM-verified org claims (`GET /v1/billing/entitlement/orgs/{org}`) before opening Base queries (`/v1/base/bases/{org}`) or routing into paid model tiers.
 
-**Primary endpoint:** `GET /v1/entitlement/orgs/{org}` · **Status:** `shipped` · **Level:** `architect`
+**Primary endpoint:** `GET /v1/billing/entitlement/orgs/{org}` · **Status:** `shipped` · **Level:** `architect`
 
 ## Run it across all four surfaces
 
@@ -73,7 +73,7 @@ print(BaseApi(client).get_base_bases_by_org("acme-corp"))
 curl -s https://api.hanzo.ai/v1/plan \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 
-curl -s https://api.hanzo.ai/v1/entitlement/orgs/acme-corp \
+curl -s https://api.hanzo.ai/v1/billing/entitlement/orgs/acme-corp \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 
 curl -s https://api.hanzo.ai/v1/base/bases/acme-corp \

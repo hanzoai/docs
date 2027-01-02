@@ -247,7 +247,7 @@ Key types and revocation: [Authentication](/docs/api-keys).
 Free costs nothing and needs no card, to sign up or to mint a key.
 
 - A wallet account: a small free allowance to try it. Read it live:
-  `GET /v1/allowance` and `GET /v1/billing/tier`.
+  `GET /v1/billing/allowance` and `GET /v1/billing/tier`.
 - A person on the Free plan: 50 requests a day through `enso-auto`, the
   default, and 50 Kai decisions a day.
 - Past it: 429 `free_plan_cap`. Wait for the reset, or top up and go on.
@@ -374,14 +374,14 @@ uv run --with numpy python harness/merge.py --kai $PWD/kai.json.gz --out $PWD/ou
 ```
 
 That is 33 requests, inside a person's Free plan; on a wallet account, read
-`GET /v1/allowance` first. `merge.py` writes
+`GET /v1/billing/allowance` first. `merge.py` writes
 `out/table.md` and `out/scores.json`, Kai beside Jev's recorded answers; Jev is
 never called. Three cases a suite checks the wiring, not the score. Without
 `--limit` it runs the whole harness, 9,499 requests, which needs a paid plan or
 credit.
 
 The published full runs read with no key:
-[app.phishing](https://api.hanzo.ai/v1/research/runs?org=hanzo&benchmark=app.phishing).
+[app.phishing](https://api.hanzo.ai/v1/science/runs?org=hanzo&benchmark=app.phishing).
 Swap the benchmark for `app.support_triage`, `jev.banking77_full`, `massive` or
 `decision.latency`. [hanzo.ai/benchmarks](https://hanzo.ai/benchmarks) draws
 them. The full request and response: [Decisions](/docs/decisions).
@@ -396,7 +396,7 @@ Every answer carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and
 | Before auth, per IP | 100 requests a second |
 | `/v1/decisions` with a credential, per org | 60,000 requests a minute |
 | Free chat, a person on the Free plan | 50 requests a day |
-| Free chat, a wallet account | a small free allowance: `GET /v1/allowance` |
+| Free chat, a wallet account | a small free allowance: `GET /v1/billing/allowance` |
 
 A refusal is 429. Wait for `X-RateLimit-Reset` or `Retry-After`. The free cap
 names itself:
@@ -488,7 +488,7 @@ with the team.
 account and organization, and mints a key (step 1).
 
 **What is free?** A wallet account gets a small free allowance to try it
-(`GET /v1/allowance`). A person on the Free plan gets 50 requests a day through
+(`GET /v1/billing/allowance`). A person on the Free plan gets 50 requests a day through
 `enso-auto` and 50 Kai decisions a day. Signing up and minting a key need no
 card.
 

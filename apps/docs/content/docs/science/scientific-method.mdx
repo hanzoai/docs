@@ -34,7 +34,7 @@ status: shipped
 
 ## Inspect live published research runs
 
-Hanzo's public research record is open to verify without a key at `GET https://api.hanzo.ai/v1/research/runs`:
+Hanzo's public research record is open to verify without a key at `GET https://api.hanzo.ai/v1/science/runs`:
 
 <Tabs items={['CLI', 'SDK', 'HTTP', 'MCP']}>
 <Tab value="CLI">
@@ -69,7 +69,7 @@ print(BenchmarkApi(client).get_benchmark_catalog())
 <Tab value="HTTP">
 ```bash
 # Public research runs (no API key required)
-curl -s "https://api.hanzo.ai/v1/research/runs?limit=5" | jq '.'
+curl -s "https://api.hanzo.ai/v1/science/runs?limit=5" | jq '.'
 
 # Canonical benchmark catalog
 curl -s https://api.hanzo.ai/v1/benchmark/catalog \

@@ -90,8 +90,8 @@ The left column is Stripe's product surface, not just its payments core.
 | Void, and the PDF | `POST /v1/billing/invoices/{id}/void`, `GET /v1/billing/invoices/{id}/pdf` |
 | Meter events and usage records | Priced by the rate authority at `/v1/commerce/rates/entries`, read back at `GET /v1/billing/usage` |
 | Credit grants | `GET /v1/billing/credits` for every grant, `GET /v1/billing/credit-balance` for what is spendable |
-| Active entitlements and features | `GET /v1/entitlement` (3), plus `GET /v1/commerce/store/access` per storefront |
-| Free-tier quota beside the composer | `GET /v1/allowance` (1) — reading it does not spend |
+| Active entitlements and features | `GET /v1/billing/entitlement` (3), plus `GET /v1/commerce/store/access` per storefront |
+| Free-tier quota beside the composer | `GET /v1/billing/allowance` (1) — reading it does not spend |
 | Billing portal | `GET /v1/team/billing/ui`, the session-gated wallet page |
 
 ### Ledger, reporting and events

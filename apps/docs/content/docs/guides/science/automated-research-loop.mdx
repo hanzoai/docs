@@ -1,6 +1,6 @@
 ---
 title: "Arm outcome-triggered research autopilot loops"
-description: "Subscribe durable automations on POST /v1/auto/automations to research improvement.reviewed events and inspect public research runs on GET /v1/research/runs."
+description: "Subscribe durable automations on POST /v1/auto/automations to research improvement.reviewed events and inspect public research runs on GET /v1/science/runs."
 product: science
 level: specialist
 duration: 25 min
@@ -8,7 +8,7 @@ prerequisites:
   - "A Hanzo secret key (`sk-...`)"
   - "Familiarity with [Research autopilot](/docs/science/research-autopilot)"
 objectives:
-  - "Query published research evidence at GET /v1/research/runs"
+  - "Query published research evidence at GET /v1/science/runs"
   - "Arm an event-driven automation triggered by research improvement.reviewed"
   - "Keep proposed patches gated behind permissions: ask and draft PR review"
 surfaces:
@@ -82,7 +82,7 @@ print(api.post_auto_automations({
 <Tab value="HTTP">
 ```bash
 # 1. Inspect public published research runs (no key required)
-curl -s "https://api.hanzo.ai/v1/research/runs?limit=5" | jq '.'
+curl -s "https://api.hanzo.ai/v1/science/runs?limit=5" | jq '.'
 
 # 2. Arm an outcome-triggered research automation
 curl -s -X POST https://api.hanzo.ai/v1/auto/automations \

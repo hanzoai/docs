@@ -35,7 +35,7 @@ status: shipped
 | **Command & Prompt Gating** | `POST /v1/decisions` (`agent.command-risk@1`), `POST /v1/risk/score` | Calibrated `allow < ask < deny` verdicts that can only tighten — never loosen — deterministic policy | `shipped` |
 | **Execution Isolation** | `POST /v1/sandbox/lease`, `POST /v1/sandbox/{id}/exec` | Untrusted code, exploits, and tool execution confined to ephemeral microVMs | `shipped` |
 | **Supply Chain & Trust** | `GET /v1/sbom/{ref}`, `GET /v1/trust/coverage/{framework}`, `GET /v1/compliance/status` | Container digest SBOMs, continuous SOC 2 / compliance control coverage | `shipped` |
-| **Zero-Trust Network** | `GET /v1/network/identities`, `GET /v1/network/services` | Identity-authenticated overlay networking with air-gapped self-hosting support | `shipped` |
+| **Zero-Trust Network** | `GET /v1/mesh/identities`, `GET /v1/mesh/services` | Identity-authenticated overlay networking with air-gapped self-hosting support | `shipped` |
 
 ## Explore Cybersecurity
 

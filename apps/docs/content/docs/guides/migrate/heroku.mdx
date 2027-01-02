@@ -110,7 +110,7 @@ be attached at create — it goes through add-domain and DNS verification first.
 | App webhooks | `/v1/webhook` (8) — the signing secret leaves the server on create and on rotate, never on a read |
 | Collaborators, teams, API keys | `/v1/iam` (159) |
 | Invoices and usage | `/v1/billing` (45) and `/v1/usage` (5) |
-| Private Space, Shield networking | `/v1/network` (4) for the org's overlay; every app already lands in its own `tenant-<org>` namespace |
+| Private Space, Shield networking | `/v1/mesh` (4) for the org's overlay; every app already lands in its own `tenant-<org>` namespace |
 | Buying the domain itself | `/v1/domain` (7) |
 | Routing, TLS and middleware in front of the app | `/v1/ingress` (18) |
 | `heroku run bash` | `POST /v1/sandbox`, then `POST /v1/sandbox/{id}/exec` — `/v1/sandbox` (19) |

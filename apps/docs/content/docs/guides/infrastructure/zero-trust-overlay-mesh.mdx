@@ -1,14 +1,14 @@
 ---
-title: "Connect private services over /v1/network zero-trust mesh"
-description: "Register cryptographic workload identities, private services, and edge routers on /v1/network without exposing public ingress ports."
+title: "Connect private services over /v1/mesh zero-trust mesh"
+description: "Register cryptographic workload identities, private services, and edge routers on /v1/mesh without exposing public ingress ports."
 product: infrastructure
 level: architect
 duration: 20 min
 prerequisites:
   - "A Hanzo secret key (`sk-...`)"
 objectives:
-  - "Enumerate overlay identities on GET /v1/network/identities"
-  - "Inspect private zero-trust services and routers on /v1/network/services and /routers"
+  - "Enumerate overlay identities on GET /v1/mesh/identities"
+  - "Inspect private zero-trust services and routers on /v1/mesh/services and /routers"
   - "Connect laptops, GPU clusters, and cloud pods without public VPN bastions"
 surfaces:
   - cli
@@ -21,13 +21,13 @@ related_courses:
 status: shipped
 ---
 
-**Expose zero public ports on your private GPU workers and internal databases.** `/v1/network` builds an identity-authenticated zero-trust overlay across cloud clusters, edge nodes, and developer workstations.
+**Expose zero public ports on your private GPU workers and internal databases.** `/v1/mesh` builds an identity-authenticated zero-trust overlay across cloud clusters, edge nodes, and developer workstations.
 
 ## Architecture & contract
 
 Each node receives a cryptographic identity enrolled via Hanzo IAM; traffic flows strictly between explicitly authorized identities and services with end-to-end encryption.
 
-**Primary endpoint:** `GET /v1/network/identities` · **Status:** `shipped` · **Level:** `architect`
+**Primary endpoint:** `GET /v1/mesh/identities` · **Status:** `shipped` · **Level:** `architect`
 
 ## Run it across all four surfaces
 
@@ -70,10 +70,10 @@ print(api.get_network_routers())
 </Tab>
 <Tab value="HTTP">
 ```bash
-curl -s https://api.hanzo.ai/v1/network/identities \
+curl -s https://api.hanzo.ai/v1/mesh/identities \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 
-curl -s https://api.hanzo.ai/v1/network/services \
+curl -s https://api.hanzo.ai/v1/mesh/services \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```
 </Tab>
@@ -100,7 +100,7 @@ curl -s -X POST https://api.hanzo.ai/v1/mcp \
 
 ## Production guardrails
 
-- Revoke decommissioned node identities immediately via `DELETE /v1/network/identities/{id}`.
+- Revoke decommissioned node identities immediately via `DELETE /v1/mesh/identities/{id}`.
 
 ## Next steps & Hanzo University
 

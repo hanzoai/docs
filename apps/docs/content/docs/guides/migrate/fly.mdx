@@ -85,7 +85,7 @@ and roll back a git app.
 | `fly secrets` at rest | `/v1/kms` (5) — sealed per secret, and `GET /v1/kms/secrets` is structurally incapable of emitting a value |
 | `fly certs add` | `POST .../apps/{app}/domains`, then `.../domains/{host}/verify`; edge-wide ACME intent at `GET /v1/ingress/tls` |
 | `fly ips allocate`, the Anycast edge | `/v1/ingress` (18) — routes, services, middlewares, TLS |
-| `fly wireguard`, 6PN, `.internal` DNS | `/v1/network` (4) — the org's Zero Trust overlay and the edge services on it |
+| `fly wireguard`, 6PN, `.internal` DNS | `/v1/mesh` (4) — the org's Zero Trust overlay and the edge services on it |
 | Rate limiting you write into your own app | `/v1/gateway` (3) — CORS allowlist, pre-auth per-IP flood cap, per-org rate ceiling |
 | `fly logs` | `GET .../deployments/{id}/logs` for build then app output, and `GET /v1/metrics/logs/query` |
 | Fly's managed Grafana and Prometheus | `/v1/o11y` (381) and `/v1/metrics` (11) |

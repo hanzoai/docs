@@ -29,7 +29,7 @@ status: shipped
 flowchart TD
     User["Customer Browser / CLI"] --> IAM["Hanzo IAM · hanzo.ai<br/>OIDC + PKCE + Org Claims"]
     IAM --> Edge["Your App · /v1/deploy/applications"]
-    Edge --> Ent["Entitlements & AuthZ<br/>/v1/entitlement · /v1/authz/check"]
+    Edge --> Ent["Entitlements & AuthZ<br/>/v1/billing/entitlement · /v1/authz/check"]
     Edge --> Base["Tenant Data · /v1/base/bases/{org}<br/>Secrets · /v1/kms/secrets"]
     Edge --> Intel["Intelligence Loop<br/>Kai /v1/decisions → Enso /v1/chat/completions → Zen 6"]
     Intel --> Ev["Telemetry & Metering<br/>/v1/event · /v1/eval/metrics · /v1/billing/ledger"]
@@ -42,7 +42,7 @@ flowchart TD
 <Step>
 ### 1. Authenticate & isolate tenants
 
-Use Hanzo IAM (`hanzo.ai`) for login, SSO, and org scoping. Never write bespoke password hashing or session stores. Resolve per-org plan features via `GET https://api.hanzo.ai/v1/entitlement/orgs/{org}`.
+Use Hanzo IAM (`hanzo.ai`) for login, SSO, and org scoping. Never write bespoke password hashing or session stores. Resolve per-org plan features via `GET https://api.hanzo.ai/v1/billing/entitlement/orgs/{org}`.
 </Step>
 
 <Step>

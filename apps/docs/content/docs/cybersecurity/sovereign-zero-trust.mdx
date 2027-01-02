@@ -1,6 +1,6 @@
 ---
 title: Sovereign zero-trust AI
-description: "Operate regulated and air-gapped AI under your own identity, authorization (/v1/authz/check), KMS keys (/v1/kms/secrets), zero-trust overlay (/v1/network), and local open-weight Zen models."
+description: "Operate regulated and air-gapped AI under your own identity, authorization (/v1/authz/check), KMS keys (/v1/kms/secrets), zero-trust overlay (/v1/mesh), and local open-weight Zen models."
 icon: Lock
 product: cyber
 level: architect
@@ -11,7 +11,7 @@ prerequisites:
 objectives:
   - Enforce default-deny authorization on every service call with `POST /v1/authz/check`
   - Manage runtime credentials exclusively through Hanzo KMS (`/v1/kms/secrets`)
-  - Isolate model inference and compute nodes on `/v1/network` zero-trust identities
+  - Isolate model inference and compute nodes on `/v1/mesh` zero-trust identities
   - Deploy fully offline open-weight Zen models with zero external egress
 surfaces:
   - cli
@@ -32,7 +32,7 @@ status: shipped
 1. **Unified Identity (Hanzo IAM)**: Every human, service account, and autonomous agent authenticates via OIDC/PKCE (`hanzo.ai`) or scoped `sk-` keys. SuperAdmin privileges require an IAM-validated `owner == "admin"` claim in the reserved org — org admin never implies platform SuperAdmin.
 2. **Explicit Authorization (`POST /v1/authz/check`)**: Every read and mutation evaluates `(subject, action, resource)` against least-privilege policy before touching data or GPUs.
 3. **KMS-Backed Secrets (`/v1/kms/secrets`)**: Application secrets, signing keys, and provider tokens stay in KMS and inject ephemerally at runtime — never checked into git, env files, or prompts.
-4. **Zero-Trust Overlay & Local Weights (`/v1/network` + Zen 6)**: Services communicate over identity-authenticated overlay tunnels (`/v1/network/identities`, `/v1/network/services`), while open-weight Apache-2.0 `zen6` and `zen6-flash` run entirely on-premise or air-gapped.
+4. **Zero-Trust Overlay & Local Weights (`/v1/mesh` + Zen 6)**: Services communicate over identity-authenticated overlay tunnels (`/v1/mesh/identities`, `/v1/mesh/services`), while open-weight Apache-2.0 `zen6` and `zen6-flash` run entirely on-premise or air-gapped.
 
 ## Verify AuthZ, KMS & overlay identities
 
@@ -94,7 +94,7 @@ curl -s https://api.hanzo.ai/v1/kms/health \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 
 # 3. List zero-trust overlay identities
-curl -s https://api.hanzo.ai/v1/network/identities \
+curl -s https://api.hanzo.ai/v1/mesh/identities \
   -H "Authorization: Bearer $HANZO_API_KEY" | jq '.'
 ```
 </Tab>

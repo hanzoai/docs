@@ -74,11 +74,11 @@ The three surfaces have separate jobs:
 
 | Surface | Job |
 | --- | --- |
-| `/v1/research` | Record tasks, studies, versioned runs, provenance and private findings. |
+| `/v1/science` | Record tasks, studies, versioned runs, provenance and private findings. |
 | `/v1/experiment` | Assign controlled variants, analyze outcomes and record A/B evidence. |
 | `/v1/benchmark` | Read and compare measured attempts and curated claims. |
 
-For example, record this study through `POST /v1/research/studies`. The values
+For example, record this study through `POST /v1/science/studies`. The values
 below are illustrative; the baseline must be an actual run in the same study
 and project.
 
@@ -103,14 +103,14 @@ and project.
 ```
 
 Run the authorized harness in Hanzo Dev or a sandbox, then send its measured
-baseline and candidate records to `POST /v1/research/runs` with
+baseline and candidate records to `POST /v1/science/runs` with
 `study: "harness-recovery"`. Include system version, commit, dataset digest,
 evaluation size, answered count, end time and the declared measures. Partial or
 incompatible runs cannot produce a positive verdict. Required intervals must
 be valid; overlapping primary intervals remain inconclusive.
 
 The study evaluator records `research.improvement.v1` actions at
-`GET /v1/research/actions`. Findings are `improved`, `regressed`, `inconclusive`
+`GET /v1/science/actions`. Findings are `improved`, `regressed`, `inconclusive`
 or `blocked`, and remain drafts. Their identities include the policy and exact
 evidence versions, so correcting evidence cannot inherit an older authorization.
 

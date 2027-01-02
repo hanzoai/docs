@@ -142,7 +142,7 @@ Golden evaluation suites, Kai judges, exact-McNemar paired benchmarks, controlle
 | [Materialize datasets and verify provenance lineage](/docs/guides/science/dataset-lineage-snapshots) | `POST /v1/dataset/{name}/materialize` | practitioner | 15 min | [SCI 101](https://hanzo.university/science-discovery), [ML 401](https://hanzo.university/ml-systems) | `shipped` |
 | [Detect model quality and latency drift over time](/docs/guides/science/drift-detection-history) | `GET /v1/benchmark/history` | practitioner | 15 min | [SCI 201](https://hanzo.university/autonomous-research) | `shipped` |
 | [Arm outcome-triggered research autopilot loops](/docs/guides/science/automated-research-loop) | `POST /v1/auto/automations` | specialist | 25 min | [SCI 301](https://hanzo.university/research-autopilot) | `preview` |
-| [Close the continuous self-improvement loop safely](/docs/guides/science/recursive-harness-improvement) | `GET /v1/research/runs` | fellow | 30 min | [SCI 401](https://hanzo.university/recursive-improvement), [AUTO 101](https://hanzo.university/continuous-improvement) | `preview` |
+| [Close the continuous self-improvement loop safely](/docs/guides/science/recursive-harness-improvement) | `GET /v1/science/runs` | fellow | 30 min | [SCI 401](https://hanzo.university/recursive-improvement), [AUTO 101](https://hanzo.university/continuous-improvement) | `preview` |
 
 ### Cybersecurity — OpenCyber & Sovereign Zero-Trust (7)
 
@@ -180,7 +180,7 @@ Single-binary self-hosting, GPU cluster and BYO fleet management, ephemeral micr
 | [Self-host Hanzo Cloud locally or air-gapped](/docs/guides/infrastructure/self-host-single-binary) | `GET /v1/models` | practitioner | 20 min | [SYS 103](https://hanzo.university/systems-engineering), [CYB 401](https://hanzo.university/sovereign-zero-trust-ai) | `shipped` |
 | [Manage GPU clusters and BYO compute fleets](/docs/guides/infrastructure/gpu-fleet-and-clusters) | `GET /v1/compute/gpus` | architect | 20 min | [ML 401](https://hanzo.university/ml-systems), [SYS 103](https://hanzo.university/systems-engineering) | `shipped` |
 | [Run untrusted code in ephemeral microVM sandboxes](/docs/guides/infrastructure/ephemeral-microvm-sandboxes) | `POST /v1/sandbox/lease` | practitioner | 15 min | [SYS 103](https://hanzo.university/systems-engineering), [ENG 100](https://hanzo.university/agentic-coding) | `shipped` |
-| [Connect private services over /v1/network zero-trust mesh](/docs/guides/infrastructure/zero-trust-overlay-mesh) | `GET /v1/network/identities` | architect | 20 min | [SYS 103](https://hanzo.university/systems-engineering), [CYB 401](https://hanzo.university/sovereign-zero-trust-ai) | `shipped` |
+| [Connect private services over /v1/mesh zero-trust mesh](/docs/guides/infrastructure/zero-trust-overlay-mesh) | `GET /v1/mesh/identities` | architect | 20 min | [SYS 103](https://hanzo.university/systems-engineering), [CYB 401](https://hanzo.university/sovereign-zero-trust-ai) | `shipped` |
 | [Query AI latency, traces, logs, and unit economics](/docs/guides/infrastructure/o11y-traces-and-metrics) | `GET /v1/eval/metrics` | practitioner | 15 min | [ARC 105](https://hanzo.university/ai-architect), [SYS 103](https://hanzo.university/systems-engineering) | `shipped` |
 
 ### Business — White-Label, Metering & Monetization (4)
@@ -189,7 +189,7 @@ Multi-tenant white-label isolation, usage-based billing ledgers, Marketplace dis
 
 | Guide | Primary Endpoint | Level | Duration | Course | Status |
 | --- | --- | --- | --- | --- | --- |
-| [Isolate customer orgs, Base stores, and entitlements](/docs/guides/business/multi-tenant-white-label) | `GET /v1/entitlement/orgs/{org}` | architect | 25 min | [ENT 401](https://hanzo.university/build-your-ai-company), [ARC 105](https://hanzo.university/ai-architect) | `shipped` |
+| [Isolate customer orgs, Base stores, and entitlements](/docs/guides/business/multi-tenant-white-label) | `GET /v1/billing/entitlement/orgs/{org}` | architect | 25 min | [ENT 401](https://hanzo.university/build-your-ai-company), [ARC 105](https://hanzo.university/ai-architect) | `shipped` |
 | [Meter AI consumption, balances, and customer invoices](/docs/guides/business/usage-metering-and-billing) | `GET /v1/billing/usage` | practitioner | 20 min | [ENT 401](https://hanzo.university/build-your-ai-company) | `shipped` |
 | [Publish and monetize agents & tools on Marketplace](/docs/guides/business/marketplace-agent-listings) | `GET /v1/marketplace/listings` | practitioner | 20 min | [ENT 401](https://hanzo.university/build-your-ai-company) | `shipped` |
 | [Issue and verify offline cryptographic enterprise licenses](/docs/guides/business/offline-enterprise-licensing) | `POST /v1/licensing/issue` | architect | 20 min | [ENT 401](https://hanzo.university/build-your-ai-company), [CYB 401](https://hanzo.university/sovereign-zero-trust-ai) | `shipped` |

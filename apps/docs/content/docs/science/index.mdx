@@ -9,7 +9,7 @@ prerequisites:
   - A Hanzo secret key (`sk-...`)
 objectives:
   - Replace ad-hoc vibe checks with falsifiable studies, controlled A/B experiments, and paired benchmarks
-  - Map Hanzo's empirical planes (`/v1/experiment`, `/v1/benchmark`, `/v1/eval`, `/v1/research/runs`) to the scientific lifecycle
+  - Map Hanzo's empirical planes (`/v1/experiment`, `/v1/benchmark`, `/v1/eval`, `/v1/science/runs`) to the scientific lifecycle
   - Launch autonomous research pipelines governed by strict acceptance criteria
 surfaces:
   - cli
@@ -33,7 +33,7 @@ status: shipped
 | **Experiments** | `POST /v1/experiment`, `GET /v1/experiment/{id}/assign`, `POST /v1/experiment/{id}/analyze`, `POST /v1/experiment/{id}/decide` | Deterministic subject bucketing, controlled outcome analysis, audited winner promotion | `shipped` |
 | **Benchmarks** | `GET /v1/benchmark/catalog`, `GET /v1/benchmark/leaderboard`, `GET /v1/benchmark/compare`, `GET /v1/benchmark/history` | Standardized harness measurements separated from vendor claims; exact-McNemar paired comparisons (`n_common`) | `shipped` |
 | **Evaluations** | `POST /v1/eval/datasets`, `POST /v1/eval/evaluators`, `GET /v1/eval/runs`, `GET /v1/eval/metrics` | Golden datasets, reusable Kai/model judges, trace-linked scores, latency & cost percentiles | `shipped` |
-| **Research studies** | `GET /v1/research/runs` (public live), `POST /v1/research/studies`, `GET /v1/research/actions` | Versioned improvement studies, confidence-interval gating, draft findings, `improvement.reviewed` events | `preview` |
+| **Research studies** | `GET /v1/science/runs` (public live), `POST /v1/science/studies`, `GET /v1/science/actions` | Versioned improvement studies, confidence-interval gating, draft findings, `improvement.reviewed` events | `preview` |
 
 ## Explore Science & research
 
