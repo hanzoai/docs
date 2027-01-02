@@ -12,7 +12,7 @@
     "clean": "rimraf .next",
     "dev": "next dev",
     "lint": "docs-mdx && bun ./scripts/lint.entry.ts",
-    "test:e2e": "playwright test",
+    "test:e2e": "bun test e2e/",
     "start": "next start",
     "gen:collections": "node --input-type=module -e \"const m=await import('@hanzo/docs-mdx/next'); await m.postInstall({configPath:'source.config.ts'})\""
   },
@@ -63,11 +63,11 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@hanzo/browser": "catalog:",
     "@hanzo/docs-cli": "workspace:*",
     "@hanzo/products": "catalog:",
     "@next/bundle-analyzer": "catalog:",
     "@next/env": "catalog:",
-    "@playwright/test": "catalog:",
     "@types/estree": "catalog:",
     "@types/hast": "catalog:",
     "@types/mdast": "catalog:",

@@ -1,4 +1,4 @@
-import { test, expect, devices } from '@playwright/test'
+import { test, expect } from './runtime'
 
 const viewports = [
   { name: 'mobile', width: 375, height: 812 },

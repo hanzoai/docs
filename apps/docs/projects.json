@@ -1986,16 +1986,6 @@
     },
     {
       "org": "hanzoai",
-      "repo": "playwright",
-      "slug": "playwright",
-      "name": "Playwright",
-      "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
-      "archived": false,
-      "repoUrl": "https://github.com/hanzoai/playwright",
-      "route": "/docs/projects/hanzoai/playwright"
-    },
-    {
-      "org": "hanzoai",
       "repo": "postcss",
       "slug": "postcss",
       "name": "Postcss",
@@ -2073,16 +2063,6 @@
       "archived": false,
       "repoUrl": "https://github.com/hanzoai/pubsub-go",
       "route": "/docs/projects/hanzoai/pubsub-go"
-    },
-    {
-      "org": "hanzoai",
-      "repo": "puppeteer",
-      "slug": "puppeteer",
-      "name": "Puppeteer",
-      "description": "JavaScript API for Chrome and Firefox",
-      "archived": false,
-      "repoUrl": "https://github.com/hanzoai/puppeteer",
-      "route": "/docs/projects/hanzoai/puppeteer"
     },
     {
       "org": "hanzoai",

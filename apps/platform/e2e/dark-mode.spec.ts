@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './runtime'
 
 test.describe('Dark Mode', () => {
   test('defaults to dark theme', async ({ page }) => {

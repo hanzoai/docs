@@ -22,7 +22,7 @@ showTitle: true
 │       └── queries  # Query builder components
 │       └── toolbar  # Insights Toolbar code
 ├── livestream       # Golang service for live events API
-├── playwright       # End-to-end tests using Playwright
+├── e2e              # End-to-end tests using @hanzo/browser
 ├── nodejs           # Node.js service for event ingestion and plugins
 ├── insights          # Django backend application
 │   └── api          # REST API endpoints
@@ -101,9 +101,9 @@ Developer and CI tooling, not imported by runtime code:
 
 Enterprise edition licensed features. This directory has a [separate license](https://github.com/Insights/insights/blob/master/ee/LICENSE) - not MIT. For 100% FOSS code, see [Insights/insights-foss](https://github.com/Insights/insights-foss).
 
-### `playwright`
+### `e2e`
 
-End-to-end tests using [Playwright](https://playwright.dev/). Tests live in the `e2e/` subdirectory.
+End-to-end tests using `@hanzo/browser` (`bun test`). Tests live in the `e2e/` subdirectory.
 
 ### `livestream`
 

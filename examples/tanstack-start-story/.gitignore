@@ -10,9 +10,9 @@ node_modules
 /server/build
 /public/build
 /test-results/
-/playwright-report/
+/e2e-report/
 /blob-report/
-/playwright/.cache/
+/.hanzo-browser/
 .tanstack
 
 .docs

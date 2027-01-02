@@ -22,7 +22,7 @@ showTitle: true
 
 ### Testing
 
-- Frontend E2E tests: [Playwright](https://playwright.dev/)
+- Frontend E2E tests: `@hanzo/browser` + `bun test`
 - Backend tests: [Pytest](https://docs.pytest.org/en/stable/getting-started.html) and [Django's built-in test suite](https://docs.djangoproject.com/en/3.1/topics/testing/)
 
 ### Additional tools

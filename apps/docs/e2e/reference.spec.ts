@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './runtime.ts';
 
 // What the owner saw on /docs/cli/bot, as checks a browser can fail:
 //

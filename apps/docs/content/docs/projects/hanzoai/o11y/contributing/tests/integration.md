@@ -99,7 +99,7 @@ tests/
 │       ├── passwordauthn/
 │       ├── querier/
 │       └── ...
-└── e2e/                     # Playwright suite (see docs/contributing/e2e.md)
+└── e2e/                     # @hanzo/browser E2E suite (see docs/contributing/e2e.md)
 ```
 
 Each test suite follows these principles:

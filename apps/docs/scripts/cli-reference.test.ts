@@ -11,7 +11,7 @@ import { firstSentence } from './mdx';
 
 // THE CLI REFERENCE, held to what a reader sees on every page of it.
 //
-// The Playwright suite looks at a few pages in a browser; these rules read every
+// The @hanzo/browser E2E suite looks at a few pages in a browser; these rules read every
 // row of every page the generator writes from the vendored document and command
 // table, so a defect on the 90th page fails here too.
 //

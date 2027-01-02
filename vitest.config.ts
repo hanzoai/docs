@@ -4,8 +4,8 @@ export default defineConfig({
   test: {
     projects: [
       'packages/*',
-      // `apps/docs` and not `apps/*`: apps/platform/e2e holds Playwright specs,
-      // which are not vitest's to run.
+      // `apps/docs` and not `apps/*`: apps/platform/e2e holds @hanzo/browser E2E specs,
+      // which run via `bun test` rather than vitest.
       //
       // Spelled as a config rather than a path because of the exclude: the docs
       // app carries content/docs/projects, a MIRROR of other repos' docs, and
@@ -15,7 +15,7 @@ export default defineConfig({
       // that nothing in this repo can fix. We publish those pages; we do not own
       // their test runs.
       //
-      // `e2e/` is Playwright's (`pnpm --filter docs test:e2e`): those specs
+      // `e2e/` uses @hanzo/browser (`bun --cwd apps/docs run test:e2e`): those specs
       // drive a browser against a running site, which vitest has no way to give
       // them.
       {

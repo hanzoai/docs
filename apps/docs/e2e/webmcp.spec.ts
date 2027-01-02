@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './runtime.ts';
 
 // The WebMCP tools every page registers (lib/webmcp), as an in-browser agent
 // sees them: a recording model context stands in for the browser's own, then

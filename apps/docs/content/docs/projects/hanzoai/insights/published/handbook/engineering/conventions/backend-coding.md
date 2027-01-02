@@ -102,7 +102,7 @@ Most low-value tests are one of these — recognize them and extend an existing 
 Each rung is roughly an order of magnitude slower and flakier than the one below:
 
 ```text
-pure function  →  kea logic test  →  Django TestCase  →  Datastore-backed test  →  Playwright e2e
+pure function  →  kea logic test  →  Django TestCase  →  Datastore-backed test  →  @hanzo/browser e2e
    cheapest                                                                          most expensive
 ```
 

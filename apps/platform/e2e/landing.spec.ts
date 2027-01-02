@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './runtime'
 
 test.describe('Platform Landing Page', () => {
   test.beforeEach(async ({ page }) => {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './runtime.ts';
 
 // The footer closes the column under the page, never over it. The page's wrapper
 // was flex={1}: `1 1 0px` in @hanzo/gui, whose views have no content minimum, so

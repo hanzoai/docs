@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './runtime'
 
 test.describe('Platform Documentation', () => {
   test('docs index page renders', async ({ page }) => {

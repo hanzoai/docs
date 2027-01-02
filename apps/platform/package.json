@@ -10,6 +10,7 @@
     "clean": "rimraf .next",
     "dev": "next dev --port 3005 --webpack",
     "lint": "docs-mdx && eslint .",
+    "test:e2e": "bun test e2e/",
     "start": "next start"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@hanzo/browser": "catalog:",
     "@hanzo/docs-cli": "workspace:*",
     "@next/bundle-analyzer": "catalog:",
     "@next/env": "catalog:",

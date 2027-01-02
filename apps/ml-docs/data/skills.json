@@ -684,24 +684,6 @@
     "category": "Communication"
   },
   {
-    "name": "browser-use",
-    "slug": "browser-use-api",
-    "author": "jfrux",
-    "description": "Cloud browser automation via Browser Use API. Use when you need AI-driven web browsing, scraping, form filling, or multi-step web tasks without local browser control. Triggers on \"browser use\", \"cloud browser\", \"scrape website\", \"automate web task\", or when local browser isn't available/suitable.",
-    "emoji": "🌐",
-    "version": "1.0.0",
-    "category": "DevOps"
-  },
-  {
-    "name": "browser-use",
-    "slug": "browser-use",
-    "author": "shawnpana",
-    "description": "Use Browser Use cloud API to spin up cloud browsers for Bot and run autonomous browser tasks. Primary use is creating browser sessions with profiles (persisted logins/cookies) that Bot can control. Secondary use is running task subagents for fast autonomous browser automation. Docs at docs.browser-use.com and docs.cloud.browser-use.com.",
-    "emoji": "🤖",
-    "version": "1.0.0",
-    "category": "API"
-  },
-  {
     "name": "browsh",
     "slug": "browsh",
     "author": "gumadeiras",
@@ -1848,7 +1830,7 @@
     "name": "gemini-computer-use",
     "slug": "gemini-computer-use",
     "author": "am-will",
-    "description": "Build and run Gemini 2.5 Computer Use browser-control agents with Playwright. Use when a user wants to automate web browser tasks via the Gemini Computer Use model, needs an agent loop (screenshot → function_call → action → function_response), or asks to integrate safety confirmation for risky UI actions.",
+    "description": "Build and run Gemini 2.5 Computer Use browser-control agents with @hanzo/browser. Use when a user wants to automate web browser tasks via the Gemini Computer Use model, needs an agent loop (screenshot → function_call → action → function_response), or asks to integrate safety confirmation for risky UI actions.",
     "emoji": "🤖",
     "version": "1.0.0",
     "category": "AI"
@@ -1893,7 +1875,7 @@
     "name": "george",
     "slug": "george",
     "author": "odrobnik",
-    "description": "Automate George online banking (Erste Bank / Sparkasse Austria) using Playwright: login/session (phone approval), list accounts + balances, and download statements/exports/transactions (CAMT53, MT940, CSV/JSON/OFX/XLSX). Use when the user mentions George, Erste/Sparkasse, account statements, CAMT53/MT940, or transaction exports.",
+    "description": "Automate George online banking (Erste Bank / Sparkasse Austria) using @hanzo/browser: login/session (phone approval), list accounts + balances, and download statements/exports/transactions (CAMT53, MT940, CSV/JSON/OFX/XLSX). Use when the user mentions George, Erste/Sparkasse, account statements, CAMT53/MT940, or transaction exports.",
     "emoji": "🏦",
     "version": "1.0.7",
     "category": "Data"
@@ -3985,15 +3967,6 @@
     "emoji": "🤖",
     "version": "1.0.0",
     "category": "AI"
-  },
-  {
-    "name": "playwright-cli",
-    "slug": "playwright-cli",
-    "author": "gumadeiras",
-    "description": "Browser automation via Playwright CLI. Open pages, interact with elements, take screenshots, and more. Ideal for coding agents and automated testing workflows.",
-    "emoji": "🎭",
-    "version": "1.0.0",
-    "category": "Development"
   },
   {
     "name": "plex",

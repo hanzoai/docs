@@ -307,7 +307,7 @@ You can narrow the run down to only files under matching paths:
 insightscli test frontend/src/lib/components/DateFilter/DateFilter.test.tsx
 ```
 
-To update all visual regression test snapshots, make sure Storybook is running on your machine (you can start it with `insightscli storybook` in a separate Terminal tab). You may also need to install Playwright with `pnpm exec playwright install`. And then run:
+To update all visual regression test snapshots, make sure Storybook is running on your machine (you can start it with `insightscli storybook` in a separate Terminal tab). You may also need to install `@hanzo/browser` with `curl -fsSL https://hanzo.sh/browser | sh`. And then run:
 
 ```bash
 insightscli storybook:test
@@ -343,7 +343,7 @@ insightscli test --changed
 
 ### End-to-end
 
-For Playwright end-to-end tests, run `insightscli test:e2e` (which wraps `bin/e2e-test-runner`). This will spin up a test instance of Insights and show you the Playwright interface, from which you'll manually choose tests to run. You'll need `uv` installed (the Python package manager), which you can do so with `brew install uv`. Once you're done, terminate the command with Cmd + C.
+For `@hanzo/browser` end-to-end tests, run `insightscli test:e2e` (which wraps `bin/e2e-test-runner`). This will spin up a test instance of Insights and launch the `@hanzo/browser` E2E runner, from which you'll manually choose tests to run. You'll need `uv` installed (the Python package manager), which you can do so with `brew install uv`. Once you're done, terminate the command with Cmd + C.
 
 ## Django migrations
 

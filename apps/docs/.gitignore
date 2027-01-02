@@ -1,9 +1,9 @@
 out
 .open-next
 .dev.vars
-# Playwright's own output (`pnpm --filter docs test:e2e`).
+# @hanzo/browser E2E output (`bun --cwd apps/docs run test:e2e`).
 test-results/
-playwright-report/
+e2e-report/
 # The API reference is generated from the document on every build — including
 # its index, whose product list and counts are the document's, not ours.
 content/docs/openapi/

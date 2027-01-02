@@ -85,9 +85,9 @@ Call it multiple times for multiple images. It rejects mixed text-and-image cont
 Examples:
 
 ```javascript
-// Playwright screenshot
+// @hanzo/browser screenshot
 await codex.emitImage({
-  bytes: await page.screenshot({ type: "jpeg", quality: 85 }),
+  bytes: await session.screenshot({ format: "jpeg" }),
   mimeType: "image/jpeg"
 });
 

@@ -357,7 +357,7 @@ bot browser create-profile \
 ```
 
 Notes:
-- This mode relies on Playwright-on-CDP for most operations (screenshots/snapshots/actions).
+- This mode relies on native `@hanzo/browser` CDP for screenshots, snapshots, and actions.
 - Detach by clicking the extension icon again.
 
 ## Isolation guarantees
@@ -402,25 +402,18 @@ HTTP API:
 
 All endpoints accept `?profile=<name>`.
 
-### Playwright requirement
+### `@hanzo/browser` engine
 
-Some features (navigate/act/AI snapshot/role snapshot, element screenshots, PDF) require
-Playwright. If Playwright isn’t installed, those endpoints return a clear 501
-error. ARIA snapshots and basic screenshots still work for bot-managed Chrome.
-For the Chrome extension relay driver, ARIA snapshots and screenshots require Playwright.
+All browser features (navigate/act/AI snapshot/role snapshot, element screenshots, PDF) are powered natively by `@hanzo/browser` over CDP, BiDi, and ZAP — no external browser-testing framework required.
 
-If you see `Playwright is not available in this gateway build`, install the full
-Playwright package (not `playwright-core`) and restart the gateway, or reinstall
-Bot with browser support.
+If you see `hanzo-browser` missing in your environment, install it via `curl -fsSL https://hanzo.sh/browser | sh` or `bun add @hanzo/browser` and restart the gateway.
 
 ## How it works (internal)
 
 High-level flow:
-- A small **control server** accepts HTTP requests.
-- It connects to Chromium-based browsers (Chrome/Brave/Edge/Chromium) via **CDP**.
-- For advanced actions (click/type/snapshot/PDF), it uses **Playwright** on top
-  of CDP.
-- When Playwright is missing, only non-Playwright operations are available.
+- A small **control server** accepts HTTP/ZAP requests.
+- It connects to Chromium/Firefox browsers natively via **`@hanzo/browser`** (CDP / WebDriver BiDi / ZAP).
+- All actions (click/type/snapshot/PDF/device emulation) run directly through the native `@hanzo/browser` driver.
 
 This design keeps the agent on a stable, deterministic interface while letting
 you swap local/remote browsers and profiles.
@@ -507,7 +500,7 @@ Notes:
   that triggers the chooser/dialog.
 - `upload` can also set file inputs directly via `--input-ref` or `--element`.
 - `snapshot`:
-  - `--format ai` (default when Playwright is installed): returns an AI snapshot with numeric refs (`aria-ref="<n>"`).
+  - `--format ai` (default): returns an AI snapshot with numeric refs (`aria-ref="<n>"`).
   - `--format aria`: returns the accessibility tree (no refs; inspection only).
   - `--efficient` (or `--mode efficient`): compact role snapshot preset (interactive + compact + depth + lower maxChars).
   - Config default (tool/CLI only): set `browser.snapshotDefaults.mode: "efficient"` to use efficient snapshots when the caller does not pass a mode (see [Gateway configuration](/docs/gateway/configuration#browser-bot-managed-browser)).
@@ -525,7 +518,7 @@ Bot supports two “snapshot” styles:
 - **AI snapshot (numeric refs)**: `bot browser snapshot` (default; `--format ai`)
   - Output: a text snapshot that includes numeric refs.
   - Actions: `bot browser click 12`, `bot browser type 23 "hello"`.
-  - Internally, the ref is resolved via Playwright’s `aria-ref`.
+  - Internally, the ref is resolved via `@hanzo/browser`'s native `aria-ref` locator.
 
 - **Role snapshot (role refs like `e12`)**: `bot browser snapshot --interactive` (or `--compact`, `--depth`, `--selector`, `--frame`)
   - Output: a role-based list/tree with `[ref=e12]` (and optional `[nth=1]`).
@@ -541,7 +534,7 @@ Ref behavior:
 
 You can wait on more than just time/text:
 
-- Wait for URL (globs supported by Playwright):
+- Wait for URL (glob patterns supported):
   - `bot browser wait --url "**/dash"`
 - Wait for load state:
   - `bot browser wait --load networkidle`
@@ -566,7 +559,7 @@ When an action fails (e.g. “not visible”, “strict mode violation”, “co
 
 1. `bot browser snapshot --interactive`
 2. Use `click <ref>` / `type <ref>` (prefer role refs in interactive mode)
-3. If it still fails: `bot browser highlight <ref>` to see what Playwright is targeting
+3. If it still fails: `bot browser highlight <ref>` to see what `@hanzo/browser` is targeting
 4. If the page behaves oddly:
    - `bot browser errors --clear`
    - `bot browser requests --filter api --clear`
@@ -603,7 +596,7 @@ These are useful for “make the site behave like X” workflows:
 - Media: `set media dark|light|no-preference|none`
 - Timezone / locale: `set timezone ...`, `set locale ...`
 - Device / viewport:
-  - `set device "iPhone 14"` (Playwright device presets)
+  - `set device "iPhone 14"` (built-in `@hanzo/browser` device presets)
   - `set viewport 1280 720`
 
 ## Security & privacy
